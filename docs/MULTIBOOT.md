@@ -84,5 +84,5 @@ choosing - see docs/FOUR_PLAYERS.md, approach 2.
    (the Berry Fix: found by its multiboot header in an Emerald, FireRed or LeafGreen ROM) and checks
    it before sending. Hardware test: a Ruby/Sapphire GBA held with START+SELECT at power-on.
 3. **Path B** (receiving), if wanted: capture what a real Emerald sends, to compare with the dump.
-4. **Path C:** only after a GameCube capture shows the timing; the DUO's GBA would record a GameCube in
+4. **Path C** (the plan is now docs/COLOSSEUM_BONUS_DISC.md, 21 November, from Fred's own Bonus Disc): only after the timing is measured; the DUO's GBA would record a GameCube in
    JOY bus mode first (a real GameCube and its GBA cable needed).
