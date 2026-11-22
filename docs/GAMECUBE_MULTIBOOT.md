@@ -17,7 +17,7 @@ they exist.
 | Disc (our copy) | Program (where on the disc) | What it is | Replay without a GameCube |
 |---|---|---|---|
 | Colosseum Bonus Disc (USA) PC6E01 | `client.bin` in `tgc/pokedownload.tgc` (27,584 bytes, AGBJ, LZ77-packed body) | The WISHMKR Jirachi gift for N. American Ruby/Sapphire, plus the Berry Program fix. All gift and save code is inside the program | **Works with a 4-byte change** (emulated: gives Jirachi and saves correctly). Unchanged, it waits for ever for the GameCube. See below |
-| | `client.2003_1112.bin`, `sample0519.bin` (same TGC) | An older build of the gift (12 Nov 2003), and a sample/test program. The disc never sends either | Not tried yet |
+| | `client.2003_1112.bin`, `sample0519.bin` (same TGC; the disc never sends them) | Two unused Jirachi senders. The 2003 prototype gives **JIRACHI, OT METEOR, ID 30719** (English cartridges); `sample0519` gives **ジラーチ, OT ネガイボシ (Negaiboshi), ID 30719** (Japanese cartridges only) | Both wait at the same GameCube handshake. **With it skipped (the same 4-byte idea, [`skip_handshake.py`](../tools/gcdisc/skip_handshake.py)), both give their Jirachi and save correctly** (emulated) |
 | Pokémon Box R&S (Europe) GPXP01 | `agbbin.bin` inside `gbarom.arc` / `gbaromD.arc` (RARC; the two copies are identical) | A JOY bus **command server** for the cartridge's save: Box tells it to read and write boxes | Starts, then waits for Box's commands. Nothing to do on its own |
 | Colosseum (USA) GC6E01 | `colbtl.bin` (game code TEST) | Unpacks itself (decompressor copied to IWRAM, BIOS LZ77/RL), then runs the same GameCube-driven JOY bus server as Channel's program: the GBA end of Colosseum's link with Ruby/Sapphire | Nothing to do alone: with no GameCube it waits about 4 s and restarts the cartridge (emulated) |
 | Colosseum & XD | `pkjb_test.bin` (6,948 bytes, identical on both) | A small "PKJoyBoot" test: it unpacks pictures from memory the GameCube fills separately | Nothing to replay (emulated: it idles on empty memory) |
@@ -26,6 +26,46 @@ they exist.
 
 Several programs carry the game code "TEST" and a header checksum (0xBD) that is not valid. That is
 explained by how they are sent (next section). The GameCube route never checks it.
+
+## Quick start: a disc's Jirachi without a GameCube
+
+Everything here starts from **your own disc image** and your own cartridge. Nothing Nintendo made is
+in this repository. Back up your save first, and leave a free party slot.
+
+**1. Extract the program.** List the disc and find the GBA programs on it, then open the containers
+they sit in:
+
+```
+python tools/gcdisc/ciso.py      roms/<disc>.ciso
+python tools/gcdisc/scan_gba.py  roms/<disc>.ciso
+```
+
+Then use `tgc.py` for the Bonus Disc's `pokedownload.tgc`, and `getdol.py` for Channel's `main.dol`.
+
+**2. Make the standalone program.**
+
+| Jirachi | Cartridge | Command | Output |
+|---|---|---|---|
+| WISHMKR (Bonus Disc, USA) | English R/S | `python tools/gcdisc/skip_handshake.py client.bin client.skip_handshake.bin` | |
+| METEOR (Bonus Disc prototype, unused) | English R/S | the same, on `client.2003_1112.bin` | |
+| Negaiboshi (Bonus Disc `sample0519`, unused) | Japanese R/S | the same, on `sample0519.bin` | |
+| CHANNEL (Pokémon Channel, Europe) | European R/S | `python tools/gcdisc/channel_jirachi.py main.dol --seed <any 32-bit> --lang 0 --out J.pk3`, then `python tools/gcdisc/make_pokechan_variant.py pokechan.bin main.dol J.pk3 pokechan.standalone.bin` | Or trade `J.pk3` instead |
+
+**3. Check it in the emulator first** (optional):
+
+```
+python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --out AFTER.sav
+```
+
+**4. Send it to a GBA.**
+- With this repository's Action Replay MAX DUO toolkit:
+  `python duo_events.py multiboot PROGRAM.bin --send`. Switch the receiving GBA on holding
+  START+SELECT, with the cartridge already in. The tool reports "didn't finish" because these programs
+  never answer the sender's last check. That is expected; the result shows on the GBA.
+- Any other GBA link-cable multiboot sender should behave the same, since nothing in these variants
+  depends on the sender. That is untested.
+
+As of 22 November 2026, every row has been tested in emulation; none yet on hardware.
 
 ## How the GameCube sends them: the cartridge's own loader, not the GBA BIOS
 
@@ -98,6 +138,10 @@ has its own rules:
   below), and pins down which checksum. So the Jirachi you get is predictable from your save.
   [`wishmaker_check.py`](../tools/gcdisc/wishmaker_check.py) checks any WISHMKR Jirachi in a save
   against this rule.
+- **The other two senders:** the METEOR prototype seeds the same way (from the save). `sample0519`,
+  the Japanese Negaiboshi sender, seeds from the **cartridge's real-time clock**: the game clock in
+  minutes (days × 1440 + hours × 60 + minutes), folded to 16 bits by XOR-ing its two halves. It then
+  makes two draws before the PID (traced in the emulator).
 
 ### Channel's Jirachi, made by Channel's own code
 
@@ -121,7 +165,8 @@ SID, the PID's high half and its low half first.
 Spanish), the seed recovered from its IDs makes Channel's code produce exactly that Pokémon, all 80
 bytes. The gallery names those files by the same seeds.
 
-**The seed on a console:** the script sets it, from the console's clock when given 0 (our reading).
+**The seed on a console:** the script sets it, from the PowerPC time base when given 0 (`SetRandomSeed` calls
+`OSGetTick`, a single `mftb` instruction).
 Other draws come before the Jirachi, so any 32-bit state is a possible Channel Jirachi.
 
 **Ways to replay it without a GameCube.** Both work in simulation; hardware is untested.
@@ -178,9 +223,10 @@ Links marked † were found by search but not opened.
 - [Project Pokémon: "several new gen 3 Jirachi events found"](https://projectpokemon.org/home/forums/topic/40430-announcement-several-new-gen-3-jirachi-events-found-by-me)
   - *What it says:* the same files (`client.2003_1112.bin`, `sample0519.bin`) were extracted with
     tgcToGCM and sent from a Wii/GameCube and in emulators, but only reached a white screen.
-  - *Our explanation (an interpretation, not tested on their setup):* those programs expect the
-    cartridge loader's state and a GameCube handshake. A program waiting at the gate looks exactly like
-    that.
+  - *Our explanation, now tested in emulation:* both programs wait at the same GameCube handshake
+    as `client.bin`, which looks exactly like a white screen. With that one call skipped, the prototype
+    gives an English METEOR Jirachi and `sample0519` a Japanese Negaiboshi Jirachi. That confirms what
+    the thread suspected about the two files.
   - *Different:* we read the .ciso and the TGC directly, without converting the disc.
 - [Bulbapedia: Colosseum Bonus Disc](https://bulbapedia.bulbagarden.net/wiki/Pokemon_Colosseum_Bonus_Disk)
   - *What it gives:* user-facing facts (English R/S, a free party slot, WISHMKR / 20043). They match
@@ -261,13 +307,13 @@ An assessment of how much of the Action Replay MAX DUO itself this work uses (RA
 
 ## Open questions
 
-- Does the GBA BIOS's link-cable multiboot reject a wrong header checksum (0xBD)? This matters for the
-  TEST programs. It is not yet established; we will look it up, and if documentation does not settle
-  it, only hardware can.
+- Does the GBA BIOS's link-cable multiboot reject a wrong header checksum (0xBD)?
+  - GBATEK and AlexApps99's notes do not say; GBATEK names only the logo comparison for multiboot
+    headers. Only the BIOS code or hardware can settle it.
+  - It affects nothing we would send: the Jirachi programs all have a valid 0xBD.
 - Exactly what Colosseum's and XD's GameCube side sends to `colbtl`/`maxbtl`/`maxcng`. They are
   GameCube-driven servers, so this matters only for documenting the protocol.
-- Channel: hardware confirmation of either route; how the console's seed is first set (we believe from
-  the clock; not yet followed through).
+- Channel: hardware confirmation of either route.
 - The GameCube's wire timing. It needs a capture, and is only needed for a JOY bus master replay
   (unchanged programs).
 - Hardware confirmation of the Jirachi variant (prepared; to be run by the owner).

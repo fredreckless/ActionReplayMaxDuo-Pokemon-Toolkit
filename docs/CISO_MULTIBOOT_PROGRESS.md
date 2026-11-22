@@ -481,6 +481,39 @@ firmware image has no blank 1 KB left; program files load at 4 bytes per USB rou
 packet). Recommendations there: a faster mbsend load path (raw 8-byte packets via the API's recv8, LZ77),
 optionally a ~222 KB buffer; leave the flash alone.
 
+### 22 November 2026 (16:57, Fred present) - the Bonus Disc's two unused programs; 0xBD; Channel's seed
+**The prototype and the sample give Jirachi too, once the same handshake is skipped.**
+`tools/gcdisc/skip_handshake.py` makes the variant for any of the three Bonus Disc programs: same loader
+(literals at 0x170/0x174), the same JOY bus handshake function found by its first 24 bytes, exactly one
+call to it, NOPed, re-packed. For client.bin it reproduces `client.skip_handshake.bin` byte for byte.
+| Program | Handshake / its call | Unchanged (emulated, no GameCube) | Variant (emulated) |
+|---|---|---|---|
+| client.2003_1112.bin (12 Nov 2003) | 0x020138A8 / 0x02010378 | acknowledges JOYCNT, then waits for ever (`emu/old_programs.txt`) | US Ruby + #2599: result 0x1000, valid save #2600, **JIRACHI, OT METEOR, ID 30719 (0x77FF)**, Lv 5, English; same PID as WISHMKR from the same save (seed 0x5790, the same slot-A section-0 rule) (`emu/proto_us.sav`) |
+| sample0519.bin | 0x0201EEBC / 0x0201E398 | same: waits for ever | US Ruby: 0x0001 "not compatible", nothing written. **Japanese Ruby** (+ the same save copy): 0x1000, valid save, **ジラーチ, OT ネガイボシ (Negaiboshi), ID 30719, Japanese**, Lv 5 (`emu/sample_jp.sav`). PID 15B6163B / IVs 24/11/30/27/17/6 come from the same generator, seeded differently: **the cartridge's real-time clock** (see below) |
+- This confirms in emulation what Project Pokemon's thread suspected (the "Meteor prototype" and a
+  Japanese "Negaiboshi" sender), and explains their white screen: both wait at the GameCube handshake.
+- (Japanese text decoded with the Gen 3 katakana table; 0xAE is the long-vowel mark.)
+- **sample0519's seed, traced** (emulator write-watch on its RNG state 0x03006358): at frame 23 the code
+  at 0x0201E5AC calls 0x0201E1E4, which reads the cartridge RTC (0x0201DF34, SIIRTC) and returns
+  days*1440 + hours*60 + minutes; the seed is (x >> 16) XOR (x & 0xFFFF), stored by SeedRng 0x0201BA48;
+  two draws follow (0x0201E5D8/DE, a 32-bit value used elsewhere), then at frame 35 PID high, PID low and
+  the IVs. In our emulator the RTC reads gave x = 1440 (seed 0x05A0); the observed state 0xBC230A0A is the
+  seed after those two draws. So: **WISHMKR and METEOR seed from the save (slot A's section-0 checksum);
+  the Japanese Negaiboshi sender seeds from the cartridge clock, in minutes.**
+
+**0xBD (header checksum) over path A:** GBATEK ("GBA Cartridge Header") states only that the BIOS compares
+the logo "in the cartridge (or multiboot header)" and locks up if it differs; for 0xBD it says
+"cartridge won't work if incorrect", with nothing specific to multiboot slaves. AlexApps99's notes ask the
+sender for a "correct header CRC" but do not say the slave checks it. **Not settled by documentation**;
+only the BIOS code or a hardware test can tell. It does not matter for anything prepared: every variant
+we would send has a valid 0xBD (the Bonus Disc programs' own; the Channel variant's corrected), and the
+TEST programs are GameCube-driven servers with nothing to replay.
+
+**Channel's seed, traced:** SetRandomSeed (0x80091C04) with argument 0 calls 0x800CE6E4, which is
+`mftb r3` (OSGetTick: the PowerPC time base, lower 32 bits), stores it as the RNG state and advances once
+(0x8010E280). So on a console the state is the time-base count when the script seeds it: effectively
+arbitrary, which is why any 32-bit seed is a genuine possibility. (No longer an interpretation.)
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
@@ -758,3 +791,12 @@ lab/jobs/flash_free_check.json (read-only, not run).
 **Found:** all multiboot tests pass (4 old, 2 new); the Channel variant goes packed 116 KB -> 69 KB and
 arrives intact. Details in docs/DUO_RESOURCES.md "What was done".
 **Next:** hardware tests are Fred's; open items: GBATEK on 0xBD; Channel's console seed source.
+
+### 2026-11-22 16:57 GMT - unused Bonus Disc programs work too; 0xBD and Channel seed closed (Fred present)
+Fred chose the clock-seed Channel Jirachi (seed 0x2dd9e1b, already prepared) and asked for a commit:
+committed on a new branch `gamecube-multiboot` (2316aa0; main untouched; docs/README.md, refs/, videos/
+left untracked as they were). **Done:** `tools/gcdisc/skip_handshake.py`; emulated the 2003 prototype and
+sample0519, unchanged and skipped; read GBATEK on 0xBD; traced Channel's seed to the time base.
+**Found:** prototype = METEOR Jirachi (English), sample0519 = Japanese Negaiboshi Jirachi (Japanese
+cartridges only), both behind the same handshake. Findings "16:57".
+**Next:** resource-page quick start; hardware results from Fred. (sample0519's seed: traced to the RTC, see Findings.)
