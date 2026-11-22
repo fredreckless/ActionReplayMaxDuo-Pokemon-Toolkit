@@ -9,8 +9,8 @@
  * palette colour 4, speed 1. The transfer itself is the DUO's own GBA BIOS (SWI 25h, MultiBoot),
  * as it is the game's. The receiving GBA runs its own BIOS. So on hardware every word on the cable
  * is made by the same code as when Emerald sends. Our part is only where the program comes from:
- * the PC loads it from the user's own file (never from this toolkit) into the firmware's
- * save-transfer buffer, which nothing uses while a program runs.
+ * the PC loads it from the user's own file (never from this toolkit) into EWRAM that nothing else
+ * uses while a program runs (see "what the PC loads").
  *
  * The DUO's GBA must be the master (the cable's purple plug, SI low): MultiBoot checks for that
  * itself and reports an error otherwise (MultiBootSend). Nothing is written to any cartridge here;
@@ -585,14 +585,37 @@ static void MultiBootWaitSendDone(void)
 }
 
 /* ------------------------------------------------------------------ what the PC loads */
-#define BLOB_AT     0x02010030          /* build_v4.py BUFFER (0x20000 bytes) */
+/* 22 November 2026 (docs/DUO_RESOURCES.md): the buffer is the EWRAM that neither Datel's firmware nor
+ * Reckless writes while a program runs - measured in the simulator by tools/duo_memory_map.py: Datel
+ * keeps a few words at 0x02000000; 0x02037C00 up holds the lab's cursor and buffers; this program runs
+ * from 0x02038010. 227,328 bytes, against the 128 KB of the save-transfer buffer used before. */
+#define BLOB_AT     0x02000400
+#define BLOB_END    0x02037C00
+#define BLOB_SIZE   (BLOB_END - BLOB_AT)
 #define BLOB        ((u8 *)BLOB_AT)
 #define IMAGE_LEN   (*(u32 *)BLOB)      /* the whole file: the 0xC0-byte header, then the program */
 #define LABEL       ((const char *)BLOB + 8)    /* 28: a line for the screen */
 #define IMAGE       (BLOB + 48)         /* (4-byte aligned) */
-#define IMAGE_MAX   (0x20000 - 48)
+#define IMAGE_MAX   (BLOB_SIZE - 48)
 static u32 put_at, blob_ready;
 #define blob_words  ((u32 *)BLOB_AT)
+
+/* The fast load (POLL 22): the PC then sends the file as raw 8-byte packets - all 8 bytes data, as
+ * the firmware's own UPLOAD does - and each is answered (0x2D, packets so far), so the link still
+ * strictly alternates. Twice the PUT path's 4 bytes a packet. Optionally LZ77-packed (BIOS format):
+ * the packed bytes then go to the top of the buffer and the BIOS unpacks them to its start
+ * (LZ77UnCompWram, SWI 11h). The PC only packs when its own replay of the unpacking shows the output
+ * never reaches input not yet read; POLL 21's CRC of the whole result checks it either way. */
+static u32 raw_left, raw_done, raw_packed;
+static u8 *raw_at, *raw_src;
+
+/* GBATEK: SWI 11h LZ77UnCompWram, r0 = source (header 10h, size << 8), r1 = destination */
+__attribute__((noinline)) static void LZ77UnCompWram(const void *src, void *dst)
+{
+    register const void *r0 asm("r0") = src;
+    register void *r1 asm("r1") = dst;
+    asm volatile("svc 0x11" : "+r"(r0), "+r"(r1) : : "r2", "r3", "r12", "lr", "memory", "cc");
+}
 
 /* ------------------------------------------------------------------ the sending, as the Berry Fix screen does it */
 enum { ST_LOADING, ST_WAITING, ST_PROBING, ST_READY, ST_SENDING, ST_DONE, ST_FAILED };
@@ -633,6 +656,24 @@ static int pc_service(api_t *api)
     if (!api->avail())
         return 0;
     api->recv8(pkt);
+    if (raw_left) {                                 /* a raw packet of the fast load */
+        for (u32 i = 0; i < 8; i++) *raw_at++ = pkt[i];
+        raw_left--;
+        raw_done++;
+        api->reply(0x2D, raw_done);
+        if (!raw_left) {                            /* (after the answer: the PC's next packet waits) */
+            if (raw_packed) {
+                u32 size = *(u32 *)raw_src >> 8;
+                if ((*raw_src == 0x10) && size <= BLOB_SIZE) {
+                    LZ77UnCompWram(raw_src, BLOB);
+                    put_at = (size + 3) / 4;
+                }
+            } else {
+                put_at = raw_done * 2;
+            }
+        }
+        return 0;
+    }
     u32 arg = pkt[4] | pkt[5] << 8 | pkt[6] << 16 | (u32)pkt[7] << 24, v;
     if (pkt[3] == 0x2B) {
         api->reply(0x2B, state | frames << 8);
@@ -640,7 +681,7 @@ static int pc_service(api_t *api)
         return 1;
     }
     if (pkt[3] == 0x2C) {
-        if (put_at < 0x20000 / 4)
+        if (put_at < BLOB_SIZE / 4)
             blob_words[put_at++] = arg;
         api->reply(0x2C, put_at);
         return 0;
@@ -650,7 +691,22 @@ static int pc_service(api_t *api)
     case 1: v = last_error | (errors & 0xFF) << 8 | (boot_calls & 0xFF) << 16; break;
     case 2: v = (REG_SIOCNT & SIO_MULTI_SI) ? 0 : 1; break;        /* 1: the DUO's GBA is on the master plug */
     case 3: v = mb.client_data[0] | mb.client_data[1] << 8 | mb.client_data[2] << 16 | (u32)mb.handshake_data << 24; break;
-    case 20: put_at = 0; blob_ready = 0; state = ST_LOADING; v = IMAGE_MAX; break;
+    case 20: put_at = 0; blob_ready = 0; raw_left = 0; state = ST_LOADING; v = IMAGE_MAX; break;
+    case 22: {                                      /* fast load: bits 8-30 packets, bit 31 packed */
+        u32 n = arg >> 8 & 0x7FFFFF;
+        put_at = 0; blob_ready = 0; raw_done = 0; state = ST_LOADING;
+        if (n && n * 8 <= BLOB_SIZE) {
+            raw_packed = arg >> 31;
+            raw_src = raw_packed ? (u8 *)(BLOB_END - n * 8) : BLOB;
+            raw_at = raw_src;
+            raw_left = n;
+            v = n;
+        } else {
+            raw_left = 0;
+            v = 0;
+        }
+        break;
+    }
     case 21: {
         u32 len = IMAGE_LEN, body = len - MULTIBOOT_HEADER_SIZE;
         v = api->crc32(blob_words, put_at * 4);

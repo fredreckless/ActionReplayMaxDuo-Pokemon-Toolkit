@@ -86,3 +86,5 @@ choosing - see docs/FOUR_PLAYERS.md, approach 2.
 3. **Path B** (receiving), if wanted: capture what a real Emerald sends, to compare with the dump.
 4. **Path C:** only after a GameCube capture shows the timing; the DUO's GBA would record a GameCube in
    JOY bus mode first (a real GameCube and its GBA cable needed).
+
+See also [GAMECUBE_MULTIBOOT.md](GAMECUBE_MULTIBOOT.md): the programs the Pokémon GameCube discs send to a GBA, how they boot through the cartridge's libgcnmultiboot, and replaying them over path A.

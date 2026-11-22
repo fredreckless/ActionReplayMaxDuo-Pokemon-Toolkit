@@ -5086,6 +5086,36 @@ def _():
         assert "no cartridge header" in str(e), e
 
 
+@test("Multiboot fast load (22 November): a program larger than the old 128 KB buffer goes as raw 8-byte packets into mbsend's bigger buffer (docs/DUO_RESOURCES.md) and arrives intact; the BIOS boots it")
+def _():
+    image = mb_image(body_len=0x24000)                     # 144 KB after the header: random, so not packed
+    hw, slave, report = mb_run(image, seconds=200)
+    res = slave.result
+    assert res["crc_ok"] and res["booted"] and res["handshake_done"], res
+    assert res["program"][:0x24000] == image[0xC0:]
+    assert not getattr(hw, "lz77_calls", None), "random data shouldn't have been packed"
+    assert "Loaded in" in hw.text and "LZ77" not in hw.text, hw.text[-800:]
+
+
+@test("Multiboot fast load, packed: a padded program goes LZ77-packed, the DUO's BIOS (SWI 11h) unpacks it at the start of the buffer, and every byte arrives; an image whose unpacking would overrun its own input is sent unpacked instead")
+def _():
+    r = random.Random(5)
+    body = bytes(r.getrandbits(8) for _ in range(0x3000)) + bytes(0x14000) + bytes(r.getrandbits(8) for _ in range(0x800))
+    image = mb_image(body_len=0)[:0xC0] + body
+    hw, slave, report = mb_run(image, seconds=200)
+    res = slave.result
+    assert res["crc_ok"] and res["handshake_done"] and res["program"][:len(body)] == body, res["crc_ok"]
+    calls = getattr(hw, "lz77_calls", [])
+    assert len(calls) == 1 and calls[0]["dst"] == 0x02000400, calls
+    assert "LZ77-packed" in hw.text, hw.text[-800:]
+    # the replay that decides it: zeros first, then random data, unpack onto input not yet read
+    risky = bytes(60000) + bytes(r.getrandbits(8) for _ in range(150000))
+    z = W.lz77_pack(risky)
+    assert len(z) < len(risky) * 9 // 10 and W.lz77_unpack_in_place(z, W.MB_BLOB_SIZE) is None
+    small = bytes(1000) + b"abc" * 300
+    assert W.lz77_unpack_in_place(W.lz77_pack(small), W.MB_BLOB_SIZE) == small
+
+
 @test("Multiboot: the Berry Fix taken from an Emerald ROM - the second of the three programs pokeemerald's ld_script puts together, exactly pret's 0x3BF4 bytes, or nothing")
 def _():
     def rom_with(sizes):

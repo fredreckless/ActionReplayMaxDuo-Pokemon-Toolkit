@@ -596,8 +596,35 @@ class Hw:
             self.boot(mu)
         elif num == 0x25 and getattr(self, "mp", None) is not None and getattr(self, "mb_bios", False):
             self.multiboot_swi(mu)                              # MultiBoot (tests/multiboot_model.py)
+        elif num == 0x11:                                       # LZ77UnCompWram (mbsend's packed load)
+            self.lz77_swi(mu)
         else:
             self.fail(f"unexpected BIOS call SWI {num:#x}")
+
+    def lz77_swi(self, mu):
+        """GBATEK SWI 11h: r0 = source (10h, size << 8, then flag bytes and tokens), r1 = destination.
+        Byte by byte, reading and writing in the BIOS's order, so an output that overruns input not
+        yet read comes out wrong here as it would on the GBA."""
+        src, dst = mu.reg_read(UC_ARM_REG_R0), mu.reg_read(UC_ARM_REG_R1)
+        rd = lambda a: mu.mem_read(a, 1)[0]
+        hdr = int.from_bytes(mu.mem_read(src, 4), "little")
+        if hdr & 0xFF != 0x10:
+            return self.fail(f"LZ77UnCompWram: source {src:#x} isn't LZ77 data ({hdr:#x})")
+        size, p, o = hdr >> 8, src + 4, 0
+        self.lz77_calls = getattr(self, "lz77_calls", []) + [dict(src=src, dst=dst, size=size)]
+        while o < size:
+            flags = rd(p); p += 1
+            for bit in range(8):
+                if o >= size:
+                    break
+                if flags & (0x80 >> bit):
+                    x = rd(p) << 8 | rd(p + 1); p += 2
+                    for _ in range((x >> 12) + 3):
+                        if o >= size:
+                            break
+                        mu.mem_write(dst + o, bytes([rd(dst + o - (x & 0xFFF) - 1)])); o += 1
+                else:
+                    mu.mem_write(dst + o, bytes([rd(p)])); p += 1; o += 1
 
     def multiboot_swi(self, mu):
         """SWI 25h, MultiBoot, the master's side, as GBATEK's "BIOS Multi Boot" describes it (the

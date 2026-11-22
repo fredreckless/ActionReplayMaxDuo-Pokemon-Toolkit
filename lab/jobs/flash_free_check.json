@@ -1,0 +1,49 @@
+{
+ "note": "22 Nov 2026 (docs/DUO_RESOURCES.md): are the DUO flash areas not described anywhere blank? Read-only. Blank means CRC-32 equal to that of all-0xFF of the same length (listed in 'expect').",
+ "expect": {
+  "crc 0x0802EAC4 len 0x153C (after the firmware image)": "D0CB3BFD",
+  "crc 0x0803C000 len 0x4000 (between Datel's storage and the code database)": "690B37D3"
+ },
+ "ops": [
+  [
+   "w16",
+   "0x0800009C",
+   "0x0120"
+  ],
+  [
+   "delay",
+   0,
+   "0x400"
+  ],
+  [
+   "crc",
+   "0x0802EAC4",
+   "0x153C"
+  ],
+  [
+   "crc",
+   "0x0803C000",
+   "0x4000"
+  ],
+  [
+   "r8",
+   "0x0802EAC4",
+   16
+  ],
+  [
+   "r8",
+   "0x0802FFF0",
+   16
+  ],
+  [
+   "r8",
+   "0x0803C000",
+   16
+  ],
+  [
+   "r8",
+   "0x0803FFF0",
+   16
+  ]
+ ]
+}

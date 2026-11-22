@@ -1,0 +1,289 @@
+# GameCube → GBA multiboot programs: what the Pokémon discs send, and replaying them
+
+This page is for anyone who wants to know what the Pokémon GameCube discs send to a Game Boy Advance
+over the GameCube–GBA cable, how they send it, and how to run those programs without a GameCube. It
+is based on our own discs, read-only, with the tools in [`tools/gcdisc/`](../tools/gcdisc). The working
+notes, with every step and its evidence, are in [CISO_MULTIBOOT_PROGRESS.md](CISO_MULTIBOOT_PROGRESS.md).
+
+Nothing extracted from a disc is in this repository (`extracted/` is git-ignored). To get the files,
+run the tools on your own discs.
+
+Status: 22 November 2026, work in progress. "Emulated" means our own GBA emulator
+([`emu_client.py`](../tools/gcdisc/emu_client.py)), not hardware. Hardware results will be added when
+they exist.
+
+## The discs and their programs
+
+| Disc (our copy) | Program (where on the disc) | What it is | Replay without a GameCube |
+|---|---|---|---|
+| Colosseum Bonus Disc (USA) PC6E01 | `client.bin` in `tgc/pokedownload.tgc` (27,584 bytes, AGBJ, LZ77-packed body) | The WISHMKR Jirachi gift for N. American Ruby/Sapphire, plus the Berry Program fix. All gift and save code is inside the program | **Works with a 4-byte change** (emulated: gives Jirachi and saves correctly). Unchanged, it waits for ever for the GameCube. See below |
+| | `client.2003_1112.bin`, `sample0519.bin` (same TGC) | An older build of the gift (12 Nov 2003), and a sample/test program. The disc never sends either | Not tried yet |
+| Pokémon Box R&S (Europe) GPXP01 | `agbbin.bin` inside `gbarom.arc` / `gbaromD.arc` (RARC; the two copies are identical) | A JOY bus **command server** for the cartridge's save: Box tells it to read and write boxes | Starts, then waits for Box's commands. Nothing to do on its own |
+| Colosseum (USA) GC6E01 | `colbtl.bin` (game code TEST) | Unpacks itself (decompressor copied to IWRAM, BIOS LZ77/RL), then runs the same GameCube-driven JOY bus server as Channel's program: the GBA end of Colosseum's link with Ruby/Sapphire | Nothing to do alone: with no GameCube it waits about 4 s and restarts the cartridge (emulated) |
+| Colosseum & XD | `pkjb_test.bin` (6,948 bytes, identical on both) | A small "PKJoyBoot" test: it unpacks pictures from memory the GameCube fills separately | Nothing to replay (emulated: it idles on empty memory) |
+| XD (Europe) GXXP01 | `maxbtl*.bin`, `maxcng*.bin` (one per language, TEST) | Unpack themselves like `colbtl.bin`, then run the same JOY bus server: the GBA ends of XD's battle ("btl") and exchange ("cng") links | Nothing to do alone: they wait for the GameCube indefinitely (emulated) |
+| Channel (Europe) GPAP01 | `pokechan.bin` (TEST, not packed) | Receiver for Channel's Jirachi gift: the GameCube sends two pictures and a 4-byte header + 100-byte party Pokemon (JOY command 0x99); the program puts it in the first free party slot, sets the Pokedex flags, saves and answers 0x88. The Pokemon is not inside the GBA program | Not on its own (with no GameCube it reboots the cartridge after ~4 s). **Works standalone with a stub that supplies what the GameCube sends**, using a Jirachi made by Channel's own code (emulated); or trade that Jirachi |
+
+Several programs carry the game code "TEST" and a header checksum (0xBD) that is not valid. That is
+explained by how they are sent (next section). The GameCube route never checks it.
+
+## How the GameCube sends them: the cartridge's own loader, not the GBA BIOS
+
+All five discs boot their GBA program **through the Pokémon cartridge**, not through the GBA BIOS:
+
+- Ruby, Sapphire, FireRed, LeafGreen and Emerald contain `libgcnmultiboot`
+  ([pret/pokeemerald `src/libgcnmultiboot.s`](https://github.com/pret/pokeemerald/blob/master/src/libgcnmultiboot.s)).
+  The game runs it while it shows the copyright/title screen.
+- The disc uses the SDK's GBARead/GBAWrite (JOY commands 14h/15h):
+  1. It reads the game code "AXVE" and echoes it.
+  2. It exchanges KeyA and KeyB.
+  3. It sends the image: header in clear, the rest encrypted.
+  4. It recovers KeyC by trying all 256 VCount values.
+  5. It sends the boot key 0xBB000000 | CRC.
+
+  The cartridge then jumps to 0x020000C0. The SDK's GBAJoyBoot (the BIOS JOY-bus boot) is linked into
+  the discs but not called.
+- We transcribed the disc's side and ran it against pret's GBA side, word for word: 200 random runs
+  all pass and leave the image byte for byte ([`gcmb_model.py`](../tools/gcdisc/gcmb_model.py)).
+- The protocol is therefore fully known in software. The **wire timing** (bit length, gaps, how fast
+  the GBA must answer) is not. Only a capture of a real GameCube can give it.
+
+A GBA cannot act as the GameCube in that mode: on the JOY bus the GBA is always the slave. So a
+GBA-based device, such as the Action Replay MAX DUO this repository drives, replays these programs over
+the **ordinary GBA-to-GBA link-cable multiboot** instead (BIOS SWI 25h,
+[`firmware/programs/mbsend.c`](../firmware/programs/mbsend.c), `duo_events.py multiboot`). That route
+has its own rules:
+
+- The receiving GBA starts from the BIOS, not from the game. To keep the cartridge in the slot and
+  still multiboot, switch it on holding **START+SELECT**.
+- The program starts with the link in multiplayer mode, not JOY bus mode. Any GameCube exchange in
+  the program will therefore never happen.
+- The sender's final handshake (MultiBootHandShake) is answered by the received program. A
+  GameCube-era program never answers it, so the tool reports "didn't finish" even though the program
+  is running.
+
+## The Bonus Disc's Jirachi in detail
+
+- **Boot:** a LZ77 loader at 0xC0 unpacks the main program to 0x02010000.
+- **The gate:** main calls a JOY bus handshake (0x020139DC) before the gift. It waits for:
+  1. a reset from the GameCube;
+  2. the GameCube reading "PKEG";
+  3. the GameCube writing "PKEG";
+  4. one more command.
+
+  There is no timeout. The result is ignored; only completing it matters.
+- **The gift (0x020134B4)** uses no link registers at all. It checks the cartridge (N. American R/S),
+  the save, the Pokédex flag, party room and an "already received" flag. It then builds Jirachi
+  (OT WISHMKR, ID 20043, level 5) and saves.
+- **The result** is put in JOY_TRANS for the GameCube (0x1000 = success, 0x0010 = party full, and so
+  on; full table in the progress notes). The disc maps it to its TV screens.
+- **Our variant:** replace the call at 0x0201036C (`03 F0 36 FB`) with two Thumb NOPs (`C0 46 C0 46`).
+  The header and ARM loader are unchanged; only the packed body is re-packed.
+  [`pathA_client.py`](../tools/gcdisc/pathA_client.py) builds it from your own `client.bin`.
+- **Emulated results** (copies of a real US Ruby save; Ruby v1.1 ROM):
+
+  | Program | Result |
+  |---|---|
+  | Unchanged | Waits at the gate for all 1,200 frames; writes nothing |
+  | 4-byte variant | "You got JIRACHI!" (0x1000); a new save copy with all 14 section checksums valid; Jirachi in party slot 6 |
+  | 4-byte variant, party full | "Your party is full" (0x0010); writes nothing |
+
+- **Jirachi's PID and IVs** come from the GBA's generator (PID high half, PID low half, two IV words)
+  from a **16-bit seed**. In our runs the seed was always the stored checksum of **section 0 in the
+  first save slot** (0x0000–0xDFFF), whichever copy is newer:
+  - #2599 save with slot A holding the older copy: seed 0x5790.
+  - Same save with the slots swapped: seed 0x60B3.
+
+  This agrees with the community's finding that the WISHMKR seed comes from the save's checksum (see
+  below), and pins down which checksum. So the Jirachi you get is predictable from your save.
+  [`wishmaker_check.py`](../tools/gcdisc/wishmaker_check.py) checks any WISHMKR Jirachi in a save
+  against this rule.
+
+### Channel's Jirachi, made by Channel's own code
+
+The Jirachi comes from the GameCube. We therefore ran Channel's own maker, the PowerPC function the
+script command `JirachiStart` calls (0x8008EC50 in the European DOL), in an emulator
+([`channel_jirachi.py`](../tools/gcdisc/channel_jirachi.py)). Nothing is reimplemented; only the random
+seed and the language are inputs.
+
+**What it makes:**
+- JIRACHI, OT CHANNEL (female), ID 40122, a random SID.
+- Sapphire origin, Poké Ball, level 5, holding Salac or Ganlon Berry, knowing Wish, Confusion and Rest.
+- Six random IVs.
+
+**How it is generated:** with the Colosseum/XD generator (state × 0x343FD + 0x269EC3), drawing the
+SID, the PID's high half and its low half first.
+
+**How it is sent:** as JOY command 0x99, a 4-byte header plus the 100-byte party Pokémon.
+
+**Checked against genuine Pokémon:** for each of Project Pokémon's four
+[CHANNEL Jirachi files](https://github.com/projectpokemon/EventsGallery) (two English shinies and two
+Spanish), the seed recovered from its IDs makes Channel's code produce exactly that Pokémon, all 80
+bytes. The gallery names those files by the same seeds.
+
+**The seed on a console:** the script sets it, from the console's clock when given 0 (our reading).
+Other draws come before the Jirachi, so any 32-bit state is a possible Channel Jirachi.
+
+**Ways to replay it without a GameCube.** Both work in simulation; hardware is untested.
+
+1. **A trade.** Give the generated Pokémon through an ordinary link trade (this repository's
+   `duo_events.py trade --pk3`).
+   - In the simulator the game receives exactly that Pokémon and saves
+     ([`sim_trade_pk3.py`](../tools/gcdisc/sim_trade_pk3.py)).
+   - Same Pokémon, different delivery.
+2. **Channel's own GBA program, standalone**
+   ([`make_pokechan_variant.py`](../tools/gcdisc/make_pokechan_variant.py)).
+   - After boot the GameCube does four things:
+     1. command 0xAA (the GBA checks the cartridge, the save and room in the party, and answers with an
+        error byte);
+     2. a flags word;
+     3. 0x1C00 bytes of pictures in the cartridge's language;
+     4. 0x99 with the Pokémon, then 0x88.
+   - A 112-byte stub does the same, in the same order, inside the program. It calls the program's own
+     check, leaves through the program's own exit on any error, copies the same pictures (taken from
+     the DOL) and the Jirachi into the buffers the JOY handler would have filled, and sets the same
+     flags. The JOY watchdog is not installed, and the header checksum is corrected.
+   - Everything else is Nintendo's code: writing the party and the Pokédex, both saves, the pictures,
+     the final "press A" and the return to the game.
+   - **Emulated results** (English Ruby, a real save):
+
+     | Case | Result |
+     |---|---|
+     | Room in the party | Jirachi written byte for byte; Pokédex marked; a valid new save; success word 0x88 |
+     | Party full | Exits at once and writes nothing. The TV's explanation is of course missing |
+     | French cartridge | Accepted. The GameCube would first have warned about the language; the stub does not ask |
+
+   - Over the DUO's link-cable route (simulator), the 116 KB image arrives intact and the BIOS boots it.
+
+**Channel, emulated with no GameCube:** the program turns the JOY bus on at frame 36, hears nothing, and
+its watchdog fires 256 frames later. It then clears memory and soft-resets back to the cartridge, so the
+GBA just restarts Ruby. Nothing is written.
+
+**A note on regions:** English Ruby is a single ROM for the US and Europe (our two copies are
+byte-identical). The Bonus Disc's "North American Ruby/Sapphire" check therefore accepts European English
+cartridges. With French Ruby it answers "not compatible" and writes nothing (emulated).
+
+## Related projects: similarities, differences, and what is new here
+
+Links marked † were found by search but not opened.
+
+**Earlier dumps of these programs**
+- [TCRF: Pokémon Colosseum/Bonus Discs](https://new.tcrf.net/Pok%C3%A9mon_Colosseum/Bonus_Discs)
+  - *What it says:* the US disc's WISHMKR program has disabled support for FireRed/LeafGreen and
+    Japanese games, re-enabled by NOPing game-code checks at 0x020134CC and 0x020134D4 (credited to
+    ShinyQuagsire).
+  - *Same idea as ours:* a NOP patch to the unpacked program.
+  - *Different:* that patch widens the cartridge check; ours removes the GameCube gate. Their
+    addresses are inside our gift function.
+- [Project Pokémon: "several new gen 3 Jirachi events found"](https://projectpokemon.org/home/forums/topic/40430-announcement-several-new-gen-3-jirachi-events-found-by-me)
+  - *What it says:* the same files (`client.2003_1112.bin`, `sample0519.bin`) were extracted with
+    tgcToGCM and sent from a Wii/GameCube and in emulators, but only reached a white screen.
+  - *Our explanation (an interpretation, not tested on their setup):* those programs expect the
+    cartridge loader's state and a GameCube handshake. A program waiting at the gate looks exactly like
+    that.
+  - *Different:* we read the .ciso and the TGC directly, without converting the disc.
+- [Bulbapedia: Colosseum Bonus Disc](https://bulbapedia.bulbagarden.net/wiki/Pokemon_Colosseum_Bonus_Disk)
+  - *What it gives:* user-facing facts (English R/S, a free party slot, WISHMKR / 20043). They match
+    the checks we found in the code.
+
+**WISHMKR seed research**
+- [Project Pokémon: how to change the seed for WISHMKR Jirachi](https://projectpokemon.org/home/forums/topic/44978-how-to-change-the-seed-for-wishmkr-jirachi)
+  and [zaksabeast's script](https://gist.github.com/zaksabeast/600fdd9579aaa4dde5b93f7207ea6550)
+  - *What they say:* the seed is tied to the save-block checksum.
+  - *Our addition:* we confirm this by running the real program in emulation, and show it is the first
+    slot's section-0 checksum regardless of which copy is current.
+
+**The GameCube side and the receiving library**
+- [pret/pokeemerald libgcnmultiboot.s](https://github.com/pret/pokeemerald/blob/master/src/libgcnmultiboot.s)
+  - *What it is:* the GBA half of the protocol. We used it as the reference.
+  - *Our addition:* the disc half, transcribed from the Bonus Disc's `__main.dol`, plus a model of
+    both ends.
+- [pret/colosseum-mb](https://github.com/pret/colosseum-mb)
+  - *What it is:* a decompilation of the "Colosseum multiboot image" stored inside FireRed/LeafGreen/Emerald.
+  - *Relevance:* compare with Colosseum's `colbtl.bin` (game code TEST).
+  - *The [Glitch City thread](https://archives.glitchcity.info/forums/board-10/thread-7187/page-0.html)
+    reports:* when those games receive an image for US Colosseum, they run their own built-in copy
+    instead. Still to be checked against our dumps.
+- [TeamOrre/xd-decomp](https://github.com/TeamOrre/xd-decomp)
+  - *What it is:* a matching decompilation of XD. Its README says nothing about the GBA link.
+  - *Relevance:* a likely source for how XD sends `maxbtl`/`maxcng`.
+- StarsMmd's Colosseum/XD tools and .fsys/LZSS notes
+  ([tutorial](https://projectpokemon.org/home/tutorials/rom/stars-pok%C3%A9mon-colosseum-and-xd-hacking-tutorial/)†)
+  - *Relevance:* for opening the .fsys archives we have not yet looked inside.
+
+**Acting as the GameCube (JOY bus master)**
+- [FIX94 gba-link-cable-rom-sender](https://github.com/FIX94/gba-link-cable-rom-sender)
+  ([WiiBrew](https://www.wiibrew.org/wiki/GBA_Link_Cable_ROM_Sender))
+  - *What it does:* GameCube/Wii homebrew that sends a multiboot ROM to a GBA. It uses the BIOS's JOY
+    boot, so the GBA needs no cartridge.
+  - *Different from the discs:* they use the cartridge's libgcnmultiboot and its "AXVE"/KeyC exchange.
+    So FIX94's sender can deliver these programs, but they then run without the game's loader state
+    and without the PKEG handshake.
+- [Dolphin: Integrated GBA](https://dolphin-emu.org/blog/68)
+  - *What it is:* Dolphin with mGBA built in. The Colosseum/XD bonus-disc links work there.
+  - *Relevance:* the easiest way to capture a full GameCube-side exchange in emulation.
+- [stack-teapot/libjoybus](https://github.com/stack-teapot/libjoybus)
+  - *What it is:* a JOY bus host/device library for RP2040/RP2350 (it does not mention the GBA).
+  - *Relevance:* a possible base for a microcontroller that plays the GameCube's part, which would
+    allow the **unchanged** programs. It would still need a timing capture.
+- [Poké Transporter GB](https://github.com/Starport75/Pokemon_Mirror)
+  - *Relevance:* a precedent for delivering a Pokémon multiboot program through FIX94's sender.
+
+**GBA link-cable multiboot senders (what our replay uses)**
+- [afska/gba-link-connection](https://github.com/afska/gba-link-connection)
+  - *What it is:* LinkCableMultiboot (a GBA as master, sending 448 B–256 KiB images to up to three
+    GBAs), plus a JOY bus slave library (LinkCube).
+  - *Closest to:* the DUO's `mbsend.c`, which follows pret's `multiboot.c` function for function.
+- [AlexApps99's SWI 25h notes](https://gist.github.com/AlexApps99/9e7707b87a2f81c64421b76cfd5d0733)
+  and [GBATEK](https://problemkaputt.de/gbatek.htm)
+  - *Relevance:* the BIOS multiboot protocol our simulator model follows.
+
+**What is new here** (as far as we could find, 22 Nov 2026):
+
+- **Tools:** read-only extraction straight from .ciso images, including the embedded TGC.
+- **The protocol:** the disc side of the GameCube→cartridge boot, transcribed and modelled against
+  pret.
+- **The gate:** identifying the PKEG handshake as the only reason the Jirachi program needs a
+  GameCube.
+- **The Jirachi:** a working 4-byte variant, tested in emulation with real saves; and the exact seed
+  rule.
+- **Box and Channel:** the first descriptions of their GBA programs (a save-command server; a
+  delivery server for a Pokémon made by the GameCube).
+- **Channel's Jirachi:** made by running the disc's own PowerPC code, and verified byte for byte
+  against genuine Pokémon.
+- **Replay:** replaying GameCube-era programs from a GBA-based device (Action Replay MAX DUO) over the
+  link-cable BIOS route.
+
+No public analysis of the Box, Channel, `maxbtl`/`maxcng` or `pkjb_test` programs turned up.
+
+An assessment of how much of the Action Replay MAX DUO itself this work uses (RAM, flash, USB) is in
+[DUO_RESOURCES.md](DUO_RESOURCES.md).
+
+## Open questions
+
+- Does the GBA BIOS's link-cable multiboot reject a wrong header checksum (0xBD)? This matters for the
+  TEST programs. It is not yet established; we will look it up, and if documentation does not settle
+  it, only hardware can.
+- Exactly what Colosseum's and XD's GameCube side sends to `colbtl`/`maxbtl`/`maxcng`. They are
+  GameCube-driven servers, so this matters only for documenting the protocol.
+- Channel: hardware confirmation of either route; how the console's seed is first set (we believe from
+  the clock; not yet followed through).
+- The GameCube's wire timing. It needs a capture, and is only needed for a JOY bus master replay
+  (unchanged programs).
+- Hardware confirmation of the Jirachi variant (prepared; to be run by the owner).
+
+## Reproducing
+
+You need your own disc images (.ciso or plain) and, for the emulator, your own cartridge ROM and save.
+The tools only read them.
+
+```
+python tools/gcdisc/ciso.py      roms/<disc>.ciso                  # list the disc
+python tools/gcdisc/scan_gba.py  roms/<disc>.ciso                  # find GBA headers anywhere on it
+python tools/gcdisc/tgc.py / rarc.py / u8.py / lz10.py ...         # open the containers
+python tools/gcdisc/pathA_client.py                                # Jirachi: checks, 4-byte variant, link simulation
+python tools/gcdisc/emu_client.py IMAGE ROM.gba SAVE.sav --out AFTER.sav   # run a program on an emulated GBA
+python tools/gcdisc/wishmaker_check.py SAVE.sav                    # check a WISHMKR Jirachi's PID/IVs/seed
+python tools/gcdisc/channel_jirachi.py Channel.main.dol --seed 0x3B03D5CF --lang 0 --out J.pk3   # Channel's Jirachi, by the disc's code
+python tools/gcdisc/mbcheck.py                                     # the DUO's header checks over all programs
+```
