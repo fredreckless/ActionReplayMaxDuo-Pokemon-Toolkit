@@ -608,6 +608,38 @@ work on real hardware first time. Kept in `bios/gba_bios.bin` (git-ignored; veri
   Channel variant with 0xBD corrected) passes it. Over the JOY bus, the BIOS's own JoyBoot checks it too;
   the discs avoid that path by booting through the cartridge's libgcnmultiboot, which does not.
 
+### 22 November 2026 (23:50, Fred present) - first hardware runs; "already received" explained; the real BIOS in the emulator; Berry Fix in every ROM
+**Hardware (Fred, `duo_events.py multiboot .../client.skip_handshake.bin --send`):** two tries with the
+cable ends swapped (the tool warned, nothing sent); then three where the header and program went across
+and the other GBA booted (the tool's "didn't finish" as expected; loading 56 s). **The program ran on
+the GBA**: one English Ruby answered "no Pokedex", another "already received". So the transfer, the BIOS
+boot and the 4-byte variant are confirmed on hardware up to the gift's own checks.
+**"Already received" is a flag the program sets, not a Jirachi in the save.** Emulated with copies of
+MARIUS #2610 trimmed to 5 and 4 party members (one / no WISHMKR Jirachi in the party): both receive
+Jirachi (0x1000). The check (0x0201340C) tests bit 0 of SaveBlock1 + 0x3131 (sections 1-4 put together);
+0x02013434 sets it when giving. The emulated #2599 -> #2600 run sets exactly that bit (0 -> 1). None of
+Fred's backed-up saves has it set, so the Ruby that refused must have received this Jirachi before (from
+a real Bonus Disc, or a run not backed up). pokeemerald calls such a bit receivedGCNJirachi in its
+ExternalEventFlags (name only; Ruby's layout read from the program).
+**The real BIOS in emu_client.py:** `--bios bios/gba_bios.bin` maps Fred's BIOS at 0; BIOS calls take the
+CPU's own SWI exception (SVC mode, SPSR, LR, PC 0x08) and interrupts its IRQ exception (PC 0x18, the BIOS's
+dispatcher calls [0x03007FFC]); HALTCNT writes mark the wait for VBlank. Results with the real BIOS: the
+WISHMKR variant gives the same Jirachi and **a save byte-identical to the stand-in run**; unchanged
+client.bin stops at the handshake as before; the Channel standalone variant writes **a save
+byte-identical** to its stand-in run, then SoftResets. So the earlier emulator results hold with
+Nintendo's own BIOS code.
+**Berry Fix programs in the GBA ROMs** (gcscan over all of Fred's GBA ROMs): every non-Japanese
+Emerald, FireRed and LeafGreen holds two multiboot images after its own header - the **Berry Fix**
+(AGBJ, valid checksum) and the **Colosseum image** (TEST, checksum not valid); Japanese ones only the Berry
+Fix; Ruby/Sapphire none. The Berry Fix is language-specific (English, German, French, Italian, Spanish,
+Japanese: six versions), and the same language's copy is byte-identical in Emerald, FireRed and LeafGreen
+(MD5 of the first 0x3BF4 bytes). Sizes up to the next header: English 0x3BF4 (pret's size), Italian
+0x404C, Spanish 0x4118 (Emerald) / 0x4120 (FR/LG - to check), French 0x4128, German 0x4254; Japanese has
+nothing after it. **Bug found in the toolkit:** `duo_events.berry_fix_from_rom` refuses every real Emerald
+("1 embedded programs found"): it counts only headers with a valid checksum and expects three, but the
+Colosseum image's checksum is invalid and the e-Reader image is not found by its logo. Its test passes
+only on a synthetic ROM. To fix next (see the plan below).
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
@@ -940,3 +972,19 @@ used by the multiboot receiver for both the JOY bus and the link cable, logo and
 included: a wrong 0xBD is refused. Findings "19:00". Open item closed.
 **Next:** optionally let emu_client.py use the real BIOS from bios/ for its SWIs (and run the receiving
 GBA's whole BIOS boot in the simulator); hardware Jirachi tests are Fred's.
+
+### 2026-11-22 23:50 GMT - hardware boot confirmed; real BIOS in the emulator; Berry Fix programs found
+Fred asked for an hourly check-in in this conversation (scheduled with send_later: each check-in plans
+the next hour, works, logs, and schedules the next) and to "elevate" the project toward all multiboots
+from the ROMs. Findings "23:50".
+**Plan for the next hours:**
+1. Fix `berry_fix_from_rom` for real ROMs (every language, Emerald and FireRed/LeafGreen), with a test
+   built from the real layout; extract all six Berry Fix programs (kept in extracted/) and emulate each
+   against a Ruby/Sapphire of its language (with the real BIOS).
+2. The Colosseum image in FR/LG/E (TEST): compare with colbtl.bin and pret's colosseum-mb; when the game
+   swaps it in (pret intro.c); what it does alone.
+3. The e-Reader image pokeemerald puts first in multiboot_data: find it (probably compressed) and
+   identify it.
+4. Bigger: a two-GBA simulation with the real BIOS on the receiving side (hwsim's DUO + mbsend sending,
+   emu_client's GBA booting from BIOS over the link cable), so a whole path A send is tested with
+   Nintendo's code on both ends.

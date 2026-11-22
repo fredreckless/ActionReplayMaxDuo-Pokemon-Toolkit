@@ -89,7 +89,15 @@ python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --
 - Any other GBA link-cable multiboot sender should behave the same, since nothing in these variants
   depends on the sender. That is untested.
 
-As of 22 November 2026, every row has been tested in emulation; none yet on hardware.
+As of 22 November 2026, every row has been tested in emulation, also with the real GBA BIOS
+(`emu_client.py --bios`, your own copy). **On hardware, the WISHMKR variant boots and runs**: so far
+it has refused to give, but only by its own checks ("no Pokédex", "already received"). A full
+receive is still to be seen.
+
+Two notes on those checks:
+- "Already received" is a flag the program itself sets in the save (SaveBlock1 + 0x3131, bit 0). It
+  is not a Jirachi already in your party.
+- The Pokédex comes from Professor Birch early in the game.
 
 ## How the GameCube sends them: the cartridge's own loader, not the GBA BIOS
 

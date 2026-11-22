@@ -75,7 +75,7 @@ class FlashMX:
 
 
 class GBA:
-    def __init__(self, image, rom, save, chunk, keys):
+    def __init__(self, image, rom, save, chunk, keys, bios=None):
         mu = self.mu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
         import ctypes
         self._iwram = ctypes.create_string_buffer(0x8000)          # IWRAM, also seen at 0x03FF8000 (mirror)
@@ -85,7 +85,12 @@ class GBA:
                            (0x06000000, 0x20000), (0x07000000, 0x1000), (0x08000000, 0x2000000)):
             mu.mem_map(base, size)
         mu.mem_write(0x08000000, rom[:0x2000000])
-        mu.mem_write(MAGIC, struct.pack("<I", 0xEAFFFFFE))          # b .
+        self.bios = bios                                           # the real GBA BIOS, if given (--bios)
+        if bios:
+            assert len(bios) == 0x4000
+            mu.mem_write(0, bios)
+        else:
+            mu.mem_write(MAGIC, struct.pack("<I", 0xEAFFFFFE))      # b .
         mu.mem_write(0x02000000, image)
         self.io = bytearray(0x1000)
         struct.pack_into("<H", self.io, 0x130, 0x03FF)              # KEYINPUT: nothing pressed
@@ -120,6 +125,8 @@ class GBA:
         return int.from_bytes(self.io[off:off + size], "little")
 
     def io_write(self, uc, off, size, value, _):
+        if off <= 0x301 < off + size:                              # HALTCNT: the real BIOS halts (IntrWait);
+            self.want_vblank = True                                # it loops until the chunk ends, then
         if off == 0x202 or (off == 0x200 and size == 4):           # IF: writing 1 acknowledges
             if off == 0x200:
                 self.io[0x200:0x202] = (value & 0xFFFF).to_bytes(2, "little")
@@ -188,6 +195,14 @@ class GBA:
         if num == 0x00:                                            # SoftReset: the program hands back
             flag = mu.mem_read(0x03007FFA, 1)[0]
             self.soft_reset = (self.frame, 0x02000000 if flag else 0x08000000)
+            mu.emu_stop(); return
+        if self.bios:                                              # the real BIOS: take the exception
+            cpsr = mu.reg_read(UC_ARM_REG_CPSR)                    # (SVC mode, ARM, IRQs off; LR = next
+            mu.reg_write(UC_ARM_REG_CPSR, (cpsr & ~0xFF) | 0x93 | (cpsr & 0x40))   # instruction; SPSR = CPSR)
+            mu.reg_write(UC_ARM_REG_SPSR, cpsr)
+            mu.reg_write(UC_ARM_REG_LR, pc)
+            mu.reg_write(UC_ARM_REG_PC, 0x08)
+            self.bios_entry = True
             mu.emu_stop(); return
         if num == 0x01:                                            # RegisterRamReset
             f = r[0]
@@ -271,8 +286,17 @@ class GBA:
                 self.mu.reg_read(UC_ARM_REG_CPSR)]
 
     def irq(self):
-        """The BIOS's IRQ entry: IRQ mode, ARM, I set; handler at [0x03007FFC]; back at MAGIC."""
+        """The BIOS's IRQ entry: IRQ mode, ARM, I set; handler at [0x03007FFC]; back at MAGIC.
+        With the real BIOS: the CPU's own exception entry (LR = return + 4, SPSR = CPSR, PC = 0x18) and
+        the BIOS's IRQ code does the rest, returning with SUBS PC, LR, #4."""
         mu = self.mu
+        if self.bios:
+            cpsr = mu.reg_read(UC_ARM_REG_CPSR)
+            ret = mu.reg_read(UC_ARM_REG_PC)
+            mu.reg_write(UC_ARM_REG_CPSR, (cpsr & ~0xFF) | 0x92 | (cpsr & 0x40))
+            mu.reg_write(UC_ARM_REG_SPSR, cpsr)
+            mu.reg_write(UC_ARM_REG_LR, ret + 4)
+            return 0x18
         saved = self.regs()
         cpsr = saved[16]
         mu.reg_write(UC_ARM_REG_CPSR, (cpsr & ~0xFF) | 0x92)
@@ -328,9 +352,15 @@ class GBA:
                 break
             if self.soft_reset:
                 break
+            if getattr(self, "bios_entry", False):              # (a BIOS call just entered at 0x08)
+                self.bios_entry = False
+                pc = 0x08
+                continue
             pending = self.vblank()
             if pending and (self.want_vblank or not cpsr & 0x80):
                 pc = self.irq()
+            elif self.bios and self.want_vblank and pending == 0:
+                pass                                               # (halted with nothing to wake it)
         return pcs
 
 
@@ -416,6 +446,8 @@ def main():
     ap.add_argument("--chunk", type=int, default=120_000)
     ap.add_argument("--keys", default="", help="e.g. A@600:5,A@900:5 (key@frame:length)")
     ap.add_argument("--out")
+    ap.add_argument("--bios", metavar="GBA_BIOS.bin", help="run the real GBA BIOS (your own copy: duo_events.py bios) "
+                    "instead of the built-in stand-ins for BIOS calls and interrupts")
     a = ap.parse_args()
     image = open(a.image, "rb").read(); rom = open(a.rom, "rb").read(); save = open(a.save, "rb").read()
     keys = []
@@ -425,7 +457,8 @@ def main():
     print(f"image {os.path.basename(a.image)}; cartridge {rom[0xA0:0xAC].decode(errors='replace')} "
           f"({rom[0xAC:0xB0].decode(errors='replace')}); save {os.path.basename(a.save)}")
     before = describe(save, "save before")
-    g = GBA(image, rom, save, a.chunk, keys)
+    g = GBA(image, rom, save, a.chunk, keys, bios=open(a.bios, "rb").read() if a.bios else None)
+    if a.bios: print("  (real GBA BIOS from", a.bios + ")")
     pcs = g.run(a.frames, stop=lambda g: g.watch[RESULT_WRITER] and g.frame > g.first[RESULT_WRITER] + 300)
     print(f"ran {g.frame} frames; BIOS calls {dict((hex(k), v) for k, v in sorted(g.swis.items()))}; immediate DMAs {g.dma_count}")
     for name, addr in (("JOY bus handshake 0x020139DC", JOY_HANDSHAKE), ("gift 0x020134B4", GIFT),
