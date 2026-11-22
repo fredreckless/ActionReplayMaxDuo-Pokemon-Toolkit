@@ -800,3 +800,10 @@ sample0519, unchanged and skipped; read GBATEK on 0xBD; traced Channel's seed to
 **Found:** prototype = METEOR Jirachi (English), sample0519 = Japanese Negaiboshi Jirachi (Japanese
 cartridges only), both behind the same handshake. Findings "16:57".
 **Next:** resource-page quick start; hardware results from Fred. (sample0519's seed: traced to the RTC, see Findings.)
+
+### 2026-11-22 17:14 GMT - regression check after the mbsend/hwsim changes
+**Done:** ran the quick tier of `tests/check.py` (all 25 prefixes, 33 tests) and every multiboot test
+(8), in batches (the shell here stops background jobs between calls). **All pass.** One first failure was
+the environment, not the code: pyusb missing in this VM (`pip install --user pyusb`). Not run: the
+planted-bug (mutation) tier for mbsend, which rebuilds the program and needs clang 18 on this machine;
+the build itself was verified reproducible in the cloud workspace.
