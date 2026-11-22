@@ -575,6 +575,12 @@ Surf at 1,499; OT and ID become the player's). Project Pokemon's EventsGallery h
   Waiting for: the outcome of that test.
 - **Faster loading is in (22 Nov 16:00):** the multiboot commands below now load about twice as fast
   (Bonus Disc ~1 min, Channel variant ~2.6 min instead of ~8.7). Nothing to do differently.
+- **Reading your GBA's BIOS (Fred asked for it, 22 Nov; prepared, not run):**
+  `python duo_events.py bios` - the DUO's GBA reads its own 16 KB BIOS with a BIOS routine (GBATEK's
+  MidiKey2Freq method) and the PC keeps it in `bios/gba_bios.bin` (git-ignored; Nintendo's code, never
+  committed or shared). Only the DUO's GBA is needed: no second GBA, cable or cartridge in the other
+  slot; nothing is written anywhere. About 1.5 minutes. The tool prints the CRC-32 and says whether it
+  matches the checksum widely published for the retail GBA BIOS (81977335).
 - **Optional read-only check of the DUO's flash:** `python maxduo_saves.py --lab script lab/jobs/flash_free_check.json`
   (two CRCs; blank if they match the "expect" values in the file). Only if you are curious; nothing
   depends on it.
@@ -858,3 +864,16 @@ the build itself was verified reproducible in the cloud workspace.
 Yaz0, 13,602 LZSS blobs) and again with the media streams; followed up Colosseum's bg*thumbcode.bin and
 XD's pkx_gba models. Checked which other discs would add programs (Bulbapedia, see the reply).
 **Found:** no multiboot programs beyond the 22 known; the list for these discs is complete. Findings "17:50".
+
+### 2026-11-22 18:35 GMT - reading the GBA BIOS: prepared and simulator-tested (Fred: "go bios reading")
+**Done:** `firmware/programs/biosdump.c` (16 KB through SWI 1Fh MidiKey2Freq with GBATEK's formula
+a = (MidiKey2Freq(i - (((i AND 3) + 1) OR 3), 168, 0) * 2) SHR 24; buffer in mbsend's EWRAM; POLL 1 reads
+and answers the CRC, POLL 2|n<<8 answers word n); built with clang 18.1.3, embedded as "biosdump";
+`duo_events.py bios` (fetch 4,096 words, CRC check, save to bios/, compare with the published checksum);
+`.gitignore` bios/; hwsim models SWI 1Fh (key 168, fine 0) over a made-up 16 KB BIOS with the ARM7's
+rotation of unaligned reads; new test "BIOS read" passes (every byte arrives), and the v4.2 program
+tests still pass. One ad-hoc batch run showed the 19 November multiboot test failing after the "upload
+answer held up" test in the same process; alone it passes (twice) - a test-order effect of that batch
+runner, not of the change (run_each.py runs tests in separate processes for this reason).
+**Next:** Fred runs `python duo_events.py bios` when convenient; then: read the BIOS's multiboot receive
+code (the 0xBD question), and optionally let emu_client.py/hwsim run the real BIOS from bios/.

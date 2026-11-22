@@ -140,6 +140,21 @@ The owner asked for all three recommendations below. Status:
   source, it is byte-identical to the copy that was embedded, which confirms the toolchain matches.
   Only `mbsend` was re-embedded.
 
+## Reading the GBA's own BIOS (added 22 November 2026)
+
+`python duo_events.py bios` runs [`firmware/programs/biosdump.c`](../firmware/programs/biosdump.c) on
+the DUO's GBA.
+
+- **How it reads the BIOS.** It reads all 16 KB through the BIOS routine MidiKey2Freq (SWI 1Fh), with
+  the formula GBATEK gives for exactly this. The BIOS can only be read by its own code, so the program
+  asks a BIOS routine to do the reading.
+- **Where it goes.** The PC fetches the copy word by word, checks the CRC, and keeps it in `bios/`,
+  which is git-ignored because it is Nintendo's code.
+- **Tested in the simulator only.** The simulator models SWI 1Fh over a made-up BIOS. On hardware, the
+  printed checksum shows whether the copy is right.
+- **What it is for:** reading the BIOS's own multiboot receive code (does it check 0xBD?), and running
+  the real BIOS in the emulators.
+
 ## Recommendations, in order
 
 1. **A faster `mbsend` load path.** Raw 8-byte packets roughly halve the time; adding LZ77 helps

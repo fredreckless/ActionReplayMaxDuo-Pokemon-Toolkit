@@ -5116,6 +5116,19 @@ def _():
     assert W.lz77_unpack_in_place(W.lz77_pack(small), W.MB_BLOB_SIZE) == small
 
 
+@test("BIOS read (22 November): biosdump.c reads all 16 KB through SWI 1Fh MidiKey2Freq as GBATEK gives it, the PC fetches it word by word, checks the CRC and keeps it outside the repository")
+def _():
+    hw, duo = run42()
+    out = tempfile.mkdtemp()
+    r, text = quiet(W.bios_session, duo, types.SimpleNamespace(out=out))
+    assert duo.hello() == 0x104
+    hw.stop(); clean(hw)
+    data = open(os.path.join(out, "gba_bios.bin"), "rb").read()
+    assert data == hw.fake_bios, "the BIOS copy differs from the simulator's BIOS"
+    assert r["crc"] == zlib.crc32(data) and not r["known"], r
+    assert "Not a checksum we know" in text and "git-ignored" in text, text[-600:]
+
+
 @test("Multiboot: the Berry Fix taken from an Emerald ROM - the second of the three programs pokeemerald's ld_script puts together, exactly pret's 0x3BF4 bytes, or nothing")
 def _():
     def rom_with(sizes):

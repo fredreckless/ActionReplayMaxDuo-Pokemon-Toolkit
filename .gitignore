@@ -38,3 +38,5 @@ virtual/pk3/
 /virtual/run_*.sh
 # Programs and data extracted from the user's own GameCube discs (Nintendo's, never commit)
 extracted/
+# The DUO's own GBA BIOS, read by duo_events.py bios (Nintendo's code, never commit)
+bios/

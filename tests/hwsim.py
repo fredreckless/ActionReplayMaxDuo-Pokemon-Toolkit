@@ -598,8 +598,30 @@ class Hw:
             self.multiboot_swi(mu)                              # MultiBoot (tests/multiboot_model.py)
         elif num == 0x11:                                       # LZ77UnCompWram (mbsend's packed load)
             self.lz77_swi(mu)
+        elif num == 0x1F:                                       # MidiKey2Freq (biosdump.c reads the BIOS)
+            self.midikey2freq_swi(mu)
         else:
             self.fail(f"unexpected BIOS call SWI {num:#x}")
+
+    def midikey2freq_swi(self, mu):
+        """SWI 1Fh as biosdump.c uses it (GBATEK): r1 = 168, r2 = 0 gives the 32-bit word the BIOS reads
+        at r0 + 4, halved. That read is inside the BIOS, so it is not protected; an unaligned address is
+        rotated as the ARM7 rotates it. The simulator's BIOS is a made-up 16 KB (self.fake_bios), so a
+        test can check every byte arrives; the real one is never in the repository."""
+        if not hasattr(self, "fake_bios"):
+            import random as _r
+            rng = _r.Random(0xB105)
+            self.fake_bios = bytes(rng.getrandbits(8) for _ in range(0x4000))
+        wa, mk, fp = (mu.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
+        if (mk, fp) != (168, 0):
+            return self.fail(f"MidiKey2Freq modelled only for key 168, fine 0 (got {mk}, {fp})")
+        addr = (wa + 4) & 0xFFFFFFFF
+        base, rot = addr & ~3, (addr & 3) * 8
+        if base + 4 > 0x4000:
+            return self.fail(f"MidiKey2Freq read outside the BIOS ({addr:#x})")
+        w = int.from_bytes(self.fake_bios[base:base + 4], "little")
+        w = ((w >> rot) | (w << (32 - rot))) & 0xFFFFFFFF if rot else w
+        mu.reg_write(UC_ARM_REG_R0, w >> 1)
 
     def lz77_swi(self, mu):
         """GBATEK SWI 11h: r0 = source (10h, size << 8, then flag bytes and tokens), r1 = destination.
