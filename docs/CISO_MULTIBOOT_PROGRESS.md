@@ -532,8 +532,8 @@ stored, after Yaz0 unpacking, and inside every LZSS blob (Colosseum/XD .fsys). R
 Not searched: only Box's 20 `.srl` files, which are complete 16 MB Ruby/Sapphire cartridge images (whole
 games, not multiboot programs). Zero LZSS/Yaz0 failures means every compressed blob unpacked to its stated
 size, which also checks the unpackers.
-- **So the list of multiboot programs on these five discs is complete:** the 22 already known (counting
-  XD's language copies and Box's two identical copies once each as found).
+- ~~So the list of multiboot programs on these five discs is complete~~ - corrected at 18:55: this sweep
+  looked only for the logo, and missed `coupon.bin`, whose logo is blank (see "18:55").
 - **The named files, followed up:**
   - Colosseum `bg0/1/2thumbcode.bin` (42-46 KB, compressed-looking, no cartridge header): the DOL picks
     one of the three at random (0x8007B114, a table at 0x802EE608), reads it behind a 0x34-byte message
@@ -558,6 +558,32 @@ Surf at 1,499; OT and ID become the player's). Project Pokemon's EventsGallery h
 - Ways to replay: (1) find the maker in Box's DOL and run it like Channel's (then check it against the
   gallery files), and trade the Egg (Gen 3 trades Eggs); (2) a standalone agbbin variant would mean
   replaying Box's withdraw protocol - much more work than Channel's, which had one command for the gift.
+
+### 22 November 2026 (18:55, Fred present) - the other session's plan arrived; a program the first sweep missed
+**The hand-over turned up.** Fred's `git pull` fetched origin/main with the other session's
+`docs/COLOSSEUM_BONUS_DISC.md` ("The DUO as a GameCube", 21 November) and `tools/gamecube_disc.py`.
+Merged into `gamecube-multiboot` (clean merge; not pushed). Folded in from it:
+- Fred's 21 November aim was the *exact* program delivered as the GameCube did (path C), with "no
+  editing of the programs" under "Not doing". On 22 November, in this conversation, Fred chose the 4-byte
+  variant for path A; path C stays the way to the unchanged program.
+- Its path C idea: the DUO's GBA **drives the JOY bus by hand** in general-purpose mode (RCNT bit 15 set,
+  bit 14 clear; timed IWRAM code, interrupts and DMA off), since the link hardware cannot be the master.
+  That is a real option this file had only mentioned in passing; it still needs the wire timing measured
+  (its phase 6: a harmless status-command sweep). Our protocol work (Findings "07:54": both ends
+  transcribed and modelled) covers its phases 2-4.
+- **Its inventory listed `coupon.bin`** on the Colosseum disc: "starts with an ARM branch like a GBA
+  program, but no logo". **My logo-based sweep could not see it.** gcscan.c now also reports images with a
+  blank logo (ARM b 0xC0, 96h at 0xB2, the SDK crt0's first instruction at 0xC0). Second sweep of all
+  five discs, media included (`extracted/sweep2/`): the only new find is `coupon.bin`, 59,964 bytes,
+  present on **both** Colosseum (USA) and XD (Europe), byte-identical.
+- `coupon.bin`: header "TEST01" with the logo blank (the GameCube must fill it in when sending), same SDK
+  crt0 as pokechan/colbtl. Its only game codes are **AXPJ/AXVJ (Japanese Ruby/Sapphire)**. Neither disc's
+  DOL names it: an unused leftover. Emulated: with US Ruby it crashes at frame 57 (writes to an unmapped
+  address - it is not meant for that cartridge); with **Japanese Ruby** it unpacks and sets up the same
+  GameCube-driven JOY bus server (JOYCNT 47h at frame 65) and waits. The other session's reading
+  (likely the Japanese Bonus Disc's Poké Coupon gifts, e.g. its Pikachu, left in the game, as TCRF says of
+  some content) fits; what it was sent came from that Japanese disc, which Fred does not have. Like
+  Channel's and Box's, nothing to give alone.
 
 ## Waiting for you
 
@@ -877,3 +903,10 @@ answer held up" test in the same process; alone it passes (twice) - a test-order
 runner, not of the change (run_each.py runs tests in separate processes for this reason).
 **Next:** Fred runs `python duo_events.py bios` when convenient; then: read the BIOS's multiboot receive
 code (the 0xBD question), and optionally let emu_client.py/hwsim run the real BIOS from bios/.
+
+### 2026-11-22 18:55 GMT - merged the other session's plan; second sweep finds coupon.bin
+**Done:** merged origin/main (COLOSSEUM_BONUS_DISC.md, gamecube_disc.py) into gamecube-multiboot; gcscan.c
+also finds blank-logo images; re-swept all five discs; emulated coupon.bin with US and Japanese Ruby;
+status note added at the top of COLOSSEUM_BONUS_DISC.md.
+**Found:** coupon.bin (Colosseum and XD, identical, unused, Japanese-only GameCube-driven server); nothing
+else. Findings "18:55".

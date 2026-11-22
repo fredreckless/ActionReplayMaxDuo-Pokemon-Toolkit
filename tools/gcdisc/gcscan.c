@@ -10,6 +10,8 @@
  *   - every 'LZSS' blob inside it (Colosseum/XD .fsys archives: 'LZSS', u32 BE unpacked size,
  *     u32 BE packed size, u32, data at 0x10; Okumura LZSS, 4 KB ring starting at 0xFEE, filled with 0,
  *     flag bits LSB first, 1 = literal, else 12-bit ring position + 4-bit length + 3).
+ * Also images with a blank logo (an ARM b 0xC0, 96h at 0xB2, the SDK crt0 at 0xC0): Colosseum's
+ * coupon.bin is one, its logo filled in by the GameCube when sending.
  * Each hit prints "HIT <where> <offset> <title> <code>"; with DUMP_PREFIX, an unpacked blob that
  * contains a hit is written to DUMP_PREFIX_<where>.bin. Unpacking errors print "BAD ...".
  * Logo bytes are not stored here: the first 16 are the search key and the full 156 are checked by
@@ -31,6 +33,20 @@ static uint32_t be32(const uint8_t *p) { return (uint32_t)p[0] << 24 | p[1] << 1
 
 static int scan(const uint8_t *b, size_t n, const char *where, const char *dump, int dump_whole) {
     int hits = 0;
+    /* (22 Nov) Also images whose logo is blank, as Colosseum's coupon.bin is (the GameCube fills it in
+     * when sending): an ARM "b 0xC0" (2E 00 00 EA) at the start, 96h at 0xB2 and the SDK crt0's first
+     * instruction "mov r0, #0x12" (12 00 A0 E3) at 0xC0, with a blank logo. */
+    for (size_t i = 0; i + 0xC4 <= n; i++) {
+        if (b[i] != 0x2E || b[i + 1] || b[i + 2] || b[i + 3] != 0xEA || b[i + 0xB2] != 0x96) continue;
+        if (b[i + 0xC0] != 0x12 || b[i + 0xC1] || b[i + 0xC2] != 0xA0 || b[i + 0xC3] != 0xE3) continue;
+        int blank = 1;
+        for (int k = 4; k < 0xA0; k++) if (b[i + k]) { blank = 0; break; }
+        if (!blank) continue;                                   /* (a full logo is reported below) */
+        printf("HIT %s %zx blank-logo code=%c%c%c%c size_after=%zu\n", where, i,
+               b[i + 0xAC] >= 32 && b[i + 0xAC] < 127 ? b[i + 0xAC] : '.', b[i + 0xAD] >= 32 && b[i + 0xAD] < 127 ? b[i + 0xAD] : '.',
+               b[i + 0xAE] >= 32 && b[i + 0xAE] < 127 ? b[i + 0xAE] : '.', b[i + 0xAF] >= 32 && b[i + 0xAF] < 127 ? b[i + 0xAF] : '.', n - i);
+        hits++;
+    }
     for (size_t i = 4; i + 156 + 0x40 <= n; i++) {
         if (b[i] != 0x24 || memcmp(b + i, KEY, 16)) continue;
         if (crc32(b + i, 156) != 0xD0BEB55Eu) continue;

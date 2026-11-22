@@ -20,12 +20,14 @@ they exist.
 | | `client.2003_1112.bin`, `sample0519.bin` (same TGC; the disc never sends them) | Two unused Jirachi senders. The 2003 prototype gives **JIRACHI, OT METEOR, ID 30719** (English cartridges); `sample0519` gives **ジラーチ, OT ネガイボシ (Negaiboshi), ID 30719** (Japanese cartridges only) | Both wait at the same GameCube handshake. **With it skipped (the same 4-byte idea, [`skip_handshake.py`](../tools/gcdisc/skip_handshake.py)), both give their Jirachi and save correctly** (emulated) |
 | Pokémon Box R&S (Europe) GPXP01 | `agbbin.bin` inside `gbarom.arc` / `gbaromD.arc` (RARC; the two copies are identical) | A JOY bus **command server** for the cartridge's save: Box tells it to read and write boxes | Starts, then waits for Box's commands. Nothing to do on its own. (Box's four gift Eggs, Swablu with False Swipe and so on, are made on the GameCube and withdrawn through this same server; there is no separate program for them) |
 | Colosseum (USA) GC6E01 | `colbtl.bin` (game code TEST) | Unpacks itself (decompressor copied to IWRAM, BIOS LZ77/RL), then runs the same GameCube-driven JOY bus server as Channel's program: the GBA end of Colosseum's link with Ruby/Sapphire | Nothing to do alone: with no GameCube it waits about 4 s and restarts the cartridge (emulated) |
+| Colosseum & XD | `coupon.bin` (59,964 bytes, identical on both; **logo left blank**, game code TEST) | Not used by either game. Accepts only Japanese Ruby/Sapphire. Probably the Japanese Colosseum Bonus Disc's Poké Coupon gift program, left behind | A GameCube-driven server like Channel's: it waits for the GameCube (emulated with Japanese Ruby). What was sent to it came from the Japanese disc |
 | Colosseum & XD | `pkjb_test.bin` (6,948 bytes, identical on both) | A small "PKJoyBoot" test: it unpacks pictures from memory the GameCube fills separately | Nothing to replay (emulated: it idles on empty memory) |
 | XD (Europe) GXXP01 | `maxbtl*.bin`, `maxcng*.bin` (one per language, TEST) | Unpack themselves like `colbtl.bin`, then run the same JOY bus server: the GBA ends of XD's battle ("btl") and exchange ("cng") links | Nothing to do alone: they wait for the GameCube indefinitely (emulated) |
 | Channel (Europe) GPAP01 | `pokechan.bin` (TEST, not packed) | Receiver for Channel's Jirachi gift: the GameCube sends two pictures and a 4-byte header + 100-byte party Pokemon (JOY command 0x99); the program puts it in the first free party slot, sets the Pokedex flags, saves and answers 0x88. The Pokemon is not inside the GBA program | Not on its own (with no GameCube it reboots the cartridge after ~4 s). **Works standalone with a stub that supplies what the GameCube sends**, using a Jirachi made by Channel's own code (emulated); or trade that Jirachi |
 
 **Completeness.** Every file on these five discs was searched for the cartridge header every multiboot
-program starts with. That covers the files as stored, after Yaz0 unpacking, and inside all 13,602
+program starts with, including headers whose logo is left blank (the first sweep missed `coupon.bin`
+for exactly that reason). That covers the files as stored, after Yaz0 unpacking, and inside all 13,602
 LZSS blobs of the Colosseum and XD archives
 ([`gcscan.c`](../tools/gcdisc/gcscan.c), [`sweep_gba.py`](../tools/gcdisc/sweep_gba.py)). Only
 Box's twenty complete Ruby/Sapphire cartridge images were left out. Nothing beyond the table above
@@ -102,7 +104,9 @@ All five discs boot their GBA program **through the Pokémon cartridge**, not th
 - The protocol is therefore fully known in software. The **wire timing** (bit length, gaps, how fast
   the GBA must answer) is not. Only a capture of a real GameCube can give it.
 
-A GBA cannot act as the GameCube in that mode: on the JOY bus the GBA is always the slave. So a
+A GBA's link hardware cannot act as the GameCube in that mode: on the JOY bus it is always the slave.
+In principle a GBA could drive the line by hand from timed code. That is the other session's plan for
+the unchanged program (`docs/COLOSSEUM_BONUS_DISC.md`), but it needs the wire timing measured first. So a
 GBA-based device, such as the Action Replay MAX DUO this repository drives, replays these programs over
 the **ordinary GBA-to-GBA link-cable multiboot** instead (BIOS SWI 25h,
 [`firmware/programs/mbsend.c`](../firmware/programs/mbsend.c), `duo_events.py multiboot`). That route

@@ -8,6 +8,25 @@ and how each step is proved. It continues path C of docs/MULTIBOOT.md.
 **Status:** first look only (21 November). No DUO code has been written, nothing has been sent to any
 GBA, and no disc content has left Fred's PC apart from the file names and hashes below.
 
+> **Status, 22 November (the other conversation, which worked from this plan's goal without having
+> seen it).** See [GAMECUBE_MULTIBOOT.md](GAMECUBE_MULTIBOOT.md) and
+> [CISO_MULTIBOOT_PROGRESS.md](CISO_MULTIBOOT_PROGRESS.md).
+>
+> - **Answered:**
+>   - `client.bin` is the WISHMKR program, `client.2003_1112.bin` is METEOR, and `sample0519.bin` is the
+>     Japanese Negaiboshi sender.
+>   - After boot, `client.bin` needs only a fixed four-step JOY bus handshake ("PKEG"), then reports one
+>     result word.
+>   - The GameCube's whole side was read from `main.dol` and modelled against pret's libgcnmultiboot
+>     (phases 2-4).
+> - **Fred's choice on 22 November:** to deliver the WISHMKR program now, without a GameCube, the
+>   handshake call is skipped (4 bytes), sent over the BIOS link-cable route. This is the opposite of
+>   "Not doing" below, so it's recorded here as his decision. Tested in emulation only.
+> - **Still open:** this plan's path C (the DUO driving the JOY bus by hand) for the *unchanged*
+>   program, which needs phase 6's timing measurement.
+> - **Also found:** `coupon.bin` is Japanese-only, unused by both Colosseum and XD, and a
+>   GameCube-driven server.
+
 ## The ground rules that apply here
 
 - **Multiboot: "100% reproduce ... no guessing"** (Fred, 18 November). Every step of the protocol must
