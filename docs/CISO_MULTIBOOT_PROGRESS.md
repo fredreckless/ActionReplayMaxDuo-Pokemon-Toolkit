@@ -543,6 +543,22 @@ size, which also checks the unpackers.
     characters (pkx is XD's model format); no GBA code inside (sweep).
   - XD `debug/_deckrequest.bin`: no such file on this European disc (only named in the DOL).
 
+### 22 November 2026 (18:05, Fred present) - Pokemon Box's gift Eggs
+Fred asked about Box's Swablu. Box gives four gift Eggs (Serebii: Swablu with False Swipe at the first
+deposit, Zigzagoon with Extreme Speed at 100 Pokemon deposited, Skitty with Pay Day at 500, Pichu with
+Surf at 1,499; OT and ID become the player's). Project Pokemon's EventsGallery has all four
+(`Released/Gen 3/Pokemon Box/`).
+- **No multiboot program is involved.** The only GBA program on the Box disc is `agbbin.bin`, the save
+  command server (Findings "08:55"), with no Pokemon-making code; the full sweep found nothing else. So
+  the Eggs are made on the GameCube and reach the cartridge through Box's ordinary storage link. This is
+  the same arrangement as Channel's Jirachi, but inside Box's normal withdraw/deposit protocol.
+- Box's Egg maker is not found yet: the four move lists are not stored as consecutive values in
+  main.dol or any file on the disc (searched both byte orders, after Yaz0). They are probably built in
+  code, as Channel's Jirachi is.
+- Ways to replay: (1) find the maker in Box's DOL and run it like Channel's (then check it against the
+  gallery files), and trade the Egg (Gen 3 trades Eggs); (2) a standalone agbbin variant would mean
+  replaying Box's withdraw protocol - much more work than Channel's, which had one command for the gift.
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
