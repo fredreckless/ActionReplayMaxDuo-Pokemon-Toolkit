@@ -150,8 +150,8 @@ the DUO's GBA.
   asks a BIOS routine to do the reading.
 - **Where it goes.** The PC fetches the copy word by word, checks the CRC, and keeps it in `bios/`,
   which is git-ignored because it is Nintendo's code.
-- **Tested in the simulator only.** The simulator models SWI 1Fh over a made-up BIOS. On hardware, the
-  printed checksum shows whether the copy is right.
+- **Worked on hardware on 22 November:** CRC-32 81977335 and MD5 a860e8c0b6d573d191e4ec7db1b1e4f6,
+  the retail BIOS. That first use settled the 0xBD question (see GAMECUBE_MULTIBOOT.md).
 - **What it is for:** reading the BIOS's own multiboot receive code (does it check 0xBD?), and running
   the real BIOS in the emulators.
 

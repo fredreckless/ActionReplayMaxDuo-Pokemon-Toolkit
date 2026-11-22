@@ -41,7 +41,15 @@ Other regions' discs may hold more. The Japanese Colosseum bonus discs gave the 
 Pikachu and coupon rewards.
 
 Several programs carry the game code "TEST" and a header checksum (0xBD) that is not valid. That is
-explained by how they are sent (next section). The GameCube route never checks it.
+explained by how they are sent (next section): the GameCube route goes through the cartridge's own
+loader, which never checks it.
+
+The GBA BIOS does check it. We read the BIOS from our own GBA with the Action Replay
+(`duo_events.py bios`; it matched the retail BIOS checksum). Its header check (Thumb code at 0x06E8)
+compares the logo, then requires 0x19 plus header bytes 0xA0-0xBD to sum to 0 modulo 256. The BIOS's
+multiboot receiver calls it for both the JOY bus and the link cable (0x301E, called at 0x2CE0 and
+0x2D1C) and abandons the boot if it fails. So **a program with a wrong 0xBD cannot be sent over the
+link cable as it is.** Every variant prepared here has a valid one.
 
 ## Quick start: a disc's Jirachi without a GameCube
 
@@ -325,13 +333,6 @@ An assessment of how much of the Action Replay MAX DUO itself this work uses (RA
 
 ## Open questions
 
-- Does the GBA BIOS's link-cable multiboot reject a wrong header checksum (0xBD)?
-  - GBATEK and AlexApps99's notes do not say; GBATEK names only the logo comparison for multiboot
-    headers. Only the BIOS code or hardware can settle it.
-  - It affects nothing we would send: the Jirachi programs all have a valid 0xBD.
-- Exactly what Colosseum's and XD's GameCube side sends to `colbtl`/`maxbtl`/`maxcng`. They are
-  GameCube-driven servers, so this matters only for documenting the protocol.
-- Channel: hardware confirmation of either route.
 - The GameCube's wire timing. It needs a capture, and is only needed for a JOY bus master replay
   (unchanged programs).
 - Hardware confirmation of the Jirachi variant (prepared; to be run by the owner).

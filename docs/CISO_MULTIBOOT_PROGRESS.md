@@ -585,6 +585,29 @@ Merged into `gamecube-multiboot` (clean merge; not pushed). Folded in from it:
   some content) fits; what it was sent came from that Japanese disc, which Fred does not have. Like
   Channel's and Box's, nothing to give alone.
 
+### 22 November 2026 (19:00) - Fred's GBA BIOS read on hardware; the 0xBD question settled from its code
+**Hardware result (Fred, `python duo_events.py bios`):** 16,384 bytes, CRC-32 81977335, MD5
+a860e8c0b6d573d191e4ec7db1b1e4f6 - the retail GBA BIOS's published checksums. biosdump.c and the PC side
+work on real hardware first time. Kept in `bios/gba_bios.bin` (git-ignored; verified with
+`git check-ignore`); nothing of it is quoted here beyond addresses.
+**The header check, read from the BIOS (Thumb, capstone):**
+- 0x06E8 checks a header given a pointer to its logo (header + 4): the 156 logo bytes against the BIOS's
+  own copy (bytes 0x98 and 0x9A masked, the debug-flag bits), then 0x19 plus the bytes from header 0xA0
+  up to and including 0xBD must be 0 modulo 256 - that is the complement check, 0xBD included. Returns 0
+  if good, 1 if not.
+- It has two callers. 0x1C6C checks the cartridge's header (a copy at 0x03000088) when booting a
+  cartridge. 0x3032, inside 0x301E, checks a **received multiboot header**: 0x301E first stores the
+  transfer mode at 0x020000C4 and, unless it is the JOY bus, the slave number at 0x020000C5 (as GBATEK
+  says), then checks the header at 0x02000004.
+- 0x301E is called from the multiboot receiver for the JOY bus (0x2CE0, mode 1) and for the link cable
+  (0x2D1C, mode 4 - the value at +0x0E of its state, i.e. 2 or 3). In both, a non-zero result goes to
+  0x2CE8, which abandons the boot.
+- **So a GBA booting over the link cable does check 0xBD, and refuses a wrong one.** The TEST programs
+  (colbtl, maxbtl/maxcng, pokechan, coupon) could not be sent as they are over path A; the DUO tool's
+  refusal matches the BIOS. Every variant prepared (the Bonus Disc's with their own valid checksums, the
+  Channel variant with 0xBD corrected) passes it. Over the JOY bus, the BIOS's own JoyBoot checks it too;
+  the discs avoid that path by booting through the cartridge's libgcnmultiboot, which does not.
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
@@ -601,12 +624,12 @@ Merged into `gamecube-multiboot` (clean merge; not pushed). Folded in from it:
   Waiting for: the outcome of that test.
 - **Faster loading is in (22 Nov 16:00):** the multiboot commands below now load about twice as fast
   (Bonus Disc ~1 min, Channel variant ~2.6 min instead of ~8.7). Nothing to do differently.
-- **Reading your GBA's BIOS (Fred asked for it, 22 Nov; prepared, not run):**
+- ~~Reading your GBA's BIOS~~ **done 22 Nov 19:00: CRC 81977335, the retail BIOS.** (Was:
   `python duo_events.py bios` - the DUO's GBA reads its own 16 KB BIOS with a BIOS routine (GBATEK's
   MidiKey2Freq method) and the PC keeps it in `bios/gba_bios.bin` (git-ignored; Nintendo's code, never
   committed or shared). Only the DUO's GBA is needed: no second GBA, cable or cartridge in the other
   slot; nothing is written anywhere. About 1.5 minutes. The tool prints the CRC-32 and says whether it
-  matches the checksum widely published for the retail GBA BIOS (81977335).
+  matches the checksum widely published for the retail GBA BIOS (81977335).)
 - **Optional read-only check of the DUO's flash:** `python maxduo_saves.py --lab script lab/jobs/flash_free_check.json`
   (two CRCs; blank if they match the "expect" values in the file). Only if you are curious; nothing
   depends on it.
@@ -910,3 +933,10 @@ also finds blank-logo images; re-swept all five discs; emulated coupon.bin with 
 status note added at the top of COLOSSEUM_BONUS_DISC.md.
 **Found:** coupon.bin (Colosseum and XD, identical, unused, Japanese-only GameCube-driven server); nothing
 else. Findings "18:55".
+
+### 2026-11-22 19:00 GMT - BIOS read on hardware; 0xBD settled
+Fred ran `python duo_events.py bios`: the copy matches the retail GBA BIOS. Its header check (0x06E8) is
+used by the multiboot receiver for both the JOY bus and the link cable, logo and complement byte
+included: a wrong 0xBD is refused. Findings "19:00". Open item closed.
+**Next:** optionally let emu_client.py use the real BIOS from bios/ for its SWIs (and run the receiving
+GBA's whole BIOS boot in the simulator); hardware Jirachi tests are Fred's.
