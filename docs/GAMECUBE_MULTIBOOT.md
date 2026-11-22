@@ -24,6 +24,20 @@ they exist.
 | XD (Europe) GXXP01 | `maxbtl*.bin`, `maxcng*.bin` (one per language, TEST) | Unpack themselves like `colbtl.bin`, then run the same JOY bus server: the GBA ends of XD's battle ("btl") and exchange ("cng") links | Nothing to do alone: they wait for the GameCube indefinitely (emulated) |
 | Channel (Europe) GPAP01 | `pokechan.bin` (TEST, not packed) | Receiver for Channel's Jirachi gift: the GameCube sends two pictures and a 4-byte header + 100-byte party Pokemon (JOY command 0x99); the program puts it in the first free party slot, sets the Pokedex flags, saves and answers 0x88. The Pokemon is not inside the GBA program | Not on its own (with no GameCube it reboots the cartridge after ~4 s). **Works standalone with a stub that supplies what the GameCube sends**, using a Jirachi made by Channel's own code (emulated); or trade that Jirachi |
 
+**Completeness.** Every file on these five discs was searched for the cartridge header every multiboot
+program starts with. That covers the files as stored, after Yaz0 unpacking, and inside all 13,602
+LZSS blobs of the Colosseum and XD archives
+([`gcscan.c`](../tools/gcdisc/gcscan.c), [`sweep_gba.py`](../tools/gcdisc/sweep_gba.py)). Only
+Box's twenty complete Ruby/Sapphire cartridge images were left out. Nothing beyond the table above
+turned up.
+
+- Colosseum's `bg0/1/2thumbcode.bin` are not programs the GBA boots. The game picks one at random and
+  queues it as a message to the already running `colbtl.bin`.
+- XD's `pkx_gba_*` archives are 3D models of the GBA games' player characters.
+
+Other regions' discs may hold more. The Japanese Colosseum bonus discs gave the Ageto Celebi, a
+Pikachu and coupon rewards.
+
 Several programs carry the game code "TEST" and a header checksum (0xBD) that is not valid. That is
 explained by how they are sent (next section). The GameCube route never checks it.
 
@@ -326,6 +340,7 @@ The tools only read them.
 ```
 python tools/gcdisc/ciso.py      roms/<disc>.ciso                  # list the disc
 python tools/gcdisc/scan_gba.py  roms/<disc>.ciso                  # find GBA headers anywhere on it
+python tools/gcdisc/sweep_gba.py roms/<disc>.ciso OUT_DIR          # ... also inside Yaz0 and LZSS (.fsys) archives
 python tools/gcdisc/tgc.py / rarc.py / u8.py / lz10.py ...         # open the containers
 python tools/gcdisc/pathA_client.py                                # Jirachi: checks, 4-byte variant, link simulation
 python tools/gcdisc/emu_client.py IMAGE ROM.gba SAVE.sav --out AFTER.sav   # run a program on an emulated GBA

@@ -514,6 +514,35 @@ TEST programs are GameCube-driven servers with nothing to replay.
 (0x8010E280). So on a console the state is the time-base count when the script seeds it: effectively
 arbitrary, which is why any 32-bit seed is a genuine possibility. (No longer an interpretation.)
 
+### 22 November 2026 (17:50, Fred present) - full sweep of all five discs: no other multiboot programs
+`tools/gcdisc/gcscan.c` (C, compiled to ~/.cache/gcscan) + `tools/gcdisc/sweep_gba.py`. Every file of each
+disc is searched for the Nintendo logo (first 16 bytes as key, all 156 checked by CRC-32 D0BEB55E) as
+stored, after Yaz0 unpacking, and inside every LZSS blob (Colosseum/XD .fsys). Results in
+`extracted/sweep/<disc>/` (hits.txt, notes.txt, done.txt) and, with the video/audio streams included,
+`extracted/sweep/media_<disc>/`.
+
+| Disc | Files | Unpacked on the way | Programs found |
+|---|---|---|---|
+| Bonus Disc (USA) | 14 | (TGC contents are stored plainly) | client.bin, client.2003_1112.bin, sample0519.bin (+ the stale duplicates at TGC+0xF0000) |
+| Colosseum (USA) | 1,872 | 5,350 LZSS blobs, 0 failures | colbtl.bin, pkjb_test.bin |
+| XD (Europe) | 2,633 | 8,252 LZSS blobs, 0 failures | maxbtl*.bin (6), maxcng*.bin (6), pkjb_test.bin |
+| Box (Europe) | 60 | 19 Yaz0 files, 0 failures (no Yaz0 nested inside other files) | agbbin.bin in gbarom.arc / gbaromD.arc |
+| Channel (Europe) | 1,967 | (its .dat/.pkc/.bin files are not compressed: sizes in plain headers) | pokechan.bin |
+
+Not searched: only Box's 20 `.srl` files, which are complete 16 MB Ruby/Sapphire cartridge images (whole
+games, not multiboot programs). Zero LZSS/Yaz0 failures means every compressed blob unpacked to its stated
+size, which also checks the unpackers.
+- **So the list of multiboot programs on these five discs is complete:** the 22 already known (counting
+  XD's language copies and Box's two identical copies once each as found).
+- **The named files, followed up:**
+  - Colosseum `bg0/1/2thumbcode.bin` (42-46 KB, compressed-looking, no cartridge header): the DOL picks
+    one of the three at random (0x8007B114, a table at 0x802EE608), reads it behind a 0x34-byte message
+    header (name string at +4, length at +0x2C) into a send queue (0x380/0x384 of the link object) -
+    data, or code, sent to `colbtl.bin` after it has booted, not a program the GBA boots. Not decoded further.
+  - XD `pkx_gba_{rs,fl,emr}_{m,f}_0101.fsys`: the GameCube's 3D models of the GBA games' player
+    characters (pkx is XD's model format); no GBA code inside (sweep).
+  - XD `debug/_deckrequest.bin`: no such file on this European disc (only named in the DOL).
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
@@ -807,3 +836,9 @@ cartridges only), both behind the same handshake. Findings "16:57".
 the environment, not the code: pyusb missing in this VM (`pip install --user pyusb`). Not run: the
 planted-bug (mutation) tier for mbsend, which rebuilds the program and needs clang 18 on this machine;
 the build itself was verified reproducible in the cloud workspace.
+
+### 2026-11-22 17:50 GMT - all five discs swept, including inside compressed archives (Fred present)
+**Done:** `tools/gcdisc/gcscan.c`, `tools/gcdisc/sweep_gba.py`; swept every file of the five discs (raw,
+Yaz0, 13,602 LZSS blobs) and again with the media streams; followed up Colosseum's bg*thumbcode.bin and
+XD's pkx_gba models. Checked which other discs would add programs (Bulbapedia, see the reply).
+**Found:** no multiboot programs beyond the 22 known; the list for these discs is complete. Findings "17:50".
