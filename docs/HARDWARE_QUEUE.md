@@ -50,6 +50,13 @@ When a test has been done, move it to "Done" with the date and what was seen (or
 | Record Mixing, Japanese Emerald, in Emerald's own layout | `python duo_events.py mix --base FILE.sb3 --layout emerald` | The tool says "Emerald mixes in its own layout"; 26 rounds; the base appears in the game afterwards |
 | Multiboot: the Berry Fix to a GBA with no cartridge (the DUO's GBA on the purple plug; with an AGB-005 hub, up to three GBAs at once: the tool says how many answered) | `python duo_events.py multiboot --from-rom EMERALD.gba --send` | The other GBA shows the Nintendo logo, then the Berry Fix program's screens; the tool says "sent". It asks you to put a Ruby or Sapphire cartridge in - only do that with a backed-up save, as the program writes it. To send without letting it write anything, simply switch the other GBA off once the tool says "sent" |
 
+## Results of 21 November (a Game Boy Color link cable), and what changed for them
+
+| Test | Result | What was seen | Done about it |
+|---|---|---|---|
+| 13, Mystery Gift: the Mystic Ticket in English LeafGreen | **pass** | The card came through, the game saved it, and the delivery man handed over the Mystic Ticket | - |
+| 16, the Union Room: the DUO as a trainer | **partly** | Into the Union Room, and DUO was there; pressing A on DUO froze the game with a communication error | **On hold** at the user's choice. To look at from `logs\latest.log` when picked up again. One suspect to keep in mind: talking to a trainer is the first step with a sustained exchange at 2 MHz over the cable, which GBATEK warns is only reliable without one (Mystery Gift worked over the same cable, so it isn't the whole story) |
+
 ## With the link cable as fitted
 
 | # | Test | Command | What to look for |
