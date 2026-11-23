@@ -141,6 +141,13 @@ class RtcS3511:
                         self.wbuf.append(byte)
                         if self.cmd == 4:
                             self.status = byte
+                        elif self.cmd == 2 and len(self.wbuf) == 7:    # date and time set (the Berry Fix)
+                            import datetime
+                            u = lambda b: (b >> 4) * 10 + (b & 15)
+                            w = self.wbuf
+                            self.when = datetime.datetime(2000 + u(w[0]), u(w[1]), u(w[2]), u(w[4] & 0x3F),
+                                                          u(w[5]), u(w[6]))
+                            self.log[f"clock set to {self.when:%Y-%m-%d %H:%M:%S}"] += 1
             elif self.out:                                         # the chip puts its next bit out on the
                 self.latched = self.out[0] >> self.obit & 1        # rising edge (the GBA reads it after)
                 self.obit += 1
@@ -643,6 +650,8 @@ def main():
                     "transfer: the library's MultiBootHandShake (as the DUO's mbsend does)")
     ap.add_argument("--bios", metavar="GBA_BIOS.bin", help="run the real GBA BIOS (your own copy: duo_events.py bios) "
                     "instead of the built-in stand-ins for BIOS calls and interrupts")
+    ap.add_argument("--rtc", metavar="'YYYY-MM-DD HH:MM'", help="the cartridge clock's date and time "
+                    "(default 2026-11-23 12:00); e.g. '2001-06-01 12:00' for a Ruby/Sapphire in the Berry glitch year")
     a = ap.parse_args()
     image = open(a.image, "rb").read(); rom = open(a.rom, "rb").read(); save = open(a.save, "rb").read()
     keys = []
@@ -654,6 +663,9 @@ def main():
     before = describe(save, "save before")
     g = GBA(image, rom, save, a.chunk, keys, bios=open(a.bios, "rb").read() if a.bios else None)
     if a.bios: print("  (real GBA BIOS from", a.bios + ")")
+    if a.rtc:
+        import datetime
+        g.rtc.when = datetime.datetime.strptime(a.rtc, "%Y-%m-%d %H:%M"); print("  cartridge clock", a.rtc)
     if a.shots:
         stem = (a.out or os.path.basename(a.image)).rsplit(".", 1)[0]
         g.shots = [(int(f), f"{stem}.frame{int(f):05d}.png") for f in a.shots.split(",")]

@@ -1051,9 +1051,31 @@ looking at the screen.
 **Next hour:** (1) render the emulated screen to an image (BG mode, tiles, palette from VRAM) so the
 programs' screens can be read; (2) a clock date / save that does need the fix, to see the Berry Fix
 write; (3) the other Berry Fix languages.
-**00:50 - screenshots.** `tools/gcdisc/gba_screen.py` draws the emulated screen (GBATEK LCD rules: text
+**00:40 - screenshots.** `tools/gcdisc/gba_screen.py` draws the emulated screen (GBATEK LCD rules: text
 BGs, bitmap modes 3/4, regular sprites; not affine/windows/blending), and `emu_client.py --shots F1,F2`
 saves PNGs. The English Berry Fix, as above: frame 60 "The Berry Program Update will now begin...";
 frame 215 onwards **"There is no need to update your Berry Program. Please turn off the power of your
 Game Boy Advance system and unplug the Game Link cable."** (`extracted/berry_fix/shots/`). So state 6 is
 confirmed by the program's own words, and the emulator can now show what each program says.
+**01:25-01:45 - the screens Fred saw, and the Berry Fix doing its job.**
+- **Jirachi screens (WISHMKR 4-byte variant, real BIOS):** a run with room in the party shows
+  "communicating with the Nintendo GameCube" and, at the bottom, "You don't need to update your Berry
+  Program."; Jirachi is written. With the Pokédex flag cleared (FLAG_SYS_POKEDEX_GET, SaveBlock1+0x1320
+  bit 1) it shows "Error / You don't have a POKéDEX…"; on its own output save (flag at +0x3131 set)
+  "Error / You already have been given JIRACHI as a gift…". Neither writes. These are exactly Fred's two
+  hardware results, so hardware and emulator agree on both refusals. New helper
+  `tools/gcdisc/save_edit.py` sets or clears a SaveBlock1 bit in a copy and fixes the checksum.
+- **The Bonus Disc program carries the Berry Fix:** with the clock at 2000-01-02 it set the clock to
+  2001-01-02 and showed "Your Berry Program was updated." (even while refusing the Jirachi).
+- **Berry Fix logic checked against pret/berry-fix** (payload/src/main.c, rtc.c, event_data.c): the clock
+  moves only when it reads 2000 (diff >= 0) or 2001 (diff < 0). Fred's save has LocalTimeOffset 0 d 7:15
+  and LastBerryTreeUpdate day 0 16:45, so the game had never seen a day pass.
+- `emu_client.py --rtc 'YYYY-MM-DD HH:MM'`; the clock model now takes date writes (cmd 2) and reports
+  "clock set to ...".
+- **Six languages end to end** (`extracted/berry_fix/glitch/matrix.sh`, results `matrix.txt`, screens
+  `matrix_grid.png`): each Emerald Berry Fix on the same-language Ruby and Sapphire. Updated where the
+  header revision is below pret's minimum (E 2, others 1): US/EU English, German Ruby (debug, rev 0),
+  Italian Sapphire (rev 0), both Japanese; "no need" for the rev-1 German, French, Italian, Spanish.
+  Leap day: 2000-03-15 -> 2001-03-16. Nothing written to flash in any run.
+**Next:** the Pacifidlog TM path (a save write), the FR/LG Berry Fix copies (expected identical in
+behaviour), and the Colosseum image (TEST) inside FR/LG/E.

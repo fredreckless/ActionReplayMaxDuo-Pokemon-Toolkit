@@ -99,6 +99,17 @@ Two notes on those checks:
   is not a Jirachi already in your party.
 - The Pokédex comes from Professor Birch early in the game.
 
+Both refusals have since been reproduced in the emulator with the real BIOS, and the screens read
+(23 November; [`save_edit.py`](../tools/gcdisc/save_edit.py) makes the test copies of a save):
+
+| Save | What the GBA shows |
+|---|---|
+| Room in the party, no flag | "The Game Boy Advance system is communicating with the Nintendo GameCube…", then at the bottom "You don't need to update your Berry Program." Jirachi is in the party and the save is written (the "You got JIRACHI!" message is the GameCube's to show) |
+| Pokédex flag cleared (FLAG_SYS_POKEDEX_GET, SaveBlock1 + 0x1320 bit 1) | "Error / You don't have a POKéDEX. You cannot receive JIRACHI as a gift right now." Nothing written |
+| Flag at SaveBlock1 + 0x3131 set | "Error / You already have been given JIRACHI as a gift. You can only receive one JIRACHI per Game Pak." Nothing written |
+
+The bottom line is the Berry Program fix, which the Bonus Disc's program runs as well (next section).
+
 ## How the GameCube sends them: the cartridge's own loader, not the GBA BIOS
 
 All five discs boot their GBA program **through the Pokémon cartridge**, not through the GBA BIOS:
@@ -242,6 +253,48 @@ GBA just restarts Ruby. Nothing is written.
 byte-identical). The Bonus Disc's "North American Ruby/Sapphire" check therefore accepts European English
 cartridges. With French Ruby it answers "not compatible" and writes nothing (emulated).
 
+## The Berry Program fix: in every FireRed, LeafGreen and Emerald, and on the Bonus Disc
+
+Ruby and Sapphire's first revisions have the "Berry glitch": a clock bug that stops berries and other
+daily events once a year has passed. Nintendo's fix is a small multiboot program, the **Berry Program
+Update**, which FireRed, LeafGreen and Emerald send over the link cable from a menu. pret has decompiled
+it ([pret/berry-fix](https://github.com/pret/berry-fix); English build, 15,348 bytes).
+
+- **Where it is:** inside every FR/LG/E cartridge, in that cartridge's language. Your own ROMs give seven
+  distinct images: English, German, French, Italian, Japanese and two Spanish ones (Emerald's and FR/LG's
+  differ in a few bytes). `python duo_events.py multiboot --from-rom YOUR.gba` cuts it out, and the DUO
+  can send it like any other program (it does answer the sender's last check, unlike the Jirachi
+  programs).
+- **What it does** (pret's source, confirmed in the emulator): checks the cartridge is Ruby or Sapphire
+  ("POKEMON RUBYAXV"/"POKEMON SAPPAXP", maker 01) and its revision against a per-language minimum (English
+  2, all others 1: revisions below need the fix); reads the cartridge clock and the save; and if the
+  clock is still in 2000 moves it on a year (a day more after 29 February), or out of 2001 to 2 January
+  2002 when the glitch has started. It may also reset the Pacifidlog TM day and save. It writes the
+  **clock**, and the save only in that last case.
+- **The Bonus Disc's Jirachi program contains the same fix.** With the clock set to 2 January 2000 the
+  emulated variant moved the clock to 2 January 2001 and showed "Your Berry Program was updated." under
+  its Jirachi message, even when it refused the Jirachi.
+
+**All six languages, emulated end to end** (real BIOS, the sending GBA's last step simulated, an
+emulated S-3511A clock set to 2 January 2000 12:00, a copy of a US Ruby save; each language's program
+from Emerald, on the same-language Ruby and Sapphire):
+
+| Program | Cartridge (header revision) | Result |
+|---|---|---|
+| English | US Ruby v1.1 (1), Europe Ruby/Sapphire Rev 1 (1) | Clock moved to 2001-01-02; "Your Berry Program has been updated." |
+| German | Ruby (0) / Sapphire Rev 1 (1) | Updated ("Das Beeren-Programm wurde aktualisiert.") / "…muss nicht aktualisiert werden!" |
+| French | Ruby, Sapphire Rev 1 (1) | "Le Programme Baie n'a pas besoin d'être mis à jour." |
+| Italian | Ruby Rev 1 (1) / Sapphire (0) | "Non è necessario aggiornare…" / updated ("L'aggiornamento è completato.") |
+| Spanish | Ruby, Sapphire Rev 1 (1) | "No hace falta actualizar el programa de bayas." |
+| Japanese | Ruby, Sapphire (0) | Updated ("しゅうりを しました") |
+
+Every case matches pret's revision table. With the clock at 2026 the same programs say no update is
+needed, and with 2000-03-15 the clock moves to 2001-03-16 (the leap day). The emulator's clock is set with
+`emu_client.py --rtc 'YYYY-MM-DD HH:MM'`, and it reports any date the program writes.
+
+**Caution for real cartridges:** these programs change the cartridge's clock when it reads 2000 or 2001.
+That is their purpose, but treat a send as a write to the cartridge.
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.
@@ -343,7 +396,9 @@ An assessment of how much of the Action Replay MAX DUO itself this work uses (RA
 
 - The GameCube's wire timing. It needs a capture, and is only needed for a JOY bus master replay
   (unchanged programs).
-- Hardware confirmation of the Jirachi variant (prepared; to be run by the owner).
+- Hardware confirmation of a full Jirachi receive (prepared; to be run by the owner). Its two refusals
+  have been seen on hardware and match the emulator's screens.
+- The Berry Program fix on hardware, on a cartridge whose clock is still in 2000.
 
 ## Reproducing
 
