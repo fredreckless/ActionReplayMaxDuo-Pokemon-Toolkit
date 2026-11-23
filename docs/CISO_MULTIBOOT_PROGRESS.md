@@ -1175,3 +1175,16 @@ GFRomHeader idea.
 - From the table: every "TEST" image (colbtl, coupon, pokechan, maxbtl, maxcng, the FR/LG/E Colosseum
   build) has an invalid 0xBD, which is why none can go over the link cable unchanged. client, sample0519,
   pkjb_test, Box's agbbin and the Berry Fixes are valid.
+### 23 November 2026 (07:34, hourly check-in) - every sendable gift in one command
+**Plan:** (1) one command that builds every link-cable-sendable gift from the ROMs folder; (2) check the
+results against the variants already tested; (3) document.
+- `tools/gcdisc/make_gifts.py ROMS_DIR [OUT]`: discs found by game ID (PC6E01: the three Bonus Disc
+  programs from tgc/pokedownload.tgc through skip_handshake.py; GPAP01: pokechan.bin + main.dol ->
+  channel_jirachi.py (seed 0x2dd9e1b, --lang 0 = English) -> make_pokechan_variant.py), cartridges by code
+  (BPE/BPR/BPG: berry_fix_from_rom, one per language). Writes `extracted/ready/` + README.txt (which
+  cartridge, how to send, back up first). On Fred's ROMs: **10 programs**.
+- MD5 checks: WISHMKR 1e3114bb..., METEOR 01457d32..., Negaiboshi 9a3e1679..., Channel standalone
+  b84d647b..., Channel .pk3 2c7767c4... are all identical to the files tested earlier (the first run used
+  Channel's language 1 by mistake; corrected to 0). All 10 pass `duo_events.multiboot_image` and fit
+  mbsend's buffer (largest: Channel, 116,080).
+- Note made in the tool: WISHMKR and METEOR are for North American R/S only (the program refuses others).

@@ -55,6 +55,16 @@ link cable as it is.** Every variant prepared here has a valid one.
 
 ## Quick start: a disc's Jirachi without a GameCube
 
+**All in one step:** `python tools/gcdisc/make_gifts.py ROMS_DIR` finds your Bonus Disc, Channel disc and
+Emerald/FireRed/LeafGreen cartridges and writes every gift program the DUO can send into
+`extracted/ready/`, with a README saying which cartridge each one is for:
+- the WISHMKR, METEOR and Negaiboshi Jirachi programs (handshake skipped);
+- Channel's standalone Jirachi and its .pk3;
+- one Berry Fix per language.
+
+Each file is byte-identical to the ones tested below, and each passes the DUO tool's checks and fits its
+buffer. The steps it automates follow.
+
 Everything here starts from **your own disc image** and your own cartridge. Nothing Nintendo made is
 in this repository. Back up your save first, and leave a free party slot.
 
