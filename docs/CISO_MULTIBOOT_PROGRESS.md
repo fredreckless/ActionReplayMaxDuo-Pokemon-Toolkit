@@ -1352,3 +1352,6 @@ Fred reviewed and agreed the goals, with the hourly planning kept. He can't test
     seen before);
   - **109 (ROM copy for the workshop): USB timeout after 153 s**, to be rerun alone.
   Continuing from 133 next hour (results kept outside the repository in the shell's home).
+### 23 November 2026 (17:49, hourly check-in) - full test run, part 2
+- Tests 133-239: all pass, except 164 (skipped: needs clang to locate program symbols). Remaining:
+  240-256, then rerun 109 alone (ROM copy for the workshop, a USB timeout in part 1).
