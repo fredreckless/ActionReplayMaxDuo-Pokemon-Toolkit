@@ -672,7 +672,17 @@ language; then the Colosseum images (TEST) of FR/LG/E vs colbtl.bin.
      "the transfer started but didn't finish": expected (Findings "07:14").
   7. Back up again (step 1) so the result can be checked here (`tools/gcdisc/wishmaker_check.py`), and
      send `logs\latest.log` from the send.
-  Waiting for: the outcome of that test.
+  Waiting for: the outcome of that test. **Update 23 Nov:** your two results ("no Pokédex" on one Ruby,
+  "already received" on the other) are reproduced in the emulator with the same screens. For a full
+  receive, use a Ruby that has its Pokédex and has never run the Bonus Disc program.
+  Note: this program also runs the **Berry Program fix**. If that Ruby's clock still reads 2000, it moves
+  the clock on a year ("Your Berry Program was updated.").
+- **Berry Program fix, prepared, not run** (it changes the cartridge's clock when it reads 2000 or 2001;
+  only with you present and saying yes). US Ruby v1.1 is a revision that gets the fix:
+  `python duo_events.py multiboot --from-rom "roms/Emerald/Pokemon - Emerald Version (USA, Europe).gba" --send`
+  then switch the other GBA (Ruby in) on holding START+SELECT. Expect either "There is no need to update
+  your Berry Program" or "Your Berry Program has been updated" (both shown in emulation). The tool
+  should report the transfer finished (this program answers the last check).
 - **Faster loading is in (22 Nov 16:00):** the multiboot commands below now load about twice as fast
   (Bonus Disc ~1 min, Channel variant ~2.6 min instead of ~8.7). Nothing to do differently.
 - ~~Reading your GBA's BIOS~~ **done 22 Nov 19:00: CRC 81977335, the retail BIOS.** (Was:
