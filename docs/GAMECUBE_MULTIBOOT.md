@@ -8,9 +8,14 @@ notes, with every step and its evidence, are in [CISO_MULTIBOOT_PROGRESS.md](CIS
 Nothing extracted from a disc is in this repository (`extracted/` is git-ignored). To get the files,
 run the tools on your own discs.
 
-Status: 22 November 2026, work in progress. "Emulated" means our own GBA emulator
-([`emu_client.py`](../tools/gcdisc/emu_client.py)), not hardware. Hardware results will be added when
-they exist.
+Status: 23 November 2026, work in progress.
+- **"Emulated"** means our own GBA emulator ([`emu_client.py`](../tools/gcdisc/emu_client.py)), not hardware.
+  Since 23 November it can run the owner's own copy of the real GBA BIOS.
+- **Through the real BIOS:** every sendable gift has also been sent end to end, from the simulated Action
+  Replay MAX DUO to an emulated GBA that boots it from Nintendo's BIOS ("End to end against Nintendo's
+  real BIOS", below).
+- **On hardware:** the WISHMKR variant boots and runs. It refused on the owner's two Rubies for their
+  own reasons (no Pokédex; already received).
 
 ## The discs and their programs
 
