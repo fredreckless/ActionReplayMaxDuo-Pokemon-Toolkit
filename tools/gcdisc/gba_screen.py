@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw what an emulated GBA shows (for emu_client.py screenshots): GBATEK's LCD rules for the modes the
 multiboot programs use - text backgrounds (mode 0/1 BG0-3, 4bpp or 8bpp tiles, sizes, scrolling,
-priorities), the bitmap modes 3 and 4, and regular (non-affine) sprites. Not drawn: affine backgrounds
+priorities), the bitmap modes 3 and 4 (with sprites over them: 23 Nov, Channel's text box is made of sprites), and regular
+(non-affine) sprites. Not drawn: affine backgrounds
 and sprites, windows, blending, mosaic. Good enough to read a program's text screens.
 
     from gba_screen import render;  render(vram, pal, oam, io).save("shot.png")
@@ -24,20 +25,20 @@ def render(vram, pal, oam, io, scale=2):
     # layers: list of (priority, order, pixel function) - drawn back to front
     img = [[backdrop] * W for _ in range(H)]
     prio = [[4] * W for _ in range(H)]
-    if mode == 3:
+    if mode == 3 and dispcnt & 0x400:
         for y in range(H):
             for x in range(W):
                 img[y][x] = rgb(u16(vram, 2 * (y * W + x)))
-        return _out(img, scale)
-    if mode == 4:
+                prio[y][x] = u16(io, 0xC) & 3
+    if mode == 4 and dispcnt & 0x400:
         base = 0xA000 if dispcnt & 0x10 else 0
         for y in range(H):
             for x in range(W):
                 img[y][x] = rgb(u16(pal, 2 * vram[base + y * W + x]))
-        return _out(img, scale)
+                prio[y][x] = u16(io, 0xC) & 3
     layers = []
     for bg in range(4):
-        if not dispcnt & (0x100 << bg) or (mode == 1 and bg > 2) or mode == 2:
+        if not dispcnt & (0x100 << bg) or (mode == 1 and bg > 2) or mode >= 2:
             continue
         if mode == 1 and bg == 2:
             continue                                   # (affine: not drawn)

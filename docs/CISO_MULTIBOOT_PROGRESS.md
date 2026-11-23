@@ -1394,3 +1394,36 @@ commands.
     the program moves on at once: its pointer becomes 0x020150D4, length 0x5B8, so it is ready for a
     1,464-byte block. The screen is plain green, so it is waiting.
 - Next: follow that 1,464-byte stage and the 0x99/0x88 blocks, and find which bytes reach the save.
+### 23 November 2026 (19:50, Fred present) - FIRST HARDWARE GIFT: Channel's Jirachi received; text box fixed
+**Fred's hardware results** (Ruby AXVE revision 2, a new game "Arthur", saves #340 before / #341 after):
+- **Channel standalone: Jirachi received.** It showed Channel's Jirachi picture and a garbled text box,
+  then the Ruby restarted. Save #341: party Treecko + **JIRACHI, OT CHANNEL, PID 35C168DB, OTID AFDD9CBA**,
+  the same Pokemon as every emulated run. Only one save was written (#340 -> #341). The DUO tool said
+  "didn't finish", as expected.
+- **WISHMKR: refused**, because the cartridge already had a Jirachi gift. Save #341 has the flag at
+  SaveBlock1+0x3131 set, and Channel's program set it (the emulated Channel saves have it too). So the
+  "already received" flag belongs to the game and is shared by both GameCube Jirachi, not a Bonus Disc
+  flag: **one GameCube Jirachi per cartridge, whichever disc**. (GIFTS.md updated.)
+- **Berry Fix: "no need to update"** and the tool said Done, a complete send and handshake on hardware.
+- One quirk: one run printed "isn't on the master end" mid-way. It was a transient the tool recovered
+  from (the 20 s check during the header retries).
+**The garbled text box, found and fixed in emulation:**
+- gba_screen.py didn't draw sprites in bitmap modes, which is why the emulator never showed the box.
+  Channel's screen is mode 3 plus seven 32x32 sprites at y=120 (tiles 0x200, OBJ VRAM 0x06014000). Fixed:
+  sprites now drawn over modes 3/4. The emulator then showed the same garbled box as Fred's GBA.
+- The DOL table at 0x801CCF28 is five languages x three 224x32 text images (0xE00 each): "Your Berry
+  Program was updated." / "Nintendo GameCube transmitting…" / "You got JIRACHI! Please take good care of
+  it." (rendered: `extracted/shots/channel_text_tiles.png`). I had taken the last two for "pictures"; the
+  Jirachi picture is the program's own.
+- Why garbled: the variant kept the messages right after the Pokemon (0x0201A968), and a BIOS unpack at
+  frame 20 (real BIOS) writes 0x0201A9A8-0x0201E466, over them. The program also uses
+  0x0201E470-0x0202ABA3. My earlier "nothing writes there" measurement was wrong. The Pokemon (below
+  0x0201A9A8) was never touched, so the gift was always right.
+- Fix (make_pokechan_variant.py): all three messages (0x2A00) now go at 0x0202AC00, above everything the
+  program uses (measured: no writes above 0x0202ABA4 through the save and the reset), and are copied to
+  S+0x38. Variant now 185,904 bytes. Emulated: "Nintendo GameCube transmitting. Don't turn off the power
+  or unplug the GCN-GBA cable." then "You got JIRACHI! Please take good care of it." (`chm4_grid.png`),
+  the same Jirachi. **Through the real BIOS:** SWI 25h ok, booted, Jirachi saved.
+- Side note: with Arthur's save and our ROM file (v1.1), the emulator's check answers 0xBB (cartridge),
+  but Fred's cartridge is revision 2, and on hardware the check passed. To look at with a rev-2 ROM if
+  one turns up.

@@ -28,7 +28,8 @@ files stay on your PC.
 - Your disc images (`.ciso`) and/or cartridge dumps (`.gba`) in a folder, by default `roms/` beside the
   tools.
 - For a Jirachi: a save that has the Pokédex, at most five Pokémon in the party, and hasn't received
-  this gift before. The game refuses otherwise ("You don't have a POKéDEX", "Your party is full", "You
+  a GameCube Jirachi before. **One per cartridge, from any disc:** the game keeps one "Jirachi received"
+  flag, and Channel's and the Bonus Disc's programs both check it and set it (seen on hardware, 23 November). The game refuses otherwise ("You don't have a POKéDEX", "Your party is full", "You
   already have been given JIRACHI").
 
 ## Steps
@@ -84,7 +85,7 @@ files stay on your PC.
 | "The transfer started but didn't finish" | For the Jirachi programs, this is normal: look at the second GBA's screen for the result. For the Berry Fix, switch the second GBA off and on, and send again |
 | "You don't have a POKéDEX" | The save hasn't reached Professor Birch's Pokédex yet. Play on a little and save |
 | "Your party is full" | Leave a party slot free (at most five Pokémon) and save |
-| "You already have been given JIRACHI as a gift" | This cartridge has already received this program's Jirachi. The program keeps its own note in the save, even if the Jirachi has since been traded or released |
+| "You already have been given JIRACHI as a gift" | This cartridge has already received a GameCube Jirachi (from any of these discs). The game keeps a note in the save, even if the Jirachi has since been traded or released |
 | "セーブデータがみつかりません" (Negaiboshi) | No Japanese save on the cartridge |
 | "Unable to update the Berry Program" | The cartridge isn't a Ruby/Sapphire this Berry Fix knows (check the language), or the second GBA had no cartridge in |
 | The tool waits a long time at "sending the program" | Normal for the bigger gifts (about 23 s for Channel's). During the send the DUO can't answer the PC |

@@ -12,8 +12,9 @@ docs/CISO_MULTIBOOT_PROGRESS.md), and what the stub does instead, in the same or
         and answers an error byte                reads the answer it left in JOY_TRANS; any error byte
                                                  -> the program's own exit (0x020073B4: back to the game)
   flags word 0x00000001 -> S+0x34                S+0x34 = 1   (no language warning, no A/B prompt)
-  0x1C00 bytes of pictures -> S+0xE38            copies the same 0x1C00 bytes, from the DOL's table
-        (S+0x2AA0 = 1)                           0x801CCF28 + language*0x2A00 + 0xE00; S+0x2AA0 = 1
+  0x1C00 bytes of pictures -> S+0xE38            copies the language's whole 0x2A00 block from the DOL's
+        (S+0x2AA0 = 1)                           table 0x801CCF28 + language*0x2A00 to S+0x38: the text
+                                                 box (0xE00) and the pictures (0x1C00); S+0x2AA0 = 1
   0x99 + 0x68 bytes -> S+0x2A38 (S+0x2AA1 = 1)   copies header 99 01 00 00 + the 100-byte Jirachi; S+0x2AA1 = 1
   0x88 -> S+0x2AA2 = 1                            S+0x2AA2 = 1
 Also: the VBlank watchdog (installed at 0x020003EC) is not installed, since no JOY traffic will come;
@@ -26,7 +27,7 @@ The stub and its data sit just above the BSS (STUB_AT), in memory nothing writes
 import argparse, struct, sys
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM, KS_MODE_THUMB
 
-BASE, STUB_AT = 0x02000000, 0x0201A800          # (above BSS 0x0201A7DC; measured: nothing writes 0x0201A7DC-0x0201E46F before the stub runs; image must stay under mbsend's 131,024-byte buffer)
+BASE, STUB_AT, TEXT_AT = 0x02000000, 0x0201A800, 0x0202AC00          # (above BSS 0x0201A7DC; measured: nothing writes 0x0201A7DC-0x0201E46F before the stub runs; image must stay under mbsend's 131,024-byte buffer)
 S = 0x02017CF0
 CALL_JOYINIT, CALL_WATCHDOG = 0x020003E6, 0x020003EC
 PIC_TABLE, PIC_SIZE = 0x801CCF28, 0x1C00
@@ -52,7 +53,7 @@ def build(pokechan, dol, pk3, lang):
     assert img[CALL_WATCHDOG - BASE:CALL_WATCHDOG - BASE + 4] == thumb_bl(CALL_WATCHDOG, 0x02000794)
     assert len(pk3) == 100
     data_at = STUB_AT + 0x100
-    pics_at = data_at + 0x68
+    pics_at = TEXT_AT
     asm = f"""
         push {{r4, lr}}
         movs r0, #0
@@ -66,8 +67,8 @@ def build(pokechan, dol, pk3, lang):
         movs r0, #1
         str r0, [r4, #0x34]
         ldr r0, ={pics_at:#x}
-        ldr r1, ={S + 0xE38:#x}
-        ldr r2, ={PIC_SIZE:#x}
+        ldr r1, ={S + 0x38:#x}
+        ldr r2, ={0x2A00:#x}
         bl copy
         ldr r0, ={data_at:#x}
         ldr r1, ={S + 0x2A38:#x}
@@ -98,9 +99,18 @@ def build(pokechan, dol, pk3, lang):
     assert len(code) <= 0x100, len(code)
     img[CALL_JOYINIT - BASE:CALL_JOYINIT - BASE + 4] = thumb_bl(CALL_JOYINIT, STUB_AT)
     img[CALL_WATCHDOG - BASE:CALL_WATCHDOG - BASE + 4] = bytes.fromhex("C046C046")      # two Thumb NOPs
-    pics = dol_bytes(dol, PIC_TABLE + lang * 0x2A00 + 0xE00, PIC_SIZE)
+    # (23 Nov, found on hardware: a garbled text box) each language's 0x2A00 block is the text box's
+    # 0xE00 bytes (S+0x38: the message, drawn as sprites) and then the 0x1C00 bytes of pictures (S+0xE38).
+    # The first variant copied only the pictures; now the whole block goes to S+0x38.
+    pics = dol_bytes(dol, PIC_TABLE + lang * 0x2A00, 0x2A00)
     img = img.ljust(STUB_AT - BASE, b"\0")
-    img += code.ljust(0x100, b"\0") + bytes.fromhex("99010000") + pk3 + pics
+    img += code.ljust(0x100, b"\0") + bytes.fromhex("99010000") + pk3
+    # (23 Nov) The three messages go at TEXT_AT, above all the memory the program uses. Measured with the
+    # real BIOS: at frame 20 a BIOS unpack writes 0x0201A9A8-0x0201E466, and from frame 11 the program uses
+    # 0x0201E470-0x0202ABA3; nothing above that is written through to the Jirachi's save and the reset.
+    # The first variant kept them right after the Pokemon, where that unpack overwrote them: hence the
+    # garbled text box Fred saw. The Pokemon itself (below 0x0201A9A8) was never touched.
+    img = img.ljust(TEXT_AT - BASE, b"\0") + pics
     # (23 Nov) The link-cable BIOS writes the boot mode and slave number into 0xC4/0xC5 before it jumps to
     # 0xC0 (seen with the real BIOS: 03 01). pokechan.bin was made for the GameCube's loader, which doesn't,
     # so its crt0 starts right at 0xC0 and 0xC4 is an instruction (msr cpsr_fc, r0) that the BIOS would
