@@ -1373,3 +1373,14 @@ commands.
 - **Next:** follow what main does with the 0x88 buffer (party write? item? coupons?) to learn the
   payload's shape. Then decide whether a standalone variant can give something genuine without the
   Japanese disc's data.
+- **coupon.bin, more of the command map** (handler 0x02005B70, state struct S = 0x02015710, data
+  S' = 0x020150B0). In state 0: 0xAA answers the status word ([0x02013848] << 16 | 0xAA). **0x99** sets the
+  buffer to 0x020148E0 with length 0x278 (632 bytes), but only if 0x02005540 reports bit 1. **0x88** sets
+  0x02014B60 with length 0x540 (6 x 224 bytes) and clears the "received" flag. 0x77 takes two bytes for
+  S'+0x618/0x619. **0x66** sets S' itself with length 0x24 (36 bytes). The words then arrive 4 bytes at a
+  time (0x02005D44) until the length is reached; then the handler sets the flag at 0x020150A0 and JOYSTAT
+  back to 0. 0x22/0x55/0x02/0x00 belong to a second state. Main reads the flag at 0x02000A66. No code
+  outside the handler names the two buffers' addresses, so they are reached through a pointer.
+- **Next hour:** a GameCube (JOY bus master) model in emu_client that feeds coupon.bin these commands with
+  marked test data, to watch where the data goes (party, items, save?) and what the screen says. That
+  decides whether a standalone variant could give something without the Japanese disc.
