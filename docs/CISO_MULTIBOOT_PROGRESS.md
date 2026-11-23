@@ -640,7 +640,7 @@ nothing after it. **Bug found in the toolkit:** `duo_events.berry_fix_from_rom` 
 Colosseum image's checksum is invalid and the e-Reader image is not found by its logo. Its test passes
 only on a synthetic ROM. To fix next (see the plan below).
 
-### 23 November 2026 (00:50, hourly check-in) - every Berry Fix extracted; berry_fix_from_rom fixed
+### 23 November 2026 (00:26, hourly check-in) - every Berry Fix extracted; berry_fix_from_rom fixed
 **Fix:** `duo_events.berry_fix_from_rom` now takes the AGBJ image with a valid checksum, up to the next
 header (the Colosseum image, whose checksum is not valid) or, in Japanese ROMs, up to the 0xFF padding;
 FireRed and LeafGreen accepted as well as Emerald; the old three-valid-headers rule kept for the
@@ -1008,6 +1008,18 @@ from the ROMs. Findings "23:50".
    emu_client's GBA booting from BIOS over the link cable), so a whole path A send is tested with
    Nintendo's code on both ends.
 
-### 2026-11-23 00:50 GMT - hourly check-in: Berry Fix
+### 2026-11-23 00:26 GMT - hourly check-in: Berry Fix
 **Plan this hour:** fix berry_fix_from_rom for real ROMs; extract every Berry Fix; first emulator runs.
-**Done:** all three. Findings "00:50". Next check-in scheduled (send_later, 60 min).
+**Done:** all three. Findings "00:26". Next check-in scheduled (send_later, 60 min).
+**Also this hour (00:40):** `emu_client.py --link-master` plays the sender's last step after the BIOS
+transfer: the library's MultiBootHandShake (pret multiboot.c:375, transcribed from mbsend.c), one link
+transfer at a time, reading the slave's SIOMLT_SEND. With the English Berry Fix (real BIOS, US Ruby, copy
+of #2599): **8 transfers, no restarts, handshake complete** (probe 0xE9) - the Berry Fix answers it as
+the DUO's mbsend expects, so the tool should say "Done" on hardware. The program then unpacks itself
+(SWI 11h/12h) and sits in its interface, waiting; A presses changed nothing and nothing was written.
+Likely reason (to test next): it was booted with no cartridge and waits for one to be inserted, whereas
+the emulator has the cartridge in from the start.
+**Plan for the next hour:** (1) cartridge hot-plug in emu_client (ROM and save absent until a given frame,
+Game Pak IRQ on insertion) and run the Berry Fix through to its result with a save whose clock needs
+fixing and one that doesn't; (2) the other six Berry Fix versions with matching-language R/S ROMs;
+(3) start on the Colosseum image (TEST) in FR/LG/E.

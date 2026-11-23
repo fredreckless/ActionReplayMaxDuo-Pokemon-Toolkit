@@ -85,6 +85,8 @@ class GBA:
                            (0x06000000, 0x20000), (0x07000000, 0x1000), (0x08000000, 0x2000000)):
             mu.mem_map(base, size)
         mu.mem_write(0x08000000, rom[:0x2000000])
+        self.header = image[:0xC0]
+        self.hs = None                                             # link master (--link-master)
         self.bios = bios                                           # the real GBA BIOS, if given (--bios)
         if bios:
             assert len(bios) == 0x4000
@@ -113,7 +115,62 @@ class GBA:
             mu.hook_add(UC_HOOK_BLOCK, lambda uc, a, sz, _: self.blocks.setdefault(a, (self.frame, len(self.blocks))))
 
     # ---------------------------------------------------------------- I/O
+    def sio_master_step(self):
+        """A link-cable master for the received program's last duty: the library's MultiBootHandShake
+        (pret:pokeemerald/src/multiboot.c:375, as firmware/programs/mbsend.c runs it after the BIOS
+        transfer), one transfer per call. The slave's word is what it loaded in SIOMLT_SEND."""
+        h, m = self.header, self.hs
+        s_prev = m.get("seen")
+        p = m["probe"]
+        if p == 0xE0:
+            m.update(probe=0xE1, must=0, send=0x100000); return 0
+        if p in (0xE7, 0xE8):
+            if s_prev != m["must"]:
+                m["failed"] = True; return None
+            m["probe"] += 1
+            if m["probe"] == 0xE9:
+                m["done"] = True; return None
+            m["send"] = m["must"] = h[0xAE] | h[0xAF] << 8
+            return m["send"]
+        if s_prev != m["must"]:
+            m["restarts"] += 1
+            m.update(probe=0xE1, must=0, send=0x100000); return 0
+        m["probe"] += 1
+        m["must"] = m["send"] & 0xFFFF
+        if m["send"] == 0:
+            m["must"] = h[0xAC] | h[0xAD] << 8
+            m["send"] = m["must"] << 5
+        m["send"] >>= 5
+        return m["send"] & 0xFFFF
+
+    def sio_poll(self):
+        m = self.hs
+        if m.get("done") or m.get("failed"):
+            return
+        m["reads"] += 1
+        cnt = struct.unpack_from("<H", self.io, 0x128)[0]
+        if m["phase"] == "idle" and m["reads"] >= 40:
+            m["word"] = self.sio_master_step()
+            if m["word"] is None:
+                return
+            m.update(phase="busy", reads=0)
+            struct.pack_into("<H", self.io, 0x128, cnt | 0x80)
+        elif m["phase"] == "busy" and m["reads"] >= 3:
+            slave = struct.unpack_from("<H", self.io, 0x12A)[0]
+            struct.pack_into("<HHHH", self.io, 0x120, m["word"], slave, 0xFFFF, 0xFFFF)
+            struct.pack_into("<H", self.io, 0x128, cnt & ~0xC0)
+            m.update(phase="idle", reads=0, seen=slave, transfers=m["transfers"] + 1)
+            if m["probe"] == 0xE8:                       # (the library's next call checks it without a transfer)
+                if slave == m["must"]:
+                    m.update(probe=0xE9, done=True)
+                else:
+                    m["failed"] = True
+            if cnt & 0x4000:
+                self.raise_irq(0x80)
+
     def io_read(self, uc, off, size, _):
+        if getattr(self, "hs", None) is not None and off <= 0x128 < off + size:
+            self.sio_poll()
         if off in (0x04, 0x06):                                    # DISPSTAT / VCOUNT
             self.line = (self.line + 1) % 228
             st = struct.unpack_from("<H", self.io, 4)[0] & ~7
@@ -446,6 +503,8 @@ def main():
     ap.add_argument("--chunk", type=int, default=120_000)
     ap.add_argument("--keys", default="", help="e.g. A@600:5,A@900:5 (key@frame:length)")
     ap.add_argument("--out")
+    ap.add_argument("--link-master", action="store_true", help="play the sending GBA's last step after the BIOS "
+                    "transfer: the library's MultiBootHandShake (as the DUO's mbsend does)")
     ap.add_argument("--bios", metavar="GBA_BIOS.bin", help="run the real GBA BIOS (your own copy: duo_events.py bios) "
                     "instead of the built-in stand-ins for BIOS calls and interrupts")
     a = ap.parse_args()
@@ -459,6 +518,9 @@ def main():
     before = describe(save, "save before")
     g = GBA(image, rom, save, a.chunk, keys, bios=open(a.bios, "rb").read() if a.bios else None)
     if a.bios: print("  (real GBA BIOS from", a.bios + ")")
+    if a.link_master:
+        g.hs = dict(probe=0xE0, phase="idle", reads=0, transfers=0, restarts=0)
+        struct.pack_into("<H", g.io, 0x128, 0x2003 | 0x04)             # MultiPlay, 115 kbit/s, SI high (slave)
     pcs = g.run(a.frames, stop=lambda g: g.watch[RESULT_WRITER] and g.frame > g.first[RESULT_WRITER] + 300)
     print(f"ran {g.frame} frames; BIOS calls {dict((hex(k), v) for k, v in sorted(g.swis.items()))}; immediate DMAs {g.dma_count}")
     for name, addr in (("JOY bus handshake 0x020139DC", JOY_HANDSHAKE), ("gift 0x020134B4", GIFT),
@@ -468,6 +530,8 @@ def main():
     print("  where the CPU spends its time (pc at chunk ends):", [(hex(p), n) for p, n in pcs.most_common(6)])
     print("  flash:", dict(g.flash.log), "sectors erased", sorted(g.flash.erased), "sectors programmed", sorted(g.flash.prog))
     if g.unknown: print("  BIOS calls not emulated:", dict(g.unknown))
+    if g.hs is not None:
+        print("  link master (MultiBootHandShake):", {k: g.hs.get(k) for k in ("done", "failed", "transfers", "restarts", "probe")})
     if g.soft_reset:
         print(f"  SoftReset at frame {g.soft_reset[0]}: the program hands the GBA back to "
               f"{'the program in RAM (0x02000000)' if g.soft_reset[1] == 0x02000000 else 'the cartridge (0x08000000)'}; run ends")
