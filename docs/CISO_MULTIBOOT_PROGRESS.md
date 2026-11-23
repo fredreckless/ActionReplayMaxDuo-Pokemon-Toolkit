@@ -1079,3 +1079,12 @@ confirmed by the program's own words, and the emulator can now show what each pr
   Leap day: 2000-03-15 -> 2001-03-16. Nothing written to flash in any run.
 **Next:** the Pacifidlog TM path (a save write), the FR/LG Berry Fix copies (expected identical in
 behaviour), and the Colosseum image (TEST) inside FR/LG/E.
+**01:50 - the Colosseum image in FR/LG/E is a later build of colbtl.bin.** The TEST image after the
+Berry Fix is 0x169DC bytes and the same in all 15 non-Japanese FR/LG/E ROMs (Emerald and FR/LG differ
+only after that length). pret intro.c: when the loaded header's code is "Gc6e" (0x65366347) the game
+copies in its own image. Against colbtl.bin (92,412): header and crt0 equal, packed body different from
+0x238; unpacked EWRAM after 240 frames (real BIOS; `extracted/colo_in_gba/`) 93% word-identical once
+aligned (difflib on words: 45,654/49,152). The changes are concentrated in the first 0x800 bytes of the
+main program. The libraries (FLASH1M_V103, SIIRTC_V001) and R/S tables (AXV/AXP x5, a "pokemon ruby
+version" address table) are shared; there is no FR/LG/E code. So it is a revised build of the same
+program. Open: what changed, and whether the disc stamps "Gc6e" before sending.

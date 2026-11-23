@@ -295,6 +295,30 @@ needed, and with 2000-03-15 the clock moves to 2001-03-16 (the leap day). The em
 **Caution for real cartridges:** these programs change the cartridge's clock when it reads 2000 or 2001.
 That is their purpose, but treat a send as a write to the cartridge.
 
+## Colosseum's GBA program, carried inside FireRed, LeafGreen and Emerald
+
+Every non-Japanese FR/LG/E cartridge also holds a second multiboot image after the Berry Fix: header
+code "TEST", blank title, header checksum not valid, **92,636 bytes** (0x169DC), and the **same bytes in
+all 15 cartridges** (FR/LG/E, five languages each). pret's Emerald explains it: during the intro, if the
+GameCube has loaded a program whose header code is **"Gc6e"** (Colosseum, USA), the game overwrites it
+with its own copy and runs that instead (`src/intro.c`, `COLOSSEUM_GAME_CODE`,
+`gMultiBootProgram_PokemonColosseum_Start`).
+
+Compared with Colosseum's own `colbtl.bin` (92,412 bytes, also "TEST"):
+- The header and crt0 match; from 0x238 on the packed bodies differ.
+- Both unpack themselves the same way. After 240 emulated frames (real BIOS), the unpacked EWRAM
+  images are **93% word-identical once aligned** (45,654 of 49,152 words). The differences sit mostly in
+  the first 0x800 bytes of the main program, plus the addresses that moved because of them.
+- Both carry the same libraries (FLASH1M_V103, SIIRTC_V001) and the same Ruby/Sapphire tables: the ten
+  AXV/AXP game codes and a "pokemon ruby version" table of addresses inside the Ruby ROM. Neither names
+  FireRed, LeafGreen or Emerald.
+
+So the cartridge copy is **a later build of the same program**, not a different one. Nintendo shipped the
+corrected Colosseum GBA program inside the later GBA games. What the changes fix is still open: it needs a
+disassembly of the first 0x800 bytes of both.
+([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
+disc.)
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.
@@ -399,6 +423,8 @@ An assessment of how much of the Action Replay MAX DUO itself this work uses (RA
 - Hardware confirmation of a full Jirachi receive (prepared; to be run by the owner). Its two refusals
   have been seen on hardware and match the emulator's screens.
 - The Berry Program fix on hardware, on a cartridge whose clock is still in 2000.
+- What the FR/LG/E build of Colosseum's GBA program changes against `colbtl.bin`, and whether the disc
+  writes "Gc6e" into the header it sends (`colbtl.bin` itself says "TEST").
 
 ## Reproducing
 
