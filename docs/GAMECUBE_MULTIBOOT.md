@@ -332,7 +332,8 @@ version"}, German Ruby {2, 5, …}, German Emerald {3, 5, …}. US (and Japanese
 program brings four records of its own, built in for English Ruby and Sapphire (version 2 / 1, language 2).
 In the emulator the pointer goes to the built-in record with a US Ruby cartridge and to 0x08000100 with US
 Emerald. **So the FR/LG/E build runs main's first wait loop only for English games (language 2) and skips
-it for the others**, where `colbtl.bin` always runs it. What the loop waits for is still to be read.
+it for the others**, where `colbtl.bin` always runs it (emulated with German Ruby and German Emerald: 0 calls
+against 7 and 1). What the loop waits for is still to be read.
 ([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
 disc.)
 

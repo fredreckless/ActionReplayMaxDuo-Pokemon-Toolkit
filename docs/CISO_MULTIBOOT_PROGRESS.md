@@ -1151,3 +1151,5 @@ and the FR/LG/E build; (3) keep the public page in step.
 **Next:** read what the first wait loop (0x0200E37C/0x0200E4BC) waits for, and run a German cartridge
 through both builds to see the difference in behaviour; or start on XD's maxbtl/maxcng against the
 GFRomHeader idea.
+- **Confirmed in behaviour** (real BIOS, 240 frames, calls of the wait loop): German Ruby (debug) — FR/LG/E
+  build 0, colbtl 7; German Emerald — FR/LG/E build 0, colbtl 1. English cartridges: both builds run it.
