@@ -75,6 +75,11 @@ def main():
         seen.add(lang)
         notes.append((os.path.basename(mb), f"{LANG.get(lang, lang)} Ruby or Sapphire (first revisions)",
                       "Berry Program fix; may move the cartridge clock on, or reset the Pacifidlog TM day"))
+    from catalogue import entry_kind                       # (23 Nov) the BIOS writes 0xC4/0xC5 on the link cable
+    for n, who, what in notes:
+        b = open(os.path.join(out, n), "rb").read()
+        if "safe" not in entry_kind(b):
+            raise SystemExit(f"{n}: {entry_kind(b)} - it would crash after a link-cable send")
     with open(os.path.join(out, "README.txt"), "w", encoding="utf-8") as f:
         f.write("Gift programs made from your own discs and cartridges (do not share them: Nintendo's code).\n"
                 "Send one with:  python duo_events.py multiboot \"<file>\" --send\n"

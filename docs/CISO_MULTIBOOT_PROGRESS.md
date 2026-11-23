@@ -1261,3 +1261,13 @@ BIOS with the Ruby cartridge in; (3) fix whatever it shows.
 - The other ready programs are fine: WISHMKR, METEOR and Negaiboshi begin with `b` (1F 00 00 EA) and zeros
   at 0xC4, and the Berry Fixes have zeros (no-ops) from 0xC0.
 - The old file is kept as `pokechan.standalone_en.OLD-breaks-on-link-cable.bin` (not deleted).
+### 23 November 2026 (11:39, hourly check-in) - METEOR through the real BIOS; a guard against the 0xC4 trap
+**Plan:** (1) METEOR through the real BIOS; (2) make the 0xC4/0xC5 lesson a check that can't be forgotten;
+(3) publish it.
+- METEOR variant, US Ruby + copy of #2599, real BIOS: booted at frame 386, Jirachi OT METEOR PID 6433A76F
+  in slot 6, save #2600 byte-identical to the direct-start emulator run (`--bios`, 600 frames). The tool
+  says "didn't finish", as expected.
+- `catalogue.py`: a new column "Entry at 0xC0" (branch / zeros = safe, otherwise "needs an entry fix");
+  `/ready/` skipped. Needing a fix: all TEST images, plus Box's agbbin.bin and pkjb_test.bin (19 rows).
+  `make_gifts.py` now refuses any output whose entry wouldn't survive; all 10 current outputs pass.
+- GAMECUBE_MULTIBOOT.md: METEOR row; the 0xC4/0xC5 rule for anyone replaying GameCube-era programs.
