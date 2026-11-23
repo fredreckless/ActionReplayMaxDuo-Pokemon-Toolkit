@@ -700,6 +700,9 @@ language; then the Colosseum images (TEST) of FR/LG/E vs colbtl.bin.
   want another seed made.
   - Trade: `python duo_events.py trade --pk3 "extracted/channel_eur/jirachi/CHANNEL Jirachi (English, seed 0x2dd9e1b).pk3"`
     (Ruby in the other GBA, Cable Club trade as for your earlier trades).
+  - **Rebuilt 23 Nov (the earlier file would have crashed on the link cable; see the log for 10:38):**
+    `python tools/gcdisc/make_gifts.py roms` remakes it; the same file is also
+    `extracted/channel_eur/pokechan.standalone_en.bin` (116,112 bytes).
   - Channel's own program: `python duo_events.py multiboot extracted/channel_eur/pokechan.standalone_en.bin --send`
     then switch the other GBA on holding START+SELECT with the English Ruby in. The screen shows Channel's
     pictures; when it has finished press A and Ruby restarts. Expect "didn't finish" from the tool (normal).
@@ -1236,3 +1239,25 @@ the real BIOS to their results; (3) the public page.
   Screen: "communicating with the Nintendo GameCube… You don't need to update your Berry Program."
 - Channel's standalone variant (116 KB, about 58,000 transfers) doesn't fit in one 3-minute shell call at
   this pace; to do with a resumable run or faster stepping.
+### 23 November 2026 (10:38, hourly check-in) - Channel through the real BIOS: a bug found and fixed
+**Plan:** (1) make the 116 KB Channel variant fit the run (faster stepping); (2) run it through the real
+BIOS with the Ruby cartridge in; (3) fix whatever it shows.
+- MB_STEP=800 instructions per transfer gives the same WISHMKR result (save identical) in 31 s.
+- **The DUO tool could give up during a long BIOS send:** the hwsim run timed out in `program_poll`
+  (3 polls x 5 s) while the DUO's GBA was inside SWI 25h for 58,000 transfers. On hardware the send of a
+  116 KB program takes several seconds too, so `duo_events.multiboot_session` now allows 40 polls while
+  the state is "ready" or "sending the program".
+- **A real bug in the Channel variant:** the real BIOS writes the boot mode and slave number (03 01) into
+  0xC4/0xC5 before it jumps to 0xC0. Nintendo's link-cable images begin with a branch over those bytes,
+  but pokechan.bin was built for the GameCube's loader and has its crt0 right at 0xC0 (0xC4 = `msr
+  cpsr_fc, r0`). So the old variant crashed at once ("Invalid instruction at 0x020000C4"). The stand-in
+  emulator never wrote 0xC4, which is why it didn't show. **Fix** in make_pokechan_variant.py: 0xC0
+  becomes `b entry`; the ARM entry appended to the image writes the two original words back and jumps
+  to 0xC0. Rebuilt: 116,112 bytes.
+- **Result:** booted, Channel's Jirachi picture on screen, save #2600 with Jirachi (OT CHANNEL, PID
+  35C168DB) in party slot 6. The save is **byte-identical** to the earlier stand-in runs
+  (after_standalone.sav, after_standalone_realbios.sav). The DUO tool says "didn't finish" (expected:
+  the program never answers the last check).
+- The other ready programs are fine: WISHMKR, METEOR and Negaiboshi begin with `b` (1F 00 00 EA) and zeros
+  at 0xC4, and the Berry Fixes have zeros (no-ops) from 0xC0.
+- The old file is kept as `pokechan.standalone_en.OLD-breaks-on-link-cable.bin` (not deleted).

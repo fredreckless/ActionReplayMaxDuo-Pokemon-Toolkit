@@ -23,7 +23,7 @@ import emu_client as E
 from unicorn.arm_const import UC_ARM_REG_CPSR, UC_ARM_REG_PC
 from unicorn import UC_HOOK_CODE
 
-STEP, STEP_65, FRAME = 2500, 120000, 120000
+STEP, STEP_65, FRAME = int(os.environ.get("MB_STEP", 2500)), 120000, 120000
 
 
 class RealBiosSlave:
@@ -132,7 +132,7 @@ def main():
                           save=open(a.save, "rb").read() if a.save else None, rtc=a.rtc)
     if a.save:
         E.describe(open(a.save, "rb").read(), "save before")
-    print(f"receiving GBA: real BIOS, no cartridge; after power-on SIOCNT={slave.siocnt0:#06x}, "
+    print(f"receiving GBA: real BIOS, {'cartridge in, START+SELECT held' if a.rom else 'no cartridge'}; after power-on SIOCNT={slave.siocnt0:#06x}, "
           f"IE={struct.unpack_from('<H', slave.g.io, 0x200)[0]:#06x}")
     import test_v4 as T
     W = T.W
@@ -141,8 +141,13 @@ def main():
     hw.attach_mp_game(slave.generator(), game_master=False)
     path = os.path.join(tempfile.mkdtemp(), "program.mb"); open(path, "wb").write(image)
     stop = lambda: slave.booted_at is not None and slave.g.frame > slave.booted_at[0] + 600
-    r, text = T.quiet(W.multiboot_session, duo, types.SimpleNamespace(file=path, seconds=a.seconds, send=True),
-                      poll_s=0.2, stop_when=stop)
+    try:
+        r, text = T.quiet(W.multiboot_session, duo, types.SimpleNamespace(file=path, seconds=a.seconds, send=True),
+                          poll_s=0.2, stop_when=stop)
+    except Exception as e:
+        print("  the simulated DUO stopped answering:", e, "| hwsim problems:", getattr(hw, "bad", [])[:5],
+              "| receiving GBA problems:", slave.g.problems[:3], "| transfers so far:", slave.transfers)
+        raise SystemExit(1)
     hw.stop()
     g = slave.g
     got = bytes(g.mu.mem_read(0x02000000, len(image)))

@@ -4514,7 +4514,9 @@ def multiboot_session(duo, args, poll_s=0.3, stop_when=None):
     seconds = getattr(args, "seconds", 300) or 300
     try:
         while time.time() - t0 < seconds:
-            st = program_poll(duo, 0)
+            # (23 Nov) while the BIOS sends the program (SWI 25h) the DUO's GBA can't answer USB; a big program
+            # (Channel's, 116 KB) can keep it busy longer than 3 polls x 5 s, so be patient in those states
+            st = program_poll(duo, 0, tries=40 if last in (3, 4) else 3)
             state, probe = st & 0xFF, st >> 8 & 0xFF
             if state != last:
                 line = MB_STATES[state] if state < len(MB_STATES) else str(state)

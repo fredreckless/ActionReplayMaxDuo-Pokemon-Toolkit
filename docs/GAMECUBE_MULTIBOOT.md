@@ -112,6 +112,7 @@ python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --
 | English Berry Fix | US Ruby, copy of a real save, clock 2000-01-02 | BIOS accepts the CRC and boots it after its logo (frame 386); the program's own handshake matches, so the DUO tool says "Done". The clock is moved to 2001-01-02 and the screen reads "Your Berry Program has been updated." |
 | WISHMKR variant | Same Ruby and save | Boots at frame 434. The DUO tool reports "the transfer started but didn't finish", **exactly as on Fred's hardware**, because the program never answers the last check. Meanwhile the GBA gives Jirachi (PID 6433A76F, seed 0x5790): the save is byte-identical to the stand-in emulator's run |
 | English Berry Fix | No cartridge | "Unable to update the Berry Program." (correct) |
+| Channel standalone (rebuilt 23 Nov) | Same Ruby and save | Boots after 58,000 transfers; Channel's Jirachi picture on screen; save with Jirachi (OT CHANNEL) byte-identical to the stand-in runs. This run found that the first variant crashed: the BIOS writes 0xC4/0xC5, where pokechan.bin (made for the GameCube's loader) has code. The variant now starts with a branch to a small entry that restores those words |
 
 This also settles the two details GBATEK leaves open in the transfer: the pp/cc and hh/rr words are put
 together lowest byte first, and the lower 16-bit half goes first in MultiPlay. Nintendo's receiver

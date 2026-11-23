@@ -24,7 +24,7 @@ The stub and its data sit just above the BSS (STUB_AT), in memory nothing writes
 (measured in emu_client.py); the image is padded to reach it and stays under the DUO sender's 131,024 bytes.
 """
 import argparse, struct, sys
-from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB
+from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM, KS_MODE_THUMB
 
 BASE, STUB_AT = 0x02000000, 0x0201A800          # (above BSS 0x0201A7DC; measured: nothing writes 0x0201A7DC-0x0201E46F before the stub runs; image must stay under mbsend's 131,024-byte buffer)
 S = 0x02017CF0
@@ -101,6 +101,23 @@ def build(pokechan, dol, pk3, lang):
     pics = dol_bytes(dol, PIC_TABLE + lang * 0x2A00 + 0xE00, PIC_SIZE)
     img = img.ljust(STUB_AT - BASE, b"\0")
     img += code.ljust(0x100, b"\0") + bytes.fromhex("99010000") + pk3 + pics
+    # (23 Nov) The link-cable BIOS writes the boot mode and slave number into 0xC4/0xC5 before it jumps to
+    # 0xC0 (seen with the real BIOS: 03 01). pokechan.bin was made for the GameCube's loader, which doesn't,
+    # so its crt0 starts right at 0xC0 and 0xC4 is an instruction (msr cpsr_fc, r0) that the BIOS would
+    # break. So 0xC0 becomes a branch to this ARM entry, which puts the first two words back and jumps there.
+    img = img.ljust((len(img) + 3) & ~3, b"\0")
+    entry_at = BASE + len(img)
+    w0, w1 = struct.unpack_from("<II", img, 0xC0)
+    ent, _ = Ks(KS_ARCH_ARM, KS_MODE_ARM).asm(f"""
+        ldr r0, ={BASE + 0xC0:#x}
+        ldr r1, ={w0:#x}
+        str r1, [r0]
+        ldr r1, ={w1:#x}
+        str r1, [r0, #4]
+        bx r0
+    """, entry_at)
+    img += bytes(ent)
+    struct.pack_into("<I", img, 0xC0, 0xEA000000 | ((entry_at - (BASE + 0xC0) - 8) >> 2 & 0xFFFFFF))
     img = img.ljust((len(img) + 15) & ~15, b"\0")
     img[0xBD] = -(sum(img[0xA0:0xBD]) + 0x19) & 0xFF
     return bytes(img), code
