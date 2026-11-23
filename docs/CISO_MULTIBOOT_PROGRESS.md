@@ -1098,3 +1098,20 @@ aligned (difflib on words: 45,654/49,152). The changes are concentrated in the f
 main program. The libraries (FLASH1M_V103, SIIRTC_V001) and R/S tables (AXV/AXP x5, a "pokemon ruby
 version" address table) are shared; there is no FR/LG/E code. So it is a revised build of the same
 program. Open: what changed, and whether the disc stamps "Gc6e" before sending.
+### 23 November 2026 (02:26, hourly check-in) - the e-Reader applications
+**Plan:** (1) find the e-Reader image that the logo search missed; (2) look wider for the same kind of
+program on the discs; (3) the Pacifidlog TM path of the Berry Fix if time allows.
+**Found:** pret's `mb_ereader.gba` (Emerald) is not a GBA header image. It starts with a 0x36-byte header
+holding the Shift-JIS title "ポケモンエメラルド　カードｅ＋", then Nintendo's **vpk0** compression. Wrote
+`tools/gcdisc/vpk0.py` (my own decoder, from the format as the tehzz/vpk0 crate's decode.rs and format.rs
+describe it; I read the crate's source, but compiling and running the downloaded crate was refused here,
+so I didn't use it). A search for 'vpk0' gives:
+- Emerald, six languages, identical: 12,428 -> 51,764 bytes ("Card e+").
+- FireRed/LeafGreen, twelve ROMs, identical: "ポケモンＦＲ・ＬＧ　カードｅ＋", 14,101 -> 71,524.
+- Colosseum (USA) and XD (Europe), raw .ciso search then mapped to files: `bg0/1/2thumbcode.bin` (2-byte
+  prefix + vpk0; 64,956 / 64,944 / 67,856 bytes unpacked), identical on both discs, Japanese UI text
+  inside. Box, Channel and the Bonus Disc have none (raw search).
+All five unpack cleanly, the used length matching the header, to an ARM stub that jumps to Thumb code in
+EWRAM (0x0200000D / 0x02000245): e-Reader native GBA applications. They are sent to an e-Reader with pret's
+EReaderHandleTransfer protocol, not SWI 25h. Saved in `extracted/ereader/`. `gcscan.c` now also reports
+vpk0 blobs. Not runnable without an e-Reader; documented in GAMECUBE_MULTIBOOT.md.

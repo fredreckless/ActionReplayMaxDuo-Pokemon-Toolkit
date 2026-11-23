@@ -11,7 +11,7 @@
  *     u32 BE packed size, u32, data at 0x10; Okumura LZSS, 4 KB ring starting at 0xFEE, filled with 0,
  *     flag bits LSB first, 1 = literal, else 12-bit ring position + 4-bit length + 3).
  * Also images with a blank logo (an ARM b 0xC0, 96h at 0xB2, the SDK crt0 at 0xC0): Colosseum's
- * coupon.bin is one, its logo filled in by the GameCube when sending.
+ * coupon.bin is one, its logo filled in by the GameCube when sending. And vpk0 blobs (e-Reader apps).
  * Each hit prints "HIT <where> <offset> <title> <code>"; with DUMP_PREFIX, an unpacked blob that
  * contains a hit is written to DUMP_PREFIX_<where>.bin. Unpacking errors print "BAD ...".
  * Logo bytes are not stored here: the first 16 are the search key and the full 156 are checked by
@@ -45,6 +45,14 @@ static int scan(const uint8_t *b, size_t n, const char *where, const char *dump,
         printf("HIT %s %zx blank-logo code=%c%c%c%c size_after=%zu\n", where, i,
                b[i + 0xAC] >= 32 && b[i + 0xAC] < 127 ? b[i + 0xAC] : '.', b[i + 0xAD] >= 32 && b[i + 0xAD] < 127 ? b[i + 0xAD] : '.',
                b[i + 0xAE] >= 32 && b[i + 0xAE] < 127 ? b[i + 0xAE] : '.', b[i + 0xAF] >= 32 && b[i + 0xAF] < 127 ? b[i + 0xAF] : '.', n - i);
+        hits++;
+    }
+    /* (23 Nov) e-Reader applications: Nintendo's vpk0 compression ('vpk0', u32 BE size, method 0/1).
+     * Emerald and FR/LG carry one each, and Colosseum/XD three (bg0-2thumbcode.bin); they are sent to an
+     * e-Reader over the link cable, not booted by the GBA BIOS, so they have no logo. vpk0.py unpacks. */
+    for (size_t i = 0; i + 9 <= n; i++) {
+        if (b[i] != 'v' || memcmp(b + i, "vpk0", 4) || b[i + 8] > 1) continue;
+        printf("HIT %s %zx vpk0 size=%u method=%u\n", where, i, be32(b + i + 4), b[i + 8]);
         hits++;
     }
     for (size_t i = 4; i + 156 + 0x40 <= n; i++) {

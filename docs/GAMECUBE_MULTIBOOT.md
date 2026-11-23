@@ -319,6 +319,30 @@ disassembly of the first 0x800 bytes of both.
 ([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
 disc.)
 
+## e-Reader applications: the programs without a logo
+
+Some programs in these games are meant for the **Nintendo e-Reader**, not for a bare GBA. They are not
+BIOS multiboot images (no cartridge header, no logo), so a logo search misses them. Their mark is
+Nintendo's **vpk0** compression. [`vpk0.py`](../tools/gcdisc/vpk0.py) unpacks it, written from the
+format as the [tehzz/vpk0](https://crates.io/crates/vpk0) decoder describes it, and `gcscan` now reports
+vpk0 blobs too.
+
+| Where | Name | Packed → unpacked | Notes |
+|---|---|---|---|
+| Emerald, all six languages (identical) | "ポケモンエメラルド　カードｅ＋" (Pokémon Emerald Card e+) | 12,428 → 51,764 | 0x36-byte header (title in Shift-JIS, sizes), then vpk0. pret: `gMultiBootProgram_EReader_Start`, sent by `ereader_screen.c` over the link cable |
+| FireRed and LeafGreen, all six languages (identical) | "ポケモンＦＲ・ＬＧ　カードｅ＋" (Pokémon FR·LG Card e+) | 14,101 → 71,524 | Same header layout |
+| Colosseum (USA) and XD (Europe), identical on both | `bg0thumbcode.bin`, `bg1thumbcode.bin`, `bg2thumbcode.bin` | 42,648 → 64,956; 43,082 → 64,944; 46,397 → 67,856 | A 2-byte prefix, then vpk0. Japanese UI text inside ("コメント未設定", "comment not set") |
+
+- All five unpack to the same kind of start: an ARM stub (`ldr r1,[pc]; bx r1`) that jumps to Thumb code
+  at 0x0200000D (the GBA games' apps) or 0x02000245 (the disc apps). So they are the e-Reader's native GBA
+  applications, loaded at 0x02000000.
+- They reach the e-Reader over the link cable with the e-Reader's own protocol (pret
+  `ereader_helpers.c`, `EReaderHandleTransfer`), not SWI 25h. In the overseas games the menus that send
+  them can't be reached; the e-Reader+ card features were Japanese only.
+- **Not runnable here yet.** They need an e-Reader (its ROM provides the card scanner and the
+  application's services). The DUO's GBA could in principle play the sending side of pret's protocol.
+  That would only help someone who has an e-Reader+ and the Japanese cards.
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.
@@ -423,6 +447,7 @@ An assessment of how much of the Action Replay MAX DUO itself this work uses (RA
 - Hardware confirmation of a full Jirachi receive (prepared; to be run by the owner). Its two refusals
   have been seen on hardware and match the emulator's screens.
 - The Berry Program fix on hardware, on a cartridge whose clock is still in 2000.
+- What the five e-Reader applications do, in detail (they need an e-Reader to run).
 - What the FR/LG/E build of Colosseum's GBA program changes against `colbtl.bin`, and whether the disc
   writes "Gc6e" into the header it sends (`colbtl.bin` itself says "TEST").
 
