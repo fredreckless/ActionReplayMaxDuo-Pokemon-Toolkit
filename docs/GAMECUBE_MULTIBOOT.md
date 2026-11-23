@@ -113,6 +113,7 @@ python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --
 | WISHMKR variant | Same Ruby and save | Boots at frame 434. The DUO tool reports "the transfer started but didn't finish", **exactly as on Fred's hardware**, because the program never answers the last check. Meanwhile the GBA gives Jirachi (PID 6433A76F, seed 0x5790): the save is byte-identical to the stand-in emulator's run |
 | English Berry Fix | No cartridge | "Unable to update the Berry Program." (correct) |
 | METEOR variant | Same Ruby and save | Boots at frame 386; Jirachi (OT METEOR, PID 6433A76F) saved; the save is byte-identical to the direct-start emulator run |
+| Negaiboshi variant | Japanese Ruby, blank save | Boots at frame 438 and shows "セーブデータがみつかりません" ("no save data found"), its own refusal. On the way it reads EWRAM through its 256 KB mirror (0x020A6A78), so the emulator now mirrors EWRAM as the hardware does |
 | Channel standalone (rebuilt 23 Nov) | Same Ruby and save | Boots after 58,000 transfers; Channel's Jirachi picture on screen; save with Jirachi (OT CHANNEL) byte-identical to the stand-in runs. This run found that the first variant crashed: the BIOS writes 0xC4/0xC5, where pokechan.bin (made for the GameCube's loader) has code. The variant now starts with a branch to a small entry that restores those words |
 
 **A rule for anyone replaying GameCube-era programs over the link cable:** the BIOS writes 0xC4 (boot mode)

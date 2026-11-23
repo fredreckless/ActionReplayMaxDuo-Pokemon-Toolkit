@@ -166,7 +166,10 @@ class GBA:
         self._iwram = ctypes.create_string_buffer(0x8000)          # IWRAM, also seen at 0x03FF8000 (mirror)
         mu.mem_map_ptr(0x03000000, 0x8000, UC_PROT_ALL, ctypes.addressof(self._iwram))
         mu.mem_map_ptr(0x03FF8000, 0x8000, UC_PROT_ALL, ctypes.addressof(self._iwram))
-        for base, size in ((0, 0x4000), (0x02000000, 0x40000), (0x05000000, 0x1000),
+        self._ewram = ctypes.create_string_buffer(0x40000)         # EWRAM, mirrored every 256 KB (GBATEK);
+        for m in range(4):                                         # 0x02000000-0x020FFFFF is mapped here
+            mu.mem_map_ptr(0x02000000 + m * 0x40000, 0x40000, UC_PROT_ALL, ctypes.addressof(self._ewram))
+        for base, size in ((0, 0x4000), (0x05000000, 0x1000),
                            (0x06000000, 0x20000), (0x07000000, 0x1000), (0x08000000, 0x2000000)):
             mu.mem_map(base, size)
         self.rom = rom

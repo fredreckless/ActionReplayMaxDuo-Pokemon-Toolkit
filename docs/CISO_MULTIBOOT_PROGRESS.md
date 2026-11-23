@@ -1271,3 +1271,16 @@ BIOS with the Ruby cartridge in; (3) fix whatever it shows.
   `/ready/` skipped. Needing a fix: all TEST images, plus Box's agbbin.bin and pkjb_test.bin (19 rows).
   `make_gifts.py` now refuses any output whose entry wouldn't survive; all 10 current outputs pass.
 - GAMECUBE_MULTIBOOT.md: METEOR row; the 0xC4/0xC5 rule for anyone replaying GameCube-era programs.
+### 23 November 2026 (12:41, hourly check-in) - Negaiboshi through the real BIOS; EWRAM mirrors; a test
+**Plan:** (1) Negaiboshi through the real BIOS (Japanese Ruby; no Japanese save here, so a blank one);
+(2) fix what that shows; (3) a regression test for the 0xC4/0xC5 trap.
+- First run: booted at frame 438, then crashed reading 0x020A6A78. On hardware EWRAM repeats every
+  256 KB, so that is 0x02026A78. `emu_client.py` now maps EWRAM at 0x02000000-0x020FFFFF as four
+  mirrors of one buffer. Rerun: the program's own screen, "セーブデータがみつかりません" (no save data
+  found), the right answer with a blank save. WISHMKR and the Berry Fix TM-reset runs give byte-identical
+  saves after the change.
+- tests/test_v4.py: "Multiboot (23 November): a program survives the link-cable BIOS writing
+  0xC4/0xC5…" (synthetic headers: a branch and zeros are safe, crt0 at 0xC0 is not; make_gifts keeps its
+  guard). Passes.
+- All three Jirachi programs and the Berry Fix have now been through the real BIOS; Channel is fixed.
+  What's left for hardware is in "Waiting for you".

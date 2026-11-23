@@ -5129,6 +5129,22 @@ def _():
     assert "Not a checksum we know" in text and "git-ignored" in text, text[-600:]
 
 
+@test("Multiboot (23 November): a program survives the link-cable BIOS writing 0xC4/0xC5 only if it starts with a branch or zeros; make_gifts refuses others (the trap found with the real BIOS and Channel's program)")
+def _():
+    import importlib, sys as _s
+    _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "gcdisc"))
+    cat = importlib.import_module("catalogue")
+    img = bytearray(0x200)
+    img[0xC0:0xC4] = bytes.fromhex("1f0000ea")              # b 0x144: the cable programs' entry
+    assert "safe" in cat.entry_kind(bytes(img))
+    img[0xC0:0xC4] = bytes(4)                               # zeros (the Berry Fix's no-op slide)
+    assert "safe" in cat.entry_kind(bytes(img))
+    img[0xC0:0xC8] = bytes.fromhex("1200a0e300f029e1")      # crt0 at 0xC0 (pokechan.bin): broken by the BIOS
+    assert "fix" in cat.entry_kind(bytes(img))
+    src = open(os.path.join(os.path.dirname(cat.__file__), "make_gifts.py")).read()
+    assert "entry_kind" in src and "would crash after a link-cable send" in src
+
+
 @test("Multiboot: the Berry Fix taken from an Emerald ROM - the second of the three programs pokeemerald's ld_script puts together, exactly pret's 0x3BF4 bytes, or nothing; and the real ROMs' layout (the AGBJ image up to the next header or the padding)")
 def _():
     def rom_with(sizes):
