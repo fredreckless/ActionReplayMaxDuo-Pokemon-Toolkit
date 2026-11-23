@@ -54,9 +54,19 @@ def build(roms, out=None, seed="0x2dd9e1b", quiet=False):
             raw = os.path.join(work, "pokechan.bin"); open(raw, "wb").write(d.read(*pc))
             dol = os.path.join(work, "Channel.main.dol"); run(os.path.join(HERE, "getdol.py"), path, dol)
             pk3 = os.path.join(out, f"CHANNEL Jirachi (English, seed {seed}).pk3")
-            run(os.path.join(HERE, "channel_jirachi.py"), dol, "--seed", seed, "--lang", "0", "--out", pk3)   # 0 = English
             dst = os.path.join(out, "Jirachi CHANNEL (standalone).bin")
-            run(os.path.join(HERE, "make_pokechan_variant.py"), raw, dol, pk3, dst)
+            try:                                   # (needs the emulator/assembler modules: unicorn, keystone)
+                run(os.path.join(HERE, "channel_jirachi.py"), dol, "--seed", seed, "--lang", "0", "--out", pk3)   # 0 = English
+                run(os.path.join(HERE, "make_pokechan_variant.py"), raw, dol, pk3, dst)
+            except SystemExit as e:
+                missing = [m for m in ("unicorn", "keystone") if f"No module named '{m}'" in str(e)]
+                if not missing:
+                    raise
+                hint = "python -m pip install " + " ".join("keystone-engine" if m == "keystone" else m for m in missing)
+                if not os.path.exists(dst):
+                    print(f"  (Channel's Jirachi skipped: needs {', '.join(missing)} - {hint})")
+                    continue
+                print(f"  (Channel's Jirachi: kept the copy made earlier; to remake it: {hint})")
             notes.append((os.path.basename(dst), "Ruby or Sapphire (pictures in English)",
                           f"Channel's program around a Jirachi made by Channel's own code (seed {seed}); "
                           "the .pk3 can also be traded with duo_events.py trade --pk3"))
