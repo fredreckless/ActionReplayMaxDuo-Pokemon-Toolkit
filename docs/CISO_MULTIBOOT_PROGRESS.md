@@ -1284,3 +1284,17 @@ BIOS with the Ruby cartridge in; (3) fix whatever it shows.
   guard). Passes.
 - All three Jirachi programs and the Berry Fix have now been through the real BIOS; Channel is fixed.
   What's left for hardware is in "Waiting for you".
+### 23 November 2026 (13:44, hourly check-in) - a correction: what bg*thumbcode.bin are
+**Plan:** check today's "e-Reader app" label for Colosseum/XD's bg0-2thumbcode.bin against the earlier
+DOL finding, then correct the public page.
+- The earlier finding (22 Nov, "the named files, followed up"): the DOL picks one of the three at random
+  (0x8007B114, table 0x802EE608) and queues it as a message to the running colbtl.bin. My 02:26 entry
+  labelled them e-Reader apps on format alone, which overstated it.
+- New checks: neither colbtl.bin nor its unpacked EWRAM image contains 'vpk0' (as bytes, or as a
+  compared word), so colbtl doesn't unpack them itself. The e-Reader's own BIOS does unpack vpk0, and the
+  start stub matches Emerald's app. Searching for pret's e-Reader constants (CCD0, B9A0, FDA7) gave only
+  unaligned, chance hits in colbtl; Emerald's app has B9A0 at an aligned offset (0x185C).
+- **Corrected wording** (GAMECUBE_MULTIBOOT.md, both places): vpk0-packed GBA code sent to colbtl.bin,
+  same format as the e-Reader apps, probably relayed to an e-Reader for the Japanese e-Reader+ feature,
+  not confirmed. The Emerald and FR/LG apps stay as e-Reader apps (pret names Emerald's
+  gMultiBootProgram_EReader and sends it from ereader_screen.c).

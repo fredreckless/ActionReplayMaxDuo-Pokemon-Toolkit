@@ -36,7 +36,10 @@ Box's twenty complete Ruby/Sapphire cartridge images were left out. Nothing beyo
 turned up.
 
 - Colosseum's `bg0/1/2thumbcode.bin` are not programs the GBA boots. The game picks one at random and
-  queues it as a message to the already running `colbtl.bin`.
+  queues it as a message to the already running `colbtl.bin`. Since 23 November we know more: they are
+  vpk0-packed GBA code with the same packing and start stub as the e-Reader applications in Emerald and
+  FR/LG (see "e-Reader applications" below). `colbtl.bin` contains no vpk0 unpacker, so it probably passes
+  them on to an e-Reader on the link, for the Japanese e-Reader+ features. That last step is not confirmed.
 - XD's `pkx_gba_*` archives are 3D models of the GBA games' player characters.
 
 Other regions' discs may hold more. The Japanese Colosseum bonus discs gave the Ageto Celebi, a
@@ -397,7 +400,7 @@ vpk0 blobs too.
 |---|---|---|---|
 | Emerald, all six languages (identical) | "ポケモンエメラルド　カードｅ＋" (Pokémon Emerald Card e+) | 12,428 → 51,764 | 0x36-byte header (title in Shift-JIS, sizes), then vpk0. pret: `gMultiBootProgram_EReader_Start`, sent by `ereader_screen.c` over the link cable |
 | FireRed and LeafGreen, all six languages (identical) | "ポケモンＦＲ・ＬＧ　カードｅ＋" (Pokémon FR·LG Card e+) | 14,101 → 71,524 | Same header layout |
-| Colosseum (USA) and XD (Europe), identical on both | `bg0thumbcode.bin`, `bg1thumbcode.bin`, `bg2thumbcode.bin` | 42,648 → 64,956; 43,082 → 64,944; 46,397 → 67,856 | A 2-byte prefix, then vpk0. Japanese UI text inside ("コメント未設定", "comment not set") |
+| Colosseum (USA) and XD (Europe), identical on both | `bg0thumbcode.bin`, `bg1thumbcode.bin`, `bg2thumbcode.bin` | 42,648 → 64,956; 43,082 → 64,944; 46,397 → 67,856 | A 2-byte prefix, then vpk0. Japanese UI text inside ("コメント未設定", "comment not set"). The disc sends one at random to the running `colbtl.bin`, which has no vpk0 unpacker of its own. **Probably** e-Reader apps relayed onwards, but not confirmed |
 
 - All five unpack to the same kind of start: an ARM stub (`ldr r1,[pc]; bx r1`) that jumps to Thumb code
   at 0x0200000D (the GBA games' apps) or 0x02000245 (the disc apps). So they are the e-Reader's native GBA
