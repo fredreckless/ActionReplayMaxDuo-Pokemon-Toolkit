@@ -1223,3 +1223,16 @@ Nintendo's own receiver accepts what the model sends.
   handshake code. The Berry Fix's screen then reads "Unable to update the Berry Program.", which is
   right: the emulated receiver has no cartridge in. Next: power on with the Ruby cartridge in and
   START+SELECT held (as Fred does), so the Berry Fix finds the cartridge.
+### 23 November 2026 (09:36, hourly check-in) - the cartridge in, START+SELECT held: full chain
+**Plan:** (1) power on with the Ruby cartridge and START+SELECT held; (2) Berry Fix and WISHMKR through
+the real BIOS to their results; (3) the public page.
+- realbios_mb.py: `--rom`, `--save` (a copy), `--rtc`, `--out` (the emulated flash afterwards).
+- **English Berry Fix → US Ruby v1.1 + copy of #2599, clock 2000-01-02:** CRC accepted, booted at frame
+  386, handshake matched ("Done"), clock set to 2001-01-02, screen "Your Berry Program has been
+  updated.", no flash writes.
+- **WISHMKR variant, same:** booted at frame 434. The tool says "the transfer started but didn't
+  finish" (error 113, handshake), the same text as Fred's hardware log. The GBA wrote save #2600 with Jirachi
+  PID 6433A76F (seed 0x5790), **byte-identical to the stand-in run** (`extracted/shots/wishmkr_long.sav`).
+  Screen: "communicating with the Nintendo GameCube… You don't need to update your Berry Program."
+- Channel's standalone variant (116 KB, about 58,000 transfers) doesn't fit in one 3-minute shell call at
+  this pace; to do with a resumable run or faster stepping.

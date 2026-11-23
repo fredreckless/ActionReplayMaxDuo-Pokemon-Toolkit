@@ -27,9 +27,15 @@ STEP, STEP_65, FRAME = 2500, 120000, 120000
 
 
 class RealBiosSlave:
-    def __init__(self, bios, slot=1):
-        self.g = g = E.GBA(b"\0" * 0xC0, b"\xff" * 0x200, b"\xff" * 0x20000, FRAME, [], bios=bios)
-        g.remove_cart(); g.start_pc = 0
+    def __init__(self, bios, slot=1, rom=None, save=None, rtc=None):
+        keys = [(E.KEYS["START"] | E.KEYS["SELECT"], 0, 600)] if rom else []    # held at power-on: multiboot
+        self.g = g = E.GBA(b"\0" * 0xC0, rom or b"\xff" * 0x200, save or b"\xff" * 0x20000, FRAME, keys, bios=bios)
+        if not rom:
+            g.remove_cart()
+        if rtc:
+            import datetime
+            g.rtc.when = datetime.datetime.strptime(rtc, "%Y-%m-%d %H:%M")
+        g.start_pc = 0
         self.slot, self.insn, self.transfers = slot, 0, 0
         self.booted_at = None
         self.trace = []
@@ -116,9 +122,16 @@ def main():
     ap.add_argument("program"); ap.add_argument("--seconds", type=int, default=120)
     ap.add_argument("--frames-after", type=int, default=300); ap.add_argument("--shot")
     ap.add_argument("--bios", default=os.path.join(ROOT, "bios", "gba_bios.bin"))
+    ap.add_argument("--rom", help="a cartridge in the receiving GBA (START+SELECT held at power-on)")
+    ap.add_argument("--save", help="its save (a copy is used; the file is never written)")
+    ap.add_argument("--rtc", help="its clock, 'YYYY-MM-DD HH:MM'")
+    ap.add_argument("--out", help="write the emulated save after the run here")
     a = ap.parse_args()
     image = open(a.program, "rb").read()
-    slave = RealBiosSlave(open(a.bios, "rb").read())
+    slave = RealBiosSlave(open(a.bios, "rb").read(), rom=open(a.rom, "rb").read() if a.rom else None,
+                          save=open(a.save, "rb").read() if a.save else None, rtc=a.rtc)
+    if a.save:
+        E.describe(open(a.save, "rb").read(), "save before")
     print(f"receiving GBA: real BIOS, no cartridge; after power-on SIOCNT={slave.siocnt0:#06x}, "
           f"IE={struct.unpack_from('<H', slave.g.io, 0x200)[0]:#06x}")
     import test_v4 as T
@@ -160,6 +173,13 @@ def main():
         print("  then ran", a.frames_after, "frames; pc", hex(g._pc), "| problems:", g.problems[:3])
         if a.shot:
             g.screenshot(a.shot); print("  screen:", a.shot)
+    if a.rom:
+        print("  real-time clock:", dict(g.rtc.log), "| flash:", dict(g.flash.log))
+        after = bytes(g.flash.d)
+        if after and a.save:
+            E.describe(after, "save after")
+            if a.out:
+                open(a.out, "wb").write(after); print("  emulated save written to", a.out)
     print("  mbsend report:", {k: r.get(k) for k in ("sent", "state", "last_error", "errors", "boot_calls")})
     if getattr(slave, "dbg", None):
         print("  during 0065:", slave.dbg[:2], "problems:", slave.g.problems[:4], len(slave.g.problems))

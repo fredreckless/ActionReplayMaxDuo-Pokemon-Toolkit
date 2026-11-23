@@ -101,6 +101,25 @@ python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --
 - Any other GBA link-cable multiboot sender should behave the same, since nothing in these variants
   depends on the sender. That is untested.
 
+**End to end against Nintendo's real BIOS (23 November):**
+[`realbios_mb.py`](../tools/gcdisc/realbios_mb.py) connects two simulations over a simulated MultiPlay link:
+- the simulated DUO (firmware v4.2 in hwsim, running the real `mbsend` sender);
+- an emulated GBA switched on from the real BIOS's reset vector, with the cartridge in and START+SELECT
+  held, as on hardware.
+
+| Program | Receiving GBA | Result |
+|---|---|---|
+| English Berry Fix | US Ruby, copy of a real save, clock 2000-01-02 | BIOS accepts the CRC and boots it after its logo (frame 386); the program's own handshake matches, so the DUO tool says "Done". The clock is moved to 2001-01-02 and the screen reads "Your Berry Program has been updated." |
+| WISHMKR variant | Same Ruby and save | Boots at frame 434. The DUO tool reports "the transfer started but didn't finish", **exactly as on Fred's hardware**, because the program never answers the last check. Meanwhile the GBA gives Jirachi (PID 6433A76F, seed 0x5790): the save is byte-identical to the stand-in emulator's run |
+| English Berry Fix | No cartridge | "Unable to update the Berry Program." (correct) |
+
+This also settles the two details GBATEK leaves open in the transfer: the pp/cc and hh/rr words are put
+together lowest byte first, and the lower 16-bit half goes first in MultiPlay. Nintendo's receiver
+accepted the CRC, so the model's choices are right. Other things seen:
+- the BIOS keeps the block encrypted until its logo code decrypts it;
+- it writes 0xC4 = 3 (MultiPlay) and 0xC5 = 1 (slave number);
+- it turns byte 0 into a branch to 0xC0.
+
 As of 22 November 2026, every row has been tested in emulation, also with the real GBA BIOS
 (`emu_client.py --bios`, your own copy). **On hardware, the WISHMKR variant boots and runs**: so far
 it has refused to give, but only by its own checks ("no Pokédex", "already received"). A full
