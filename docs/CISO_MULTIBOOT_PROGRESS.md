@@ -1312,3 +1312,11 @@ on hardware, now that the PC tool waits during the send; (3) log.
   USB. The old patience (3 polls x 5 s, about 16 s) would probably have failed Channel on hardware, and
   Negaiboshi only just passed. The 40-poll patience added at 10:38 covers both. WISHMKR on Fred's
   hardware (5.5 s) fits the old limit, which matches his log.
+### 23 November 2026 (15:46, hourly check-in) - two more languages through the real BIOS; checks
+**Plan:** (1) the Japanese and German Berry Fixes through the real BIOS on their own Rubies; (2) make sure
+today's changes haven't broken the toolkit's other features; (3) log.
+- Japanese Berry Fix → Japanese Ruby, and German Berry Fix → German Ruby (debug build), copy of #2599,
+  clock 2000-01-02: both booted at frame 386, handshake matched ("Done"), clock set to 2001-01-02.
+  (The same result as the direct-start emulator, now through Nintendo's receiver.)
+- Test runs after today's duo_events change: all 9 "e-Reader" tests and the "BIOS read" test pass; the
+  "Multiboot" group passed at 10:38 and 12:41 (plus the two new 23 Nov tests).
