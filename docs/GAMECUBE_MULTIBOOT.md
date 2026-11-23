@@ -324,8 +324,15 @@ loop at the start of main that calls 0x0200E37C until it returns 5, 6, 7 or 0xB 
 byte of 1 or 2). The FR/LG/E build wraps that loop in one new test: it runs the loop only when the word
 at [[0x020251E8] + 4] equals 2, and otherwise goes straight on with mode 0. The rest of main is the same
 code at shifted addresses: the same call with the header's game-code address 0x020000AC, which checks for
-"TE…"/"Gc6e". What the state word means (probably how the program was started: by the GameCube directly,
-or by a FR/LG/E intro that already did the boot handshake) is the next thing to trace.
+"TE…"/"Gc6e". **The state word is the game's language.** 0x020251E8 points to a 32-bit `version, language,
+"pokemon … version", pointers…` record: pret's `GFRomHeader` (`src/rom_header_gf.c`), "used by Colosseum and
+XD to access Pokémon graphics". FireRed, LeafGreen, Emerald and the later European Ruby/Sapphire carry this
+record at 0x08000100: US Emerald {3, 2, "pokemon emerald version"}, US FireRed {4, 2, "pokemon red
+version"}, German Ruby {2, 5, …}, German Emerald {3, 5, …}. US (and Japanese) Ruby/Sapphire don't, so the
+program brings four records of its own, built in for English Ruby and Sapphire (version 2 / 1, language 2).
+In the emulator the pointer goes to the built-in record with a US Ruby cartridge and to 0x08000100 with US
+Emerald. **So the FR/LG/E build runs main's first wait loop only for English games (language 2) and skips
+it for the others**, where `colbtl.bin` always runs it. What the loop waits for is still to be read.
 ([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
 disc.)
 
@@ -444,6 +451,13 @@ Links marked † were found by search but not opened.
   against genuine Pokémon.
 - **Replay:** replaying GameCube-era programs from a GBA-based device (Action Replay MAX DUO) over the
   link-cable BIOS route.
+
+- **GBA-ROM programs** (23 Nov): every Berry Program fix, in seven versions, emulated to its end in all
+  six languages, including the clock writes and the save write. Colosseum's GBA program inside FR/LG/E,
+  shown to be a later build of `colbtl.bin`, and its first change read. Five e-Reader applications found
+  by their vpk0 compression (Emerald, FR/LG, and Colosseum/XD's `bg0-2thumbcode.bin`).
+- **Emulator:** the real GBA BIOS, an S-3511A clock, the sending GBA's last step, cartridge hot-plug and
+  screenshots, enough to read every program's screens.
 
 No public analysis of the Box, Channel, `maxbtl`/`maxcng` or `pkjb_test` programs turned up.
 

@@ -1136,3 +1136,18 @@ and the FR/LG/E build; (3) keep the public page in step.
   until 5/6/7/0xB. The FR/LG/E build adds `if ([[0x020251E8]+4] == 2)` around that loop, otherwise mode 0.
   The rest is the same code at shifted addresses (the same "TE"/"Gc6e" check of 0x020000AC in
   0x0200D7E4/0x0200D924). The meaning of the state word is still to be traced.
+### 23 November 2026 (04:29, hourly check-in) - the Colosseum program's state word is the language
+**Plan:** (1) trace [[0x020251E8]+4]; (2) bring the public page's "what is new" list up to date; (3) log.
+- A write hook on 0x02020734.. shows the IWRAM unpacker writing it at frame 11: it is static data, the record
+  {2, 2, "pokemon ruby version", ROM pointers}. Both builds carry four such records (Ruby x2: 2/2, Sapphire
+  x2: 1/2). The format is pret's GFRomHeader (rom_header_gf.c: version, language, gameName[32], pointers,
+  offsets), which FR/LG/E and the later European R/S have at 0x08000100 (US Emerald 3/2, US FireRed 4/2,
+  German Ruby debug 2/5, German Emerald 3/5); US/JP R/S have code there. With a US Emerald cartridge the
+  pointer is 0x08000100. So the new test is `language == 2` (English): the FR/LG/E build runs main's first
+  wait loop only for English games. The wait-loop call (0x0200030E) ran 7 times with US Ruby and once with
+  US Emerald in 240 frames, in both builds.
+- GAMECUBE_MULTIBOOT.md: the record explained; "what is new" now lists the GBA-ROM programs and the
+  emulator's abilities.
+**Next:** read what the first wait loop (0x0200E37C/0x0200E4BC) waits for, and run a German cartridge
+through both builds to see the difference in behaviour; or start on XD's maxbtl/maxcng against the
+GFRomHeader idea.
