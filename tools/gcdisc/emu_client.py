@@ -74,6 +74,84 @@ class FlashMX:
         self.log["stray writes"] += 1
 
 
+class RtcS3511:
+    """The Ruby/Sapphire cartridge's real-time clock (Seiko S-3511A) on the GPIO port at 0x080000C4
+    (data: bit 0 SCK, 1 SIO, 2 CS), 0x080000C6 (direction, 1 = output from the GBA) and 0x080000C8
+    (bit 0: port readable). As GBATEK describes the chip and pokeruby's siirtc.c drives it: a command
+    byte sent most significant bit first, read here into a byte whose low nibble must be 6 (bits 4-6 the
+    command, bit 7 = read), then data bytes least significant bit first, one bit per rising SCK edge.
+    Commands: 0 reset, 2 date and time (7 BCD bytes), 4 status (bit 6: 24-hour mode), 6 time (3 bytes)."""
+    def __init__(self, when, status=0x40):
+        import datetime
+        self.when = when if isinstance(when, datetime.datetime) else datetime.datetime(2026, 11, 23, 12, 0, 0)
+        self.status = status
+        self.pins, self.dir, self.readable = 0, 0, 0
+        self.reset_transfer()
+        self.log = collections.Counter()
+
+    def reset_transfer(self):
+        self.bits = self.nbits = 0
+        self.cmd = None
+        self.out = []                                              # bytes the GBA will read
+        self.wbuf = []
+
+    @staticmethod
+    def bcd(v):
+        return (v // 10) << 4 | v % 10
+
+    def payload(self, cmd):
+        t = self.when
+        if cmd == 2:
+            return [self.bcd(t.year % 100), self.bcd(t.month), self.bcd(t.day), (t.weekday() + 1) % 7,
+                    self.bcd(t.hour), self.bcd(t.minute), self.bcd(t.second)]
+        if cmd == 6:
+            return [self.bcd(t.hour), self.bcd(t.minute), self.bcd(t.second)]
+        if cmd == 4:
+            return [self.status]
+        return []
+
+    def write(self, reg, value):
+        if reg == 2:
+            self.dir = value & 7; return
+        if reg == 4:
+            self.readable = value & 1; return
+        old, self.pins = self.pins, value & 7
+        if not self.pins & 4:                                      # CS low: transfer over
+            self.reset_transfer(); return
+        if not old & 4:
+            self.reset_transfer()
+        if not old & 1 and self.pins & 1:                          # rising SCK edge
+            if self.dir & 2:                                       # the GBA sends a bit
+                self.bits |= (self.pins >> 1 & 1) << self.nbits
+                self.nbits += 1
+                if self.nbits == 8:
+                    byte, self.bits, self.nbits = self.bits, 0, 0
+                    if self.cmd is None:
+                        rev = byte                                 # (bits arrive low first: 0x65 sent
+                        if rev & 0x0F == 6:                        #  MSB first reads as 0xA6 here)
+                            self.cmd, self.read = rev >> 4 & 7, rev >> 7
+                            self.log[f"cmd {self.cmd} {'read' if self.read else 'write'}"] += 1
+                            if self.read:
+                                self.out = self.payload(self.cmd); self.obit = 0; self.latched = 1
+                            elif self.cmd == 0:
+                                self.status = 0
+                        else:
+                            self.log[f"bad command byte {byte:#x}"] += 1
+                    else:
+                        self.wbuf.append(byte)
+                        if self.cmd == 4:
+                            self.status = byte
+            elif self.out:                                         # the chip puts its next bit out on the
+                self.latched = self.out[0] >> self.obit & 1        # rising edge (the GBA reads it after)
+                self.obit += 1
+                if self.obit == 8:
+                    self.out.pop(0); self.obit = 0
+
+    def read_pins(self):
+        sio = getattr(self, "latched", 1) if not self.dir & 2 else 1
+        return (self.pins & ~2) | sio << 1
+
+
 class GBA:
     def __init__(self, image, rom, save, chunk, keys, bios=None):
         mu = self.mu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
@@ -107,6 +185,17 @@ class GBA:
         self.io = bytearray(0x1000)
         struct.pack_into("<H", self.io, 0x130, 0x03FF)              # KEYINPUT: nothing pressed
         mu.mmio_map(0x04000000, 0x1000, self.io_read, None, self.io_write, None)
+        self.rtc = RtcS3511(None)
+        def gpio_write(uc, access, addr, size, value, _):
+            for k in range(size):
+                a = addr + k - 0x080000C4
+                if a in (0, 2, 4):
+                    self.rtc.write(a, value >> 8 * k & 0xFF)
+        def gpio_read(uc, access, addr, size, value, _):
+            if self.rtc.readable and self.cart_in:
+                uc.mem_write(0x080000C4, bytes([self.rtc.read_pins(), 0, self.rtc.dir, 0, self.rtc.readable, 0]))
+        mu.hook_add(UC_HOOK_MEM_WRITE, gpio_write, begin=0x080000C4, end=0x080000C9)
+        mu.hook_add(UC_HOOK_MEM_READ, gpio_read, begin=0x080000C4, end=0x080000C9)
         self.flash = FlashMX(save)
         mu.mmio_map(0x0E000000, 0x10000, lambda uc, o, s, u: self.flash.read(o) if self.cart_in else 0xFF, None,
                     lambda uc, o, s, v, u: self.flash.write(o, v & 0xFF), None)
@@ -566,6 +655,8 @@ def main():
     print("  where the CPU spends its time (pc at chunk ends):", [(hex(p), n) for p, n in pcs.most_common(6)])
     print("  flash:", dict(g.flash.log), "sectors erased", sorted(g.flash.erased), "sectors programmed", sorted(g.flash.prog))
     if g.unknown: print("  BIOS calls not emulated:", dict(g.unknown))
+    if g.rtc.log:
+        print("  real-time clock commands:", dict(g.rtc.log), "status now", hex(g.rtc.status))
     if g.hs is not None:
         print("  link master (MultiBootHandShake):", {k: g.hs.get(k) for k in ("done", "failed", "transfers", "restarts", "probe")})
     if g.soft_reset:

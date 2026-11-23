@@ -1023,7 +1023,7 @@ the emulator has the cartridge in from the start.
 Game Pak IRQ on insertion) and run the Berry Fix through to its result with a save whose clock needs
 fixing and one that doesn't; (2) the other six Berry Fix versions with matching-language R/S ROMs;
 (3) start on the Colosseum image (TEST) in FR/LG/E.
-**Later this hour (00:55):**
+**Later this hour (00:36):**
 - emu_client: the real BIOS's IntrWait now stops exactly after its HALTCNT store (hooks found in the
   BIOS by their instruction pattern, at 0x1B0 and 0x344) and is woken by the next VBlank: one program
   frame per emulated frame (it had been about one in four), still giving the same results.
@@ -1039,3 +1039,15 @@ fixing and one that doesn't; (2) the other six Berry Fix versions with matching-
 **Next (01:23 check-in):** an S-3511A RTC model on the GPIO pins (GBATEK "GBA Cart Real-Time Clock"), so
 the Berry Fix can run to its end; it also lets the Negaiboshi sender's clock seed be exercised
 properly.
+**01:00 - an RTC model, and the Berry Fix runs to its end.** `emu_client.py` now has an S-3511A model
+(class RtcS3511) on the GPIO port: command byte (low nibble 6; checked against the Berry Fix's own traffic:
+0xC6 status read, 0x46 status write, 0x06 reset, 0xA6 date/time read, 0xE6 time read), data least
+significant bit first, the chip putting each bit out on the rising SCK edge (pokeruby-style reads after
+it). Default clock 2026-11-23 12:00, 24-hour mode. English Berry Fix, US Ruby v1.1, copy of #2599, real
+BIOS, link master: handshake done, then states 0 -> 1 (clock checked, no error flags) -> 2 -> 3 -> 4 ->
+9 -> 8 -> **6**, and nothing written. State 6 is reached when no fix was applied (the fix flags at
+0x03001190 stay 0); it shows the program's screen 3, presumably "no update needed" - to be confirmed by
+looking at the screen.
+**Next hour:** (1) render the emulated screen to an image (BG mode, tiles, palette from VRAM) so the
+programs' screens can be read; (2) a clock date / save that does need the fix, to see the Berry Fix
+write; (3) the other Berry Fix languages.
