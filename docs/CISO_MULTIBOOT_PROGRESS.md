@@ -1340,3 +1340,15 @@ Fred reviewed and agreed the goals, with the hourly planning kept. He can't test
 - Trainer name removed from these notes ("MARIUS #2599" → "save #2599"). **Note for Fred:** older
   commits still contain it in git history. Rewriting history would need a force-push, so that is your
   call before making the repository public.
+### 23 November 2026 (16:47, hourly check-in) - goal 2: troubleshooting; the full test run (part 1)
+**Plan:** (1) a troubleshooting table in GIFTS.md; (2) run the whole test suite (257 tests) in
+3-minute pieces to be sure nothing is broken before others use it; (3) then start goal 3.
+- GIFTS.md: "If something goes wrong" (wrong cable end, no START+SELECT, "didn't finish", each refusal
+  screen, the long send, the DUO not answering).
+- **Test run so far, tests 0-132:** all pass except:
+  - 69, 115, 116: skipped (clang, playwright not installed in this shell);
+  - 74 (find serial --deep): over 3 minutes, can't run in one call here;
+  - 12-14 (stream) failed when run after others but **pass alone** (a timing race under load, also
+    seen before);
+  - **109 (ROM copy for the workshop): USB timeout after 153 s**, to be rerun alone.
+  Continuing from 133 next hour (results kept outside the repository in the shell's home).
