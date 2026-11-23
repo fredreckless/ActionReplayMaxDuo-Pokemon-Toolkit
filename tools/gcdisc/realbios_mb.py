@@ -78,12 +78,19 @@ class RealBiosSlave:
         if cnt & 0x3000 != 0x2000:                    # not in MultiPlay mode: nothing answers
             reply = 0xFFFF
         else:
+            struct.pack_into("<H", g.io, 0x128, cnt | 0x80)     # busy while the bits are on the wire (a
+            self.step(300)                                        #  program may wait to see it, as the Berry
+            cnt = struct.unpack_from("<H", g.io, 0x128)[0]        #  Fix's handshake loop does)
+            reply = struct.unpack_from("<H", g.io, 0x12A)[0]
             struct.pack_into("<HHHH", g.io, 0x120, master_word, reply, 0xFFFF, 0xFFFF)
             struct.pack_into("<H", g.io, 0x128, (cnt & ~0x80 & ~0x30) | self.slot << 4 | 0x04)
             if cnt & 0x4000:
                 g.raise_irq(0x80)
         self.transfers += 1
-        n = STEP_65 if master_word == 0x0065 else STEP           # (0065 polls are far apart: the receiving
+        if master_word == 0x0066:
+            self.after_66 = True                                  # (after the BIOS transfer the DUO's program
+        n = STEP_65 if master_word == 0x0065 or getattr(self, "after_66", False) else STEP   # polls once a frame)
+        n = n                                                     # (0065 polls are far apart: the receiving
         for _ in range(4):                                        #  BIOS decrypts and checks the block then)
             self.step(n // 4)
         if master_word == 0x0065 and os.environ.get("MB_DEBUG") and len(getattr(self, "dbg", [])) < 12:
@@ -120,7 +127,7 @@ def main():
     hw.mb_bios = True
     hw.attach_mp_game(slave.generator(), game_master=False)
     path = os.path.join(tempfile.mkdtemp(), "program.mb"); open(path, "wb").write(image)
-    stop = lambda: slave.booted_at is not None and slave.g.frame > slave.booted_at[0] + 5
+    stop = lambda: slave.booted_at is not None and slave.g.frame > slave.booted_at[0] + 600
     r, text = T.quiet(W.multiboot_session, duo, types.SimpleNamespace(file=path, seconds=a.seconds, send=True),
                       poll_s=0.2, stop_when=stop)
     hw.stop()

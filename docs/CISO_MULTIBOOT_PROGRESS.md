@@ -1215,3 +1215,11 @@ Nintendo's own receiver accepts what the model sends.
   the DUO's handshake had already timed out ("went away"), so the screen stays black. Next: give the
   simulated master real-time pacing (or a longer handshake window) and run the Berry Fix and the Jirachi
   variants through to their screens. Also: the 0065 phase needed a frame per poll (STEP_65).
+- **Then end to end (09:05):** two fixes in realbios_mb.py. (a) After the BIOS transfer the DUO's program
+  polls once a frame, so each transfer then gives the receiving GBA a frame of time. (b) Each transfer
+  shows SIOCNT busy for a moment before it completes, since the Berry Fix's handshake loop at 0x02000120
+  waits to see busy go 1 then 0. Result: **"Done: the program went across and the handshake after it
+  matched"**, from the simulated DUO (real mbsend) to Nintendo's real BIOS and the Berry Fix's own
+  handshake code. The Berry Fix's screen then reads "Unable to update the Berry Program.", which is
+  right: the emulated receiver has no cartridge in. Next: power on with the Ruby cartridge in and
+  START+SELECT held (as Fred does), so the Berry Fix finds the cartridge.
