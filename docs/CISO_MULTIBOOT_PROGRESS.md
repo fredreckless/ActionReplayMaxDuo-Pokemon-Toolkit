@@ -1162,3 +1162,16 @@ GFRomHeader idea.
 - maxbtl_english / maxcng_english unpacked EWRAM: 14 records each (R/S x {1, 2, 2, 5, 3, 7, 4} languages;
   Colosseum's programs had only the four English ones). This matches pret's LANGUAGE_* numbering (1 JP,
   2 EN, 3 FR, 4 IT, 5 DE, 7 ES).
+### 23 November 2026 (06:32, hourly check-in) - a public catalogue of every program, by hash
+**Plan:** (1) one place that lists every GBA program found, with hashes so others can check their dumps;
+(2) link it from the public page; (3) log.
+- `tools/gcdisc/catalogue.py`: walks `extracted/`, skips variants and emulator outputs, groups files by MD5
+  and prints bytes, CRC-32, MD5, header code, 0xBD complement validity and logo (present / blank).
+  Result `docs/MULTIBOOT_CATALOGUE.md`: **33 distinct programs**. Disc programs: client, client.2003
+  (METEOR), sample0519, coupon, colbtl, pkjb_test (Colosseum and XD identical), pokechan, Box agbbin.bin
+  (gbarom and gbaromD identical), maxbtl x6, maxcng x6. Also 7 Berry Fixes, the FR/LG/E Colosseum
+  build, 3 bg*thumbcode e-Reader apps (identical on Colosseum and XD) and 2 GBA-game e-Reader apps.
+  Only hashes are published.
+- From the table: every "TEST" image (colbtl, coupon, pokechan, maxbtl, maxcng, the FR/LG/E Colosseum
+  build) has an invalid 0xBD, which is why none can go over the link cable unchanged. client, sample0519,
+  pkjb_test, Box's agbbin and the Berry Fixes are valid.

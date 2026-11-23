@@ -14,6 +14,8 @@ they exist.
 
 ## The discs and their programs
 
+Every program's size and hashes, to check your own extraction against: [MULTIBOOT_CATALOGUE.md](MULTIBOOT_CATALOGUE.md).
+
 | Disc (our copy) | Program (where on the disc) | What it is | Replay without a GameCube |
 |---|---|---|---|
 | Colosseum Bonus Disc (USA) PC6E01 | `client.bin` in `tgc/pokedownload.tgc` (27,584 bytes, AGBJ, LZ77-packed body) | The WISHMKR Jirachi gift for N. American Ruby/Sapphire, plus the Berry Program fix. All gift and save code is inside the program | **Works with a 4-byte change** (emulated: gives Jirachi and saves correctly). Unchanged, it waits for ever for the GameCube. See below |
