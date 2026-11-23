@@ -1039,7 +1039,7 @@ fixing and one that doesn't; (2) the other six Berry Fix versions with matching-
 **Next (01:23 check-in):** an S-3511A RTC model on the GPIO pins (GBATEK "GBA Cart Real-Time Clock"), so
 the Berry Fix can run to its end; it also lets the Negaiboshi sender's clock seed be exercised
 properly.
-**01:00 - an RTC model, and the Berry Fix runs to its end.** `emu_client.py` now has an S-3511A model
+**00:39 - an RTC model, and the Berry Fix runs to its end.** `emu_client.py` now has an S-3511A model
 (class RtcS3511) on the GPIO port: command byte (low nibble 6; checked against the Berry Fix's own traffic:
 0xC6 status read, 0x46 status write, 0x06 reset, 0xA6 date/time read, 0xE6 time read), data least
 significant bit first, the chip putting each bit out on the rising SCK edge (pokeruby-style reads after
@@ -1051,3 +1051,9 @@ looking at the screen.
 **Next hour:** (1) render the emulated screen to an image (BG mode, tiles, palette from VRAM) so the
 programs' screens can be read; (2) a clock date / save that does need the fix, to see the Berry Fix
 write; (3) the other Berry Fix languages.
+**00:50 - screenshots.** `tools/gcdisc/gba_screen.py` draws the emulated screen (GBATEK LCD rules: text
+BGs, bitmap modes 3/4, regular sprites; not affine/windows/blending), and `emu_client.py --shots F1,F2`
+saves PNGs. The English Berry Fix, as above: frame 60 "The Berry Program Update will now begin...";
+frame 215 onwards **"There is no need to update your Berry Program. Please turn off the power of your
+Game Boy Advance system and unplug the Game Link cable."** (`extracted/berry_fix/shots/`). So state 6 is
+confirmed by the program's own words, and the emulator can now show what each program says.

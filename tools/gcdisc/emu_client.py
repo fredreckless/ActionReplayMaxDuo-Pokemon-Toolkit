@@ -166,6 +166,7 @@ class GBA:
         self.cart_in = True
         mu.mem_write(0x08000000, rom[:0x2000000])
         self.header = image[:0xC0]
+        self.shots, self.shots_taken = [], []
         self.hs = None                                             # link master (--link-master)
         self.bios = bios                                           # the real GBA BIOS, if given (--bios)
         if bios:
@@ -486,8 +487,18 @@ class GBA:
         self.cart_in = True
         self.raise_irq(0x2000)                                     # Game Pak interrupt
 
+    def screenshot(self, path):
+        from gba_screen import render
+        mu = self.mu
+        render(bytes(mu.mem_read(0x06000000, 0x18000)), bytes(mu.mem_read(0x05000000, 0x400)),
+               bytes(mu.mem_read(0x07000000, 0x400)), bytes(self.io)).save(path)
+        self.shots_taken.append(path)
+
     def vblank(self):
         self.frame += 1; self.line = 160
+        for f, path in getattr(self, "shots", []):
+            if f == self.frame:
+                self.screenshot(path)
         if not self.cart_in and getattr(self, "insert_at", None) is not None and self.frame >= self.insert_at:
             self.insert_cart()
         k = 0x03FF
@@ -624,6 +635,8 @@ def main():
     ap.add_argument("--chunk", type=int, default=120_000)
     ap.add_argument("--keys", default="", help="e.g. A@600:5,A@900:5 (key@frame:length)")
     ap.add_argument("--out")
+    ap.add_argument("--shots", metavar="F1,F2,...", help="save the screen as PNG at these frames (beside --out, or "
+                    "in the current folder)")
     ap.add_argument("--insert-cart", type=int, metavar="FRAME", help="start with no cartridge (as after a multiboot "
                     "with the slot empty) and insert it at this frame")
     ap.add_argument("--link-master", action="store_true", help="play the sending GBA's last step after the BIOS "
@@ -641,6 +654,9 @@ def main():
     before = describe(save, "save before")
     g = GBA(image, rom, save, a.chunk, keys, bios=open(a.bios, "rb").read() if a.bios else None)
     if a.bios: print("  (real GBA BIOS from", a.bios + ")")
+    if a.shots:
+        stem = (a.out or os.path.basename(a.image)).rsplit(".", 1)[0]
+        g.shots = [(int(f), f"{stem}.frame{int(f):05d}.png") for f in a.shots.split(",")]
     if a.insert_cart is not None:
         g.remove_cart(); g.insert_at = a.insert_cart
     if a.link_master:
@@ -655,6 +671,8 @@ def main():
     print("  where the CPU spends its time (pc at chunk ends):", [(hex(p), n) for p, n in pcs.most_common(6)])
     print("  flash:", dict(g.flash.log), "sectors erased", sorted(g.flash.erased), "sectors programmed", sorted(g.flash.prog))
     if g.unknown: print("  BIOS calls not emulated:", dict(g.unknown))
+    if g.shots_taken:
+        print("  screenshots:", ", ".join(g.shots_taken))
     if g.rtc.log:
         print("  real-time clock commands:", dict(g.rtc.log), "status now", hex(g.rtc.status))
     if g.hs is not None:
