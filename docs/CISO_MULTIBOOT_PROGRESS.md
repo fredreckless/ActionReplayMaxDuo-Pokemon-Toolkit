@@ -1384,3 +1384,13 @@ commands.
 - **Next hour:** a GameCube (JOY bus master) model in emu_client that feeds coupon.bin these commands with
   marked test data, to watch where the data goes (party, items, save?) and what the screen says. That
   decides whether a standalone variant could give something without the Japanese disc.
+- **First conversation with coupon.bin (emulated GameCube):** new `tools/gcdisc/joy_master.py` plays the
+  JOY bus master at register level (reset; read takes JOY_TRANS; write fills JOY_RECV; JOYCNT flags and
+  the serial IRQ). `tools/gcdisc/coupon_probe.py` drives Japanese Ruby with a blank save. Found:
+  - The JOY server is up at about frame 120 (JOYCNT 40h).
+  - A reset makes the GBA offer "TEST" (0x54534554); the GameCube must write back "TEST" (key at S+0x2C) or
+    "test" (S+0x28), and each command needs this reset/read/key sequence first.
+  - 0xAA answers 0x000000AA. 0x66 then accepts 9 words, stored little-endian at S' (36 bytes). After that
+    the program moves on at once: its pointer becomes 0x020150D4, length 0x5B8, so it is ready for a
+    1,464-byte block. The screen is plain green, so it is waiting.
+- Next: follow that 1,464-byte stage and the 0x99/0x88 blocks, and find which bytes reach the save.
