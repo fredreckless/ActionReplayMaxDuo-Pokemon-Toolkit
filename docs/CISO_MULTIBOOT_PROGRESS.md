@@ -1115,3 +1115,11 @@ All five unpack cleanly, the used length matching the header, to an ARM stub tha
 EWRAM (0x0200000D / 0x02000245): e-Reader native GBA applications. They are sent to an e-Reader with pret's
 EReaderHandleTransfer protocol, not SWI 25h. Saved in `extracted/ereader/`. `gcscan.c` now also reports
 vpk0 blobs. Not runnable without an e-Reader; documented in GAMECUBE_MULTIBOOT.md.
+**Berry Fix, the save-writing path:** `save_edit.py` now also writes a u16 (`u16 OFFSET VALUE`). Copy of
+#2599 with VAR_PACIFIDLOG_TM_RECEIVED_DAY (0x40C2, SaveBlock1+0x14C4; it was 0) set to 0xFFFF, English
+Berry Fix, clock 2026: CHECK_TIME ok, year 26 -> CHECK_PACIFIDLOG_TM fails -> reset to 1 and save.
+New save #2600 in slot A, all sections valid. A section-by-section diff against the input shows only
+section 2 bytes 0x544-0x545 (= SaveBlock1+0x14C4). Screen: "Your Berry Program has been updated."
+**Next hour:** the FR/LG Berry Fix copies (expected to behave the same; check one), disassemble the start of
+the two Colosseum GBA builds to see what changed, and refresh the public page's status table and the
+"what is new" list with the Berry Fix and e-Reader findings.

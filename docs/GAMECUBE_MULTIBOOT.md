@@ -288,7 +288,10 @@ from Emerald, on the same-language Ruby and Sapphire):
 | Spanish | Ruby, Sapphire Rev 1 (1) | "No hace falta actualizar el programa de bayas." |
 | Japanese | Ruby, Sapphire (0) | Updated ("しゅうりを しました") |
 
-Every case matches pret's revision table. With the clock at 2026 the same programs say no update is
+Every case matches pret's revision table. **The save-writing path too:** with a copy of the save whose
+Pacifidlog TM day (VAR_PACIFIDLOG_TM_RECEIVED_DAY, SaveBlock1 + 0x14C4) is set ahead of the clock
+(0xFFFF), the English program reset it to 1 and wrote a new save (#2600, all 14 sections valid). It
+showed "Your Berry Program has been updated."; the only byte change in the save data was that variable. With the clock at 2026 the same programs say no update is
 needed, and with 2000-03-15 the clock moves to 2001-03-16 (the leap day). The emulator's clock is set with
 `emu_client.py --rtc 'YYYY-MM-DD HH:MM'`, and it reports any date the program writes.
 
