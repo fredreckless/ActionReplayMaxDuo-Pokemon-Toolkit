@@ -1320,3 +1320,23 @@ today's changes haven't broken the toolkit's other features; (3) log.
   (The same result as the direct-start emulator, now through Nintendo's receiver.)
 - Test runs after today's duo_events change: all 9 "e-Reader" tests and the "BIOS read" test pass; the
   "Multiboot" group passed at 10:38 and 12:41 (plus the two new 23 Nov tests).
+### 23 November 2026 (16:10, Fred present) - review, and the goals from here
+Fred reviewed and agreed the goals, with the hourly planning kept. He can't test on hardware for now.
+**Goals, in order (each hourly check-in picks the next step):**
+1. **Hardware confirmation:** waits for Fred; everything is prepared under "Waiting for you".
+2. **Usable by others:** started now (below). Still to do: a short troubleshooting section, the test
+   suite run in full, and a final read of the public pages.
+3. **The DUO playing the GameCube's side:** make the GameCube-driven programs (Box agbbin, colbtl,
+   maxbtl/maxcng, coupon) run over the link cable, as was done for Channel. First step: read what each
+   GameCube sends them (from the DOLs), starting with Box's save-command server.
+4. **Open research:** the newer Colosseum build's skipped loop, whether bg*thumbcode reach an e-Reader,
+   and a Japanese save for Negaiboshi.
+**Done this session (goal 2):**
+- `python duo_events.py gifts`: makes the gifts from roms/ (via `make_gifts.build`) and numbers them;
+  `gifts N|name --send` becomes `multiboot FILE --send`. Test "gifts (23 November…)" (skips without
+  roms/) passes, sending gift 1 (Channel, 116 KB) intact through the model slave.
+- `docs/GIFTS.md`: a step-by-step guide; README section "The GameCube discs' Jirachi, without a
+  GameCube"; a link from GAMECUBE_MULTIBOOT.md.
+- Trainer name removed from these notes ("MARIUS #2599" → "save #2599"). **Note for Fred:** older
+  commits still contain it in git history. Rewriting history would need a force-push, so that is your
+  call before making the repository public.
