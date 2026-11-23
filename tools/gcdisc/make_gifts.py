@@ -86,7 +86,10 @@ def main():
                 "then switch the other GBA on holding START+SELECT, with the cartridge named below in it.\n"
                 "Back up the save first (python maxduo_saves.py --gba-save).\n\n")
         for n, who, what in notes:
-            f.write(f"{n}\n    for: {who}\n    what: {what}\n\n")
+            size = os.path.getsize(os.path.join(out, n))
+            secs = (size - 0xC0) / 2 * 0.0004                     # ~0.40 ms per 16-bit half (5 scanlines + BIOS gap)
+            f.write(f"{n}\n    for: {who}\n    what: {what}\n"
+                    f"    the BIOS send itself takes about {secs:.0f} s (the DUO doesn't answer the PC meanwhile)\n\n")
     for n, who, _ in notes:
         print(f"  {n:45}  for {who}")
     print(f"{len(notes)} programs in {out} (see README.txt)")
