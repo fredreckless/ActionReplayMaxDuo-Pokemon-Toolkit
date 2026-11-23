@@ -1355,3 +1355,21 @@ Fred reviewed and agreed the goals, with the hourly planning kept. He can't test
 ### 23 November 2026 (17:49, hourly check-in) - full test run, part 2
 - Tests 133-239: all pass, except 164 (skipped: needs clang to locate program symbols). Remaining:
   240-256, then rerun 109 alone (ROM copy for the workshop, a USB timeout in part 1).
+### 23 November 2026 (18:51, hourly check-in) - full test run done; goal 3 begins with coupon.bin
+**Plan:** (1) finish the test run; (2) choose the first GameCube-driven program for goal 3; (3) map its
+commands.
+- **Full suite (257 tests):** 212 pass, 6 skipped (no clang or playwright in this shell). 2 are over 3
+  minutes (74, find serial --deep; 111, ROM copy of the whole cartridge). 109 (ROM copy for the
+  workshop) timed out in the batch, but run alone it reaches its end and skips only for want of
+  playwright. 12-14 (stream) fail after other tests, pass alone. Nothing points at today's changes.
+- **Goal 3, which program first:** Fred parked Box's Eggs (he wants distributions, not trading with the
+  GameCube games), and colbtl/maxbtl/maxcng are link-battle helpers. **coupon.bin** is the one that looks
+  like a distribution: the Japanese Bonus Disc's gift receiver, left on Colosseum and XD. So it goes first.
+- coupon.bin with Japanese Ruby (real BIOS, 120 frames; `coupon.ewram_after120.bin`): unpacked image with
+  FLASH1M_V103, Japanese R/S GFRomHeader records, codes AXPJ/AXVJ. JOY handler at 0x02005B70: commands
+  (low byte) **0x00, 0x02, 0x22, 0x55, 0x66, 0x77, 0x88, 0xAA**. That is a larger set than pokechan's
+  (AA/99/88). 0x88 receives a stream of 32-bit words into a buffer ([S]+offset up to [S+4]), then calls
+  0x02005420(1); 0x77 stores two bytes at S'+0x618/0x619 and a flag at +0x630 (S' = 0x020150B0).
+- **Next:** follow what main does with the 0x88 buffer (party write? item? coupons?) to learn the
+  payload's shape. Then decide whether a standalone variant can give something genuine without the
+  Japanese disc's data.
