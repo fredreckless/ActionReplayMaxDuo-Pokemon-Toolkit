@@ -30,10 +30,9 @@ def run(*args):
     return r.stdout.strip()
 
 
-def main():
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
-    roms, out = a[0], (a[1] if len(a) > 1 else os.path.join(ROOT, "extracted", "ready"))
-    seed = sys.argv[sys.argv.index("--channel-seed") + 1] if "--channel-seed" in sys.argv else "0x2dd9e1b"
+def build(roms, out=None, seed="0x2dd9e1b", quiet=False):
+    """Make every gift into OUT (default extracted/ready); returns [(file name, for whom, what, seconds)]."""
+    out = out or os.path.join(ROOT, "extracted", "ready")
     os.makedirs(out, exist_ok=True)
     work = os.path.join(out, "work"); os.makedirs(work, exist_ok=True)
     notes = []
@@ -90,9 +89,18 @@ def main():
             secs = (size - 0xC0) / 2 * 0.0004                     # ~0.40 ms per 16-bit half (5 scanlines + BIOS gap)
             f.write(f"{n}\n    for: {who}\n    what: {what}\n"
                     f"    the BIOS send itself takes about {secs:.0f} s (the DUO doesn't answer the PC meanwhile)\n\n")
-    for n, who, _ in notes:
-        print(f"  {n:45}  for {who}")
-    print(f"{len(notes)} programs in {out} (see README.txt)")
+    result = [(n, who, what, (os.path.getsize(os.path.join(out, n)) - 0xC0) / 2 * 0.0004) for n, who, what in notes]
+    if not quiet:
+        for n, who, _, _ in result:
+            print(f"  {n:45}  for {who}")
+        print(f"{len(result)} programs in {out} (see README.txt)")
+    return result
+
+
+def main():
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    seed = sys.argv[sys.argv.index("--channel-seed") + 1] if "--channel-seed" in sys.argv else "0x2dd9e1b"
+    build(a[0], a[1] if len(a) > 1 else None, seed)
 
 
 if __name__ == "__main__":

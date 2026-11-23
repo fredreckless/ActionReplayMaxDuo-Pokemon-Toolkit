@@ -5129,6 +5129,34 @@ def _():
     assert "Not a checksum we know" in text and "git-ignored" in text, text[-600:]
 
 
+@test("gifts (23 November; only with your own discs/ROMs in roms/): lists the gifts made from your discs and cartridges, picks one by number or name, sends nothing without --send, and with --send becomes a multiboot of that file that goes across intact")
+def _():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    roms = os.path.join(root, "roms")
+    if not glob.glob(os.path.join(roms, "**", "*.ciso"), recursive=True) and not glob.glob(os.path.join(roms, "**", "*.gba"), recursive=True):
+        raise Skip("no discs or cartridges in roms/")
+    a = types.SimpleNamespace(roms=roms, which=None, send=False)
+    r, text = quiet(W.gifts_choose, a)
+    assert r is False and "Send one with: python duo_events.py gifts NUMBER --send" in text, text[-800:]
+    a = types.SimpleNamespace(roms=roms, which="1", send=False)
+    r, text = quiet(W.gifts_choose, a)
+    assert r is False and "Not sent: add --send" in text, text[-500:]
+    a = types.SimpleNamespace(roms=roms, which="1", send=True)
+    r, text = quiet(W.gifts_choose, a)
+    assert r is True and a.command == "multiboot" and os.path.exists(a.file), (r, vars(a))
+    image = open(a.file, "rb").read()
+    slave = MBM.MultibootSlave()
+    hw, duo = run42()
+    hw.mb_bios = True
+    hw.attach_mp_game(slave.run(), game_master=False)
+    quiet(W.multiboot_session, duo, types.SimpleNamespace(file=a.file, seconds=200, send=True), poll_s=0.2,
+          stop_when=lambda: slave.result["booted"])
+    hw.stop(); clean(hw)
+    res = slave.result
+    assert res["header"] == image[:0xC0] and res["crc_ok"] and res["booted"], (res["crc_ok"], res["booted"])
+    assert res["program"][:len(image) - 0xC0] == image[0xC0:]
+
+
 @test("Multiboot against the real GBA BIOS (23 November; only with your own bios/gba_bios.bin and an Emerald/FireRed/LeafGreen ROM in roms/): the simulated DUO sends the English Berry Fix to an emulated GBA that boots from Nintendo's BIOS; the BIOS accepts the CRC, boots it, and the program's handshake matches")
 def _():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

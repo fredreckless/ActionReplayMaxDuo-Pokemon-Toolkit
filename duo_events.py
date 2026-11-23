@@ -4548,6 +4548,38 @@ def multiboot_session(duo, args, poll_s=0.3, stop_when=None):
     return report
 
 
+def gifts_choose(args):
+    """`gifts`: make the list from the owner's discs and ROMs (tools/gcdisc/make_gifts.py) and print it; with a
+    choice and --send, turn the command into `multiboot FILE --send` for that program. Returns True to send."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "gcdisc"))
+    import make_gifts
+    if not os.path.isdir(args.roms):
+        sys.exit(f"No folder {args.roms}: give --roms with your .ciso discs and .gba cartridges.")
+    print(f"Making the gifts from {args.roms} (read only; nothing is sent)...")
+    gifts = make_gifts.build(args.roms, quiet=True)
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extracted", "ready")
+    if not gifts:
+        sys.exit("Nothing found: the Colosseum Bonus Disc, Pokemon Channel, or an Emerald/FireRed/LeafGreen ROM is needed.")
+    for i, (n, who, what, secs) in enumerate(gifts, 1):
+        uprint(f"  {i:2}. {n[:-4] if n.endswith(('.bin', '.mb')) else n}")
+        uprint(f"      for {who}; {what.split(';')[0]}; about {secs:.0f} s on the cable")
+    if not args.which:
+        print(f"\n(The files are in {out}. Send one with: python duo_events.py gifts NUMBER --send)")
+        return False
+    pick = [g for i, g in enumerate(gifts, 1) if args.which == str(i)] or \
+           [g for g in gifts if args.which.lower() in g[0].lower()]
+    if len(pick) != 1:
+        sys.exit(f"\n'{args.which}' matches {len(pick)} gifts: give its number from the list.")
+    n, who, _, _ = pick[0]
+    uprint(f"\nChosen: {n} (for {who}).")
+    if not args.send:
+        print("Not sent: add --send when the DUO is ready, after backing up the other cartridge's save "
+              "(python maxduo_saves.py --gba-save).")
+        return False
+    args.command, args.file, args.from_rom = "multiboot", os.path.join(out, n), None
+    return True
+
+
 def run(duo, args):
     mode = args.command
     if mode in ("gift", "news", "union", "friend", "event", "trade", "mix", "colosseum", "tower", "blender", "contest", "lab4p", "probe",
@@ -4756,6 +4788,14 @@ def parser():
     mb.add_argument("--from-rom", metavar="EMERALD.gba", help="take the Berry Fix program (for Ruby and Sapphire's berry "
                     "clock) from your own Emerald, FireRed or LeafGreen ROM, as their title screens send it")
     common(mb, seconds=300)
+    gf = sub.add_parser("gifts", help="the GameCube discs' Jirachi and the Berry Program fix, made from your own discs "
+                        "and cartridges (docs/GAMECUBE_MULTIBOOT.md); lists them, or sends one with --send")
+    gf.add_argument("which", nargs="?", help="the number or part of the name of the gift to send (from the list)")
+    gf.add_argument("--roms", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "roms"),
+                    help="where your .ciso discs and .gba cartridges are (default: roms/ beside the tools)")
+    gf.add_argument("--send", action="store_true", help="really send it: it writes the other GBA's cartridge "
+                    "(a Jirachi into the save, or the Berry Fix's clock change), so back the save up first")
+    common(gf, seconds=300)
     bi = sub.add_parser("bios", help="read the DUO's own GBA BIOS (16 KB, read only) and keep it on this PC in bios/ "
                         "(docs/DUO_RESOURCES.md): Nintendo's code, never shared")
     bi.add_argument("--out", metavar="FOLDER", help="where to keep it (default: bios/ beside the tools)")
@@ -4849,6 +4889,9 @@ def main(argv=None):
         except (ValueError, OSError) as err:
             sys.exit(f"Stopped: {err}")
         return
+    if args.command == "gifts":
+        if not gifts_choose(args):
+            return
     given = getattr(args, {"gift": "card", "news": "news", "event": "event", "trade": "pk3", "mix": "base",
                            "colosseum": "pk3", "tower": "pk3", "contest": "pk3"}.get(args.command, ""), None) \
         if args.command in ("gift", "news", "event", "trade", "mix", "colosseum", "tower", "contest") else None
