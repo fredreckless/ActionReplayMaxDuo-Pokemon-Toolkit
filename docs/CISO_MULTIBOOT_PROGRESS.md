@@ -640,6 +640,25 @@ nothing after it. **Bug found in the toolkit:** `duo_events.berry_fix_from_rom` 
 Colosseum image's checksum is invalid and the e-Reader image is not found by its logo. Its test passes
 only on a synthetic ROM. To fix next (see the plan below).
 
+### 23 November 2026 (00:50, hourly check-in) - every Berry Fix extracted; berry_fix_from_rom fixed
+**Fix:** `duo_events.berry_fix_from_rom` now takes the AGBJ image with a valid checksum, up to the next
+header (the Colosseum image, whose checksum is not valid) or, in Japanese ROMs, up to the 0xFF padding;
+FireRed and LeafGreen accepted as well as Emerald; the old three-valid-headers rule kept for the
+synthetic test layout. Test extended with the real and the Japanese layout (passes).
+**All 18 FR/LG/E ROMs** give their Berry Fix (`extracted/berry_fix/`): seven distinct programs -
+English 15,348 bytes (= pret's 0x3BF4; identical in Emerald, FireRed and LeafGreen), German 16,980,
+French 16,680, Italian 16,460, Japanese 13,452 (each identical across the three games), and Spanish in
+two builds: Emerald 16,664 bytes and FireRed/LeafGreen 16,672 (different bytes, not just padding).
+**What the Berry Fix image is at its start** (ARM, emulated with the real BIOS): bytes 0xC0-0xFF are zero
+(the multiboot entry slides through them), 0x100 branches to 0x14C, which **waits for link-cable
+transfers from the master** (SIOCNT busy bit, SIOMULTI) - the received program's own answer to the
+library's final MultiBootHandShake, as tests/multiboot_model.py describes. So, unlike the GameCube-era
+programs, the Berry Fix completes the sender's last check: over path A the DUO's tool should report
+"Done" for it. In emu_client, with no master, it waits at 0x02000128.
+**Next:** give emu_client a link-cable master for that handshake (driven by the same logic as mbsend's
+MultiBootHandShake, pret multiboot.c:375), then run each Berry Fix against a Ruby/Sapphire of its
+language; then the Colosseum images (TEST) of FR/LG/E vs colbtl.bin.
+
 ## Waiting for you
 
 - **Decided by Fred (22 Nov, in chat): go with the 4-byte variant** `client.skip_handshake.bin` for the
@@ -988,3 +1007,7 @@ from the ROMs. Findings "23:50".
 4. Bigger: a two-GBA simulation with the real BIOS on the receiving side (hwsim's DUO + mbsend sending,
    emu_client's GBA booting from BIOS over the link cable), so a whole path A send is tested with
    Nintendo's code on both ends.
+
+### 2026-11-23 00:50 GMT - hourly check-in: Berry Fix
+**Plan this hour:** fix berry_fix_from_rom for real ROMs; extract every Berry Fix; first emulator runs.
+**Done:** all three. Findings "00:50". Next check-in scheduled (send_later, 60 min).

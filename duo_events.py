@@ -4431,31 +4431,56 @@ BERRY_FIX_SIZE = 0x3BF4                           # pret:pokeemerald/src/berry_f
 
 
 def berry_fix_from_rom(path, out_dir=None):
-    """The Berry Fix program (for Ruby and Sapphire's berry clock) from the user's own Emerald ROM.
-    pokeemerald's ld_script puts three multiboot images together (multiboot_data: the e-Reader's, the
-    Berry Fix, Colosseum's), each starting with a cartridge header; the second runs up to the third and
-    must be exactly pret's 0x3BF4 bytes, or nothing is taken. Written beside the other kept files."""
+    """The Berry Fix program (for Ruby and Sapphire's berry clock) from the user's own Emerald, FireRed
+    or LeafGreen ROM. Written beside the other kept files.
+
+    pokeemerald's ld_script puts the multiboot images together (multiboot_data), each starting with a
+    cartridge header. Real ROMs (22 November 2026, every language of Fred's Emerald/FireRed/LeafGreen):
+    the Berry Fix is the image with game code AGBJ and a valid header checksum; it runs up to the next
+    image (the Colosseum one, game code TEST, whose checksum is not valid) or, in Japanese ROMs, which
+    have no Colosseum image, up to the 0xFF padding after it. It is language-specific (English 0x3BF4
+    bytes, as pret's gMultiBootProgram_BerryGlitchFix_Start; other languages larger), and the same
+    language's copy is identical in all three games. The first rule (three images with valid
+    checksums, the second exactly pret's size) is kept for the synthetic layout the tests build."""
     rom = open(path, "rb").read()
-    if rom[0xAC:0xAF] != b"BPE":
-        raise DuoError(f"{os.path.basename(path)}: not an Emerald ROM (game code {rom[0xAC:0xB0]!r})")
+    if rom[0xAC:0xAF] not in (b"BPE", b"BPR", b"BPG"):
+        raise DuoError(f"{os.path.basename(path)}: not an Emerald, FireRed or LeafGreen ROM (game code {rom[0xAC:0xB0]!r})")
     logo = rom[4:4 + 156]                         # (the ROM's own header's logo: no copy of it is kept here)
     if zlib.crc32(logo) != NINTENDO_LOGO_CRC:
         raise DuoError(f"{os.path.basename(path)}: its own header looks damaged")
-    at, starts = 0x100, []
+    valid = lambda h: sum(rom[h + 0xA0:h + 0xBD]) + 0x19 + rom[h + 0xBD] & 0xFF == 0
+    at, headers = 0x100, []
     while True:
         i = rom.find(logo, at)
         if i < 0:
             break
-        if i >= 4 and sum(rom[i - 4 + 0xA0:i - 4 + 0xBD]) + 0x19 + rom[i - 4 + 0xBD] & 0xFF == 0:
-            starts.append(i - 4)
+        if i >= 4:
+            headers.append(i - 4)
         at = i + 1
-    if len(starts) != 3 or starts[2] - starts[1] != BERRY_FIX_SIZE:
-        raise DuoError(f"{os.path.basename(path)}: the Berry Fix program isn't where pokeemerald puts it "
-                       f"({len(starts)} embedded programs found); nothing taken")
-    image = rom[starts[1]:starts[2]]
+    starts = [h for h in headers if valid(h)]
+    if len(starts) == 3 and starts[2] - starts[1] == BERRY_FIX_SIZE:
+        image = rom[starts[1]:starts[2]]
+    else:
+        berry = [h for h in starts if rom[h + 0xAC:h + 0xB0] == b"AGBJ"]
+        if len(berry) != 1:
+            raise DuoError(f"{os.path.basename(path)}: the Berry Fix program isn't where pokeemerald puts it "
+                           f"({len(starts)} embedded programs with a valid header found); nothing taken")
+        start = berry[0]
+        later = [h for h in headers if h > start]
+        if later:
+            end = later[0]
+        else:                                     # (Japanese ROMs: up to the 0xFF padding)
+            end = rom.find(b"\xff" * 256, start + 0xC0)
+            end = end if end > 0 else len(rom)
+            end = (end + 3) & ~3
+        if not 0x100 <= end - start - 0xC0 <= 0x3FF40:
+            raise DuoError(f"{os.path.basename(path)}: the Berry Fix program's size ({end - start} bytes) isn't "
+                           "a multiboot program's; nothing taken")
+        image = rom[start:end]
     out = out_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "multiboot")
     os.makedirs(out, exist_ok=True)
-    name = os.path.join(out, "Berry Fix (from your Emerald).mb")
+    game = {b"BPE": "Emerald", b"BPR": "FireRed", b"BPG": "LeafGreen"}[rom[0xAC:0xAF]]
+    name = os.path.join(out, f"Berry Fix (from your {game}, {chr(rom[0xAF])}).mb")
     open(name, "wb").write(image)
     return name
 
@@ -4466,7 +4491,7 @@ def multiboot_session(duo, args, poll_s=0.3, stop_when=None):
     path = args.file
     if getattr(args, "from_rom", None):
         path = berry_fix_from_rom(args.from_rom, getattr(args, "out", None))
-        print(f"  Taken from your Emerald ROM: {path} (kept on this PC only)")
+        print(f"  Taken from your ROM: {path} (kept on this PC only)")
     if not path:
         raise DuoError("give a multiboot program's file, or --from-rom EMERALD.gba for the Berry Fix")
     data, title, code = multiboot_image(path)
@@ -4727,7 +4752,7 @@ def parser():
     mb.add_argument("--send", action="store_true", help="really send it (without this, the tool only checks the "
                     "program and says what it is): the program may write the other GBA's cartridge, so back it up first")
     mb.add_argument("--from-rom", metavar="EMERALD.gba", help="take the Berry Fix program (for Ruby and Sapphire's berry "
-                    "clock) from your own Emerald ROM, as Emerald's title screen (B+SELECT) sends it")
+                    "clock) from your own Emerald, FireRed or LeafGreen ROM, as their title screens send it")
     common(mb, seconds=300)
     bi = sub.add_parser("bios", help="read the DUO's own GBA BIOS (16 KB, read only) and keep it on this PC in bios/ "
                         "(docs/DUO_RESOURCES.md): Nintendo's code, never shared")

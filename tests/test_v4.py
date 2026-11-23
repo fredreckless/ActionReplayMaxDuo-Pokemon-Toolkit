@@ -5129,7 +5129,7 @@ def _():
     assert "Not a checksum we know" in text and "git-ignored" in text, text[-600:]
 
 
-@test("Multiboot: the Berry Fix taken from an Emerald ROM - the second of the three programs pokeemerald's ld_script puts together, exactly pret's 0x3BF4 bytes, or nothing")
+@test("Multiboot: the Berry Fix taken from an Emerald ROM - the second of the three programs pokeemerald's ld_script puts together, exactly pret's 0x3BF4 bytes, or nothing; and the real ROMs' layout (the AGBJ image up to the next header or the padding)")
 def _():
     def rom_with(sizes):
         rom = bytearray(mb_image(0x40, title=b"POKEMON EMER", code=b"BPEE")[:0xC0]) + bytes(0x1000)
@@ -5142,6 +5142,16 @@ def _():
     path = os.path.join(tmp, "emerald.gba"); open(path, "wb").write(rom)
     out = W.berry_fix_from_rom(path, tmp)
     assert open(out, "rb").read() == progs[1], "not the second program, whole"
+    # the real layout (22 November 2026): the Berry Fix is the AGBJ image with a valid checksum, up to
+    # the next header (Colosseum's, checksum not valid) - or, in Japanese ROMs, up to the 0xFF padding
+    berry = mb_image(0x4254 - 0xC0, seed=3, title=b"", code=b"AGBJ")
+    colo = bytearray(mb_image(0x400, seed=4, title=b"", code=b"TEST")); colo[0xBD] ^= 0x55
+    rom = bytearray(mb_image(0x40, title=b"POKEMON EMER", code=b"BPED")[:0xC0]) + bytes(0x1000) + berry + bytes(colo) + bytes(0x100)
+    open(path, "wb").write(bytes(rom))
+    assert open(W.berry_fix_from_rom(path, tmp), "rb").read() == berry, "not the real layout's Berry Fix"
+    rom = bytearray(mb_image(0x40, title=b"POKEMON FIRE", code=b"BPRJ")[:0xC0]) + bytes(0x1000) + berry + b"\xff" * 0x2000
+    open(path, "wb").write(bytes(rom))
+    assert open(W.berry_fix_from_rom(path, tmp), "rb").read() == berry, "not the Japanese layout's Berry Fix"
     rom, _ = rom_with([0x2000, W.BERRY_FIX_SIZE + 0x10, 0x800])
     open(path, "wb").write(rom)
     try:
