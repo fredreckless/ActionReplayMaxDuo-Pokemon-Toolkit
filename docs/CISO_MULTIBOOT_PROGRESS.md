@@ -1188,3 +1188,30 @@ results against the variants already tested; (3) document.
   Channel's language 1 by mistake; corrected to 0). All 10 pass `duo_events.multiboot_image` and fit
   mbsend's buffer (largest: Channel, 116,080).
 - Note made in the tool: WISHMKR and METEOR are for North American R/S only (the program refuses others).
+### 23 November 2026 (08:35, hourly check-in) - the real GBA BIOS receives a program from the simulated DUO
+**Plan:** (1) power on the emulated GBA from the BIOS reset vector with no cartridge; (2) link it to hwsim
+(firmware v4.2, the real mbsend, hwsim's SWI 25h master model) as the receiving GBA; (3) see whether
+Nintendo's own receiver accepts what the model sends.
+- `emu_client.py`: run() can be resumed (keeps PC), `start_pc = 0` powers on from the BIOS (SVC mode;
+  maps the IWRAM mirror at 0x03008000 and the cartridge wait-state mirrors 0x0A000000-0x0DFFFFFF, which the
+  BIOS reads at power-on). With no cartridge the BIOS shows its logo, tries the JOY bus (RCNT C000h) and
+  normal 32-bit mode (SIOCNT 5088h) for a few frames, then from about frame 50 waits in MultiPlay
+  (SIOCNT 6003h/2003h, IE 0081h).
+- New `tools/gcdisc/realbios_mb.py PROGRAM`: the emulated GBA is hwsim's MultiPlay player 1 (each master
+  transfer: SIOMULTI0-3 = master word / its SIOMLT_SEND / FFFF / FFFF, busy cleared, serial IRQ; then
+  about a transfer's worth of instructions; its next SIOMLT_SEND is its answer). Two slips found and fixed
+  on the way: answering one transfer late, and writing PC with bit 0 clear before an IRQ (unicorn
+  then drops Thumb mode).
+- **English Berry Fix, result:** the real BIOS answered the whole pret handshake (7202, 60..01 countdown,
+  0002, 73cc, 73rr, then C0h + 2n during data), took the 15,168-byte block, and **the CRC exchange
+  succeeded (SWI 25h ok)**. So the model's two open choices are confirmed against Nintendo's receiver:
+  dword(pp,cc,cc,cc)/dword(hh,rr,rr,rr) lowest byte first, and the lower 16-bit half first in MultiPlay.
+  Also seen: the BIOS stores the block encrypted as it arrives (EWRAM held the raw words) and decrypts
+  it later; it answers 0074 to the 0065 polls until its logo code gets round to that. The received
+  program matched the file except 0xC4 = 03 and 0xC5 = 01 (boot mode MultiPlay, slave number 1) and
+  byte 0 = 2Eh instead of 3Eh (the entry branch made "b 0xC0"). **The BIOS jumped to 0x020000C0 at frame
+  385**, after its logo.
+- Not yet: the Berry Fix then waits for the master's MultiBootHandShake, but in this time-compressed run
+  the DUO's handshake had already timed out ("went away"), so the screen stays black. Next: give the
+  simulated master real-time pacing (or a longer handshake window) and run the Berry Fix and the Jirachi
+  variants through to their screens. Also: the 0065 phase needed a frame per poll (STEP_65).

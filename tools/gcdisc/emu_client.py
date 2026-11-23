@@ -11,7 +11,7 @@ touches hardware. Emulation limits (stated, not hidden): VBlank is raised every 
 (VBlank/HBlank/sound DMA are ignored); timers count per read; graphics and sound are not drawn;
 BIOS calls are high-level Python (GBATEK semantics) and any unknown one is listed.
 """
-import argparse, os, struct, sys, collections
+import argparse, ctypes, os, struct, sys, collections
 from unicorn import *
 from unicorn.arm_const import *
 
@@ -522,10 +522,19 @@ class GBA:
 
     def run(self, frames, stop=lambda g: False):
         mu = self.mu
-        mu.reg_write(UC_ARM_REG_CPSR, 0xD2); mu.reg_write(UC_ARM_REG_SP, 0x03007FA0)      # IRQ stack
-        mu.reg_write(UC_ARM_REG_CPSR, 0xD3); mu.reg_write(UC_ARM_REG_SP, 0x03007FE0)      # SVC stack
-        mu.reg_write(UC_ARM_REG_CPSR, 0x1F); mu.reg_write(UC_ARM_REG_SP, 0x03007F00)      # System
-        pc = 0x020000C0
+        if getattr(self, "_pc", None) is not None:                 # (resumed: run() may be called again)
+            pc = self._pc
+        elif getattr(self, "start_pc", None) == 0:                 # power-on: the BIOS's reset vector, SVC mode
+            mu.reg_write(UC_ARM_REG_CPSR, 0xD3); pc = 0
+            mu.mem_map_ptr(0x03008000, 0x8000, UC_PROT_ALL, ctypes.addressof(self._iwram))   # IWRAM mirror
+            mu.mem_map(0x0A000000, 0x4000000)                      # the cartridge's wait-state mirrors (the BIOS
+            mu.mem_write(0x0A000000, bytes(mu.mem_read(0x08000000, 0x2000000)))  # reads them at power-on)
+            mu.mem_write(0x0C000000, bytes(mu.mem_read(0x08000000, 0x2000000)))
+        else:
+            mu.reg_write(UC_ARM_REG_CPSR, 0xD2); mu.reg_write(UC_ARM_REG_SP, 0x03007FA0)      # IRQ stack
+            mu.reg_write(UC_ARM_REG_CPSR, 0xD3); mu.reg_write(UC_ARM_REG_SP, 0x03007FE0)      # SVC stack
+            mu.reg_write(UC_ARM_REG_CPSR, 0x1F); mu.reg_write(UC_ARM_REG_SP, 0x03007F00)      # System
+            pc = 0x020000C0
         pcs = collections.Counter()
         while self.frame < frames and not stop(self) and not self.soft_reset:
             self.want_vblank = False
@@ -557,6 +566,7 @@ class GBA:
                 pc = self.irq()
             elif self.bios and self.want_vblank and pending == 0:
                 pass                                               # (halted with nothing to wake it)
+        self._pc = pc
         return pcs
 
 
