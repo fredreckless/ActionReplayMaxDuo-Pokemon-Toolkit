@@ -84,6 +84,8 @@ class GBA:
         for base, size in ((0, 0x4000), (0x02000000, 0x40000), (0x05000000, 0x1000),
                            (0x06000000, 0x20000), (0x07000000, 0x1000), (0x08000000, 0x2000000)):
             mu.mem_map(base, size)
+        self.rom = rom
+        self.cart_in = True
         mu.mem_write(0x08000000, rom[:0x2000000])
         self.header = image[:0xC0]
         self.hs = None                                             # link master (--link-master)
@@ -91,6 +93,14 @@ class GBA:
         if bios:
             assert len(bios) == 0x4000
             mu.mem_write(0, bios)
+            self.halted = False
+            def after_halt(uc, addr, size, _):
+                if self.halted:
+                    uc.emu_stop()
+            for a in range(0, 0x4000, 4):                          # the instruction after each HALTCNT store
+                w = int.from_bytes(bios[a:a + 4], "little")       # (ARM strb rX, [rY, #0x301])
+                if w & 0x0FF00FFF == 0x05C00301:
+                    mu.hook_add(UC_HOOK_CODE, after_halt, begin=a + 4, end=a + 4)
         else:
             mu.mem_write(MAGIC, struct.pack("<I", 0xEAFFFFFE))      # b .
         mu.mem_write(0x02000000, image)
@@ -98,7 +108,7 @@ class GBA:
         struct.pack_into("<H", self.io, 0x130, 0x03FF)              # KEYINPUT: nothing pressed
         mu.mmio_map(0x04000000, 0x1000, self.io_read, None, self.io_write, None)
         self.flash = FlashMX(save)
-        mu.mmio_map(0x0E000000, 0x10000, lambda uc, o, s, u: self.flash.read(o), None,
+        mu.mmio_map(0x0E000000, 0x10000, lambda uc, o, s, u: self.flash.read(o) if self.cart_in else 0xFF, None,
                     lambda uc, o, s, v, u: self.flash.write(o, v & 0xFF), None)
         mu.hook_add(UC_HOOK_INTR, self.on_intr)
         mu.hook_add(UC_HOOK_MEM_UNMAPPED, self.on_unmapped)
@@ -183,7 +193,8 @@ class GBA:
 
     def io_write(self, uc, off, size, value, _):
         if off <= 0x301 < off + size:                              # HALTCNT: the real BIOS halts (IntrWait);
-            self.want_vblank = True                                # it loops until the chunk ends, then
+            self.want_vblank = True                                # the hook on the next instruction stops
+            self.halted = True                                     # there and the VBlank IRQ is delivered
         if off == 0x202 or (off == 0x200 and size == 4):           # IF: writing 1 acknowledges
             if off == 0x200:
                 self.io[0x200:0x202] = (value & 0xFFFF).to_bytes(2, "little")
@@ -374,8 +385,22 @@ class GBA:
         mu.reg_write(UC_ARM_REG_SP, saved[13]); mu.reg_write(UC_ARM_REG_LR, saved[14])
         return saved[15] | (1 if cpsr & 0x20 else 0)
 
+    def remove_cart(self):
+        """No cartridge: the cartridge bus reads back its own address (GBATEK, open bus: the low 16 bits
+        of address/2 in each halfword); the save area reads 0xFF."""
+        n = 0x1000000
+        self.mu.mem_write(0x08000000, b"".join(struct.pack("<H", i & 0xFFFF) for i in range(n // 2)))
+        self.cart_in = False
+
+    def insert_cart(self):
+        self.mu.mem_write(0x08000000, self.rom[:0x2000000])
+        self.cart_in = True
+        self.raise_irq(0x2000)                                     # Game Pak interrupt
+
     def vblank(self):
         self.frame += 1; self.line = 160
+        if not self.cart_in and getattr(self, "insert_at", None) is not None and self.frame >= self.insert_at:
+            self.insert_cart()
         k = 0x03FF
         for key, start, length in self.keys:
             if start <= self.frame < start + length:
@@ -412,6 +437,13 @@ class GBA:
             if getattr(self, "bios_entry", False):              # (a BIOS call just entered at 0x08)
                 self.bios_entry = False
                 pc = 0x08
+                continue
+            if self.bios and getattr(self, "halted", False):      # halted in IntrWait: the next VBlank wakes it
+                self.halted = False
+                self.vblank()
+                ie, iff = struct.unpack_from("<HH", self.io, 0x200)
+                if ie & iff:
+                    pc = self.irq()
                 continue
             pending = self.vblank()
             if pending and (self.want_vblank or not cpsr & 0x80):
@@ -503,6 +535,8 @@ def main():
     ap.add_argument("--chunk", type=int, default=120_000)
     ap.add_argument("--keys", default="", help="e.g. A@600:5,A@900:5 (key@frame:length)")
     ap.add_argument("--out")
+    ap.add_argument("--insert-cart", type=int, metavar="FRAME", help="start with no cartridge (as after a multiboot "
+                    "with the slot empty) and insert it at this frame")
     ap.add_argument("--link-master", action="store_true", help="play the sending GBA's last step after the BIOS "
                     "transfer: the library's MultiBootHandShake (as the DUO's mbsend does)")
     ap.add_argument("--bios", metavar="GBA_BIOS.bin", help="run the real GBA BIOS (your own copy: duo_events.py bios) "
@@ -518,6 +552,8 @@ def main():
     before = describe(save, "save before")
     g = GBA(image, rom, save, a.chunk, keys, bios=open(a.bios, "rb").read() if a.bios else None)
     if a.bios: print("  (real GBA BIOS from", a.bios + ")")
+    if a.insert_cart is not None:
+        g.remove_cart(); g.insert_at = a.insert_cart
     if a.link_master:
         g.hs = dict(probe=0xE0, phase="idle", reads=0, transfers=0, restarts=0)
         struct.pack_into("<H", g.io, 0x128, 0x2003 | 0x04)             # MultiPlay, 115 kbit/s, SI high (slave)

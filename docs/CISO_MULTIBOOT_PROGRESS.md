@@ -1011,7 +1011,7 @@ from the ROMs. Findings "23:50".
 ### 2026-11-23 00:26 GMT - hourly check-in: Berry Fix
 **Plan this hour:** fix berry_fix_from_rom for real ROMs; extract every Berry Fix; first emulator runs.
 **Done:** all three. Findings "00:26". Next check-in scheduled (send_later, 60 min).
-**Also this hour (00:40):** `emu_client.py --link-master` plays the sender's last step after the BIOS
+**Also this hour (00:30):** `emu_client.py --link-master` plays the sender's last step after the BIOS
 transfer: the library's MultiBootHandShake (pret multiboot.c:375, transcribed from mbsend.c), one link
 transfer at a time, reading the slave's SIOMLT_SEND. With the English Berry Fix (real BIOS, US Ruby, copy
 of #2599): **8 transfers, no restarts, handshake complete** (probe 0xE9) - the Berry Fix answers it as
@@ -1023,3 +1023,19 @@ the emulator has the cartridge in from the start.
 Game Pak IRQ on insertion) and run the Berry Fix through to its result with a save whose clock needs
 fixing and one that doesn't; (2) the other six Berry Fix versions with matching-language R/S ROMs;
 (3) start on the Colosseum image (TEST) in FR/LG/E.
+**Later this hour (00:55):**
+- emu_client: the real BIOS's IntrWait now stops exactly after its HALTCNT store (hooks found in the
+  BIOS by their instruction pattern, at 0x1B0 and 0x344) and is woken by the next VBlank: one program
+  frame per emulated frame (it had been about one in four), still giving the same results.
+- `--insert-cart FRAME`: no cartridge (open bus, save reads 0xFF) until that frame, then the cartridge
+  and a Game Pak interrupt.
+- **Berry Fix (English) traced:** after the handshake its state machine (state word 0x03001204, jump table
+  0x02010338) waits 180 frames, then 0x020102E8 identifies the cartridge: maker "01", 0x96, then the title
+  and language against its table with a minimum revision per language. For US Ruby v1.1 it answers 3
+  ("Ruby, a revision that needs the fix"; 5 would mean a revision that doesn't). State 1 then talks to
+  the cartridge's **real-time clock** through the GPIO pins at 0x080000C4-C9 (931 accesses in one
+  frame). The emulator has no clock chip, so the Berry Fix ends in state 11 (its error path). Nothing was
+  written.
+**Next (01:23 check-in):** an S-3511A RTC model on the GPIO pins (GBATEK "GBA Cart Real-Time Clock"), so
+the Berry Fix can run to its end; it also lets the Negaiboshi sender's clock seed be exercised
+properly.
