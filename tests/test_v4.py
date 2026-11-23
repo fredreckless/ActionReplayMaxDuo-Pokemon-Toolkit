@@ -5129,6 +5129,26 @@ def _():
     assert "Not a checksum we know" in text and "git-ignored" in text, text[-600:]
 
 
+@test("Multiboot against the real GBA BIOS (23 November; only with your own bios/gba_bios.bin and an Emerald/FireRed/LeafGreen ROM in roms/): the simulated DUO sends the English Berry Fix to an emulated GBA that boots from Nintendo's BIOS; the BIOS accepts the CRC, boots it, and the program's handshake matches")
+def _():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    bios = os.path.join(root, "bios", "gba_bios.bin")
+    if not os.path.exists(bios):
+        raise Skip("no bios/gba_bios.bin (python duo_events.py bios makes your own copy)")
+    roms = [f for f in glob.glob(os.path.join(root, "roms", "**", "*.gba"), recursive=True)
+            if open(f, "rb").read(0xB0)[0xAC:0xB0] in (b"BPEE", b"BPRE", b"BPGE")]
+    if not roms:
+        raise Skip("no English Emerald/FireRed/LeafGreen ROM in roms/")
+    out = tempfile.mkdtemp()
+    mb = W.berry_fix_from_rom(roms[0], out)
+    r = subprocess.run([sys.executable, os.path.join(root, "tools", "gcdisc", "realbios_mb.py"), mb,
+                        "--seconds", "100", "--frames-after", "5"], capture_output=True, text=True,
+                       env=dict(os.environ, MB_STEP="800"), timeout=170)
+    t = r.stdout
+    assert "BIOS SWI 25h on the DUO: [(15168, True)]" in t, t[-1500:]
+    assert "real BIOS booted it: yes" in t and "Done: the program went across" in t, t[-1500:]
+
+
 @test("Multiboot (23 November): a program survives the link-cable BIOS writing 0xC4/0xC5 only if it starts with a branch or zeros; make_gifts refuses others (the trap found with the real BIOS and Channel's program)")
 def _():
     import importlib, sys as _s

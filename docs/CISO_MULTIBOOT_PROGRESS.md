@@ -703,6 +703,8 @@ language; then the Colosseum images (TEST) of FR/LG/E vs colbtl.bin.
   - **Rebuilt 23 Nov (the earlier file would have crashed on the link cable; see the log for 10:38):**
     `python tools/gcdisc/make_gifts.py roms` remakes it; the same file is also
     `extracted/channel_eur/pokechan.standalone_en.bin` (116,112 bytes).
+  - Expect the "sending the program" step to take about 25 s for this one (estimate below). The tool now
+    waits that long; the version before 23 Nov gave up after about 16 s.
   - Channel's own program: `python duo_events.py multiboot extracted/channel_eur/pokechan.standalone_en.bin --send`
     then switch the other GBA on holding START+SELECT with the English Ruby in. The screen shows Channel's
     pictures; when it has finished press A and Ruby restarts. Expect "didn't finish" from the tool (normal).
@@ -1298,3 +1300,15 @@ DOL finding, then correct the public page.
   same format as the e-Reader apps, probably relayed to an e-Reader for the Japanese e-Reader+ feature,
   not confirmed. The Emerald and FR/LG apps stay as e-Reader apps (pret names Emerald's
   gMultiBootProgram_EReader and sends it from ereader_screen.c).
+### 23 November 2026 (14:45, hourly check-in) - a real-BIOS regression test; how long each send takes
+**Plan:** (1) keep the real-BIOS result from silently breaking; (2) estimate the link time of each gift
+on hardware, now that the PC tool waits during the send; (3) log.
+- tests/test_v4.py: "Multiboot against the real GBA BIOS (23 November…)" runs realbios_mb.py on the English
+  Berry Fix (taken from the first English FR/LG/E ROM in roms/). It checks SWI 25h ok, the boot and
+  "Done". It skips without the owner's bios/gba_bios.bin or a ROM. Passes in 23 s.
+- **Link time of the BIOS send** (hwsim's lab-measured transfer, about 5 scanlines, plus the BIOS's ~36 us
+  between transfers, about 0.40 ms per 16-bit half): Berry Fix (EN) ~3 s, METEOR ~5 s, WISHMKR ~5.5 s,
+  Negaiboshi ~14 s, **Channel ~23 s**. During that time the DUO's GBA is inside SWI 25h and can't answer
+  USB. The old patience (3 polls x 5 s, about 16 s) would probably have failed Channel on hardware, and
+  Negaiboshi only just passed. The 40-poll patience added at 10:38 covers both. WISHMKR on Fred's
+  hardware (5.5 s) fits the old limit, which matches his log.
