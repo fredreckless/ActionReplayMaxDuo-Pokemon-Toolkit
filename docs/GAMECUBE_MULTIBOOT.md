@@ -333,7 +333,14 @@ program brings four records of its own, built in for English Ruby and Sapphire (
 In the emulator the pointer goes to the built-in record with a US Ruby cartridge and to 0x08000100 with US
 Emerald. **So the FR/LG/E build runs main's first wait loop only for English games (language 2) and skips
 it for the others**, where `colbtl.bin` always runs it (emulated with German Ruby and German Emerald: 0 calls
-against 7 and 1). What the loop waits for is still to be read.
+against 7 and 1). The loop repeatedly calls a 12-state machine (0x0200E37C in `colbtl.bin`). Its first step checks the
+cartridge header (maker "01" at 0x080000B0, 0x96 at 0x080000B2; otherwise result 6), and its other
+states set WAITCNT and call the flash routines. So it is the program's **cartridge and save check**: the
+newer build doesn't do it at start-up on non-English cartridges.
+
+XD's GBA programs (`maxbtl`, `maxcng`) go further. Each carries 14 built-in records: Ruby and Sapphire in
+every language, with language numbers 1 Japanese, 2 English (two each), 3 French, 4 Italian, 5 German and
+7 Spanish. Those are pret's `LANGUAGE_*` values.
 ([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
 disc.)
 

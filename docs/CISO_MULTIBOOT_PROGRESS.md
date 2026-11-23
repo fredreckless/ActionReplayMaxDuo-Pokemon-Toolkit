@@ -1153,3 +1153,12 @@ through both builds to see the difference in behaviour; or start on XD's maxbtl/
 GFRomHeader idea.
 - **Confirmed in behaviour** (real BIOS, 240 frames, calls of the wait loop): German Ruby (debug) — FR/LG/E
   build 0, colbtl 7; German Emerald — FR/LG/E build 0, colbtl 1. English cartridges: both builds run it.
+### 23 November 2026 (05:31, hourly check-in) - what the skipped loop does; XD's records
+**Plan:** (1) read the wait loop's function; (2) look for GFRomHeader records in XD's programs; (3) log.
+- colbtl 0x0200E37C: a 12-entry jump table state machine. 0x0200E338 checks the cartridge (0x080000B0 '0',
+  0xB1 '1', 0xB2 0x96, else 6) then 0x0200E24C; the other states write WAITCNT (0x04000204, &0xFFFC) and
+  call 0x0200FC30/FC34 (flash). So it is the cartridge and save check, which the FR/LG/E build skips at
+  start-up for non-English games.
+- maxbtl_english / maxcng_english unpacked EWRAM: 14 records each (R/S x {1, 2, 2, 5, 3, 7, 4} languages;
+  Colosseum's programs had only the four English ones). This matches pret's LANGUAGE_* numbering (1 JP,
+  2 EN, 3 FR, 4 IT, 5 DE, 7 ES).
