@@ -55,14 +55,16 @@ def build(roms, out=None, seed="0x2dd9e1b", quiet=False):
             dol = os.path.join(work, "Channel.main.dol"); run(os.path.join(HERE, "getdol.py"), path, dol)
             pk3 = os.path.join(out, f"CHANNEL Jirachi (English, seed {seed}).pk3")
             dst = os.path.join(out, "Jirachi CHANNEL (standalone).bin")
-            try:                                   # (needs the emulator/assembler modules: unicorn, keystone)
+            try:                                   # (needs unicorn, capstone and keystone: the emulator, disassembler, assembler)
                 run(os.path.join(HERE, "channel_jirachi.py"), dol, "--seed", seed, "--lang", "0", "--out", pk3)   # 0 = English
                 run(os.path.join(HERE, "make_pokechan_variant.py"), raw, dol, pk3, dst)
             except SystemExit as e:
-                missing = [m for m in ("unicorn", "keystone") if f"No module named '{m}'" in str(e)]
+                import re
+                missing = sorted(set(re.findall(r"No module named '(\w+)'", str(e))))
                 if not missing:
                     raise
-                hint = "python -m pip install " + " ".join("keystone-engine" if m == "keystone" else m for m in missing)
+                pipname = {"keystone": "keystone-engine"}
+                hint = "python -m pip install unicorn capstone keystone-engine"
                 if not os.path.exists(dst):
                     print(f"  (Channel's Jirachi skipped: needs {', '.join(missing)} - {hint})")
                     continue
