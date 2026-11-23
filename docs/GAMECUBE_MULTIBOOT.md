@@ -262,7 +262,7 @@ it ([pret/berry-fix](https://github.com/pret/berry-fix); English build, 15,348 b
 
 - **Where it is:** inside every FR/LG/E cartridge, in that cartridge's language. Your own ROMs give seven
   distinct images: English, German, French, Italian, Japanese and two Spanish ones (Emerald's and FR/LG's
-  differ in a few bytes). `python duo_events.py multiboot --from-rom YOUR.gba` cuts it out, and the DUO
+  differ in packing, and once unpacked by one byte of tile graphics). `python duo_events.py multiboot --from-rom YOUR.gba` cuts it out, and the DUO
   can send it like any other program (it does answer the sender's last check, unlike the Jirachi
   programs).
 - **What it does** (pret's source, confirmed in the emulator): checks the cartridge is Ruby or Sapphire
@@ -317,8 +317,15 @@ Compared with Colosseum's own `colbtl.bin` (92,412 bytes, also "TEST"):
   FireRed, LeafGreen or Emerald.
 
 So the cartridge copy is **a later build of the same program**, not a different one. Nintendo shipped the
-corrected Colosseum GBA program inside the later GBA games. What the changes fix is still open: it needs a
-disassembly of the first 0x800 bytes of both.
+corrected Colosseum GBA program inside the later GBA games.
+
+**The first change found (disassembly of main at 0x020002B4 in both builds):** `colbtl.bin` always runs a
+loop at the start of main that calls 0x0200E37C until it returns 5, 6, 7 or 0xB (5 and 0xB pick a mode
+byte of 1 or 2). The FR/LG/E build wraps that loop in one new test: it runs the loop only when the word
+at [[0x020251E8] + 4] equals 2, and otherwise goes straight on with mode 0. The rest of main is the same
+code at shifted addresses: the same call with the header's game-code address 0x020000AC, which checks for
+"TE…"/"Gc6e". What the state word means (probably how the program was started: by the GameCube directly,
+or by a FR/LG/E intro that already did the boot handshake) is the next thing to trace.
 ([`extracted/colo_in_gba/`](../extracted/colo_in_gba/) is git-ignored, so rebuild it from your own ROM and
 disc.)
 

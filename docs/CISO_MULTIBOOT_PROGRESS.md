@@ -1123,3 +1123,16 @@ section 2 bytes 0x544-0x545 (= SaveBlock1+0x14C4). Screen: "Your Berry Program h
 **Next hour:** the FR/LG Berry Fix copies (expected to behave the same; check one), disassemble the start of
 the two Colosseum GBA builds to see what changed, and refresh the public page's status table and the
 "what is new" list with the Berry Fix and e-Reader findings.
+### 23 November 2026 (03:27, hourly check-in) - FireRed's Berry Fix; what changed in Colosseum's GBA program
+**Plan:** (1) check one FR/LG Berry Fix copy end to end; (2) find the first real change between colbtl.bin
+and the FR/LG/E build; (3) keep the public page in step.
+- **FireRed English Berry Fix** on US Ruby, clock 2000-01-02, save with the TM day at 0xFFFF: it moved the
+  clock to 2001-01-02 and reset the TM day in one run, giving a new save #2600 with valid sections. D/F/I/J
+  FireRed copies are byte-identical to Emerald's. **Spanish:** the two copies (16,664 / 16,672 bytes) differ
+  in their packed data. Run on the Spanish Ruby with the real BIOS, their screens at frames 60 and 290 are
+  pixel-identical. After 250 frames VRAM differs in **one byte (0x0600EACB, tile graphics)**; the EWRAM
+  differences are the packed copy itself.
+- **Colosseum GBA program, first change:** main (0x020002B4) in colbtl.bin always loops on 0x0200E37C
+  until 5/6/7/0xB. The FR/LG/E build adds `if ([[0x020251E8]+4] == 2)` around that loop, otherwise mode 0.
+  The rest is the same code at shifted addresses (the same "TE"/"Gc6e" check of 0x020000AC in
+  0x0200D7E4/0x0200D924). The meaning of the state word is still to be traced.
