@@ -181,9 +181,9 @@ each WISHMKR Jirachi's PID/IVs against the GBA generator.
 
 | Run | Save (copy) | Result |
 |---|---|---|
-| client.bin, unchanged | MARIUS #2599 (5 in party, no Jirachi) | Enters the handshake at frame 1 and **stays there for all 1,200 frames**: never reaches the gift, nothing written (`emu/unchanged_run.txt`) |
-| client.skip_handshake.bin | MARIUS #2599 | Gift entered at frame 2; result word **0x1000 = "You got JIRACHI!"** at frame 102; 14 sectors erased and rewritten as the game does (new copy in slot A, save #2600, all 14 section checksums valid); party slot 6 = **JIRACHI, OT WISHMKR, ID 20043, Lv 5**, data checksum valid (`emu/patched_run.txt`, `emu/after_patched.sav` md5 f271fcb0540df3f1f37785f89f373068) |
-| client.skip_handshake.bin | MARIUS #2610 (party full) | Result word **0x0010 = "Your party is full"** at frame 17, **nothing written** (`emu/patched_partyfull_run.txt`) |
+| client.bin, unchanged | save #2599 (5 in party, no Jirachi) | Enters the handshake at frame 1 and **stays there for all 1,200 frames**: never reaches the gift, nothing written (`emu/unchanged_run.txt`) |
+| client.skip_handshake.bin | save #2599 | Gift entered at frame 2; result word **0x1000 = "You got JIRACHI!"** at frame 102; 14 sectors erased and rewritten as the game does (new copy in slot A, save #2600, all 14 section checksums valid); party slot 6 = **JIRACHI, OT WISHMKR, ID 20043, Lv 5**, data checksum valid (`emu/patched_run.txt`, `emu/after_patched.sav` md5 f271fcb0540df3f1f37785f89f373068) |
+| client.skip_handshake.bin | save #2610 (party full) | Result word **0x0010 = "Your party is full"** at frame 17, **nothing written** (`emu/patched_partyfull_run.txt`) |
 
 - The new Jirachi (PID 6433A76F, IVs 12/2/21/7/20/18) is exactly what the GBA generator gives from the
   16-bit seed 0x5790 (PID high half, low half, then IVs). The Jirachi already in Fred's save from the
@@ -376,7 +376,7 @@ the US `Pokemon - Ruby Version (U) (V1.1).gba` (md5 e0503182...): English Ruby i
   (`colosseum_bonus_usa/pokedownload/emu/other_roms.txt`).
 
 **Channel `pokechan.bin` in the emulator** (written in parallel with the 09:54 run, which has the full
-reading; this only adds what the emulator showed). English Ruby + a copy of MARIUS #2599, no GameCube
+reading; this only adds what the emulator showed). English Ruby + a copy of save #2599, no GameCube
 (`extracted/channel_eur/emu/run1.sav.blocks.txt`; `emu_client.py` now handles SoftReset and logs basic
 blocks with EMU_BLOCKS=1):
 - JOY bus on at frame 36 (RCNT C000h, JOYCNT 47h); no JOY traffic, so the watchdog fires at frame 292
@@ -441,7 +441,7 @@ picture bytes (English) to S+0xE38; copies 99 01 00 00 + the 100-byte Jirachi to
 reads it). The stub and data sit at 0x0201A800, just above the BSS, in memory nothing writes before the
 stub runs (measured: first write above the BSS before it is at 0x0201E470), keeping the image under the
 DUO sender's 131,024-byte buffer (a first build at 0x02030000 was refused by `put_blob` for size).
-- Emulated with English Ruby + copy of MARIUS #2599: check passes (0xAA, no error), Jirachi written to
+- Emulated with English Ruby + copy of save #2599: check passes (0xAA, no error), Jirachi written to
   party slot 6 **byte-identical to the .pk3**, Pokedex #385 now seen and owned (it was neither), both saves
   done (new copy #2600, all 14 section checksums valid), success word 0x88, then the program waits for A
   and returns the GBA to Ruby (`emu/standalone_run.txt`, `emu/after_standalone.sav`).
@@ -615,7 +615,7 @@ and the other GBA booted (the tool's "didn't finish" as expected; loading 56 s).
 the GBA**: one English Ruby answered "no Pokedex", another "already received". So the transfer, the BIOS
 boot and the 4-byte variant are confirmed on hardware up to the gift's own checks.
 **"Already received" is a flag the program sets, not a Jirachi in the save.** Emulated with copies of
-MARIUS #2610 trimmed to 5 and 4 party members (one / no WISHMKR Jirachi in the party): both receive
+save #2610 trimmed to 5 and 4 party members (one / no WISHMKR Jirachi in the party): both receive
 Jirachi (0x1000). The check (0x0201340C) tests bit 0 of SaveBlock1 + 0x3131 (sections 1-4 put together);
 0x02013434 sets it when giving. The emulated #2599 -> #2600 run sets exactly that bit (0 -> 1). None of
 Fred's backed-up saves has it set, so the Ruby that refused must have received this Jirachi before (from

@@ -213,6 +213,20 @@ A trade is one for one. **Whatever you give is kept** as a `.pk3` in a `received
 
 **On the DUO's own screen** you'll see short lines about what it's playing and how far it has got ("Playing: trade partner", "Offering JIRACHI", "Traded and saved"…). They appear between the link's stages, never during one, because drawing a line costs the GBA over a frame, which a link can't spare. Mystery Gift is stricter still, as the wireless link must never wait: its lines ("Playing: Wireless Adapter", "Wonder Card loaded", "Waiting for the game", "Card sent: the game saves") appear only before the game has said a word, and after the tool has stopped the program.
 
+## The GameCube discs' Jirachi, without a GameCube
+
+The Colosseum Bonus Disc's WISHMKR Jirachi, two unused Jirachi on the same disc (METEOR, and Japan's
+Negaiboshi), Pokémon Channel's Jirachi, and the Berry Program fix from Emerald/FireRed/LeafGreen. They
+are made from your own discs and cartridges and sent by the DUO to a GBA as multiboot programs. The game's
+own code then writes the gift:
+
+    python duo_events.py gifts                 # lists what your discs and cartridges give
+    python duo_events.py gifts wishmkr --send  # sends one (back up the save first)
+
+Step by step: [docs/GIFTS.md](docs/GIFTS.md). How it works and what each disc holds:
+[docs/GAMECUBE_MULTIBOOT.md](docs/GAMECUBE_MULTIBOOT.md). **Status:** all tested end to end in simulation
+against the real GBA BIOS; on hardware the WISHMKR program runs (a full receive is still to be seen).
+
 ## Secret Bases: Record Mixing
 
 The DUO can sit in a Pokémon Center's **Record Corner** as the other player and mix records with Ruby or Sapphire, and (8 November, simulator) Emerald, to which it is a Ruby player, so Emerald mixes in Ruby's layout without its own extras. Up to twenty Secret Bases go in. The game files them by its own rules and saves by itself, just as it would with a friend's. Its own bases come back to the PC.

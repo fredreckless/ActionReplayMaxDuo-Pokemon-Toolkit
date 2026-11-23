@@ -63,6 +63,8 @@ link cable as it is.** Every variant prepared here has a valid one.
 
 ## Quick start: a disc's Jirachi without a GameCube
 
+Just want the Jirachi? The step-by-step guide is [GIFTS.md](GIFTS.md) (`python duo_events.py gifts`).
+
 **All in one step:** `python tools/gcdisc/make_gifts.py ROMS_DIR` finds your Bonus Disc, Channel disc and
 Emerald/FireRed/LeafGreen cartridges and writes every gift program the DUO can send into
 `extracted/ready/`, with a README saying which cartridge each one is for:
