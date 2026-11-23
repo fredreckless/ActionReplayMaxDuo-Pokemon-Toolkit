@@ -74,3 +74,18 @@ files stay on your PC.
 - **Channel's Jirachi can also be traded:** `make_gifts.py` also writes its `.pk3`, so
   `python duo_events.py trade --pk3 "extracted/ready/CHANNEL Jirachi (English, seed 0x2dd9e1b).pk3"`
   works too (Cable Club).
+
+## If something goes wrong
+
+| What you see | What it means / what to do |
+|---|---|
+| "The DUO's GBA isn't on the cable's master end (the purple plug): swap the ends." | The cable is the wrong way round. Swap its ends and try again |
+| The second GBA starts its game normally | START and SELECT weren't held while the logo showed, or it was already on. Switch it off, wait for **Ready**, switch on holding both |
+| "The transfer started but didn't finish" | For the Jirachi programs, this is normal: look at the second GBA's screen for the result. For the Berry Fix, switch the second GBA off and on, and send again |
+| "You don't have a POKéDEX" | The save hasn't reached Professor Birch's Pokédex yet. Play on a little and save |
+| "Your party is full" | Leave a party slot free (at most five Pokémon) and save |
+| "You already have been given JIRACHI as a gift" | This cartridge has already received this program's Jirachi. The program keeps its own note in the save, even if the Jirachi has since been traded or released |
+| "セーブデータがみつかりません" (Negaiboshi) | No Japanese save on the cartridge |
+| "Unable to update the Berry Program" | The cartridge isn't a Ruby/Sapphire this Berry Fix knows (check the language), or the second GBA had no cartridge in |
+| The tool waits a long time at "sending the program" | Normal for the bigger gifts (about 23 s for Channel's). During the send the DUO can't answer the PC |
+| "The Action Replay stopped answering" | Check the DUO's batteries and that USB SERVER MODE is still showing. Then start again from step 4 (nothing on the cartridge has changed unless the second GBA showed a result) |
