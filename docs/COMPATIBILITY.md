@@ -34,7 +34,8 @@ Status words:
 | Multiboot | Bonus Disc Jirachi, Channel Jirachi | hardware |
 | Multiboot | Save explorer and clock setter (in the Berry Fix carrier) | simulator, with real ROMs and saves |
 | GameCube's side | XD's trade program (maxcng): the GameCube's half | **emulator**: `tools/gcdisc/virtual_gamecube.py` reads the party and trades a Pokémon in, saved by the game's own code (25 Nov) |
-| GameCube's side | Colosseum's battle program (colbtl), XD's battle program (maxbtl) | open (the same JOY server; next) |
+| GameCube's side | XD's battle program (maxbtl) | emulator: the same sessions; 0x99 gives the same 632-byte trainer+party snapshot (XD battles with your Ruby team). Its 0x88 (240 bytes) and 0x66/0x77 are still open |
+| GameCube's side | Colosseum's battle program (colbtl) | open |
 | GameCube's side | Pokémon Box R&S | GBA program read; the GameCube's half open |
 | GameCube's side | coupon.bin (Colosseum) | command map started (23 Nov) |
 
@@ -51,3 +52,4 @@ The plan, in order:
 Log:
 - 17:45: `adapter-check` committed (6fc1b83); the save explorer installed (5cbac98). Scoreboard written.
 - 18:25: **the virtual GameCube works.** XD's own GBA trade program, driven in the emulator by `virtual_gamecube.py`, reads the champion save's party and trades Channel's Jirachi into slot 4. The game's own save code writes it (counter 2610 to 2611, 14/14 sections valid). Arthur's save is refused, probably because XD trades need the National Pokédex. Protocol in GAMECUBE_MULTIBOOT.md.
+- 18:35: maxbtl (XD's battle program) answers the same sessions, and its 0x99 gives the same trainer and party snapshot. Its 0x88 stream didn't start from a fresh session; to look at next.
