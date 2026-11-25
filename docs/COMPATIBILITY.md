@@ -36,7 +36,7 @@ Status words:
 | GameCube's side | XD's trade program (maxcng): the GameCube's half | **emulator**: `tools/gcdisc/virtual_gamecube.py` reads the party and trades a Pokémon in, saved by the game's own code (25 Nov) |
 | GameCube's side | XD's battle program (maxbtl) | emulator: 0x99 reads the trainer and party. Read from its code: 0x88 is the GameCube writing 240 bytes, 0x77 one word of three settings bytes, 0x66 a 36-byte exchange; their meaning is open |
 | GameCube's side | Colosseum's battle program (colbtl) | started: command map (the trainer read; 1920-byte and 36-byte buffers in, 50-byte answers out); the battle exchange itself is open |
-| GameCube's side | Pokémon Box R&S | started: the opening works in the emulator (one reset, game code, key, low-byte commands; 0x55 reads the cartridge); its status and box transfers are next |
+| GameCube's side | Pokémon Box R&S | **working in the emulator**: `tools/gcdisc/virtual_box.py` reads all 14 boxes through Box's own GBA program and deposits a Pokémon, saved and committed by that program (`tests/test_virtual_box.py`) |
 | GameCube's side | coupon.bin (Colosseum) | command map started (23 Nov) |
 
 ## Evening of 25 November (hourly, until 22:00)
@@ -62,3 +62,4 @@ Log:
 ## Overnight, 25-26 November (plan: OVERNIGHT_PLAN.md)
 
 - 21:55: Box's ready flag traced. A mode dispatcher picks mode 1, which loads the save including the Hall of Fame and sets the flag, but the main loop stops reaching the dispatcher once the GameCube is talking. The 21:52 check-in had been booked as the evening wrap-up; I followed Fred's extension instead (no wrap-up, no notification).
+- 23:35: the virtual Pokémon Box works. With idle frames between exchanges the save loads. Box's program streams the whole save (it matches the file byte for byte) and writes a deposit with 0xCC. It saves with 0xEE, and **0x99 commits** the last signature byte. Without that byte the first deposit looked damaged. A copy of save #2610 went from 43 to 44 Pokémon, with valid checksums and counter 2611. New: `tools/gcdisc/virtual_box.py`, `tests/test_virtual_box.py`.

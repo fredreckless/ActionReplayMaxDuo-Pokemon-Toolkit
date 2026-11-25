@@ -540,6 +540,30 @@ reaching the dispatcher once the GameCube is talking. Finding where it waits is 
 The GBA shows Box's title screen (the Spanish-language disc's logo, "RUBÍ y ZAFIRO") all the way
 through.
 
+**The virtual Pokémon Box, working at 23:30** (`tools/gcdisc/virtual_box.py`,
+`tests/test_virtual_box.py`). The dispatcher was never starved for good: it needs **idle frames**
+between exchanges. With four quiet frames before each 0xAA, mode 1 loads the save within a few polls.
+Box's own program then reads every box of a copy of save #2610 and deposits a Pokémon into it,
+and the result is a save Box's program loads back cleanly.
+
+| Step | GameCube | GBA program |
+|---|---|---|
+| connect | JOY reset, read, write the key (0) | answers the game code ("AXVE"), then loads the save in the gaps |
+| status | 0xAA, then reads | 0xAA while loading, then the **save counter** in the top half (0x0A32 = 2610) and the load result below (0 fine, 1 one half of the flash damaged, 2-4 other results) |
+| read | keep reading | the loaded save, one big-endian word per read, from offset 0 of one address space: SaveBlock2 (0x890) \| SaveBlock1 (0x3AC0) \| PC boxes (0x83D0), 0xC720 bytes in all |
+| write | 0xCC, then (start << 16 \| end), then the words | stored straight into the loaded save at those offsets (word 0 instead opens a 12-byte parameter block) |
+| reconnect | a read ends the write state, so reset, read, key again | the loaded save stays in RAM |
+| save | 0xEE, then reads | writes all 14 sectors into the other half of the flash, all but one byte: 0x22 busy, then 0x11 written (0xFF failed) |
+| commit | 0x99 | writes the last sector's signature byte (the 0x25 of 0x08012025); only now does the new save count. 0x44 instead abandons it, and the old save stays the one loaded |
+
+The commit step is the game's two-phase link save, and leaving it out gives a save that both the
+game and Box treat as damaged. The first deposit hit exactly that (status flag 1 on reloading). The
+regression test checks the read against the save's own sections and the deposit byte for byte.
+It also checks the counter step (2610 to 2611), all 28 checksums and signatures, and that Box
+reloads the new save with 44 Pokémon in the PC.
+
+Still open: what 0x88 and 0x77 (the parameter-block reads) are for, and which of modes 2-4 handle
+the Hall of Fame.
 
 
 ## Related projects: similarities, differences, and what is new here
