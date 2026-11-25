@@ -522,6 +522,25 @@ and interrupts on at about frame 9. From then on:
 5. **0xAA (status)** keeps answering a plain 0xAA. Its full status waits for the program's
    ready flag (0x0200AF10 + 2), which hadn't come after 150 frames. That is the next thing to find.
 
+**The ready flag, traced at 22:00.** The program's main loop (0x020003EA) calls a mode dispatcher
+at 0x0200185C every frame. It switches on 0x0200AF10[0] (jump table at 0x0200194C):
+
+| Mode | Handler | What it does |
+|---|---|---|
+| 0 | 0x02001960 | an on-screen status print |
+| 1 | 0x020011CC | loads the save, including the Hall of Fame sectors 0x1C and 0x1D, then sets the ready flag (+2) and goes back to mode 0 (0x02001298) |
+| 2 | 0x020019AA | |
+| 3 | 0x020019C2 | |
+| 4 | 0x020019C8 | |
+
+The GameCube's key puts it in mode 1 (0x02000926), and modes 2 and 4 come from 0xEE and 0x88. In
+the emulator, mode 1 is set, yet 0x020011CC is never reached after the key. So the main loop stops
+reaching the dispatcher once the GameCube is talking. Finding where it waits is next.
+
+The GBA shows Box's title screen (the Spanish-language disc's logo, "RUBÍ y ZAFIRO") all the way
+through.
+
+
 
 ## Related projects: similarities, differences, and what is new here
 

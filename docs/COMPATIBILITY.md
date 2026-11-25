@@ -58,3 +58,7 @@ Log:
 - 20:20: `tests/test_virtual_gamecube.py`: a regression test that XD reads the party and a trade is saved (skipped without the owner's files). Pokémon Box's program looked at: it resets within about 13 frames unless the GameCube talks from boot; to finish later.
 - 20:25: Box with interrupts enabled from the start: its JOY handler answers (S+1 counts the GameCube's resets), but a second plain reset sends it back to the cartridge at frame 6. Its reset reply and key exchange must come first; for the next session.
 - 21:05: Pokémon Box's opening found and working in the emulator (`tools/gcdisc/box_probe.py`). maxbtl's other commands read from its code (0x88 the GameCube writes 240 bytes; 0x77 three settings bytes; 0x66 36 bytes).
+
+## Overnight, 25-26 November (plan: OVERNIGHT_PLAN.md)
+
+- 21:55: Box's ready flag traced. A mode dispatcher picks mode 1, which loads the save including the Hall of Fame and sets the flag, but the main loop stops reaching the dispatcher once the GameCube is talking. The 21:52 check-in had been booked as the evening wrap-up; I followed Fred's extension instead (no wrap-up, no notification).
