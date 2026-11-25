@@ -203,6 +203,41 @@ Stages C and D1 also pass in the simulator: after connecting, the game's name ar
 librfu's reliable NI channel, and the host tells the game it may join. The details are in
 DISTRIBUTOR.md.
 
+## A real adapter in the DUO's port (`adapter-check`, 25 November)
+
+Two real Wireless Adapters arrived. Everything above has the DUO *playing* the adapter, checked
+against the decompilation and the simulator, never against a real adapter. `adapter-check` turns
+it round: with an adapter plugged straight into the DUO's GBA, the DUO plays the game's side.
+
+The program is `firmware/programs/rfu_check.c`, ported from librfu's clock-master code:
+
+1. `AgbRFU_SoftReset`, then the Sio32ID exchange as clock master at 256 kHz.
+2. The status commands at 2 MHz, each with librfu's ready handshake: 0x10, 0x12, 0x13, 0x11,
+   0x14 and 0x15. Then Emerald's setup 0x17 (0x003C0420), and 0x16 with an empty name.
+3. A search: 0x1C, then 0x1D once a frame for the seconds asked, keeping every broadcast heard,
+   then 0x1E.
+4. 0x13 again, then 0x3D sleep.
+
+It never hosts, connects or sends data.
+
+The PC prints each answer next to what `adapter.c` answers (`EMULATED_ANSWERS` in duo_events.py)
+and the longest handshake waits. It decodes each broadcast heard: serial, game and language,
+trainer ID, Union Room activity, name and librfu's checksum. Everything goes into
+`logs/adapter_check_*.json`.
+
+In the simulator, `tests/rfu_adapter_model.py` plays the adapter as clock slave. The three
+tests are:
+- the adapter answers as `adapter.c` does, and a Union Room host is heard;
+- different answers are reported, not mistaken for failures;
+- an empty port gives up cleanly.
+
+What it should settle on hardware:
+- the real version (0x12), status (0x13) and configuration (0x15) words, which `adapter.c`
+  guessed;
+- how long a real adapter takes over each handshake;
+- the exact bytes a game broadcasts in the Union Room, to compare with the room code.
+
+
 ## Next steps
 
 1. **Run `python duo_events.py gift` again on real hardware.** Look at the flick table and the scope,

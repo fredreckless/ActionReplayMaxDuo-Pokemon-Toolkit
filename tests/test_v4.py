@@ -1161,6 +1161,7 @@ def _():
     assert programs.build("adapter_probe") == W.PROGRAMS["adapter_probe"]
     assert programs.build("union") == W.PROGRAMS["union"]
     assert programs.build("join") == W.PROGRAMS["join"]
+    assert programs.build("rfu_check") == W.PROGRAMS["rfu_check"]
 
 
 @test("wireless adapter: Emerald's Mystery Gift search, command by command, answered as a real adapter would")
@@ -5230,6 +5231,60 @@ def _():
     hw, slave, report = mb_run(mb_image(), game_master=True, seconds=26)
     assert not report["sent"] and slave.result["header"] is None, report
     assert "swap the ends" in hw.text, hw.text[-1000:]
+
+
+# ---------------------------------------------------------------- adapter-check: a real adapter, the DUO as the game
+import rfu_adapter_model as RAM
+
+
+def adapter_check_session(adapter, seconds=2):
+    hw, duo = run42()
+    hw.attach_link_game(adapter.run())
+    rec, text = quiet(W.adapter_check, duo, types.SimpleNamespace(seconds=seconds), poll_s=0.1)
+    assert duo.hello() == 0x104 and duo.reckless() == "v4"          # back in USB server mode
+    hw.stop(); clean(hw)
+    return hw, rec, text
+
+
+@test("adapter check: against an adapter that answers as the DUO's own does, every answer reads 'same' and the Union Room host is heard")
+def _():
+    host = RAM.union_room_host(trainer=12345)
+    ad = RAM.Adapter(hosts=[host])
+    hw, rec, text = adapter_check_session(ad)
+    assert hw.lg_error is None, repr(hw.lg_error)
+    assert rec["adapter_id"] == 0x8001, rec
+    cmds = [e["cmd"] for e in rec["entries"]]
+    assert cmds[:9] == [0x10, 0x12, 0x13, 0x11, 0x14, 0x15, 0x17, 0x16, 0x13] and cmds[-2:] == [0x13, 0x3D], cmds
+    assert all(not e["failed"] and e["retries"] == 0 for e in rec["entries"]), rec["entries"]
+    assert [c for c, _ in ad.log][:3] == [0x10, 0x12, 0x13] and ad.log[6] == (0x17, [0x003C0420])
+    assert len(rec["hosts"]) == 1 and rec["hosts"][0]["trainer"] == 12345 and rec["hosts"][0]["checksum_ok"]
+    assert rec["polls"] > 30 and rec["polls_with_hosts"] == rec["polls"], (rec["polls"], rec["polls_with_hosts"])
+    assert "0 answer(s) differ" in text and "DIFFERENT" not in text, text
+    assert not hw.link_trouble, hw.link_trouble
+
+
+@test("adapter check: a real adapter's different answers (version, configuration) are reported, not mistaken for a failure")
+def _():
+    ad = RAM.Adapter(answers={0x12: [0x00830118], 0x15: [1, 2, 3, 4, 5, 6, 7]})
+    hw, rec, text = adapter_check_session(ad)
+    assert rec["adapter_id"] == 0x8001 and not any(e["failed"] for e in rec["entries"])
+    assert "2 answer(s) differ" in text and text.count("DIFFERENT") == 2, text
+    assert rec["hosts"] == [] and rec["polls_with_hosts"] == 0
+
+
+@test("adapter check: with no adapter in the port it says so and stops cleanly")
+def _():
+    def nothing():                                   # an empty link port: the clock runs, nobody answers
+        while True:
+            yield ("delay", 1000 * RAM.MS)
+    hw, duo = run42()
+    hw.attach_link_game(nothing())
+    t0 = time.time()
+    rec, text = quiet(W.adapter_check, duo, types.SimpleNamespace(seconds=1), poll_s=0.1)
+    assert duo.hello() == 0x104
+    hw.stop(); clean(hw)
+    assert time.time() - t0 < 30, "it should give up on the ID exchange well before the PC's limit"
+    assert rec["adapter_id"] == 0 and rec["entries"] == [] and "no adapter answered" in text, text
 
 
 if __name__ == "__main__":

@@ -89,6 +89,17 @@ When a test has been done, move it to "Done" with the date and what was seen (or
 | 12a | **The control**: the bit-by-bit link as one player (Ruby, the Trade Center) | `python duo_events.py lab4p --players 1` | Push the purple plug fully into the DUO's GBA. The live line should go to "the game's link is open and it answers" once you're with the attendant and saved, and its handshake read many times; then the game links and the trade screen comes as usual (cancel it). At the end: which DMA was found and paused, the latest sample (well under 48 cycles late), and no missing stop bits |
 | 12b | **Three players** (Ruby, the Trade Center) | `python duo_events.py lab4p --players 3` | The game says the number of participants is wrong (it counted four), and the tool says the game's checksums took in four slots. If the trade carries on as usual instead, try `--gap 2`, then `--gap 1` |
 
+## With the two real Wireless Adapters (arrived 25 November)
+
+No cable for these: the adapter plugs straight into a GBA's link port.
+
+| # | Test | Command | What to look for |
+|---|---|---|---|
+| 20a | **Baseline: the adapters work** (one adapter on Emerald, FireRed or LeafGreen) | none | MYSTERY GIFT > WONDER CARDS > WIRELESS COMMUNICATION searches, then says nobody was found |
+| 20b | **Baseline: game to game** (both adapters, two of your games) | none | Both in the Union Room see each other, and pressing A on the other trainer works. That is the step that froze when the DUO played the adapter over the cable (test 16) |
+| 21 | **The adapter check**: one adapter in the DUO's GBA, a game with the other adapter in the Union Room nearby | `python duo_events.py adapter-check` | "ID exchange: 0x8001", then a table of the adapter's answers next to the DUO's own. Every command should have an answer (no "NO ANSWER"). Lines marked DIFFERENT are what we wanted to learn: the real values. The search should hear your game, with its trainer ID and a good checksum. The log is saved in `logs\adapter_check_*.json`; send it over |
+
+
 ## With the Mystery Gift cable (once the link cable comes out)
 
 No Wireless Adapter needed: the DUO plays it. Use the MGB-010, or any Game Boy Color cable that fits
