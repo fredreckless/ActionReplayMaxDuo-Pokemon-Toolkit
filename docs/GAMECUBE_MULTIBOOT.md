@@ -494,6 +494,21 @@ What each command sets up, read from the state block after the command:
 So `colbtl` looks like the GBA's half of a link battle run move by move between Colosseum and a
 GBA game. Recreating it means the battle exchange itself, not just a read; that is left for later.
 
+**Pokémon Box's program (`agbbin.bin`) in the emulator (25 November, unfinished).** Started on
+its own, it returns the GBA to the cartridge after about 13 frames (RegisterRamReset 0xE0, then
+SoftReset).
+
+Its main loop (0x020003EA) counts frames in S+2 (S = 0x0201DA80). Past 10 it re-initialises the
+JOY port (0x02000F4C) and resets. So it expects the GameCube to be talking from the moment it
+boots, within about a sixth of a second.
+
+Its JOY port is set up at 0x020003DC, but with interrupts still off (IE and IME 0) in this start.
+The interpretation is that the cartridge's own libgcnmultiboot leaves interrupts enabled when it
+hands over. Starting it in that state is the next step for a virtual Pokémon Box.
+
+Its commands are the low byte of each word (0xAA, 0x55, 0xCC, 0xEE, 0x88, 0x77, 0x33), after a
+key at S+0x10. This is a different scheme from the XD/Colosseum programs' "TEST" sessions.
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.
