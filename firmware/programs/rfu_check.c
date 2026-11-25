@@ -17,8 +17,17 @@
  *      keeping every host heard (its id, serial, game name, user name), 0x1E stop searching.
  *   4. 0x13 status again, then 0x3D sleep - as a game does when you cancel.
  *
- * It never hosts (0x19), never connects (0x1F) and sends no data (0x24/0x25): the adapter only
- * answers questions and listens. Nothing touches either cartridge.
+ * In its default mode it never hosts (0x19), never connects (0x1F) and sends no data: the adapter only
+ * answers questions and listens.
+ *
+ * HOST mode (GO with bit 16; "adapter-check --host"): after the questions, the DUO broadcasts what a
+ * Mystery Gift distributor broadcasts (0x16: the serial the PC chose, a game name saying "Emerald, has a
+ * Wonder Card", user name "DUO"; the layout adapter.c's build_host uses) and opens a host (0x19). It
+ * polls "who has joined?" (0x1A) once a frame; when a game joins it closes the host to others (0x1B) and
+ * reads what the game sends (0x26) once a frame, keeping the first frames, then hangs up (0x30) and
+ * sleeps. It sends the game nothing (no 0x24), so the game's Mystery Gift gives up with its own
+ * communication error: this stage only asks "does a real game find and join the DUO over the air?".
+ * Nothing touches either cartridge.
  *
  * PC conversation (one packet answered per packet received):
  *   0x2A POLL arg  -> 0x2A value   (arg & 0xFF selects, arg >> 8 is an index or a parameter)
@@ -32,7 +41,10 @@
  *        5 host k, word j (index = k * 8 + j): word 0 = id | polls when first heard << 16,
  *          words 1-7 as in the 0x1D answer (id/slot, then serial and the 13+1+8 bytes of names)
  *        6 searches: 0x1D polls made | polls answered with at least one host << 16
- *        9 GO: start, with arg >> 8 = seconds to search (1-60; default 10)
+ *        7 host: child id | joined at poll << 16, and the frames received (index i: word i of the
+ *          captured 0x26 answers, header words included, up to 64 words)
+ *        8 set the host's serial (arg >> 8) and language (arg >> 24) before GO
+ *        9 GO: start, with bits 8-15 = seconds to search or host (1-60; default 10), bit 16 = host mode
  *   0x2B STOP      -> 0x2B status, then this program returns to the firmware.
  */
 typedef unsigned int u32;
@@ -89,6 +101,7 @@ static u32 now(void)
 static u32 log_head[LOG_N], log_word[LOG_N][LOG_W], log_time[LOG_N], log_count;
 static u32 host[HOST_N][8], host_count;
 static u32 step, adapter_id, id_xfers, search_s = 10, go, stop_requested, polls, polls_hit;
+static u32 host_mode, host_serial = 0x7F7D, host_lang = 2, child, child_at, cap[64], cap_n;
 
 static u32 status_word(void)
 {
@@ -116,7 +129,11 @@ static int pc_service(void)
     case 4: v = idx < LOG_N ? log_time[idx] : 0; break;
     case 5: v = (idx >> 3) < HOST_N ? host[idx >> 3][idx & 7] : 0; break;
     case 6: v = polls | polls_hit << 16; break;
+    case 7: v = idx == 0 ? child | child_at << 16 : idx <= 64 ? cap[idx - 1] : cap_n; break;
+    case 8: host_serial = idx & 0x7FFF; host_lang = (arg >> 24) & 0xF; v = host_serial; break;
     case 9:
+        host_mode = idx >> 8 & 1;
+        idx &= 0xFF;
         if (idx >= 1 && idx <= 60)
             search_s = idx;
         go = 1;
@@ -320,6 +337,65 @@ static void keep_hosts(void)
     }
 }
 
+/* ------------------------------------------------------------------ host mode: a distributor on the air */
+static void host_config(u32 *cfg)
+{
+    /* serial (2), RfuGameData (13), checksum (1), user name (8): as adapter.c build_host */
+    u8 b[24];
+    static const u8 uname[8] = { 0xBE, 0xCF, 0xC9, 0x00, 0xFF, 0, 0, 0 };          /* "DUO " */
+    u32 compat = host_lang | 1 << 5 | 1 << 7 | 1 << 8 | 1 << 9 | 3 << 10;         /* hasCard, Emerald */
+    u8 sum = 0;
+    memset(b, 0, sizeof b);
+    b[0] = host_serial; b[1] = host_serial >> 8;
+    b[2] = compat; b[3] = compat >> 8;
+    b[4] = 0x34; b[5] = 0x12;                                    /* trainer ID */
+    b[12] = 21;                                                  /* ACTIVITY_WONDER_CARD, not started */
+    for (int i = 0; i < 8; i++) { b[16 + i] = uname[i]; sum += b[2 + i] + uname[i]; }
+    b[15] = ~sum;
+    for (int i = 0; i < 6; i++)
+        cfg[i] = b[4 * i] | b[4 * i + 1] << 8 | b[4 * i + 2] << 16 | (u32)b[4 * i + 3] << 24;
+}
+
+static void run_host(void)
+{
+    u32 cfg[6];
+    host_config(cfg);
+    if (!command(0x16, cfg, 6, 1) || !command(0x19, 0, 0, 1))
+        return;
+    u32 t0 = now(), logged = 0;
+    while (!stop_requested && !child && now() - t0 < search_s * 60 * LINES_PER_FRAME) {
+        u32 f0 = now();
+        if (!command(0x1A, 0, 0, !logged))
+            return;
+        logged = 1;
+        polls++;
+        if ((rx[0] >> 8) & 0xFF) {                               /* someone joined: id (16) and slot */
+            child = rx[1] & 0xFFFF;
+            child_at = polls;
+            command(0x1A, 0, 0, 1);                              /* (logged: what joining looks like) */
+        }
+        while (now() - f0 < LINES_PER_FRAME && !stop_requested)
+            pc_service();
+    }
+    command(0x1B, 0, 0, 1);                                      /* close the host to others */
+    if (child) {
+        command(0x13, 0, 0, 1);
+        for (int f = 0; f < 120 && !stop_requested; f++) {       /* two seconds of the game's frames */
+            u32 f0 = now();
+            if (!command(0x26, 0, 0, f == 0))
+                break;
+            u32 n = (rx[0] >> 8) & 0xFF;
+            if (n) polls_hit++;
+            for (u32 j = 0; j < 1 + n && j < LOG_W * 2 && cap_n < 64; j++)
+                if (n) cap[cap_n++] = rx[j];
+            while (now() - f0 < LINES_PER_FRAME && !stop_requested)
+                pc_service();
+        }
+        static const u32 slot0[1] = { 1 };
+        command(0x30, slot0, 1, 1);                              /* hang up on slot 0 */
+    }
+}
+
 /* ------------------------------------------------------------------ entry */
 __attribute__((section(".text.start")))
 u32 start(api_t *a)
@@ -350,7 +426,9 @@ u32 start(api_t *a)
             command(0x16, bdata, 6, 1);
             command(0x13, 0, 0, 1);
             step = 3;
-            if (command(0x1C, 0, 0, 1)) {
+            if (host_mode) {
+                run_host();
+            } else if (command(0x1C, 0, 0, 1)) {
                 u32 t0 = now(), first_logged = 0;
                 while (!stop_requested && now() - t0 < search_s * 60 * LINES_PER_FRAME) {
                     u32 f0 = now();

@@ -29,7 +29,7 @@ Status words:
 | Wireless (the DUO plays the adapter over a cable) | Direct Corner, step 1 | simulator |
 | Wireless (the DUO plays the adapter over a cable) | Union Room battles, wireless minigames (Berry Crush, Pokémon Jump, Dodrio Berry Picking) | open |
 | Wireless (real adapters, from 25 Nov) | `adapter-check`: the DUO as the game, asking a real adapter | simulator; hardware test 21 |
-| Wireless (real adapters, from 25 Nov) | over-the-air distributor (the DUO hosts through a real adapter) | open |
+| Wireless (real adapters, from 25 Nov) | over-the-air distributor (the DUO hosts through a real adapter) | started: `adapter-check --host` broadcasts the distributor and accepts a game (simulator; hardware test 22). Sending the card is next |
 | Multiboot | Berry Fix (to a GBA with no cartridge, or with a game) | hardware |
 | Multiboot | Bonus Disc Jirachi, Channel Jirachi | hardware |
 | Multiboot | Save explorer and clock setter (in the Berry Fix carrier) | simulator, with real ROMs and saves |
@@ -54,3 +54,4 @@ Log:
 - 18:25: **the virtual GameCube works.** XD's own GBA trade program, driven in the emulator by `virtual_gamecube.py`, reads the champion save's party and trades Channel's Jirachi into slot 4. The game's own save code writes it (counter 2610 to 2611, 14/14 sections valid). Arthur's save is refused, probably because XD trades need the National Pokédex. Protocol in GAMECUBE_MULTIBOOT.md.
 - 18:35: maxbtl (XD's battle program) answers the same sessions, and its 0x99 gives the same trainer and party snapshot. Its 0x88 stream didn't start from a fresh session; to look at next.
 - 18:55: colbtl mapped by driving it. It reads the trainer and party the same way, and has buffers for a move-by-move link battle (GAMECUBE_MULTIBOOT.md). adapter-check no longer writes logs during the tests: the 17:12-17:29 logs were from my test runs, not hardware, and are moved to logs/_from_tests. Next: an over-the-air host through a real adapter.
+- 19:20: over the air, stage 1. `adapter-check --host` makes the DUO a distributor through a real adapter: it broadcasts, a game joins, and its first frames are kept. Simulator tests pass. This is hardware test 22.

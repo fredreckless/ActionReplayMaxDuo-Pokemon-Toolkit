@@ -238,6 +238,27 @@ What it should settle on hardware:
 - the exact bytes a game broadcasts in the Union Room, to compare with the room code.
 
 
+**Host mode (`adapter-check --host`, 25 November evening).** The first step towards real
+over-the-air gifts. After the questions, the DUO broadcasts through the real adapter what a
+distributor broadcasts:
+- 0x16 with the serial (7F7D by default), "English Emerald, has a Wonder Card", the activity, the
+  user name "DUO", and librfu's checksum. This is the layout of adapter.c's `build_host`.
+
+Then it hosts:
+- 0x19 opens the host.
+- 0x1A asks "who has joined?" once a frame.
+- When a game joins, 0x1B closes the host to others.
+- 0x26 then reads the game's frames for two seconds, keeping the first 64 words.
+- 0x30 hangs up, and 0x3D puts the adapter to sleep.
+
+It sends the game nothing yet, so the game gives up with a communication error. This stage only
+answers: does a real game find and join the DUO over the air?
+
+It polls with 0x24/0x26 and never uses the clock-swap commands. gba-link-connection's
+LinkWireless does the same; to check on hardware. Two simulator tests cover it, with a model
+adapter that lets a child join. Next: send the game the host's frames (adapter.c's
+`host_frame` and the Mystery Gift server), so the card goes over the air.
+
 ## Next steps
 
 1. **Run `python duo_events.py gift` again on real hardware.** Look at the flick table and the scope,

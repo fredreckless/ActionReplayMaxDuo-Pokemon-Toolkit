@@ -5287,6 +5287,37 @@ def _():
     assert rec["adapter_id"] == 0 and rec["entries"] == [] and "no adapter answered" in text, text
 
 
+@test("adapter check --host: the DUO broadcasts a distributor through the adapter, a game joins over the air, its frames are kept")
+def _():
+    ad = RAM.Adapter(child=0x2C41, join_after=8, child_frames=[[0x00000010, 0x12345678], [], [0xCAFE0001]])
+    hw, duo = run42()
+    hw.attach_link_game(ad.run())
+    rec, text = quiet(W.adapter_check, duo, types.SimpleNamespace(seconds=3, host=True, serial=0x7F7D, lang=2), poll_s=0.1)
+    assert duo.hello() == 0x104
+    hw.stop(); clean(hw)
+    assert hw.lg_error is None, repr(hw.lg_error)
+    cmds = [c for c, _ in ad.log]
+    assert 0x19 in cmds and 0x1B in cmds and 0x26 in cmds and cmds[-3:] == [0x30, 0x13, 0x3D], cmds
+    assert (0x30, [1]) in ad.log
+    b = W.parse_rfu_hosts([0x7DA5] + ad.broadcast)[0]            # what the adapter will broadcast
+    assert b["serial"] == 0x7F7D and b["checksum_ok"] and b["name"].startswith("DUO") and "English Emerald" in b["game"], b
+    assert rec["child"] == 0x2C41 and rec["joined_at_poll"] == 9, rec
+    assert rec["child_frames"] == [0x99660291, 0x10, 0x12345678, 0x99660191, 0xCAFE0001] or \
+        rec["child_frames"][:3] == [0x996602A6, 0x10, 0x12345678], [hex(w) for w in rec["child_frames"]]
+    assert "JOINED the DUO over the air" in text, text
+
+
+@test("adapter check --host: with nobody to join, it says so and still hangs up cleanly")
+def _():
+    ad = RAM.Adapter()
+    hw, duo = run42()
+    hw.attach_link_game(ad.run())
+    rec, text = quiet(W.adapter_check, duo, types.SimpleNamespace(seconds=1, host=True, serial=None, lang=2), poll_s=0.1)
+    assert duo.hello() == 0x104
+    hw.stop(); clean(hw)
+    assert rec["child"] == 0 and "Nobody joined" in text and [c for c, _ in ad.log][-1] == 0x3D, text
+
+
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""
     passed = failed = skipped = 0

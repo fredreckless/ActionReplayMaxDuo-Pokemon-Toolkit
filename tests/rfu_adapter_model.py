@@ -20,7 +20,7 @@ IDLE = 0x80000000
 
 
 class Adapter:
-    def __init__(self, hosts=(), answers=None, busy=2):
+    def __init__(self, hosts=(), answers=None, busy=2, child=None, join_after=5, child_frames=()):
         self.hosts = [list(h) for h in hosts]          # 7 words each, as in a 0x1D answer
         self.answers = {0x10: [], 0x11: [0], 0x12: [0x00830117], 0x13: [0], 0x14: [0xFF],
                         0x15: [0, 0, 0, 0, 0, 0, 257], 0x16: [], 0x17: [], 0x1C: [], 0x3D: []}
@@ -29,8 +29,28 @@ class Adapter:
         self.log = []                                  # (cmd, request words)
         self.searching = False
         self.id_done = False
+        self.child, self.join_after, self.child_frames = child, join_after, [list(f) for f in child_frames]
+        self.hosting, self.joined, self.polls, self.broadcast = False, False, 0, None
 
     def answer(self, cmd, data):
+        if cmd == 0x16:
+            self.broadcast = list(data)
+        if cmd == 0x19:
+            self.hosting = True
+            return []
+        if cmd == 0x1A:                                 # who has joined? (a child after join_after polls)
+            self.polls += 1
+            if self.hosting and self.child is not None and self.polls > self.join_after:
+                self.joined = True
+            return [self.child] if self.joined else []
+        if cmd == 0x1B:
+            self.hosting = False
+            return []
+        if cmd == 0x26:
+            return self.child_frames.pop(0) if self.joined and self.child_frames else []
+        if cmd == 0x30:
+            self.joined = False
+            return []
         if cmd == 0x1C:
             self.searching = True
         if cmd in (0x1D, 0x1E):
