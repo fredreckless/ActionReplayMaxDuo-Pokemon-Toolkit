@@ -419,6 +419,60 @@ vpk0 blobs too.
   application's services). The DUO's GBA could in principle play the sending side of pret's protocol.
   That would only help someone who has an e-Reader+ and the Japanese cards.
 
+## The GameCube's side of XD's trade program, recreated (25 November)
+
+Pokémon XD sends Ruby/Sapphire a GBA program for its trades, `maxcng` (one per language,
+`extracted/xd_eur/maxcng_*.bin`). On its own it does nothing: it waits for the GameCube. Reading
+the program and then driving it in the emulator gave the GameCube's half of the link.
+`tools/gcdisc/virtual_gamecube.py` plays that half. It works in the emulator only: it reads a save
+file, and anything it changes goes to a new file.
+
+**The protocol** (JOY Bus; evidence: the program's JOY handlers at 0x02008F5C (receive),
+0x020091E0 (send done) and 0x020092F8 (reset), and its main loop at 0x02000A0C, all in the
+unpacked English image):
+
+- **Every exchange is a session.** The GameCube resets the JOY link and reads the GBA's ID word,
+  "TEST". It then writes the key "TEST" (0x54534554), then a command (the top byte of a word).
+  - A second key, "test", puts the GBA's JOYSTAT general flag up instead; its use is not known.
+  - After one command, the next read ends the session.
+- **0xAA, status.** The GBA answers 0xAA, with a halfword above it (0 here).
+- **0x99, read.** The GBA answers 0x99, then 632 bytes, one word per read:
+  - a header word (0x4423 with these saves; meaning not known);
+  - the trainer's name (8 bytes, game text);
+  - 4 bytes;
+  - the trainer ID (4 bytes);
+  - the party: 6 × 100 bytes, the game's own party format.
+
+  The data is a snapshot taken when the program starts.
+- **0x55, write.** The GameCube writes, in order:
+  - the party slot (0-5);
+  - a word whose low half is the species (for the Pokédex);
+  - the 100-byte Pokémon, as 25 words;
+  - 12 bytes more (zeros here).
+- **0x44, continue.** Once it has the Pokémon, the GBA checks it and saves through the game's own
+  save code, in two halves. Between the halves it posts a status word in JOY_TRANS: 0 means saved,
+  0xFFFFFFFF means refused. After each half it waits for a 0x44 session.
+- **0x60 and 0x61** end the program.
+- The program must be past its "Link standby..." start (about 5 seconds) before a write counts.
+  Before that, the Pokémon arrives but nothing happens.
+
+**Results in the emulator** (US Ruby v1.1 ROM, copies of Fred's saves):
+
+- `read` lists exactly the party the save explorer shows for the same save. For the champion save
+  #2610 that is Castform, Salamence, Aggron, Registeel and two WISHMKR Jirachi.
+- `trade --slot 4 --pk3 <Channel's Jirachi>` on save #2610 writes a full save:
+  - 14 sectors erased and programmed;
+  - the save counter goes from 2610 to 2611, and all 14 sections are valid;
+  - slot 4 is now the Jirachi.
+- The same trade into Arthur (no National Pokédex) is **refused**: status 0xFFFFFFFF, and nothing
+  is written. The check behind it calls 0x02008C34 and tests flag 0x801 (0x02008A9A).
+  Interpretation, not yet confirmed: this is the game's rule that XD trades need the National
+  Pokédex.
+
+So the GameCube's side of XD's trades now exists outside a GameCube. The JOY Bus master can't be a
+GBA (the GameCube is always the master), so on real hardware this needs a GameCube-side device.
+Here, the emulated GameCube is driven by Python.
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.

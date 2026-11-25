@@ -1,0 +1,53 @@
+# Gen 3 connectivity: the scoreboard
+
+**The goal (Fred, 25 November):** full connectivity compatibility across the Gen 3 GBA games, and
+the GameCube's side recreated too. The feature-by-feature detail is in
+[ROADMAP.md](ROADMAP.md#everything-the-games-link-for). This page is the short scoreboard, with a
+log of each working evening.
+
+Status words:
+- **hardware**: done on a real GBA.
+- **simulator**: ported from the source and tested in hwsim or the emulator, not yet on hardware.
+- **started**: under way.
+- **open**: nothing done yet.
+
+| Route | Feature | Status |
+|---|---|---|
+| Cable | Trade Center trades (all five games) | hardware |
+| Cable | Colosseum single/double battles | hardware |
+| Cable | Record Mixing (bases, TV, the whole record; Emerald layout) | hardware (Ruby); Emerald layout simulator |
+| Cable | Battle Tower link multi (Emerald) | hardware |
+| Cable | Berry Blender, 2 players | simulator (second blend stuck on Japanese Emerald; fix in simulator) |
+| Cable | Link Contests (Emerald E mode) | simulator |
+| Cable | 3-4 player features (multi battle, Blender/Mixing/Contests with more players) | parked (the cable's physics) |
+| e-Reader | Mystery Event, Enigma Berry, Battle e-Card trainers (R/S) | hardware |
+| e-Reader | Trainer Hill/Tower cards (Japanese E, FR/LG) | simulator |
+| Wireless (the DUO plays the adapter over a cable) | Mystery Gift Wonder Card | hardware (Japanese Emerald, English LeafGreen) |
+| Wireless (the DUO plays the adapter over a cable) | Wonder News | simulator |
+| Wireless (the DUO plays the adapter over a cable) | Union Room: greetings, card, chat, trading-board trade | simulator; the hardware froze on A over the cable |
+| Wireless (the DUO plays the adapter over a cable) | Mystery Gift with a friend (Send), the game as host | simulator |
+| Wireless (the DUO plays the adapter over a cable) | Direct Corner, step 1 | simulator |
+| Wireless (the DUO plays the adapter over a cable) | Union Room battles, wireless minigames (Berry Crush, Pokémon Jump, Dodrio Berry Picking) | open |
+| Wireless (real adapters, from 25 Nov) | `adapter-check`: the DUO as the game, asking a real adapter | simulator; hardware test 21 |
+| Wireless (real adapters, from 25 Nov) | over-the-air distributor (the DUO hosts through a real adapter) | open |
+| Multiboot | Berry Fix (to a GBA with no cartridge, or with a game) | hardware |
+| Multiboot | Bonus Disc Jirachi, Channel Jirachi | hardware |
+| Multiboot | Save explorer and clock setter (in the Berry Fix carrier) | simulator, with real ROMs and saves |
+| GameCube's side | XD's trade program (maxcng): the GameCube's half | **emulator**: `tools/gcdisc/virtual_gamecube.py` reads the party and trades a Pokémon in, saved by the game's own code (25 Nov) |
+| GameCube's side | Colosseum's battle program (colbtl), XD's battle program (maxbtl) | open (the same JOY server; next) |
+| GameCube's side | Pokémon Box R&S | GBA program read; the GameCube's half open |
+| GameCube's side | coupon.bin (Colosseum) | command map started (23 Nov) |
+
+## Evening of 25 November (hourly, until 22:00)
+
+The plan, in order:
+1. **The virtual GameCube.** Find the command sets of Colosseum/XD's GBA programs by driving them in
+   the emulator, using `tools/gcdisc/joy_master.py`, your real ROMs and a copy of a save. Then make
+   a virtual GameCube read a GBA game's Pokémon through the program the real GameCube would send.
+2. **Over the air.** Grow `rfu_check` into a host (a distributor) through a real adapter, in the
+   simulator first.
+3. Whatever the goal check says next.
+
+Log:
+- 17:45: `adapter-check` committed (6fc1b83); the save explorer installed (5cbac98). Scoreboard written.
+- 18:25: **the virtual GameCube works.** XD's own GBA trade program, driven in the emulator by `virtual_gamecube.py`, reads the champion save's party and trades Channel's Jirachi into slot 4. The game's own save code writes it (counter 2610 to 2611, 14/14 sections valid). Arthur's save is refused, probably because XD trades need the National Pokédex. Protocol in GAMECUBE_MULTIBOOT.md.
