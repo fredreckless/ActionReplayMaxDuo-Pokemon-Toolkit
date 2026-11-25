@@ -473,6 +473,27 @@ So the GameCube's side of XD's trades now exists outside a GameCube. The JOY Bus
 GBA (the GameCube is always the master), so on real hardware this needs a GameCube-side device.
 Here, the emulated GameCube is driven by Python.
 
+**Colosseum's battle program (`colbtl`), first map (25 November, emulator).** It uses the same
+sessions (key "TEST"; its state block is at 0x02025090). Its watchdog returns the GBA to the
+cartridge after 256 quiet frames, so the virtual GameCube starts its sessions at frame 60.
+
+What each command sets up, read from the state block after the command:
+
+| Command | Data | Direction (interpretation, from the reads) |
+|---|---|---|
+| 0xAA | status | GBA to GameCube |
+| 0x99 | 632 bytes from 0x02023DF0 | GBA to GameCube: the trainer and party, as in XD's programs |
+| 0x88 | 0x780 bytes to 0x02024070 | GameCube to GBA. 0x780 is 1920 bytes, for example the other side's teams |
+| 0x77 | 0x780 bytes, the same buffer | the other direction, or a second team |
+| 0x66 | 0x24 bytes to 0x02024800 | GameCube to GBA, 36 bytes a time (a turn's choices?) |
+| 0x55 | 0x24 bytes, the same buffer | as 0x66 |
+| 0x33 | 0x32 bytes from 0x02031F58 | GBA to GameCube, 50 bytes; the first words were 0, 0, 0x10, 0x60032 |
+| 0x22 | 0x32 bytes | as 0x33 |
+| 0x44 | none (back to idle) | |
+
+So `colbtl` looks like the GBA's half of a link battle run move by move between Colosseum and a
+GBA game. Recreating it means the battle exchange itself, not just a read; that is left for later.
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.

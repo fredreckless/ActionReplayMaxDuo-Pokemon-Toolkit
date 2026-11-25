@@ -34,10 +34,10 @@ FLAGS = 0x0201F96C                                     # the program's link flag
 
 
 class VirtualGameCube:
-    def __init__(self, rom, save, program=PROGRAM, bios=None):
+    def __init__(self, rom, save, program=PROGRAM, bios=None, start_frames=300):
         bios = bios or open(os.path.join(ROOT, "bios", "gba_bios.bin"), "rb").read()
         self.g = E.GBA(open(program, "rb").read(), rom, bytes(save), 120000, [], bios=bios)
-        self.g.run(300)                                # through "Link standby..." to its main loop
+        self.g.run(start_frames)                       # through "Link standby..." to its main loop
         self.jm = JoyMaster(self.g)
 
     def session(self, cmd):

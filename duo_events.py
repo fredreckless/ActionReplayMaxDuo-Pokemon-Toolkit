@@ -4733,13 +4733,14 @@ def adapter_check(duo, args, poll_s=0.3):
               f"activity {h['activity']:#04x}  \"{h['name']}\"  checksum {'ok' if h['checksum_ok'] else 'BAD'}")
     record = dict(when=time.strftime("%Y-%m-%d %H:%M:%S"), adapter_id=adapter_id, id_transfers=ident >> 16,
                   entries=entries, hosts=hosts, polls=polls, polls_with_hosts=hit)
-    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, time.strftime("adapter_check_%Y%m%d_%H%M%S.json"))
-    with open(path, "w") as f:
-        import json
-        json.dump(record, f, indent=1)
-    print(f"\n  Saved: {path}")
+    if not os.environ.get("ACTIONREPLAY_NO_LOG"):           # (the tests set this: no log files from them)
+        folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, time.strftime("adapter_check_%Y%m%d_%H%M%S.json"))
+        with open(path, "w") as f:
+            import json
+            json.dump(record, f, indent=1)
+        print(f"\n  Saved: {path}")
     if adapter_id != 0x8001:
         print("  Result: no adapter answered. Check it is pushed fully into the DUO's GBA, and try again.")
     else:
