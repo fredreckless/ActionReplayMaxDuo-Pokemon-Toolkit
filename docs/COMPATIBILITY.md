@@ -34,9 +34,9 @@ Status words:
 | Multiboot | Bonus Disc Jirachi, Channel Jirachi | hardware |
 | Multiboot | Save explorer and clock setter (in the Berry Fix carrier) | simulator, with real ROMs and saves |
 | GameCube's side | XD's trade program (maxcng): the GameCube's half | **emulator**: `tools/gcdisc/virtual_gamecube.py` reads the party and trades a Pokémon in, saved by the game's own code (25 Nov) |
-| GameCube's side | XD's battle program (maxbtl) | emulator: the same sessions; 0x99 gives the same 632-byte trainer+party snapshot (XD battles with your Ruby team). Its 0x88 (240 bytes) and 0x66/0x77 are still open |
+| GameCube's side | XD's battle program (maxbtl) | emulator: 0x99 reads the trainer and party. Read from its code: 0x88 is the GameCube writing 240 bytes, 0x77 one word of three settings bytes, 0x66 a 36-byte exchange; their meaning is open |
 | GameCube's side | Colosseum's battle program (colbtl) | started: command map (the trainer read; 1920-byte and 36-byte buffers in, 50-byte answers out); the battle exchange itself is open |
-| GameCube's side | Pokémon Box R&S | started: in the emulator its 10-frame watchdog and interrupt state found; the virtual Box needs the loader's interrupt state (GAMECUBE_MULTIBOOT.md) |
+| GameCube's side | Pokémon Box R&S | started: the opening works in the emulator (one reset, game code, key, low-byte commands; 0x55 reads the cartridge); its status and box transfers are next |
 | GameCube's side | coupon.bin (Colosseum) | command map started (23 Nov) |
 
 ## Evening of 25 November (hourly, until 22:00)
@@ -57,3 +57,4 @@ Log:
 - 19:20: over the air, stage 1. `adapter-check --host` makes the DUO a distributor through a real adapter: it broadcasts, a game joins, and its first frames are kept. Simulator tests pass. This is hardware test 22.
 - 20:20: `tests/test_virtual_gamecube.py`: a regression test that XD reads the party and a trade is saved (skipped without the owner's files). Pokémon Box's program looked at: it resets within about 13 frames unless the GameCube talks from boot; to finish later.
 - 20:25: Box with interrupts enabled from the start: its JOY handler answers (S+1 counts the GameCube's resets), but a second plain reset sends it back to the cartridge at frame 6. Its reset reply and key exchange must come first; for the next session.
+- 21:05: Pokémon Box's opening found and working in the emulator (`tools/gcdisc/box_probe.py`). maxbtl's other commands read from its code (0x88 the GameCube writes 240 bytes; 0x77 three settings bytes; 0x66 36 bytes).

@@ -509,6 +509,20 @@ hands over. Starting it in that state is the next step for a virtual Pokémon Bo
 Its commands are the low byte of each word (0xAA, 0x55, 0xCC, 0xEE, 0x88, 0x77, 0x33), after a
 key at S+0x10. This is a different scheme from the XD/Colosseum programs' "TEST" sessions.
 
+**The opening, found at 21:00** (`tools/gcdisc/box_probe.py`). The program turns its own JOY port
+and interrupts on at about frame 9. From then on:
+
+1. **One JOY reset only.** A second reset while the handshake is open sends it back to the
+   cartridge (0x02000F18). That is what ended the earlier attempts.
+2. **The reset's reply** is the cartridge's game code, "AXVE".
+3. **The key** is the word at S+0x10: 0 here. Writing it authenticates the GameCube (JOYSTAT
+   0x30).
+4. **Commands** go in the low byte, and the reply comes on the next read. 0x55 returns the
+   cartridge's word at 0x08000100 (0xEAFFFFF2 on US Ruby).
+5. **0xAA (status)** keeps answering a plain 0xAA. Its full status waits for the program's
+   ready flag (0x0200AF10 + 2), which hadn't come after 150 frames. That is the next thing to find.
+
+
 ## Related projects: similarities, differences, and what is new here
 
 Links marked † were found by search but not opened.
