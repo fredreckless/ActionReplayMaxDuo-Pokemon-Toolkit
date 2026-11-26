@@ -5039,6 +5039,10 @@ def parser():
     x.add_argument("--mail", metavar="FILE.dm3", nargs=1, help="day-care letters to bring")
     x.add_argument("--tower", metavar="FILE.bt3", nargs=1, help="a Battle Tower trainer to bring")
     common(x)
+    sub.add_parser("inspect", help="the save explorer: sent to a GBA in the owner's Berry Fix, it reads the "
+                   "cartridge's save and shows everything in it (reads only); add --send")
+    sub.add_parser("clock", help="set a Ruby/Sapphire/Emerald cartridge's clock from this PC's time "
+                   "(--set 'YYYY-MM-DD HH:MM'); add --send")
     b = sub.add_parser("bases", help="read-only: write a save backup's Secret Bases as .sb3 files; no DUO needed")
     b.add_argument("save", metavar="SAVE.sav")
     b.add_argument("--game", choices=["Ruby", "Sapphire", "Emerald"], help="if the backup's folder doesn't say")
@@ -5092,6 +5096,10 @@ def wrong_route(command, path):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("inspect", "clock"):      # the berry tools (tools/berrytools/README.md)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "berrytools"))
+        import berry_tools
+        return berry_tools.main(argv)
     for opt in ("--wait", "--virtual"):          # global options: they go before the command
         if opt in argv[1:]:
             k = argv.index(opt)
