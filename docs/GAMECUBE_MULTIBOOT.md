@@ -494,6 +494,25 @@ What each command sets up, read from the state block after the command:
 So `colbtl` looks like the GBA's half of a link battle run move by move between Colosseum and a
 GBA game. Recreating it means the battle exchange itself, not just a read; that is left for later.
 
+**XD's battle program (`maxbtl`), its other commands (26 November).** Read from its code (the
+unpacked EWRAM, `extracted/xd_eur/disasm/maxbtl_thumb.txt`; JOY handler at 0x0200F928, state block
+J = 0x0202BB90), then driven in the emulator (`tools/gcdisc/maxbtl_probe.py`). S2 is 0x0202B2D0.
+Each command is a "TEST" session like the trade program's.
+
+| Command | Data | What it is |
+|---|---|---|
+| 0x99 | the GBA streams 632 bytes from 0x0202A8C0 | the trainer and party snapshot, as in the trade program |
+| 0x77 | one word from the GameCube | the battle's **rules**: S2+0x888 = word >> 24 (**1 single, 2 double battle**: the selection screen lays out one or two leads), S2+0x889 = word & 0xFF (**how many Pokémon to choose**, capped at the party size; 0 = no selection), S2+0x88A = (word >> 8) & 0xFF (a third rule passed to the screen; level 50 showed no difference). S2+0x8A8 bit 0 = rules received |
+| 0x88 | 0x780 bytes (1920 = 6 × 320) from the GameCube into 0x0202AB40 | flag 0x0202B2C0 cleared, then set when the block is complete. With the rules set, the block **opens the party selection**: "Please select a POKéMON", the cartridge's own party, "No. 1, 2..." as you choose, and OK. Its contents aren't shown on that screen (zeros work as well); six 320-byte records are probably the opponent's team for the battle itself |
+| 0x66 | a three-part message from the GameCube | 1) 36 bytes into S2: its first word's low 24 bits are six 4-bit party slots (0xF = none), and their count goes to S2+0x8A9; 2) that many **340-byte records** into S2+0x24; 3) S2[7] × 24 bytes into 0x0202BAEC; then S2+0x8AA is set. The other side's chosen team and its per-turn data, presumably |
+| 0x60 / 0x61 | none | end the program (interrupts off, then back to the cartridge or a reset) |
+
+**The selection's result.** Choosing three (party slots 0, 1, 2) and OK returns to "Link standby..."
+and leaves the order at **0x0202BB80** as `10 F2 FF`, that is slots 0, 1, 2, then 0xF ×3. That is the
+same six-nibble form as 0x66's first word, so each side tells the other its order the same way. The
+632-byte 0x99 snapshot doesn't change, and the 0xAA status stays 0x000000AA. How the GameCube
+collects the order is the next thing to find, probably the GBA's half of the 0x66 exchange.
+
 **Pokémon Box's program (`agbbin.bin`) in the emulator (25 November, unfinished).** Started on
 its own, it returns the GBA to the cartridge after about 13 frames (RegisterRamReset 0xE0, then
 SoftReset).
