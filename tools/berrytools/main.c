@@ -248,6 +248,13 @@ static void rtc_write(const u8 dt[7]) {
     rtc_end();
 }
 static int bcd(u8 v) { return (v >> 4) * 10 + (v & 15); }
+/* The clock chip answering at all? With its battery flat the S-3511A on these cartridges doesn't run, and every
+ * byte read back is the same (on hardware, 26 Nov: "2065-65-65 45:65:65", each byte 0x65 - the read command). */
+static int rtc_dead(const u8 *dt) {
+    for (int i = 1; i < 7; i++) if (dt[i] != dt[0]) return bcd(dt[1]) < 1 || bcd(dt[1]) > 12 || bcd(dt[2]) < 1 || bcd(dt[2]) > 31;
+    return 1;
+}
+
 
 /* days since 1 January 2000 for a BCD date, as the games count (pokeruby RtcGetDayCount) */
 static int day_count(int y, int m, int d) {
@@ -715,8 +722,8 @@ static void page_clock(void) {
     s_add(num0(bcd(dt[2]), 2)); s_ch(' '); s_add(num0(bcd(dt[4] & 0x3F), 2)); s_ch(':'); s_add(num0(bcd(dt[5]), 2));
     s_ch(':'); s_add(num0(bcd(dt[6]), 2));
     row(y, "Cartridge clock", sbuf, ok ? C_TEXT : C_RED); y += 15;
-    row(y, "Clock chip", (st & 0x80) ? "power was lost" : (st & 0x40) ? "running, 24-hour" : "running, 12-hour",
-        (st & 0x80) ? C_RED : C_GREEN); y += 15;
+    row(y, "Clock chip", rtc_dead(dt) ? "not answering (battery flat?)" : (st & 0x80) ? "power was lost"
+        : (st & 0x40) ? "running, 24-hour" : "running, 12-hour", (rtc_dead(dt) || (st & 0x80)) ? C_RED : C_GREEN); y += 15;
     int rtcdays = day_count(bcd(dt[0]), bcd(dt[1]), bcd(dt[2]));
     s16 offd = (s16)rd16(sb2 + 0x98); s8 offh = sb2[0x9A], offm = sb2[0x9B];
     int gd = rtcdays - offd, gh = bcd(dt[4] & 0x3F) - offh, gm = bcd(dt[5]) - offm;
@@ -1174,24 +1181,32 @@ static void from_secs(u32 t, u8 *dt) {
 /* The new time ticks on from the PC's value (sent with an allowance for the transfer), counting frames
  * (59.73 a second) since this program started; the D-pad adjusts it before A sets it. */
 static void clock_mode(void) {
-    u8 now[7], want[7], st;
+    u8 now[7], want[7], back[7], st;
     s32 adjust = 0;
     u32 frames = 0, base = to_secs(params.dt);
-    int done = 0;
+    int done = 0, failed = 0, full = 1;
     for (;;) {
         st = rtc_status(); rtc_read(now);
+        int dead = rtc_dead(now);
         from_secs(base + adjust + __aeabi_uidiv(frames * 100, 5973), want);
-        background(); titlebar("SET THE CLOCK", 0, 1);
-        window(4, 22, 232, 62);
-        text(14, 25, "Clock now", C_GREY);
-        show_dt(30, 40, now, (st & 0x80) ? C_RED : C_TEXT);
-        if (st & 0x80) text(14, 58, "(the clock chip had lost power)", C_RED);
+        if (full) {                                    /* the whole screen only when something changes: */
+            background(); titlebar("SET THE CLOCK", 0, 1);   /* redrawing it all every refresh strobed */
+            window(4, 22, 232, 62);
+            text(14, 25, "Clock now", C_GREY);
+            window(4, 86, 232, 58);
+            text(14, 89, failed ? "Not kept" : done ? "Clock set" : "Set it to", C_GREY);
+            if (!done) text(14, 122, "up/down 1 min, left/right 1 hour", C_GREY);
+            else if (failed) text(14, 122, "The chip didn't keep it: battery flat?", C_RED);
+            footer(done ? "Done. Switch off whenever you like." : "A set the clock   B leave it");
+            full = 0;
+        }
+        rect(10, 38, 220, 34, C_WHITE);                /* only the changing lines from here on */
+        show_dt(30, 40, now, (dead || (st & 0x80)) ? C_RED : C_TEXT);
+        if (dead) text(14, 58, "(not answering: battery flat?)", C_RED);
+        else if (st & 0x80) text(14, 58, "(the clock chip had lost power)", C_RED);
         else if (bcd(now[0]) < 2) text(14, 58, "(still in 2000/2001: the Berry glitch years)", C_GREY);
-        window(4, 86, 232, 58);
-        text(14, 89, done ? "Clock set" : "Set it to", C_GREY);
-        show_dt(30, 104, want, done ? C_GREEN : c_theme);
-        if (!done) text(14, 122, "up/down 1 min, left/right 1 hour", C_GREY);
-        footer(done ? "Done. Switch off whenever you like." : "A set the clock   B leave it");
+        rect(10, 102, 220, 16, C_WHITE);
+        show_dt(30, 104, want, failed ? C_RED : done ? C_GREEN : c_theme);
         for (int i = 0; i < 20; i++) {                 /* about a third of a second between redraws */
             vsync(); frames++;
             u16 k = key_pressed();
@@ -1208,7 +1223,9 @@ static void clock_mode(void) {
             if (k & K_A) {
                 from_secs(base + adjust + __aeabi_uidiv(frames * 100, 5973), want);
                 rtc_write(want);
-                done = 1;
+                rtc_read(back);                        /* did the chip take it? (minutes may tick over) */
+                failed = rtc_dead(back) || back[0] != want[0] || back[1] != want[1] || back[2] != want[2];
+                done = 1; full = 1;
             }
             break;
         }
