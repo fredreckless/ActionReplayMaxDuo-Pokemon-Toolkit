@@ -5355,7 +5355,7 @@ def _():
     assert "JOINED the DUO over the air" in text and da.children == [] and ca.parent is None, text
 
 
-def air_host_session(script, seconds=20, wall=120, wonder_card=None):
+def air_host_session(script, seconds=20, wall=120, wonder_card=None, driver=None):
     """The air_host build on the DUO, a real adapter (rfu_air.AirAdapter) in its port, and a Python game
     with its own adapter over the air, running `script(game)`."""
     import rfu_air, rfu_wire
@@ -5374,8 +5374,17 @@ def air_host_session(script, seconds=20, wall=120, wonder_card=None):
         while True:
             yield ("delay", 1000 * rfu_air.MS)
 
-    side, _ = clock.wire(child(), ca.run(), ("child game", "child adapter"))
+    if script is not None:
+        side, _ = clock.wire(child(), ca.run(), ("child game", "child adapter"))
     hw.attach_link_game(da.run())
+    if driver is not None:                             # the tool's own command drives the DUO
+        try:
+            out["tool"] = quiet(driver, duo)
+        except W.DuoError as e:
+            out["tool_error"] = str(e)
+        assert duo.hello() == 0x104
+        hw.stop(); clean(hw)
+        return out, None, [], {}, [(x.name, x.error) for x in clock.sides if x.error], game, da, ca
     W.run_program(duo, "air_host")
     if wonder_card:
         quiet(W.load_gift, duo, wonder_card)
@@ -5437,6 +5446,35 @@ def _():
     assert client.saved_card == card and client.saved_ram_script == script
     assert counters["link"] >> 4 & 0xF == 6 and not counters["link"] >> 8 & 0xFF, hex(counters["link"])   # mg_step 6, no errors
     assert da.sent > 50 and ca.sent > 50 and counters["frames"] & 0xFFFF >= da.sent - 1, (da.sent, ca.sent, counters)
+
+
+@test("gift --air: an English Wonder Card through the tool's own command - the distributor broadcasts the English serial, the game's Mystery Gift over the air saves the card")
+def _():
+    path, card, script = test_wc3("English")
+    args = types.SimpleNamespace(card=path, serial=None, seconds=120, air=True)
+    out, _, _, _, errors, game, da, ca = air_host_session(lambda g: gift_script(g, RFU.EN_EMERALD), driver=lambda duo: W.air_gift(duo, args, poll_s=0.2))
+    rec, text = out["tool"]
+    assert not errors and out.get("done"), (errors, game.errors, text[-1500:])
+    child, client = out["result"]
+    assert client.result == RFU.CLI_MSG_CARD_RECEIVED and client.saved_card == card and client.saved_ram_script == script
+    assert rec["serial"] == 0x7F7D and rec["sent"] and rec["child"] == ca.id and rec["step"] in (4, 6), rec
+    assert [c for c, _ in da.log][-2:] == [0x30, 0x3D], [hex(c) for c, _ in da.log][-4:]      # hung up, asleep
+    assert rec["retries"] == 0 and rec["mg_step"] == 6 and not rec["errors"], rec
+    assert "Wonder Card sent: the game saves it now." in text and "a game has joined" in text, text
+    assert "Wireless Adapter in the DUO's GBA" in text, text
+
+
+@test("gift --air: without a card it says what it needs; with nobody joining it says to start Mystery Gift and hangs up")
+def _():
+    out, *_ = air_host_session(None, driver=lambda duo: W.air_gift(duo, types.SimpleNamespace(card=None, serial=None, seconds=5)))
+    assert "--card" in out.get("tool_error", ""), out
+    path, card, script = test_wc3()
+    args = types.SimpleNamespace(card=path, serial=None, seconds=3)
+    out, _, _, _, errors, game, da, ca = air_host_session(None, driver=lambda duo: W.air_gift(duo, args, poll_s=0.2))
+    rec, text = out["tool"]
+    assert rec["serial"] == 0x7F7F and not rec["child"] and not rec["sent"] and rec["step"] == 6, rec   # Japanese card
+    assert "No game joined" in text and [c for c, _ in da.log][-2:] == [0x13, 0x3D] or [c for c, _ in da.log][-1] == 0x3D, (text, da.log[-3:])
+    assert 0x19 in [c for c, _ in da.log] and 0x1B in [c for c, _ in da.log], [hex(c) for c, _ in da.log]
 
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""

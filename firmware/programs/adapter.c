@@ -2343,6 +2343,8 @@ static int pc_service(api_t *api)
     case 36: v = air_step | (n_air_fail & 0xFF) << 8 | air_child << 16; break;
     case 37: v = n_air_frames | n_air_rx << 16; break;
     case 38: v = n_air_retries | n_resent << 16; break;
+    case 39: dist_serial = idx & 0x7FFF; if (arg >> 24 & 0xF) host_lang = arg >> 24 & 0xF;   /* --serial, language */
+             build_host(); v = dist_serial | host_lang << 16; break;
 #endif
     default: v = 0xFFFFFFFF; break;
     }

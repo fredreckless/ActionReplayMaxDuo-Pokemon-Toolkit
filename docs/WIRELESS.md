@@ -334,6 +334,36 @@ Two things came out of it:
   hardware (the loop's slowest frame). It is probably host_frame's Mystery Gift step building a
   block.
 
+## `gift --air` (26 November)
+
+`python duo_events.py gift --air --card FILE.wc3 [--serial HEX] [--seconds N]` is the command (hardware
+test 23). The steps:
+
+1. Upload `air_host` and load the card (the same PUT and CRC check as `gift`).
+2. Set the broadcast with PC selector 39 (serial | language << 24). By default the serial follows
+   the card's language: 7F7F and language 1 for a Japanese card, 7F7D and 2 otherwise.
+3. GO (selector 35) with at most 120 seconds.
+4. Print each step and the trace as they happen.
+5. Stop three seconds after Mystery Gift reaches its last step. The program then hangs up (0x30)
+   and puts the adapter to sleep (0x3D).
+
+The record is `air_gift.last`; there is no log file yet.
+
+The tests in `tests/test_v4.py`:
+
+- the tool's command with an English card (serial 7F7D) over the air model, with the game saving it;
+- no card, and nobody joining;
+- the two firmware-level tests above.
+
+Planted bugs (`tests/mutate4.py`), all caught:
+
+- the firmware: the game's packet handed over one word late; resending only the UNI packets the
+  game answered; the PC's serial losing its top bit;
+- the tool: the Japanese serial for every card; stopping as soon as a game joins.
+
+The firmware ones were checked here by patching the five changed bytes of the embedded image,
+because the PC has no clang. `mutate4 prog` rebuilds them wherever clang 18.1 is installed.
+
 ## Next steps
 
 1. **Run `python duo_events.py gift` again on real hardware.** Look at the flick table and the scope,

@@ -15,6 +15,9 @@ FW42_MUTANTS = {
     "run accepts an entry point outside the code": ("    cmp  r1, r4\n    bhs  run_bad\n", "", "refused"),
 }
 PROG_MUTANTS = {      # firmware/programs/adapter.c: rebuilt and embedded in a copy of the tool
+    "air_host: hands the distributor the game's packet one word late": ("                memcpy(req, rx + 1, (n < 32 ? n : 32) * 4);", "                memcpy(req, rx + 2, (n < 32 ? n : 32) * 4);", "air_host: the DUO's distributor drives"),
+    "air_host: resends only the UNI packets the game answered": ("        if (hf_uni && !uni_acked && n_resent < 0xFFFF)  /* (see clock_master_turn: resend unanswered) */", "        if (hf_uni && uni_acked && n_resent < 0xFFFF)  /* (see clock_master_turn: resend unanswered) */", "air_host: end to end"),
+    "air_host: drops the top bit of the PC's serial": ("    case 39: dist_serial = idx & 0x7FFF;", "    case 39: dist_serial = idx & 0x3FFF;", "gift --air: an English"),
     "join: never acknowledges the game's answer": ("        u32 f = (ni.state & 0xF) << 10 | 1u << 9 | ni.phase << 5 | ni.n[ni.phase] << 7;", "        u32 f = (ni.state & 0xF) << 10 | ni.phase << 5 | ni.n[ni.phase] << 7;", "the game as wireless host"),
     "join: names itself with a serial the game doesn't accept": ("    0x02, 0x00,                          /* serialNo: RFU_SERIAL_GAME */", "    0x77, 0x77,", "the game as wireless host"),
     "join: no sequence numbers on its link commands": ("        tx_cmd[0] |= child_seq << 5;", "        ;", "stage H2b"),
@@ -93,6 +96,8 @@ EREADER_MUTANTS = {  # firmware/programs/ereader.c: the e-Reader on the GBA link
 }
 
 PC_MUTANTS = {
+    "gift --air: the Japanese serial for every card": ("    serial = getattr(args, \"serial\", None) or (0x7F7F if japanese else 0x7F7D)", "    serial = getattr(args, \"serial\", None) or 0x7F7F", "gift --air: an English"),
+    "gift --air: stops as soon as a game joins": ("            if step in (5, 6) or (done_at and time.time() - done_at > 3):", "            if step in (4, 5, 6) or (done_at and time.time() - done_at > 3):", "gift --air: an English"),
     "multiboot: the program's file not padded to whole words": ("    put_blob(duo, blob.ljust((len(blob) + 3) & ~3, b\"\\0\"), \"program\")", "    put_blob(duo, blob, \"program\")", "isn't a multiple of 16"),
     "multiboot: sent without --send": ("    if not getattr(args, \"send\", False):\n        print(\"  Not sent", "    if False:\n        print(\"  Not sent", "isn't a multiple of 16"),
     "multiboot: the GBAs that answered counted from the wrong bits": ("                    n = bin(st >> 16 & 0x0E).count(\"1\")", "                    n = bin(st >> 8 & 0x0E).count(\"1\")", "Multiboot to three GBAs"),
@@ -222,7 +227,7 @@ def run(kind, name):
         in_walk = good_src.count(old) == 0 and open(walk_path).read().count(old) == 1   # (the shared walk)
         assert in_walk or good_src.count(old) == 1, name
         # the everyday and the lab build share adapter.c
-        builds = {"prog": ("adapter", "adapter_lab", "union", "join"), "ereader": ("ereader",), "trade": ("trade",), "mix": ("mix",),
+        builds = {"prog": ("adapter", "adapter_lab", "union", "join", "air_host"), "ereader": ("ereader",), "trade": ("trade",), "mix": ("mix",),
                   "colosseum": ("colosseum",), "tower": ("tower",), "blender": ("blender",),
                   "contest": ("contest",), "lab4p": ("lab4p",), "mbsend": ("mbsend",)}[kind]
         with BUILD_LOCK:
