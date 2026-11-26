@@ -5355,7 +5355,7 @@ def _():
     assert "JOINED the DUO over the air" in text and da.children == [] and ca.parent is None, text
 
 
-def air_host_session(script, seconds=20, wall=120):
+def air_host_session(script, seconds=20, wall=120, wonder_card=None):
     """The air_host build on the DUO, a real adapter (rfu_air.AirAdapter) in its port, and a Python game
     with its own adapter over the air, running `script(game)`."""
     import rfu_air, rfu_wire
@@ -5365,6 +5365,7 @@ def air_host_session(script, seconds=20, wall=120):
     air.pull = clock.run_until
     da, ca = air.add(rfu_air.AirAdapter(swaps=())), air.add(rfu_air.AirAdapter())
     game, out = RFU.Game(), {}
+    air_host_session.air = air
 
     def child():
         yield ("delay", 25 * 228 * 30)
@@ -5376,6 +5377,8 @@ def air_host_session(script, seconds=20, wall=120):
     side, _ = clock.wire(child(), ca.run(), ("child game", "child adapter"))
     hw.attach_link_game(da.run())
     W.run_program(duo, "air_host")
+    if wonder_card:
+        quiet(W.load_gift, duo, wonder_card)
     W.program_poll(duo, 35 | seconds << 8)
     t0 = time.time()
     while time.time() - t0 < wall and not out.get("done") and not [x for x in clock.sides if x.error]:
@@ -5387,7 +5390,8 @@ def air_host_session(script, seconds=20, wall=120):
     n = W.program_poll(duo, 2)
     for i in range(max(0, n - 32), n):
         trace.append((W.program_poll(duo, 3 | i << 8), W.program_poll(duo, 4 | i << 8)))
-    counters = dict(frames=W.program_poll(duo, 37), retries=W.program_poll(duo, 38), ni=W.program_poll(duo, 18))
+    counters = dict(frames=W.program_poll(duo, 37), retries=W.program_poll(duo, 38), ni=W.program_poll(duo, 18),
+                    link=W.program_poll(duo, 22), gift=W.program_poll(duo, 28))
     W.program_stop(duo)
     hw.stop(); clean(hw)
     errors = [(x.name, x.error) for x in clock.sides if x.error]
@@ -5403,7 +5407,10 @@ def _():
         r = yield from RFU.wait_join_status(game)
         return found, conn, sender, r
     out, st, trace, counters, errors, game, da, ca = air_host_session(script)
-    assert not errors and out.get("done"), (errors, game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
+    lg = air_host_session.air.log
+    duo_t = [t for t, who, w in lg if who == da.id and w.startswith("sent")]
+    gaps = sorted(((b - a) / (228 * 25), a / (228 * 25)) for a, b in zip(duo_t, duo_t[1:]))[-4:]
+    assert not errors and out.get("done"), (errors, gaps, ca.turns[-3:], len(ca.turns), hex(st), counters)
     found, conn, sender, r = out["result"]
     assert found["serial"] == 0x7F7F and found["checksum_ok"] and found["gname"]["hasCard"], found
     assert conn["status"] == 0 and st >> 16 == ca.id and st & 0xFF == 4, (conn, hex(st))
@@ -5412,6 +5419,24 @@ def _():
     events = [h & 0xFF for h, _ in trace]
     assert 0x07 in events and 0x08 in events and 0x09 in events, [hex(h) for h, _ in trace]   # connected, name, may join
     assert counters["retries"] & 0xFFFF == 0 and game.retries == 0, (counters, game.retries)
+
+
+@test("air_host: end to end over the air - the game's Mystery Gift finds the DUO through the adapters, links, and receives the Wonder Card and its script")
+def _():
+    path, card, script = test_wc3()
+    out, st, trace, counters, errors, game, da, ca = air_host_session(gift_script, seconds=120, wall=170, wonder_card=path)
+    lg = air_host_session.air.log
+    duo_t = [t for t, who, w in lg if who == da.id and w.startswith("sent")]
+    gaps = sorted(((b - a) / (228 * 25), a / (228 * 25)) for a, b in zip(duo_t, duo_t[1:]))[-4:]
+    assert not errors and out.get("done"), (errors, gaps, ca.turns[-3:], len(ca.turns), hex(st),
+                                            {k: hex(v) for k, v in counters.items()})
+    child, client = out["result"]
+    assert child.player_count == 2 and child.multiplayer_id == 1, (child.player_count, child.multiplayer_id)
+    assert child.link_players[0][8:11] == bytes([0xBE, 0xCF, 0xC9]), child.link_players[0]      # "DUO"
+    assert client.result == RFU.CLI_MSG_CARD_RECEIVED, (client.result, client.history)
+    assert client.saved_card == card and client.saved_ram_script == script
+    assert counters["link"] >> 4 & 0xF == 6 and not counters["link"] >> 8 & 0xFF, hex(counters["link"])   # mg_step 6, no errors
+    assert da.sent > 50 and ca.sent > 50 and counters["frames"] & 0xFFFF >= da.sent - 1, (da.sent, ca.sent, counters)
 
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""

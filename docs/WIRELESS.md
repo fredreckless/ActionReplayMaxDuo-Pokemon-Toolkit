@@ -316,7 +316,23 @@ The simulator test "air_host: ..." in `tests/test_v4.py` puts the air model's ad
 DUO's port and a Python game with its own adapter over the air. The game finds the distributor with
 Japanese Emerald's search (serial 0x7F7F), joins, and sends its name over NI. The DUO's NI layer
 receives it and answers "you may join" (RFU_STATUS_JOIN_GROUP_OK), with no retries. There is no PC
-command for it yet; the Wonder Card over the air is next.
+command for it yet.
+
+**End to end (02:00).** The second test, "air_host: end to end over the air", loads a Wonder Card
+the way the tool does (PUT, then the CRC check). It then runs the game's whole Mystery Gift
+(`gift_script`: search, connect, name, join status, link players, `receive_gift`) against the DUO
+through the two adapters. The game saves the card and its RAM script byte for byte. The DUO
+finishes with mg_step 6, no errors and no command retries, after about 190 frames of 0x26 + 0x24.
+
+Two things came out of it:
+
+- **The swap timeout.** A child's adapter says 0x27 "nothing happened" only after the low byte of
+  the game's 0x17 system config, in frames: 32 for Emerald's 0x003C0420, as adapter.c reads it.
+  The air model now uses that value. With a fixed two frames, the game gave up mid-gift.
+- **A pause on the DUO.** Once, during the Mystery Gift phase, the DUO's frame loop went 4
+  frames between packets. That is harmless against a 32-frame timeout, but worth checking on
+  hardware (the loop's slowest frame). It is probably host_frame's Mystery Gift step building a
+  block.
 
 ## Next steps
 

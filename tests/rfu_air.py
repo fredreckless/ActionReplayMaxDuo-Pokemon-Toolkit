@@ -13,7 +13,8 @@ over-the-air work (docs/WIRELESS.md); it carries what librfu's commands do, not 
             adapter.c's host_receive / join_receive take, and pass on unchanged
   0x26      receive: the oldest packet waiting (the same words the sender gave), or nothing
   0x25/0x27 the clock swap: the adapter says 0x28 "data ready" as soon as a packet arrives, else
-            0x27 "nothing happened" after `wait_frames` frames
+            0x27 "nothing happened" after `wait_frames` frames (the low byte of the game's 0x17 system
+            config, as adapter.c reads it: 32 for Emerald's 0x003C0420; 2 before any 0x17)
   0x30      disconnect (both ends)
 
 Children sit in slot 0 only, as in the DUO's own adapter.c. Time is the stations' clock (emulator
@@ -67,6 +68,9 @@ class AirAdapter(RAM.Adapter):
         if cmd == 0x16:
             raw = b"".join(w.to_bytes(4, "little") for w in data)[:24]
             self.broadcast = raw.ljust(24, b"\0")
+            return []
+        if cmd == 0x17:                                 # system config: its low byte is the swap's timeout
+            self.wait_frames = (data[0] & 0xFF if data else 0) or self.wait_frames      # (frames; Emerald 0x20)
             return []
         if cmd == 0x19:
             self.hosting = True
