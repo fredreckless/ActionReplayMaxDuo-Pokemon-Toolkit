@@ -706,4 +706,6 @@ def lead_and_share(game, card=None, ram_script=b"", news=None, compat=RFU.EN_EME
             parent.received_remote_link_players = False
             return parent, server
     raise LinkError(f"gift not shared (exchange state {parent.exchange_state}, server "
-                    f"{server and server.func}, history {server and server.history[-4:]})")
+                    f"{server and server.func}, history {server and server.history[-4:]}; link callback "
+                    f"{getattr(parent.callback, '__name__', None)}, ready to close {parent.ready_close_link[:2]}, "
+                    f"standby {parent.ready_exit_standby[:2]} #{parent.all_ready_num})")

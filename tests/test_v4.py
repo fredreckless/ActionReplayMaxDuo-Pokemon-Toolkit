@@ -5493,16 +5493,18 @@ def _():
 
 @test("air_join: Mystery Gift with a friend over the air - the game hosts and Sends its card; the DUO, joined through a real adapter, receives the card and RAM script")
 def _():
-    # OPEN (26 Nov, 06:40): the card and script blocks reach the DUO and the game's server finishes, but the
-    # close never completes over the air (the DUO's client stays in mode 0, join_linked 0); in the cable
-    # build the same exchange passes. Kept as a skip until the DUO's child is paced to the radio rounds.
+    # OPEN (26 Nov): the card and script blocks reach the DUO and the game's server finishes (it has the
+    # DUO's answer), but the close never completes over the air: the game sends READY_CLOSE and waits
+    # (wait_all_ready_close, ready [True, False]); the DUO never answers it (no EV_CLOSE in its trace),
+    # and at the end its selector 32 reads join_linked 0, though it traced the link players. In the
+    # cable build the same exchange passes. Kept as a skip until that is found.
     if not os.environ.get("AIR_JOIN_H3"):
         raise Skip("open: the friend gift over the air doesn't close yet (set AIR_JOIN_H3=1 to run)")
     import host_game_model as HG
     path, card, script = test_wc3("English")
     out, st, trace, counters, errors, game, da, ca = air_host_session(lambda g: HG.lead_and_share(g, card, script, max_frames=1600),
                                                                       seconds=120, wall=170, program="air_join")
-    assert not errors and out.get("done"), (errors, (da.sent, da.queued_max, ca.sent, ca.queued_max, air_host_session.air.rounds), game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
+    assert not errors and out.get("done"), (str(errors)[-260:], (da.sent, da.queued_max, ca.sent, ca.queued_max, air_host_session.air.rounds), game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
     parent, server = out["result"]
     assert server.result == HG.SVR_MSG_CARD_SENT, server.history
     assert not any(parent.child_recv_errors), parent.child_recv_errors

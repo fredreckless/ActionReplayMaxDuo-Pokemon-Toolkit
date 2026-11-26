@@ -384,7 +384,16 @@ retries.
 **Still open:** Mystery Gift with a friend over the air (`lead_and_share`). The card and RAM
 script blocks reach the DUO and the game's server finishes, but the link never closes. The DUO's
 client is left in mode 0 with join_linked 0. The cable build passes the same exchange. The test is
-kept and skipped; set AIR_JOIN_H3=1 to run it.
+kept and skipped; set AIR_JOIN_H3=1 to run it. Narrowed down at 07:00:
+
+- the game sends READY_CLOSE once and waits for the DUO's (`wait_all_ready_close`, ready
+  [True, False]);
+- the DUO never sends it: there is no "ready to close" in its trace;
+- its selector 32 reads join_linked 0 at the end, although it traced "link players exchanged".
+
+Something is resetting the DUO's child state or keeping its send-block state busy, so `close_due`
+is never acted on. The failure message (host_game_model) now names the game's link callback and
+its ready flags.
 
 **The air model now has radio rounds.** It carries one packet each way per frame, in order (a
 queue per station), as real adapters exchange once per radio frame. Without rounds, a sender
