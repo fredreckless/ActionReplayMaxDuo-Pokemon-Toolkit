@@ -5354,6 +5354,65 @@ def _():
     assert b"HELLO" in raw, [hex(w) for w in rec["child_frames"]]
     assert "JOINED the DUO over the air" in text and da.children == [] and ca.parent is None, text
 
+
+def air_host_session(script, seconds=20, wall=120):
+    """The air_host build on the DUO, a real adapter (rfu_air.AirAdapter) in its port, and a Python game
+    with its own adapter over the air, running `script(game)`."""
+    import rfu_air, rfu_wire
+    hw, duo = run42()
+    clock = rfu_wire.Clock()
+    air = rfu_air.Air(now=lambda: getattr(hw, "blocks", 0))
+    air.pull = clock.run_until
+    da, ca = air.add(rfu_air.AirAdapter(swaps=())), air.add(rfu_air.AirAdapter())
+    game, out = RFU.Game(), {}
+
+    def child():
+        yield ("delay", 25 * 228 * 30)
+        out["result"] = yield from script(game)
+        out["done"] = True
+        while True:
+            yield ("delay", 1000 * rfu_air.MS)
+
+    side, _ = clock.wire(child(), ca.run(), ("child game", "child adapter"))
+    hw.attach_link_game(da.run())
+    W.run_program(duo, "air_host")
+    W.program_poll(duo, 35 | seconds << 8)
+    t0 = time.time()
+    while time.time() - t0 < wall and not out.get("done") and not [x for x in clock.sides if x.error]:
+        if W.program_poll(duo, 36) & 0xFF in (5, 6):
+            break
+        time.sleep(0.2)
+    st = W.program_poll(duo, 36)
+    trace = []
+    n = W.program_poll(duo, 2)
+    for i in range(max(0, n - 32), n):
+        trace.append((W.program_poll(duo, 3 | i << 8), W.program_poll(duo, 4 | i << 8)))
+    counters = dict(frames=W.program_poll(duo, 37), retries=W.program_poll(duo, 38), ni=W.program_poll(duo, 18))
+    W.program_stop(duo)
+    hw.stop(); clean(hw)
+    errors = [(x.name, x.error) for x in clock.sides if x.error]
+    return out, st, trace, counters, errors, game, da, ca
+
+
+@test("air_host: the DUO's distributor drives a real adapter as the host; a game over the air finds it, joins, sends its name and is told it may join")
+def _():
+    def script(game):
+        found = yield from RFU.find_distributor(game)                  # Japanese Emerald: serial 0x7F7F
+        conn = yield from RFU.connect_to(game, found["id"])
+        sender = yield from RFU.send_child_name(game, RFU.child_name_bytes())
+        r = yield from RFU.wait_join_status(game)
+        return found, conn, sender, r
+    out, st, trace, counters, errors, game, da, ca = air_host_session(script)
+    assert not errors and out.get("done"), (errors, game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
+    found, conn, sender, r = out["result"]
+    assert found["serial"] == 0x7F7F and found["checksum_ok"] and found["gname"]["hasCard"], found
+    assert conn["status"] == 0 and st >> 16 == ca.id and st & 0xFF == 4, (conn, hex(st))
+    assert sender.state == RFU.SEND_SUCCESS, hex(sender.state)
+    assert r.state == RFU.RECV_SUCCESS and bytes(r.buf) == b"\x05", (hex(r.state), r.buf)
+    events = [h & 0xFF for h, _ in trace]
+    assert 0x07 in events and 0x08 in events and 0x09 in events, [hex(h) for h, _ in trace]   # connected, name, may join
+    assert counters["retries"] & 0xFFFF == 0 and game.retries == 0, (counters, game.retries)
+
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""
     passed = failed = skipped = 0

@@ -289,6 +289,35 @@ Two tests use it:
 Children use slot 0 only, as in adapter.c. Radio timing, signal strength and lost packets are not
 modelled yet.
 
+## The distributor through a real adapter (`air_host`, 26 November)
+
+The `air_host` build is adapter.c compiled with `-DAIR_HOST` (firmware/programs.py). It keeps the
+distributor's server side as it is: `build_host`'s broadcast, `host_receive`, `host_frame`, the NI
+layer, link_rfu_2's parent and the Mystery Gift server.
+
+What changes is the link port. The part that played the adapter as clock slave is replaced by
+librfu's master side, taken from rfu_check.c, so the DUO is now the **parent game** with a real
+adapter in its port:
+
+1. AgbRFU_SoftReset and Sio32ID, then 0x10, 0x17, 0x16 (`host_cfg`) and 0x19.
+2. 0x1A once a frame until a game joins, then 0x1B.
+3. Once a frame: 0x26 (the child's packet, handed to `host_receive`), then 0x24 (`host_frame`'s
+   packet, resent if the game's UNI answer went missing, as before).
+4. 0x30 and 0x3D at the end.
+
+PC selectors: 35 GO (seconds), 36 status (step | failures << 8 | child id << 16), 37 frames | packets
+received << 16, 38 retries | resends << 16. The trace, the gift loading (PUT, 20/21) and the NI
+selectors are unchanged.
+
+Size: **10,316 bytes**, ending at 0x0203A85C, well below 0x0203AE00. The slave builds (adapter,
+union, join, lab, probe) come out byte for byte the same as before.
+
+The simulator test "air_host: ..." in `tests/test_v4.py` puts the air model's adapter in the
+DUO's port and a Python game with its own adapter over the air. The game finds the distributor with
+Japanese Emerald's search (serial 0x7F7F), joins, and sends its name over NI. The DUO's NI layer
+receives it and answers "you may join" (RFU_STATUS_JOIN_GROUP_OK), with no retries. There is no PC
+command for it yet; the Wonder Card over the air is next.
+
 ## Next steps
 
 1. **Run `python duo_events.py gift` again on real hardware.** Look at the flick table and the scope,

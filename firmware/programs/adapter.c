@@ -121,10 +121,10 @@ static void trace(u32 cmd, u32 len, u32 data)
 enum { ST_IDLE = 0, ST_HOST_CLOSED = 1, ST_HOST_OPEN = 2, ST_SEARCHING = 3, ST_CONNECTING = 4,
        ST_CONNECTED = 5, ST_ASLEEP = 0xFF };
 
-static u32 adapter_state, system_config, game_config[6];
-static u32 req[32], req_len, req_cmd;
-static u32 ack[32], ack_len;
-static int swap_after;                 /* the game hands us the clock after this command */
+__attribute__((unused)) static u32 adapter_state, system_config, game_config[6];
+__attribute__((unused)) static u32 req[32], req_len, req_cmd;
+__attribute__((unused)) static u32 ack[32], ack_len;
+__attribute__((unused)) static int swap_after;                 /* the game hands us the clock after this command */
 
 /* ------------------------------------------------------------------ a distributor in range
  * What a searching game sees (0x1D): one host, broadcasting what Emerald's Mystery Gift looks
@@ -161,7 +161,7 @@ static u32 sweep_n, found_serial;
 #else
 static u32 sweep;
 /* 512 serials a block, each block offered twice (a cycle is ~171 answers, ~2.8 s); then the next */
-__attribute__((noinline)) static u32 next_sweep_serial(void)
+__attribute__((noinline, unused)) static u32 next_sweep_serial(void)
 {
     u32 n = sweep_n++, id = ((n >> 10) << 9 | (n & 511)) & 0x7FFF;
     return id < 3 ? 3 : id;                                    /* 0 and 2 are other serials */
@@ -1398,6 +1398,7 @@ static void capture(void)
 #define capture() ((void)0)
 #endif
 
+#ifndef AIR_HOST                         /* (air_host asks a real adapter instead of answering) */
 static void respond(void)
 {
     u32 cmd = req_cmd;
@@ -1515,7 +1516,9 @@ static void respond(void)
     }
     ack[31] = 0x99660000 | (ack_len << 8) | ((cmd + 0x80) & 0xFF);
 }
+#endif
 
+#ifndef AIR_HOST
 /* ------------------------------------------------------------------ ID exchange (Sio32ID) */
 static const u16 nintendo[4] = { 0x494E, 0x544E, 0x4E45, 0x4F44 };
 static u32 id_count, id_send, id_recv, id_last;
@@ -1883,6 +1886,7 @@ failed:
 }
 
 static u32 last_word_at;
+#endif /* !AIR_HOST */
 
 #if !defined(LAB) && !defined(PROBE)
 /* ------------------------------------------------------------------ the DUO's screen */
@@ -1900,6 +1904,7 @@ static void screen_before_game(api_t *api)
 }
 #endif
 
+#ifndef AIR_HOST
 static void link_word(api_t *api, u32 in)
 {
 #if !defined(LAB) && !defined(PROBE)
@@ -2011,6 +2016,228 @@ static void link_word(api_t *api, u32 in)
         return;
     }
 }
+#endif /* !AIR_HOST */
+
+#ifdef AIR_HOST
+/* ------------------------------------------------------------------ AIR_HOST: a real adapter in our port
+ * The "air_host" build (stage 2 over the air, docs/WIRELESS.md): the same distributor - build_host's
+ * broadcast, host_receive / host_frame, the NI layer, link_rfu_2's parent and the Mystery Gift server -
+ * but the DUO is now the PARENT GAME and a real Wireless Adapter sits in its link port, so the DUO is the
+ * clock master and speaks librfu's commands (rfu_check.c's master code): reset and Sio32ID, 0x10, 0x17,
+ * 0x16 (our broadcast), 0x19 host, 0x1A "who has joined?" once a frame, 0x1B; then once a frame 0x26
+ * (the child's packet: byte count << 8, then its 2-byte-headed sub-frames, as host_receive reads) and
+ * 0x24 (ours: byte count, then 3-byte-headed sub-frames, as host_frame builds them). The adapter carries
+ * them over the air to the game's own adapter. 0x30 and 0x3D at the end. */
+#define MS_LINES 16
+static u32 phase, n_stray, n_flick_timeouts;
+static int stop_requested;
+static api_t *the_api;
+static int pc_service(api_t *api);
+static u32 rx[34], rx_n, air_step, air_child, air_seconds = 30, air_go;
+static u32 n_air_fail, n_air_frames, n_air_rx, n_air_retries;
+
+static void pause_lines(u32 lines)
+{
+    u32 t0 = now();
+    while (now() - t0 < lines && !stop_requested)
+        pc_service(the_api);
+}
+
+static int xfer(u32 out, u32 speed, u32 *in)
+{
+    u32 t0 = now();
+    SIODATA32 = out;
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | speed;
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | speed | CNT_START;
+    for (u32 spin = 0; SIOCNT & CNT_START; spin++)
+        if (now() - t0 > 4 || spin > 20000)
+            return 0;
+    *in = SIODATA32;
+    return 1;
+}
+
+static void soft_reset(void)             /* AgbRFU_SoftReset */
+{
+    RCNT = 0x8000;
+    RCNT = 0x80A0;
+    u32 t0 = now();
+    while (now() - t0 < 18)
+        RCNT = 0x80A2;
+    RCNT = 0x80A0;
+    SIOCNT = CNT_32BIT;
+    pause_lines(2);
+    RCNT = 0;
+    SIOCNT = CNT_32BIT;
+}
+
+static const u16 nintendo[4] = { 0x494E, 0x544E, 0x4E45, 0x4F44 };
+
+static u32 check_id(void)                /* librfu's Sio32ID as clock master */
+{
+    u32 count = 0, send_id = 0, recv_id = 0, last = 0, out = 0;
+    for (u32 round = 0; round < 30 * 8 && !stop_requested; round++) {
+        for (int i = 0; i < 64; i++) {
+            u32 d;
+            if (!xfer(out, 0, &d))
+                break;
+            n_id++;
+            u32 unk0 = d & 0xFFFF, r = d >> 16;
+            if (last == 0) {
+                if (unk0 == recv_id) {
+                    if (count < 4) {
+                        if (recv_id == (u16)~send_id && r == (u16)~recv_id)
+                            count++;
+                    } else
+                        last = r;
+                } else
+                    count = 0;
+            }
+            send_id = count < 4 ? nintendo[count] : 0x8001;
+            recv_id = (u16)~r;
+            out = send_id | recv_id << 16;
+            if (last)
+                return last;
+            if (!(count || r == 0x494E))
+                break;
+            pause_lines(2);
+        }
+        pause_lines(2 * MS_LINES);
+    }
+    return 0;
+}
+
+static int handshake(void)              /* the adapter high, us high, the adapter low, us low */
+{
+    if (!wait_si(1, 80 * MS_LINES))
+        return 0;
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | CNT_2MHZ | CNT_SO_HIGH;
+    if (!wait_si(0, 80 * MS_LINES))
+        return 0;
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | CNT_2MHZ;
+    return 1;
+}
+
+static int attempt(u32 cmd, const u32 *data, u32 n)
+{
+    u32 state = 0, next = 0, ack_n = 0, got, k = 0;
+    u32 out = 0x99660000 | n << 8 | cmd;
+    for (;;) {
+        if (!xfer(out, CNT_2MHZ, &got))
+            return 0;
+        if (state == 0) {
+            if (got != IDLE_WORD)
+                return 0;
+            if (next < n) out = data[next++];
+            else { state = 1; out = IDLE_WORD; }
+        } else if (state == 1) {
+            if (got >> 16 != 0x9966)
+                return 0;
+            rx[0] = got; k = 1;
+            ack_n = (got >> 8) & 0xFF;
+            if (ack_n) { state = 2; out = IDLE_WORD; }
+            else state = 3;
+        } else {
+            if (k < sizeof rx / 4) rx[k] = got;
+            k++;
+            if (k > ack_n) state = 3;
+            else out = IDLE_WORD;
+        }
+        if (!handshake())
+            return 0;
+        if (state == 3) {
+            rx_n = k;
+            return 1;
+        }
+    }
+}
+
+static int command(u32 cmd, const u32 *data, u32 n)   /* librfu: two retries, 130 ms apart */
+{
+    for (u32 tries = 0;; tries++) {
+        rx_n = 0;
+        if (attempt(cmd, data, n)) {
+            n_commands++;
+            last_word = rx[0];
+            if ((rx[0] & 0xFF) == 0xEE) {
+                trace(cmd, n, rx[0]);
+                return 0;
+            }
+            if (cmd != 0x24 && cmd != 0x26 && cmd != 0x1A)
+                trace(cmd, n, rx_n > 1 ? rx[1] : rx[0]);
+            return 1;
+        }
+        SIOCNT = CNT_32BIT | CNT_INTERNAL | CNT_2MHZ;
+        n_air_retries++;
+        if (tries >= 2 || stop_requested) {
+            n_air_fail++;
+            trace(EV_LOST, n, cmd);
+            return 0;
+        }
+        pause_lines(130 * MS_LINES);
+    }
+}
+
+static void until_frame_end(u32 f0)
+{
+    while (now() - f0 < LINES_PER_FRAME && !stop_requested)
+        pc_service(the_api);
+}
+
+static void air_host(void)
+{
+    static const u32 setup[1] = { 0x003C0420 };          /* what Emerald sends */
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | CNT_2MHZ;        /* librfu's command mode, SO low */
+    pause_lines(LINES_PER_FRAME);
+    if (!command(0x10, 0, 0) || !command(0x17, setup, 1) || !command(0x16, host_cfg, 6) || !command(0x19, 0, 0))
+        return;
+    adapter_state = ST_HOST_OPEN;
+    air_step = 3;
+    u32 t0 = now(), limit = air_seconds * 60 * LINES_PER_FRAME;
+    while (!stop_requested && !air_child && now() - t0 < limit) {
+        u32 f0 = now();
+        if (!command(0x1A, 0, 0))
+            return;
+        if ((rx[0] >> 8) & 0xFF)
+            air_child = rx[1] & 0xFFFF;                  /* its id; slot 0 */
+        until_frame_end(f0);
+    }
+    command(0x1B, 0, 0);                                 /* closed to others */
+    if (!air_child)
+        return;
+    /* as adapter.c does when a game connects to it (0x20/0x21) */
+    child_connected = 1;
+    adapter_state = ST_CONNECTED;
+    ni_reset();
+    memset(&nis, 0, sizeof nis);
+    link_state = LS_OFF; hf_len = 0; child_uni_new = 0; uni_acked = 0;
+    memset(&bs, 0, sizeof bs); memset(&rb, 0, sizeof rb);
+    mg_step = mg_sub = mg_got = 0;
+    trace(EV_CONNECTED, 0, air_child);
+    air_step = 4;
+    while (!stop_requested && now() - t0 < limit) {      /* once a frame: theirs, then ours */
+        u32 f0 = now();
+        if (command(0x26, 0, 0)) {
+            u32 n = (rx[0] >> 8) & 0xFF;
+            if (n && (rx[1] >> 8 & 0x1F)) {
+                memcpy(req, rx + 1, (n < 32 ? n : 32) * 4);
+                host_receive();
+                n_air_rx++;
+            }
+        }
+        if (hf_uni && !uni_acked && n_resent < 0xFFFF)  /* (see clock_master_turn: resend unanswered) */
+            n_resent++;
+        else
+            hf_len = host_frame();
+        uni_acked = 0;
+        command(0x24, hf, hf_len);
+        n_air_frames++;
+        until_frame_end(f0);
+    }
+    static const u32 slot0[1] = { 1 };
+    command(0x30, slot0, 1);                             /* hang up on slot 0 */
+    child_connected = 0;
+}
+#endif
 
 /* ------------------------------------------------------------------ the PC */
 static u8 pkt[8];
@@ -2111,12 +2338,19 @@ static int pc_service(api_t *api)
     case 30: v = (i & 31) < 25 ? game_mon[4 * (i & 31)] | game_mon[4 * (i & 31) + 1] << 8
                  | game_mon[4 * (i & 31) + 2] << 16 | (u32)game_mon[4 * (i & 31) + 3] << 24 : 0; break;
 #endif
+#ifdef AIR_HOST
+    case 35: if (idx >= 1 && idx <= 120) air_seconds = idx; air_go = 1; v = air_seconds; break;   /* GO */
+    case 36: v = air_step | (n_air_fail & 0xFF) << 8 | air_child << 16; break;
+    case 37: v = n_air_frames | n_air_rx << 16; break;
+    case 38: v = n_air_retries | n_resent << 16; break;
+#endif
     default: v = 0xFFFFFFFF; break;
     }
     api->reply(0x2A, v);
     return 0;
 }
 
+#ifndef AIR_HOST
 /* ------------------------------------------------------------------ entry */
 __attribute__((section(".text.start")))
 u32 start(api_t *api)
@@ -2161,3 +2395,44 @@ u32 start(api_t *api)
 #endif
     return status_word();
 }
+#endif /* !AIR_HOST */
+
+#ifdef AIR_HOST
+/* ------------------------------------------------------------------ entry (air_host) */
+__attribute__((section(".text.start")))
+u32 start(api_t *api)
+{
+    the_api = api;
+    u16 saved_rcnt = RCNT, saved_siocnt = SIOCNT;
+    last_vcount = VCOUNT & 0xFF;
+    adapter_state = ST_IDLE;
+    build_host();
+    api->log("Distributor: over the air");
+    while (!air_go && !stop_requested) {                 /* the PC loads the gift, then says GO */
+        pc_service(api);
+        screen_before_game(api);
+    }
+    if (!stop_requested) {
+        air_step = 1;
+        soft_reset();
+        u32 id = check_id();
+        last_word = id;
+        if (id != 0x8001) {
+            air_step = 5;
+        } else {
+            air_step = 2;
+            air_host();
+            command(0x3D, 0, 0);                         /* sleep */
+            if (air_step != 5) air_step = 6;
+        }
+    }
+    SIOCNT = saved_siocnt & ~CNT_START;
+    RCNT = saved_rcnt;
+    phase = air_step;
+    while (!stop_requested)
+        pc_service(api);
+    if (mg_step >= 6)
+        api->log(GIFT_IS_NEWS ? "News sent: the game saves" : "Card sent: the game saves");
+    return status_word();
+}
+#endif
