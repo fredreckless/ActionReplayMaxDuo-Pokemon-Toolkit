@@ -1025,7 +1025,7 @@ static u32 host_frame(void)
  * parent's 3-byte headers; ours to it the child's 2-byte ones. */
 #define EV_NAME_SENT 0x0F                /* the game has acknowledged our name */
 #define EV_JOIN_ANSWER 0x7E              /* the game's answer: RFU_STATUS_JOIN_GROUP_OK (5) or _NO */
-static u32 join_polls, join_named, join_answered;
+__attribute__((unused)) static u32 join_polls, join_named, join_answered;
 static const u8 our_name[26] = {
     0x02, 0x00,                          /* serialNo: RFU_SERIAL_GAME */
     0x02 | 1 << 7, 0x0F,                 /* gname.compatibility: English, canLinkNationally, version */
@@ -2183,6 +2183,7 @@ static void until_frame_end(u32 f0)
         pc_service(the_api);
 }
 
+#ifndef GAME_HOSTS
 static void air_host(void)
 {
     static const u32 setup[1] = { 0x003C0420 };          /* what Emerald sends */
@@ -2237,6 +2238,88 @@ static void air_host(void)
     command(0x30, slot0, 1);                             /* hang up on slot 0 */
     child_connected = 0;
 }
+#else
+/* AIR_HOST with GAME_HOSTS ("air_join"): the game hosts (Mystery Gift with a friend, the Union Room) and the
+ * DUO joins it as a CHILD through a real adapter - the "join" build's child (join_receive / join_frame,
+ * our name over NI, link_rfu_2's child, the Mystery Gift client), with librfu's child commands:
+ * 0x16 our game data, 0x1C search, 0x1D once a frame until a game with serial 0x0002 shows, 0x1E,
+ * 0x1F connect, 0x20 until done, 0x21; then once a frame 0x26 (the game's packet: byte count, then
+ * 3-byte-headed sub-frames) and 0x24 (ours: byte count << 8, then 2-byte sub-frames). */
+static void air_host(void)
+{
+    static const u32 setup[1] = { 0x003C0420 };
+    u32 cfg[6], host = 0;
+    u8 *b = (u8 *)cfg;
+    for (u32 k = 0; k < 24; k++)                         /* serial, game name, (checksum), user name */
+        b[k] = k < 15 ? our_name[k] : k == 15 ? 0 : our_name[k + 1];
+    SIOCNT = CNT_32BIT | CNT_INTERNAL | CNT_2MHZ;
+    pause_lines(LINES_PER_FRAME);
+    if (!command(0x10, 0, 0) || !command(0x17, setup, 1) || !command(0x16, cfg, 6) || !command(0x1C, 0, 0))
+        return;
+    adapter_state = ST_SEARCHING;
+    air_step = 3;
+    u32 t0 = now(), limit = air_seconds * 60 * LINES_PER_FRAME;
+    while (!stop_requested && !host && now() - t0 < limit) {
+        u32 f0 = now();
+        if (!command(0x1D, 0, 0))
+            return;
+        u32 words = (rx[0] >> 8) & 0xFF;
+        for (u32 h = 0; h + 7 <= words && h + 8 <= sizeof rx / 4; h += 7)
+            if ((rx[1 + h + 1] & 0x7FFF) == 0x0002) {     /* RFU_SERIAL_GAME: a game, not a distributor */
+                host = rx[1 + h] & 0xFFFF;
+                break;
+            }
+        until_frame_end(f0);
+    }
+    command(0x1E, 0, 0);
+    if (!host)
+        return;
+    u32 id[1] = { host };
+    if (!command(0x1F, id, 1))
+        return;
+    for (int i = 0; i < 60 && !stop_requested; i++) {    /* connecting... */
+        u32 f0 = now();
+        if (!command(0x20, 0, 0))
+            return;
+        if (rx_n > 1 && !(rx[1] >> 24))
+            break;
+        until_frame_end(f0);
+    }
+    if (!command(0x21, 0, 0) || rx_n < 2 || (rx[1] >> 24))
+        return;
+    air_child = host;
+    /* as the join build does when the game lists our child (respond, 0x1A) */
+    child_connected = 1;
+    adapter_state = ST_CONNECTED;
+    ni_reset();
+    nis_start(our_name, sizeof our_name, 1, 14);         /* data type 1: our name */
+    memset(&cs, 0, sizeof cs); memset(&rb, 0, sizeof rb);
+    my_id = n_players = child_seq = join_linked = parent_uni_new = 0;
+    standby_due = standby_timer = standby_ok = close_due = 0;
+    cli_mode = CLI_DONE;
+    hf_len = 0;
+    trace(EV_CONNECTED, 0, host);
+    air_step = 4;
+    while (!stop_requested && now() - t0 < limit) {      /* once a frame: theirs, then ours */
+        u32 f0 = now();
+        if (command(0x26, 0, 0)) {
+            u32 n = (rx[0] >> 8) & 0xFF;
+            if (n && (rx[1] & 0x7F)) {
+                memcpy(req, rx + 1, (n < 32 ? n : 32) * 4);
+                join_receive();
+                n_air_rx++;
+            }
+        }
+        hf_len = join_frame();
+        command(0x24, hf, hf_len);
+        n_air_frames++;
+        until_frame_end(f0);
+    }
+    static const u32 slot0[1] = { 1 };
+    command(0x30, slot0, 1);
+    child_connected = 0;
+}
+#endif
 #endif
 
 /* ------------------------------------------------------------------ the PC */

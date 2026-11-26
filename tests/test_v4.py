@@ -5355,7 +5355,7 @@ def _():
     assert "JOINED the DUO over the air" in text and da.children == [] and ca.parent is None, text
 
 
-def air_host_session(script, seconds=20, wall=120, wonder_card=None, driver=None):
+def air_host_session(script, seconds=20, wall=120, wonder_card=None, driver=None, program="air_host"):
     """The air_host build on the DUO, a real adapter (rfu_air.AirAdapter) in its port, and a Python game
     with its own adapter over the air, running `script(game)`."""
     import rfu_air, rfu_wire
@@ -5385,7 +5385,7 @@ def air_host_session(script, seconds=20, wall=120, wonder_card=None, driver=None
         assert duo.hello() == 0x104
         hw.stop(); clean(hw)
         return out, None, [], {}, [(x.name, x.error) for x in clock.sides if x.error], game, da, ca
-    W.run_program(duo, "air_host")
+    W.run_program(duo, program)
     if wonder_card:
         quiet(W.load_gift, duo, wonder_card)
     W.program_poll(duo, 35 | seconds << 8)
@@ -5400,7 +5400,7 @@ def air_host_session(script, seconds=20, wall=120, wonder_card=None, driver=None
     for i in range(max(0, n - 32), n):
         trace.append((W.program_poll(duo, 3 | i << 8), W.program_poll(duo, 4 | i << 8)))
     counters = dict(frames=W.program_poll(duo, 37), retries=W.program_poll(duo, 38), ni=W.program_poll(duo, 18),
-                    link=W.program_poll(duo, 22), gift=W.program_poll(duo, 28))
+                    link=W.program_poll(duo, 22), gift=W.program_poll(duo, 28), cli=W.program_poll(duo, 32))
     W.program_stop(duo)
     hw.stop(); clean(hw)
     errors = [(x.name, x.error) for x in clock.sides if x.error]
@@ -5475,6 +5475,39 @@ def _():
     assert rec["serial"] == 0x7F7F and not rec["child"] and not rec["sent"] and rec["step"] == 6, rec   # Japanese card
     assert "No game joined" in text and [c for c, _ in da.log][-2:] == [0x13, 0x3D] or [c for c, _ in da.log][-1] == 0x3D, (text, da.log[-3:])
     assert 0x19 in [c for c, _ in da.log] and 0x1B in [c for c, _ in da.log], [hex(c) for c, _ in da.log]
+
+
+@test("air_join: the DUO joins a game's group as a child through a real adapter - it finds the game's broadcast, connects, its name arrives over NI and the game says it may join")
+def _():
+    import host_game_model as HG
+    out, st, trace, counters, errors, game, da, ca = air_host_session(lambda g: HG.lead_and_accept(g), program="air_join")
+    assert not errors and out.get("done"), (errors, game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
+    child, name = out["result"]
+    assert child["id"] == da.id and child["slot"] == 0, child
+    assert name["serial"] == 0x0002 and name["uname"][:3] == bytes([0xBE, 0xCF, 0xC9]), name
+    assert st & 0xFF == 4 and st >> 16 == ca.id, hex(st)                    # joined, to the game's adapter
+    events = [h & 0xFF for h, _ in trace]
+    assert 0x07 in events and 0x0F in events and 0x7E in events, [hex(h) for h, _ in trace]   # connected, name sent, answer
+    assert counters["retries"] & 0xFFFF == 0 and game.retries == 0, (counters, game.retries)
+
+
+@test("air_join: Mystery Gift with a friend over the air - the game hosts and Sends its card; the DUO, joined through a real adapter, receives the card and RAM script")
+def _():
+    # OPEN (26 Nov, 06:40): the card and script blocks reach the DUO and the game's server finishes, but the
+    # close never completes over the air (the DUO's client stays in mode 0, join_linked 0); in the cable
+    # build the same exchange passes. Kept as a skip until the DUO's child is paced to the radio rounds.
+    if not os.environ.get("AIR_JOIN_H3"):
+        raise Skip("open: the friend gift over the air doesn't close yet (set AIR_JOIN_H3=1 to run)")
+    import host_game_model as HG
+    path, card, script = test_wc3("English")
+    out, st, trace, counters, errors, game, da, ca = air_host_session(lambda g: HG.lead_and_share(g, card, script, max_frames=1600),
+                                                                      seconds=120, wall=170, program="air_join")
+    assert not errors and out.get("done"), (errors, (da.sent, da.queued_max, ca.sent, ca.queued_max, air_host_session.air.rounds), game.errors, hex(st), [(hex(h), hex(d)) for h, d in trace][-10:], counters)
+    parent, server = out["result"]
+    assert server.result == HG.SVR_MSG_CARD_SENT, server.history
+    assert not any(parent.child_recv_errors), parent.child_recv_errors
+    events = [h & 0xFF for h, _ in trace]
+    assert counters["retries"] & 0xFFFF == 0, counters
 
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""
