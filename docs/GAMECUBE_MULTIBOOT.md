@@ -494,6 +494,30 @@ What each command sets up, read from the state block after the command:
 So `colbtl` looks like the GBA's half of a link battle run move by move between Colosseum and a
 GBA game. Recreating it means the battle exchange itself, not just a read; that is left for later.
 
+**The battle's first steps, driven (26 November;** `tools/gcdisc/colbtl_probe.py`**).** colbtl is
+the older build of XD's `maxbtl`: the same JOY handler (0x0200D2B8, unpacked EWRAM in
+`extracted/colosseum_usa/disasm/colbtl_thumb.txt`), with S2 = 0x02024800.
+
+1. **0x77, the rules:** one word, two bytes. S2+0x858 = word >> 24 (1 single, 2 double battle) and
+   S2+0x859 = word & 0xFF (how many to choose). S2+0x878 = 1 marks them received. XD adds a third
+   byte.
+2. **0x88, 1920 bytes** (0x02024070), then opens the selection with the cartridge's own party:
+   **"Please select 3 POKéMON."** Unlike XD's, the message gives the number from the rules.
+3. **The choice.** Picking slots 0, 1 and 2 and OK returns to "Link standby...". The order is left at
+   **0x02025080** as nibbles (`10 02`: 0, 1, 2), and the rules' count is cleared. Battle structures
+   around 0x02022900-0x02022B20 are filled in at the same moment, for example 0x012C (300) values.
+   The 0x99 snapshot does not change.
+4. **0x55, the opponent's team in the GBA's own format.** It is a multi-part message: after a
+   36-byte first part the GBA asks for **100-byte** parts (struct Pokemon, the GBA's party format)
+   into 0x02022D94, and later a 12-byte part into S2+0x85C; flags go to S2+0x84C. That is the
+   counterpart of XD's 0x66, whose records are 340 bytes (XD's own format).
+5. **0x44** sets S2+0x84C bits 2 and 3 (continue). **0x33/0x22** have the GBA send its 50-byte
+   records from a 16-byte header at 0x02025068 in stages (sub-states 0-4). The first words are the
+   same before and after the choice: 0, 0, 0x10, 0x60032, 0x1005e...
+
+Next: send a real team through 0x55 (six 100-byte party Pokémon from a save copy), then see
+whether the GBA starts the battle scene and what its 0x33 records carry per turn.
+
 **XD's battle program (`maxbtl`), its other commands (26 November).** Read from its code (the
 unpacked EWRAM, `extracted/xd_eur/disasm/maxbtl_thumb.txt`; JOY handler at 0x0200F928, state block
 J = 0x0202BB90), then driven in the emulator (`tools/gcdisc/maxbtl_probe.py`). S2 is 0x0202B2D0.
