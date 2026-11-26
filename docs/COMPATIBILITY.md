@@ -29,7 +29,7 @@ Status words:
 | Wireless (the DUO plays the adapter over a cable) | Direct Corner, step 1 | simulator |
 | Wireless (the DUO plays the adapter over a cable) | Union Room battles, wireless minigames (Berry Crush, Pokémon Jump, Dodrio Berry Picking) | open |
 | Wireless (real adapters, from 25 Nov) | `adapter-check`: the DUO as the game, asking a real adapter | simulator; hardware test 21 |
-| Wireless (real adapters, from 25 Nov) | over-the-air distributor (the DUO hosts through a real adapter) | started: `adapter-check --host` broadcasts the distributor and accepts a game (simulator; hardware test 22). Sending the card is next |
+| Wireless (real adapters, from 25 Nov) | over-the-air distributor (the DUO hosts through a real adapter) | started: `adapter-check --host` broadcasts the distributor and accepts a game, including a game on the simulator's air model (simulator; hardware test 22). Sending the card is next |
 | Multiboot | Berry Fix (to a GBA with no cartridge, or with a game) | hardware |
 | Multiboot | Bonus Disc Jirachi, Channel Jirachi | hardware |
 | Multiboot | Save explorer and clock setter (in the Berry Fix carrier) | simulator, with real ROMs and saves |
@@ -63,3 +63,4 @@ Log:
 
 - 21:55: Box's ready flag traced. A mode dispatcher picks mode 1, which loads the save including the Hall of Fame and sets the flag, but the main loop stops reaching the dispatcher once the GameCube is talking. The 21:52 check-in had been booked as the evening wrap-up; I followed Fred's extension instead (no wrap-up, no notification).
 - 23:35: the virtual Pokémon Box works. With idle frames between exchanges the save loads. Box's program streams the whole save (it matches the file byte for byte) and writes a deposit with 0xCC. It saves with 0xEE, and **0x99 commits** the last signature byte. Without that byte the first deposit looked damaged. A copy of save #2610 went from 43 to 44 Pokémon, with valid checksums and counter 2611. New: `tools/gcdisc/virtual_box.py`, `tests/test_virtual_box.py`.
+- 00:15: over the air, stage 2. The simulator now has an air model (`tests/rfu_air.py`, with a pure-Python link cable in `tests/rfu_wire.py`): each game talks to its own adapter model, and the adapters relay broadcasts, joins and data. In pure Python, one game hosts and another finds it, joins and swaps three packets each way. A Python game also joins the DUO's `adapter-check --host` over the air, and its frame reaches the DUO. All adapter-check tests still pass.

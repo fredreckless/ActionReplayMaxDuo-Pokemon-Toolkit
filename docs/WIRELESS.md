@@ -259,6 +259,36 @@ LinkWireless does the same; to check on hardware. Two simulator tests cover it, 
 adapter that lets a child join. Next: send the game the host's frames (adapter.c's
 `host_frame` and the Mystery Gift server), so the card goes over the air.
 
+## The air model (simulator, 25-26 November)
+
+The DUO with a real adapter is one end of a radio link, so the simulator now has the other end too
+(`tests/rfu_air.py`, `tests/rfu_wire.py`). The pieces:
+
+- **The link.** Each game talks to its own adapter model over a link cable. That is the bit-level
+  link port of `rfu_game_model` and `rfu_adapter_model`, including the clock swap after 0x25 and
+  0x27.
+- **The radio.** The adapters relay to each other through `Air`. It covers broadcast and search
+  (0x16, 0x1C-0x1E), hosting (0x19-0x1B), connecting (0x1F-0x21), data both ways (0x24/0x25 to
+  0x26) and hanging up (0x30).
+- **The data.** A packet arrives as the words the sender gave. A parent's packet is a byte count
+  followed by 3-byte-headed sub-frames; a child's is the byte count << 8 followed by 2-byte
+  sub-frames. These are the formats adapter.c's `host_receive` and `join_receive` read.
+- **The swap.** After a swap the adapter says 0x28 "data ready" as soon as a packet is waiting,
+  and 0x27 "nothing happened" after two frames.
+- **Time.** Python games run on their own `rfu_wire.Clock`. When the emulated DUO is one of the
+  stations, its adapter's answers pull that clock up to the emulator's time.
+
+Two tests use it:
+
+- `tests/test_rfu_air.py` (pure Python): a game hosts, a second game finds it with Emerald's
+  Mystery Gift search, joins, and three packets go each way.
+- In `tests/test_v4.py`, "adapter check --host over the air": the DUO runs `rfu_check` in host
+  mode through its adapter, a Python game with its own adapter finds the broadcast and joins, and
+  the game's "HELLO" frame arrives among the frames the DUO keeps.
+
+Children use slot 0 only, as in adapter.c. Radio timing, signal strength and lost packets are not
+modelled yet.
+
 ## Next steps
 
 1. **Run `python duo_events.py gift` again on real hardware.** Look at the flick table and the scope,

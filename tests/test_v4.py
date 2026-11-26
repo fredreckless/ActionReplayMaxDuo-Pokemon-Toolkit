@@ -5318,6 +5318,42 @@ def _():
     assert rec["child"] == 0 and "Nobody joined" in text and [c for c, _ in ad.log][-1] == 0x3D, text
 
 
+
+@test("adapter check --host over the air: a game (Python, with its own adapter) finds the DUO's distributor, joins, and its frame reaches the DUO")
+def _():
+    import rfu_air, rfu_wire, rfu_game_model as G
+    hw, duo = run42()
+    clock = rfu_wire.Clock()
+    air = rfu_air.Air(now=lambda: getattr(hw, "blocks", 0))
+    air.pull = clock.run_until
+    da, ca = air.add(rfu_air.AirAdapter(swaps=())), air.add(rfu_air.AirAdapter())
+    game, out = G.Game(), {}
+
+    def child():
+        yield ("delay", 25 * 228 * 30)                 # (switched on half a second later)
+        out["host"] = yield from G.find_distributor(game, polls=400, compat=G.EN_EMERALD, serial=0x7F7D)
+        out["connect"] = yield from G.connect_to(game, out["host"]["id"])
+        sub = bytes([5, 0]) + b"HELLO"
+        pad = sub + bytes(-len(sub) % 4)
+        out["ready"] = yield from game.change(0x25, [len(sub) << 8] + [int.from_bytes(pad[i:i + 4], "little") for i in range(0, len(pad), 4)])
+        out["done"] = True
+        while True:
+            yield ("delay", 1000 * rfu_air.MS)
+
+    side, _ = clock.wire(child(), ca.run(), ("child game", "child adapter"))
+    hw.attach_link_game(da.run())
+    rec, text = quiet(W.adapter_check, duo, types.SimpleNamespace(seconds=4, host=True, serial=0x7F7D, lang=2), poll_s=0.1)
+    assert duo.hello() == 0x104
+    hw.stop(); clean(hw)
+    assert hw.lg_error is None and not [x.error for x in clock.sides if x.error], (hw.lg_error, [x.error for x in clock.sides], game.errors)
+    h = out["host"]
+    assert h["checksum_ok"] and h["serial"] == 0x7F7D and h["uname"].startswith(bytes([0xBE, 0xCF, 0xC9])), h
+    assert "connect" in out, (air.log, [hex(c) for c, _ in da.log][-12:], hw.blocks, clock.now, game.log[-2:])
+    assert out["connect"]["status"] == 0 and rec["child"] & 0xFFFF == ca.id, (out, rec.get("child"))
+    raw = b"".join(w.to_bytes(4, "little") for w in rec["child_frames"])
+    assert b"HELLO" in raw, [hex(w) for w in rec["child_frames"]]
+    assert "JOINED the DUO over the air" in text and da.children == [] and ca.parent is None, text
+
 if __name__ == "__main__":
     pick = sys.argv[1] if len(sys.argv) > 1 else ""
     passed = failed = skipped = 0

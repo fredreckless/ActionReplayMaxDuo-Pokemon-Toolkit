@@ -20,7 +20,7 @@ IDLE = 0x80000000
 
 
 class Adapter:
-    def __init__(self, hosts=(), answers=None, busy=2, child=None, join_after=5, child_frames=()):
+    def __init__(self, hosts=(), answers=None, busy=2, child=None, join_after=5, child_frames=(), swaps=()):
         self.hosts = [list(h) for h in hosts]          # 7 words each, as in a 0x1D answer
         self.answers = {0x10: [], 0x11: [0], 0x12: [0x00830117], 0x13: [0], 0x14: [0xFF],
                         0x15: [0, 0, 0, 0, 0, 0, 257], 0x16: [], 0x17: [], 0x1C: [], 0x3D: []}
@@ -31,6 +31,8 @@ class Adapter:
         self.id_done = False
         self.child, self.join_after, self.child_frames = child, join_after, [list(f) for f in child_frames]
         self.hosting, self.joined, self.polls, self.broadcast = False, False, 0, None
+        self.swaps = set(swaps)                        # commands after which we take the clock (0x25, 0x27...)
+        self.turns = []                                # (our command, the game's acknowledgement)
 
     def answer(self, cmd, data):
         if cmd == 0x16:
@@ -113,6 +115,8 @@ class Adapter:
                 if got is None:
                     break
             yield from self._handshake()
+            if ans is not None and cmd in self.swaps:
+                yield from self._master_turn()
             yield ("arm", IDLE)
             if cmd == 0x3D:
                 yield ("delay", 10 * MS)
@@ -120,6 +124,28 @@ class Adapter:
             word = yield ("wait_xfer", 2000 * MS)
             if word is None:
                 return self.log
+
+    def wait_event(self):
+        """After a clock swap: what to tell the game, and when. Here: a frame, then 'nothing happened'."""
+        yield ("delay", 16 * MS)
+        return 0x27
+
+    def _master_turn(self):
+        """The clock swap (librfu's sio32intr_clock_slave on the game's side): we clock our command
+        (0x99660027 nothing happened, 0x28 data ready, 0x29 disconnected) and its acknowledgement."""
+        yield ("so", 0)                                 # done: the game goes low and arms as clock slave
+        yield ("until_ready",)
+        cmd = yield from self.wait_event()
+        yield ("xfer", 0x99660000 | cmd, 2)
+        yield ("wait_si", 1, 100 * MS)
+        yield ("so", 1)
+        yield ("wait_si", 0, 100 * MS)                  # it has loaded its acknowledgement
+        yield ("so", 0)
+        ack = yield ("xfer", IDLE, 2)
+        yield ("wait_si", 1, 100 * MS)
+        yield ("so", 1)
+        yield ("wait_si", 0, 100 * MS)                  # the game is clock master again
+        self.turns.append((0x99660000 | cmd, ack))
 
     def _handshake(self):
         yield ("so", 1)                                 # busy
