@@ -62,6 +62,11 @@ def expand(body, pages):
             cards.append(f'<a class="card" href="{p["slug"]}.html"><span class="card-title">{html.escape(p["title"])}</span>'
                          f'{badge(p.get("status", ""))}<span class="card-sum">{html.escape(p.get("summary", ""))}</span></a>')
         body = body.replace("{{catalogue}}", '<div class="cards">' + "".join(cards) + "</div>")
+    if "{{stats}}" in body:
+        feats = [p for p in pages if p["section"] == "Features" and p.get("status")]
+        n = {k: sum(1 for p in feats if p["status"] == k) for k in STATUS}
+        tiles = "".join(f'<div class="stat {STATUS[k][1]}"><b>{n[k]}</b><span>{STATUS[k][0]}</span></div>' for k in STATUS if n[k])
+        body = body.replace("{{stats}}", f'<div class="stats">{tiles}</div>')
     if "{{matrix}}" in body:
         body = body.replace("{{matrix}}", matrix())
     return body
@@ -77,11 +82,11 @@ def matrix():
     for f in data["features"]:
         cells = "".join(f'<td class="m-{f["games"].get(g, "na")}" title="{html.escape(g)}: '
                         f'{html.escape(data["legend"].get(f["games"].get(g, "na"), ""))}">'
-                        f'{data["symbols"].get(f["games"].get(g, "na"), "")}</td>' for g in games)
+                        f'<span class="dot d-{f["games"].get(g, "na")}" aria-label="{html.escape(data["legend"].get(f["games"].get(g, "na"), ""))}"></span></td>' for g in games)
         link = f'<a href="{f["page"]}.html">{html.escape(f["name"])}</a>' if f.get("page") else html.escape(f["name"])
         rows.append(f"<tr><th scope=\"row\">{link}</th>{cells}</tr>")
     head = "".join(f'<th scope="col"><span>{html.escape(g)}</span></th>' for g in games)
-    legend = " ".join(f'<span class="m-{k} lg">{data["symbols"].get(k, "")} {html.escape(v)}</span>' for k, v in data["legend"].items())
+    legend = " ".join(f'<span class="lg"><span class="dot d-{k}"></span> {html.escape(v)}</span>' for k, v in data["legend"].items())
     return (f'<div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>{head}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div><p class="legend">{legend}</p>')
 
@@ -89,12 +94,12 @@ def matrix():
 def nav(pages, current):
     out = []
     for sec in SECTIONS:
-        items = sorted((p for p in pages if p["section"] == sec), key=lambda p: (p["order"], p["title"]))
+        items = sorted((p for p in pages if p["section"] == sec and not p.get("hidden")), key=lambda p: (p["order"], p["title"]))
         if not items:
             continue
         cur = ' aria-current="page"'
         lis = "".join(f'<li><a href="{p["slug"]}.html"{cur if p["slug"] == current else ""}>'
-                      f'{html.escape(p["title"])}</a></li>' for p in items)
+                      f'{html.escape(p.get("nav", p["title"]))}</a></li>' for p in items)
         out.append(f'<details{" open" if any(p["slug"] == current for p in items) or sec == "Home" else ""}>'
                    f"<summary>{sec}</summary><ul>{lis}</ul></details>")
     return "".join(out)
@@ -107,13 +112,18 @@ def build():
         meta, body = read_page(os.path.join(CONTENT, f))
         pages.append(meta)
         bodies[meta["slug"]] = body
-    order = sorted(pages, key=lambda p: (SECTIONS.index(p["section"]) if p["section"] in SECTIONS else 99, p["order"], p["title"]))
+    order = sorted((p for p in pages if not p.get("hidden")), key=lambda p: (SECTIONS.index(p["section"]) if p["section"] in SECTIONS else 99, p["order"], p["title"]))
     template = open(os.path.join(HERE, "assets", "template.html"), encoding="utf-8").read()
     index = []
+    order += [p for p in pages if p.get("hidden")]
     for i, p in enumerate(order):
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "md_in_html"])
         body_html = md.convert(expand(bodies[p["slug"]], pages))
         prev_p, next_p = (order[i - 1] if i else None), (order[i + 1] if i + 1 < len(order) else None)
+        if p.get("hidden"):
+            prev_p = next_p = None
+        if next_p is not None and next_p.get("hidden"):
+            next_p = None
         pn = ""
         if prev_p:
             pn += f'<a class="prev" href="{prev_p["slug"]}.html">&larr; {html.escape(prev_p["title"])}</a>'

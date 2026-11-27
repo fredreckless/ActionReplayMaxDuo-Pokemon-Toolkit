@@ -54,3 +54,18 @@ thead th{background:var(--code)}
 @media (max-width:900px){.menu{display:block}.side{position:fixed;left:0;top:53px;background:var(--panel);z-index:4;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.15)}
 .side.open{transform:none}main{padding:16px}.toc-wrap .toc{float:none;width:auto;margin:0 0 16px}.gh{display:none}.brand{font-size:15px}}
 @media (max-width:520px){.brand{display:none}h1{font-size:1.6rem}}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:1em 0}.stat{flex:1 1 140px;padding:12px 14px;border-radius:10px;color:#fff}
+.stat b{display:block;font-size:1.8rem;line-height:1.1}.stat span{font-size:14px;opacity:.95}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin:8px 0 18px}.hero p{font-size:1.08rem}
+.diagram{width:100%;height:auto;color:var(--ink)}.diagram .box{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.diagram .hl{fill:var(--accent);opacity:.12;stroke:var(--accent);stroke-width:2}.diagram text{font:13px system-ui,sans-serif;fill:currentColor}
+.diagram .small{font-size:11px;fill:var(--muted)}.diagram .wire{stroke:var(--muted);stroke-width:2.5;fill:none}.diagram .air{stroke:var(--accent2);stroke-width:2;fill:none;stroke-dasharray:5 5}
+.start{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;box-sizing:border-box}
+.d-proven{background:#1e7a46}.d-sim{border:2px solid #2b5fa8;background:linear-gradient(90deg,#2b5fa8 50%,transparent 50%)}
+.d-progress{border:2px solid #a86b12;background:conic-gradient(#a86b12 0 25%,transparent 0)}.d-planned{border:2px solid #8a8f96}
+.d-na{width:10px;height:2px;border-radius:1px;background:#9aa0a8}
+.stat.s-proven{background:#1e7a46}.stat.s-sim{background:#2b5fa8}.stat.s-progress{background:#a86b12}.stat.s-planned{background:#5d6168}
+.badge.s-proven{background:#1e7a46}.badge.s-sim{background:#2b5fa8}.badge.s-progress{background:#a86b12}.badge.s-planned{background:#5d6168}
+.theme svg{display:block}
