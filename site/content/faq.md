@@ -8,7 +8,7 @@ summary: Common questions - Datel's software, which games, languages, emulators,
 (set up once with Zadig). You need Datel's 1.06 *update file* only to build the firmware from it.
 
 **Which games?** Pokémon Ruby, Sapphire, Emerald, FireRed and LeafGreen, in every language. Save backups
-work with any GBA game that has a Flash, EEPROM or SRAM save. [Compatibility](compatibility.html) shows
+work with GBA games with a Flash or SRAM save (the type is read from the game's own save library). [Compatibility](compatibility.html) shows
 each feature against each game.
 
 **Is my save safe?** The backup tool only reads. For events, the *game* saves what it receives, as it would

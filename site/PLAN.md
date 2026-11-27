@@ -1,4 +1,11 @@
-# The website: plan (27 November 2026, 18:15; built every 30 minutes until 08:00)
+# The website: plan (27 November 2026, 18:15)
+
+**Status (27 November, evening): built in one continuous run (Fred asked to drop the half-hourly schedule).** 45 pages, every
+feature with its status, tutorial, command and evidence; the save explorer's pages and the workshop's tabs screenshotted;
+the explainer video re-encoded (4.3 MB); diagrams; search, themes, phone layout checked in a browser; links checked
+(`python site/check_links.py`); the command reference generated (`python site/gen_reference.py`). To publish: Settings >
+Pages > Source: GitHub Actions, then push. Decisions for Fred: publish the video's web copy (from `videos/`), and the
+photos wanted (gallery page). Not used: `refs/` (its pictures look like reference images from the web).
 
 A wiki-style site for the GitHub repository: the complete feature set, each feature with what it does,
 which games, its status and the evidence, a step-by-step tutorial, the command, and pictures or video.

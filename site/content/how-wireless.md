@@ -4,6 +4,19 @@ section: How it works
 order: 4
 summary: The Wireless Adapter, recreated - Sio32ID, 2 MHz commands with a ready handshake, the clock swap, the first-bit fix.
 ---
+<svg class="diagram" viewBox="0 0 640 210" role="img" aria-label="Two ways to Mystery Gift: on the cable route the DUO plays the adapter and distributor; over the air the DUO drives a real adapter that reaches the game's own adapter">
+<text x="10" y="20">Cable route (proven)</text>
+<rect class="hl" x="10" y="32" width="200" height="56" rx="10"/><text x="110" y="56" text-anchor="middle">GBA + DUO</text><text class="small" x="110" y="74" text-anchor="middle">plays adapter + distributor</text>
+<rect class="box" x="430" y="32" width="200" height="56" rx="10"/><text x="530" y="56" text-anchor="middle">GBA: the game</text><text class="small" x="530" y="74" text-anchor="middle">librfu, its own Mystery Gift</text>
+<path class="wire" d="M210 60 L430 60"/><text class="small" x="262" y="52">MGB-010 cable, 2 MHz words</text>
+<text x="10" y="122">Over the air (simulator; hardware tests 21-23)</text>
+<rect class="hl" x="10" y="134" width="150" height="56" rx="10"/><text x="85" y="158" text-anchor="middle">GBA + DUO</text><text class="small" x="85" y="176" text-anchor="middle">plays the game side</text>
+<rect class="box" x="190" y="140" width="80" height="44" rx="8"/><text class="small" x="230" y="166" text-anchor="middle">adapter</text>
+<rect class="box" x="370" y="140" width="80" height="44" rx="8"/><text class="small" x="410" y="166" text-anchor="middle">adapter</text>
+<rect class="box" x="480" y="134" width="150" height="56" rx="10"/><text x="555" y="158" text-anchor="middle">GBA: the game</text><text class="small" x="555" y="176" text-anchor="middle">its own Mystery Gift</text>
+<path class="wire" d="M160 162 L190 162"/><path class="wire" d="M450 162 L480 162"/><path class="air" d="M270 162 C300 130 340 130 370 162"/><text class="small" x="292" y="128">radio</text>
+</svg>
+
 ## The adapter, as librfu sees it
 
 1. **ID exchange (Sio32ID):** the game clocks 32-bit words at 256 kHz until both sides have spelled

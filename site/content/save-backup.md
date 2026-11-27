@@ -7,7 +7,7 @@ summary: Copy a GBA cartridge's save to the PC as a normal .sav, double-checked;
 ---
 `maxduo_saves.py` copies the save of the game in the DUO's slot to your PC as an ordinary `.sav`
 file - the same file an emulator or PKHeX opens. Pokémon Ruby, Sapphire, FireRed and LeafGreen are
-proven on real hardware, and any GBA game with a Flash, EEPROM or SRAM save is detected from the save
+proven on real hardware; the save type (64 or 128 KB Flash, 32 KB SRAM) is detected from the save
 library the game itself carries.
 
 ## Tutorial: your first backup

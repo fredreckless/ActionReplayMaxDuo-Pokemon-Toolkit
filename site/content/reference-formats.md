@@ -6,7 +6,7 @@ summary: The files the tools read and write - .sav, .wc3, .me3, .pk3, .sb3, .rm3
 ---
 | Extension | What it holds | Made by | Read by |
 |---|---|---|---|
-| `.sav` | a whole save (Flash 64/128 KB, SRAM or EEPROM), byte for byte | `maxduo_saves.py --gba-save` | emulators, PKHeX, the tools |
+| `.sav` | a whole save (Flash 64/128 KB or SRAM), byte for byte | `maxduo_saves.py --gba-save` | emulators, PKHeX, the tools |
 | `.wc3` | a Wonder Card (its CRC, the card, then the 1000-byte RAM script) | EventsGallery; `friend` keeps the game's | `gift --card`, `gift --air` |
 | Wonder News | the bare news, or the save's form with its CRC in front | your own file; `friend --news` | `news --news` |
 | `.me3` | a saved Mystery Event (what the game stores) | EventsGallery | `event` (wrapped in the script that stores it) |

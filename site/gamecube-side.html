@@ -59,6 +59,15 @@ extracted from your own discs, with your real ROMs and a copy of a save.</p>
 </tbody>
 </table>
 <h2 id="the-protocol-as-found">The protocol, as found</h2>
+<p><svg class="diagram" viewBox="0 0 640 170" role="img" aria-label="A JOY Bus session: the GameCube resets the GBA, reads its ID, writes a key, then a command; the GBA program answers">
+<rect class="box" x="10" y="20" width="170" height="130" rx="10"/><text x="95" y="48" text-anchor="middle">(virtual) GameCube</text><text class="small" x="95" y="68" text-anchor="middle">JOY Bus master:</text><text class="small" x="95" y="84" text-anchor="middle">always speaks first</text>
+<rect class="hl" x="460" y="20" width="170" height="130" rx="10"/><text x="545" y="48" text-anchor="middle">GBA</text><text class="small" x="545" y="68" text-anchor="middle">the disc's program</text><text class="small" x="545" y="84" text-anchor="middle">+ your Pokémon game</text>
+<path class="wire" d="M180 40 L460 40"/><text class="small" x="200" y="34">1 reset</text>
+<path class="wire" d="M460 66 L180 66"/><text class="small" x="200" y="60">2 read: the GBA's ID ("TEST", or the game code)</text>
+<path class="wire" d="M180 92 L460 92"/><text class="small" x="200" y="86">3 write: the key</text>
+<path class="wire" d="M180 118 L460 118"/><text class="small" x="200" y="112">4 write: a command (0xAA, 0x99, 0x55...)</text>
+<path class="air" d="M460 140 L180 140"/><text class="small" x="200" y="160">5 the answer, then data a word per read</text>
+</svg></p>
 <p>Every exchange is a session: a JOY reset, the GameCube reads the GBA's ID, writes a key, then a command.</p>
 <ul>
 <li><strong>XD's trade:</strong> <code>0xAA</code> status, <code>0x99</code> streams a 632-byte snapshot (trainer, ID, six Pokémon), <code>0x55</code>
