@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki">{{nav}}</nav>
+  <main id="main">
+    <p class="crumbs">{{crumbs}}</p>
+    <div class="titlerow"><h1>{{title}}</h1>{{status}}</div>
+    <div class="toc-wrap">{{toc}}</div>
+    <article>{{body}}</article>
+    <nav class="prevnext" aria-label="Previous and next">{{prevnext}}</nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

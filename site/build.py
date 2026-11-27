@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Build the website: site/content/*.md -> site/*.html, with one template (sidebar, breadcrumbs,
+previous/next, search index, light and dark themes). Plain files: open site/index.html from disk, or
+publish site/ with GitHub Pages (.github/workflows/pages.yml).
+
+    python site/build.py            (needs the `markdown` package: pip install markdown)
+
+Each page starts with a small front matter:
+    ---
+    title: Save backup
+    section: Features
+    order: 10
+    status: proven            (optional: proven | simulator | progress | planned)
+    summary: One line for the catalogue and the search.
+    ---
+"""
+import html, json, os, re, sys
+import markdown
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONTENT = os.path.join(HERE, "content")
+SECTIONS = ["Home", "Getting started", "Features", "Tutorials", "Workshop", "How it works", "Reference",
+            "Gallery", "Evidence", "Help"]
+STATUS = {"proven": ("Proven on hardware", "s-proven"), "simulator": ("Simulator", "s-sim"),
+          "progress": ("In progress", "s-progress"), "planned": ("Planned", "s-planned")}
+
+
+def read_page(path):
+    raw = open(path, encoding="utf-8").read()
+    meta, body = {}, raw
+    m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        body = m.group(2)
+    meta.setdefault("title", os.path.splitext(os.path.basename(path))[0])
+    meta.setdefault("section", "Home")
+    meta["order"] = int(meta.get("order", 50))
+    meta["slug"] = os.path.splitext(os.path.basename(path))[0]
+    return meta, body
+
+
+def badge(status):
+    if status not in STATUS:
+        return ""
+    label, cls = STATUS[status]
+    return f'<span class="badge {cls}">{label}</span>'
+
+
+def expand(body, pages):
+    """Site shortcodes: {{badge:proven}}, {{catalogue}}, {{matrix}}, {{photo-wanted:what}}."""
+    body = re.sub(r"\{\{badge:(\w+)\}\}", lambda m: badge(m.group(1)), body)
+    body = re.sub(r"\{\{photo-wanted:([^}]*)\}\}",
+                  lambda m: f'<div class="wanted"><strong>Photo wanted:</strong> {html.escape(m.group(1))}</div>', body)
+    if "{{catalogue}}" in body:
+        cards = []
+        for p in sorted((p for p in pages if p["section"] == "Features"), key=lambda p: (p["order"], p["title"])):
+            cards.append(f'<a class="card" href="{p["slug"]}.html"><span class="card-title">{html.escape(p["title"])}</span>'
+                         f'{badge(p.get("status", ""))}<span class="card-sum">{html.escape(p.get("summary", ""))}</span></a>')
+        body = body.replace("{{catalogue}}", '<div class="cards">' + "".join(cards) + "</div>")
+    if "{{matrix}}" in body:
+        body = body.replace("{{matrix}}", matrix())
+    return body
+
+
+def matrix():
+    path = os.path.join(HERE, "data", "features.json")
+    if not os.path.exists(path):
+        return "<p>(compatibility data not written yet)</p>"
+    data = json.load(open(path, encoding="utf-8"))
+    games = data["games"]
+    rows = []
+    for f in data["features"]:
+        cells = "".join(f'<td class="m-{f["games"].get(g, "na")}" title="{html.escape(g)}: '
+                        f'{html.escape(data["legend"].get(f["games"].get(g, "na"), ""))}">'
+                        f'{data["symbols"].get(f["games"].get(g, "na"), "")}</td>' for g in games)
+        link = f'<a href="{f["page"]}.html">{html.escape(f["name"])}</a>' if f.get("page") else html.escape(f["name"])
+        rows.append(f"<tr><th scope=\"row\">{link}</th>{cells}</tr>")
+    head = "".join(f'<th scope="col"><span>{html.escape(g)}</span></th>' for g in games)
+    legend = " ".join(f'<span class="m-{k} lg">{data["symbols"].get(k, "")} {html.escape(v)}</span>' for k, v in data["legend"].items())
+    return (f'<div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>{head}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div><p class="legend">{legend}</p>')
+
+
+def nav(pages, current):
+    out = []
+    for sec in SECTIONS:
+        items = sorted((p for p in pages if p["section"] == sec), key=lambda p: (p["order"], p["title"]))
+        if not items:
+            continue
+        cur = ' aria-current="page"'
+        lis = "".join(f'<li><a href="{p["slug"]}.html"{cur if p["slug"] == current else ""}>'
+                      f'{html.escape(p["title"])}</a></li>' for p in items)
+        out.append(f'<details{" open" if any(p["slug"] == current for p in items) or sec == "Home" else ""}>'
+                   f"<summary>{sec}</summary><ul>{lis}</ul></details>")
+    return "".join(out)
+
+
+def build():
+    srcs = sorted(f for f in os.listdir(CONTENT) if f.endswith(".md"))
+    pages, bodies = [], {}
+    for f in srcs:
+        meta, body = read_page(os.path.join(CONTENT, f))
+        pages.append(meta)
+        bodies[meta["slug"]] = body
+    order = sorted(pages, key=lambda p: (SECTIONS.index(p["section"]) if p["section"] in SECTIONS else 99, p["order"], p["title"]))
+    template = open(os.path.join(HERE, "assets", "template.html"), encoding="utf-8").read()
+    index = []
+    for i, p in enumerate(order):
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "md_in_html"])
+        body_html = md.convert(expand(bodies[p["slug"]], pages))
+        prev_p, next_p = (order[i - 1] if i else None), (order[i + 1] if i + 1 < len(order) else None)
+        pn = ""
+        if prev_p:
+            pn += f'<a class="prev" href="{prev_p["slug"]}.html">&larr; {html.escape(prev_p["title"])}</a>'
+        if next_p:
+            pn += f'<a class="next" href="{next_p["slug"]}.html">{html.escape(next_p["title"])} &rarr;</a>'
+        crumbs = f'<a href="index.html">Home</a> / {html.escape(p["section"])}' if p["slug"] != "index" else "Home"
+        out = (template.replace("{{title}}", html.escape(p["title"]))
+               .replace("{{description}}", html.escape(p.get("summary", "")))
+               .replace("{{nav}}", nav(pages, p["slug"]))
+               .replace("{{crumbs}}", crumbs)
+               .replace("{{status}}", badge(p.get("status", "")))
+               .replace("{{toc}}", md.toc if md.toc.count("<li>") > 2 else "")
+               .replace("{{body}}", body_html)
+               .replace("{{prevnext}}", pn))
+        open(os.path.join(HERE, p["slug"] + ".html"), "w", encoding="utf-8").write(out)
+        text = re.sub(r"<[^>]+>", " ", body_html)
+        index.append(dict(t=p["title"], u=p["slug"] + ".html", s=p["section"], d=p.get("summary", ""),
+                          x=re.sub(r"\s+", " ", html.unescape(text))[:4000]))
+    with open(os.path.join(HERE, "assets", "search.js"), "w", encoding="utf-8") as f:
+        f.write("window.SITE_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n")
+    print(f"built {len(order)} pages")
+
+
+if __name__ == "__main__":
+    build()
