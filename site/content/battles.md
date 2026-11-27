@@ -41,3 +41,11 @@ PC goes quiet, the DUO chooses by itself after 15 seconds.
 The thinking half runs on its own too: `python duo_battle.py --demo`, or `--tournament 40 --level medium --opponent easy`.
 
 Detail: {{gh:docs/BATTLE.md|docs/BATTLE.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:ruby_colosseum_single|A single link battle in Ruby's Colosseum against the DUO.}}
+
+{{video:ruby_colosseum_double|A double battle: two of the DUO's Pokémon at once.}}

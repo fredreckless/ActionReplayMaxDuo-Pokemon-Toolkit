@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much of the MAX DUO the toolkit uses · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="This page answers one question – are we using everything the Action Replay MAX DUO offers? It covers the GBA&#x27;s RAM, the DUO&#x27;s own flash, the USB link, and the parts the toolkit does…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html" aria-current="page">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>How much of the MAX DUO the toolkit uses</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#1-program-files-load-at-half-the-speed-the-link-allows">1. Program files load at half the speed the link allows</a></li>
+<li><a href="#2-bigger-multiboot-programs-fit-in-ram-that-is-never-touched">2. Bigger multiboot programs fit in RAM that is never touched</a></li>
+<li><a href="#3-iwram-is-almost-empty">3. IWRAM is almost empty</a></li>
+<li><a href="#4-the-duos-flash-little-to-gain-real-risk">4. The DUO's flash: little to gain, real risk</a></li>
+<li><a href="#5-what-the-duo-has-that-the-toolkit-does-not-touch">5. What the DUO has that the toolkit does not touch</a></li>
+<li><a href="#what-was-done-22-november-2026-the-same-day">What was done (22 November 2026, the same day)</a></li>
+<li><a href="#reading-the-gbas-own-bios-added-22-november-2026">Reading the GBA's own BIOS (added 22 November 2026)</a></li>
+<li><a href="#recommendations-in-order">Recommendations, in order</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/DUO_RESOURCES.md">docs/DUO_RESOURCES.md</a> in the repository.</p>
+
+<p>This page answers one question: are we using everything the Action Replay MAX DUO offers? It covers
+the GBA's RAM, the DUO's own flash, the USB link, and the parts the toolkit doesn't touch at all.</p>
+<p><strong>How it was measured.</strong> The RAM figures come from
+<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/duo_memory_map.py"><code>tools/duo_memory_map.py</code></a>, run on 22 November 2026. The script runs
+Datel's real firmware with Reckless v4.2 in the simulator (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tests/hwsim.py"><code>tests/hwsim.py</code></a>) and
+records every write to the GBA's RAM, in 1 KB pages, during three things:</p>
+<ul>
+<li>booting into USB server mode;</li>
+<li>a full 128 KB save backup;</li>
+<li>a multiboot send of a 125 KB program.</li>
+</ul>
+<p>The full output is in <code>extracted/duo_memory_map.txt</code>. The hardware facts come from
+<a href="lib-hardware.html">HARDWARE.md</a> and <a href="lib-findings.html">FINDINGS.md</a>. What the simulator cannot show is marked as
+such.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Size</th>
+<th>Used by the toolkit</th>
+<th>Spare (measured)</th>
+<th>Worth using?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GBA main RAM (EWRAM)</td>
+<td>256 KB</td>
+<td>~134 KB: Datel's variables, the 128 KB transfer buffer at 0x02010030, the program area 0x02038000-0x0203AFFF, stacks and buffers above</td>
+<td><strong>63 KB never written at 0x02000400-0x0200FFFF</strong>, plus ~31 KB above the buffer (0x02030030-0x02037BFF)</td>
+<td><strong>Yes</strong>, for bigger multiboot programs (up to ~222 KB)</td>
+</tr>
+<tr>
+<td>GBA fast RAM (IWRAM)</td>
+<td>32 KB</td>
+<td>3 KB (Datel's variables, the stacks)</td>
+<td><strong>29 KB</strong></td>
+<td>Only for timing-critical code; nothing needs it yet</td>
+</tr>
+<tr>
+<td>USB link</td>
+<td>8-byte packets, ~18 ms per round trip (fixed by the Cypress chip)</td>
+<td>Program files go <strong>4 bytes per round trip</strong> (PUT, 0x2C)</td>
+<td>Half of each packet</td>
+<td><strong>Yes</strong>: about 2× faster loading, more with compression</td>
+</tr>
+<tr>
+<td>DUO flash</td>
+<td>512 KB</td>
+<td>Datel + Reckless firmware 191,172 bytes; Datel's storage 48 KB; code database 256 KB</td>
+<td>No blank 1 KB anywhere inside the firmware image (Reckless filled Datel's padding). 5.3 KB after the image and 16 KB at 0x0803C000 are undescribed</td>
+<td>Not recommended (see below)</td>
+</tr>
+<tr>
+<td>DS card slot</td>
+<td>—</td>
+<td>Not used</td>
+<td>—</td>
+<td>Out of scope</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-program-files-load-at-half-the-speed-the-link-allows">1. Program files load at half the speed the link allows</h2>
+<p>Today a multiboot program reaches the DUO through <code>put_blob</code> in <code>duo_events.py</code>. The sending
+program <code>mbsend</code> takes one 32-bit word per PUT packet (0x2C): a whole 8-byte USB round trip carries
+only 4 bytes of the file.</p>
+<p>At about 18 ms per round trip (FINDINGS.md), that works out as:</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Size</th>
+<th>Load time today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bonus Disc <code>client.skip_handshake.bin</code></td>
+<td>27.6 KB</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td>Channel <code>pokechan.standalone_en.bin</code></td>
+<td>116 KB</td>
+<td>about 8½ minutes</td>
+</tr>
+</tbody>
+</table>
+<p>These figures are the measured round-trip time multiplied by the number of packets. They have not
+been timed on the hardware.</p>
+<p>Two improvements need no firmware change, because programs already receive Datel's raw 8-byte
+<code>recv8</code>/<code>send8</code> routines in their API table (<code>firmware/programs/link_core.h</code>):</p>
+<ul>
+<li><strong>Raw 8-byte packets.</strong> The program would receive the file the way the firmware's own UPLOAD (0x1E)
+  does: 8 data bytes per packet, one acknowledgement each, strictly alternating. That halves the load
+  time.</li>
+<li><strong>Compression.</strong> Send the file LZ77-packed and unpack it on the DUO's GBA with the BIOS
+  (<code>LZ77UnCompWram</code>) before the multiboot.</li>
+<li>The Channel variant contains about 38 KB of zero padding and pictures, so it should shrink a lot.</li>
+<li>The Bonus Disc's <code>client.bin</code> is already packed and would gain little.</li>
+</ul>
+<p>The firmware's own UPLOAD can't simply be pointed at the buffer: it only writes inside the 12 KB
+program area (0x02038000-0x0203AFFF, checked by <code>LAB_SETADDR</code>). Changing that would mean a firmware
+update.</p>
+<h2 id="2-bigger-multiboot-programs-fit-in-ram-that-is-never-touched">2. Bigger multiboot programs fit in RAM that is never touched</h2>
+<p>The GBA BIOS accepts multiboot programs up to 255.75 KB after the header. <code>mbsend</code> accepts
+131,024 bytes, because its buffer is Datel's 128 KB SendFile buffer at 0x02010030
+(<code>BLOB_AT</code>/<code>IMAGE_MAX</code> in <code>firmware/programs/mbsend.c</code>). The limit is in the program, not the firmware.</p>
+<p>In the simulator, nothing writes to EWRAM between 0x02000400 and 0x0200FFFF in any of the three
+activities. Datel's only early-EWRAM writes are a few words at 0x02000000, from 0x0800BA08. Nothing
+writes above a 125 KB image either, up to 0x02037BFF; the program area starts at 0x02038000.</p>
+<p>A buffer from 0x02000400 to 0x02037BFF would hold about <strong>222 KB</strong>: most of what the BIOS allows,
+though not all of it.</p>
+<p>Caveats:</p>
+<ul>
+<li>The simulator only exercises USB server mode and our commands. Datel's menus, cheat engine and DS
+  functions may use that RAM, but they are not running while a program runs.</li>
+<li>No program found on the Pokémon discs needs more than 128 KB. The largest are XD's <code>maxbtl</code> at
+  107 KB and Colosseum's <code>colbtl</code> at 92 KB. So this matters only for other people's programs.</li>
+</ul>
+<h2 id="3-iwram-is-almost-empty">3. IWRAM is almost empty</h2>
+<p>Only three 1 KB pages are written: Datel's variables at 0x03000000 and 0x03002000, and the stacks at
+the top. IWRAM is the GBA's only zero-wait-state RAM with a 32-bit bus.</p>
+<p>It would be the place for code whose timing matters, for example if link timing ever had to be
+generated in software. Nothing in the toolkit needs it today.</p>
+<h2 id="4-the-duos-flash-little-to-gain-real-risk">4. The DUO's flash: little to gain, real risk</h2>
+<ul>
+<li><strong>The firmware image (191,172 bytes) has no blank space left.</strong> Reckless's additions fill Datel's
+  padding at 0x0801E7C2-0x0801FD90, and the script found no 0xFF run of 1 KB or more.</li>
+<li><strong>Two stretches beyond it are undescribed:</strong> 5.3 KB between the image's end and Datel's storage at
+  0x08030000, and 16 KB at 0x0803C000-0x0803FFFF. Their contents are on the device, not in the
+  repository. A read-only lab script (<code>maxduo_saves.py --lab</code>) could check whether they are blank.</li>
+<li><strong>Using flash for storage means writing to it.</strong> The only flash-writing path the toolkit has is
+  Datel's update process, which rewrites the firmware. A mistake there can stop the DUO from booting.
+  The GBA could send a multiboot program straight from flash, as Emerald does from its ROM. That would
+  avoid the RAM limit, but RAM already holds about 222 KB, so the risk buys almost nothing.</li>
+<li><strong>Datel's 256 KB code database</strong> is Datel's own data. Nobody has measured how full it is.</li>
+</ul>
+<h2 id="5-what-the-duo-has-that-the-toolkit-does-not-touch">5. What the DUO has that the toolkit does not touch</h2>
+<ul>
+<li><strong>The DS card slot.</strong> It belongs to the MAX Drive DS side, so it is outside a GBA toolkit.</li>
+<li><strong>VRAM, palette and OAM.</strong> Datel's screen uses them. They are not good general storage.</li>
+</ul>
+<h2 id="what-was-done-22-november-2026-the-same-day">What was done (22 November 2026, the same day)</h2>
+<p>The owner asked for all three recommendations below. Status:</p>
+<ol>
+<li><strong>Faster load: done</strong> (simulator; hardware untested).</li>
+<li><code>mbsend</code> has a fast load (POLL 22). The PC sends the file as raw 8-byte packets, each answered
+     (0x2D, count), so the link still strictly alternates.</li>
+<li>Optionally the file is LZ77-packed and unpacked on the DUO's GBA by its BIOS (SWI 11h). The
+     packed bytes sit at the top of the buffer and unpack to its start.</li>
+<li><code>duo_events.py</code> (<code>lz77_pack</code>, <code>lz77_unpack_in_place</code>, <code>load_image_fast</code>) only packs when the
+     file shrinks by at least 10% <em>and</em> a byte-by-byte replay of the BIOS's unpacking shows the output
+     never reaches input not yet read. The CRC of the whole result is checked either way.</li>
+<li>The simulator's BIOS model gained SWI 11h (<code>tests/hwsim.py lz77_swi</code>), byte by byte in the
+     BIOS's order, so an overrun would show.</li>
+<li>New load times, at ~18 ms per USB round trip: the Bonus Disc variant about <strong>1 minute</strong> (was 2;
+     already packed, so sent unpacked); the Channel variant about <strong>2.6 minutes</strong> (was 8.7; packed
+     116,128 -&gt; 68,968 bytes). See <code>extracted/fastload_estimates.txt</code>.</li>
+<li><strong>Bigger buffer: done.</strong> <code>mbsend</code>'s buffer is now 0x02000400-0x02037BFF: 227,328 bytes, of which
+   227,280 are for the file (was 131,024). The program itself grew from 2,792 to 3,084 bytes, still
+   well inside its area.</li>
+<li><strong>Flash:</strong> left alone. A read-only lab job to see whether the two undescribed areas are blank is
+   ready: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/lab/jobs/flash_free_check.json"><code>lab/jobs/flash_free_check.json</code></a>. Run it with
+   <code>python maxduo_saves.py --lab script lab/jobs/flash_free_check.json</code>. Each area is blank if its CRC
+   matches the value under "expect" in the file.</li>
+</ol>
+<p><strong>Tests</strong> (in <code>tests/test_v4.py</code>):</p>
+<ul>
+<li>All four existing multiboot tests pass unchanged.</li>
+<li><em>Multiboot fast load</em>: a 144 KB random program (beyond the old limit) goes over raw packets and
+  boots.</li>
+<li><em>Multiboot fast load, packed</em>: a padded program goes packed, SWI 11h unpacks it to 0x02000400, and
+  every byte arrives. An image whose unpacking would overrun its input is detected and sent unpacked.</li>
+<li>The real Channel variant through the new path: intact, CRC matches, booted
+  (<code>extracted/channel_eur/emu/pathA_sim_standalone_fastload.txt</code>).</li>
+<li><code>mbsend</code> was rebuilt with clang 18.1.3 (the version the repository pins). Built from the old
+  source, it is byte-identical to the copy that was embedded, which confirms the toolchain matches.
+  Only <code>mbsend</code> was re-embedded.</li>
+</ul>
+<h2 id="reading-the-gbas-own-bios-added-22-november-2026">Reading the GBA's own BIOS (added 22 November 2026)</h2>
+<p><code>python duo_events.py bios</code> runs <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/firmware/programs/biosdump.c"><code>firmware/programs/biosdump.c</code></a> on
+the DUO's GBA.</p>
+<ul>
+<li><strong>How it reads the BIOS.</strong> It reads all 16 KB through the BIOS routine MidiKey2Freq (SWI 1Fh), with
+  the formula GBATEK gives for exactly this. The BIOS can only be read by its own code, so the program
+  asks a BIOS routine to do the reading.</li>
+<li><strong>Where it goes.</strong> The PC fetches the copy word by word, checks the CRC, and keeps it in <code>bios/</code>,
+  which is git-ignored because it is Nintendo's code.</li>
+<li><strong>Worked on hardware on 22 November:</strong> CRC-32 81977335 and MD5 a860e8c0b6d573d191e4ec7db1b1e4f6,
+  the retail BIOS. That first use settled the 0xBD question (see GAMECUBE_MULTIBOOT.md).</li>
+<li><strong>What it is for:</strong> reading the BIOS's own multiboot receive code (does it check 0xBD?), and running
+  the real BIOS in the emulators.</li>
+</ul>
+<h2 id="recommendations-in-order">Recommendations, in order</h2>
+<ol>
+<li><strong>A faster <code>mbsend</code> load path.</strong> Raw 8-byte packets roughly halve the time; adding LZ77 helps
+   padded programs such as the Channel variant much more. No firmware change is needed: it is a new
+   build of <code>mbsend</code> plus the PC side, both testable in the simulator first.</li>
+<li><strong>Optionally, a bigger <code>mbsend</code> buffer</strong> (0x02000400-0x02037BFF, about 222 KB), only once a program
+   actually needs it. It would be checked in the simulator against a full set of Datel activities first.</li>
+<li><strong>Leave the flash alone</strong>, unless a read-only lab check finds the undescribed areas blank <em>and</em> a
+   use appears that RAM can't serve.</li>
+</ol></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-findings.html">&larr; What we learned about the MAX DUO</a><a class="next" href="lib-multiboot.html">Multiboot – what the Gen 3 games use it for, and what the DUO could do (plan, 19 November) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

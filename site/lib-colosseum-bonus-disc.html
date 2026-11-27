@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The DUO as a GameCube – the Colosseum Bonus Disc&#x27;s Jirachi (hand-over plan, 21 November) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Both are .ciso images (the Dolphin/WIT compact format, 2 MiB blocks). tools/gamecubedisc.py (21 November) reads them on Fred&#x27;s PC – it lists files, opens the embedded .tgc disc and …">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html" aria-current="page">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The DUO as a GameCube – the Colosseum Bonus Disc&#x27;s Jirachi (hand-over plan, 21 November)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-ground-rules-that-apply-here">The ground rules that apply here</a></li>
+<li><a href="#what-we-have-freds-own-discs">What we have (Fred's own discs)</a></li>
+<li><a href="#how-the-real-thing-works-what-the-sources-already-say">How the real thing works (what the sources already say)</a></li>
+<li><a href="#the-plan-phase-by-phase">The plan, phase by phase</a><ul>
+<li><a href="#phase-1-inventory-started-21-november">Phase 1 - Inventory (started 21 November)</a></li>
+<li><a href="#phase-2-understand-the-gba-program-completely">Phase 2 - Understand the GBA program completely</a></li>
+<li><a href="#phase-3-understand-the-gamecube-side-completely">Phase 3 - Understand the GameCube side completely</a></li>
+<li><a href="#phase-4-the-receiving-side-from-pret">Phase 4 - The receiving side from pret</a></li>
+<li><a href="#phase-5-simulate-it-command-by-command-then-bit-by-bit">Phase 5 - Simulate it, command by command, then bit by bit</a></li>
+<li><a href="#phase-6-measure-the-wire-timing-the-rules-missing-piece">Phase 6 - Measure the wire timing (the rule's missing piece)</a></li>
+<li><a href="#phase-7-hardware-step-by-step">Phase 7 - Hardware, step by step</a></li>
+</ul>
+</li>
+<li><a href="#open-questions-to-answer-along-the-way">Open questions to answer along the way</a></li>
+<li><a href="#not-doing">Not doing</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/COLOSSEUM_BONUS_DISC.md">docs/COLOSSEUM_BONUS_DISC.md</a> in the repository.</p>
+
+<p><strong>The goal (Fred, 21 November):</strong> the DUO runs the <em>exact</em> multiboot program the Pokémon Colosseum
+Bonus Disc sends, delivering it just as the GameCube did, so the receiving game sees nothing different.
+This page is the plan for whoever picks it up: what we already know, what to find out, in what order,
+and how each step is proved. It continues path C of docs/MULTIBOOT.md.</p>
+<p><strong>Status:</strong> first look only (21 November). No DUO code has been written, nothing has been sent to any
+GBA, and no disc content has left Fred's PC apart from the file names and hashes below.</p>
+<blockquote>
+<p><strong>Status, 22 November (the other conversation, which worked from this plan's goal without having
+seen it).</strong> See <a href="lib-gamecube-multiboot.html">GAMECUBE_MULTIBOOT.md</a> and
+<a href="lib-ciso-multiboot-progress.html">CISO_MULTIBOOT_PROGRESS.md</a>.</p>
+<ul>
+<li><strong>Answered:</strong></li>
+<li><code>client.bin</code> is the WISHMKR program, <code>client.2003_1112.bin</code> is METEOR, and <code>sample0519.bin</code> is the
+    Japanese Negaiboshi sender.</li>
+<li>After boot, <code>client.bin</code> needs only a fixed four-step JOY bus handshake ("PKEG"), then reports one
+    result word.</li>
+<li>The GameCube's whole side was read from <code>main.dol</code> and modelled against pret's libgcnmultiboot
+    (phases 2-4).</li>
+<li><strong>Fred's choice on 22 November:</strong> to deliver the WISHMKR program now, without a GameCube, the
+  handshake call is skipped (4 bytes), sent over the BIOS link-cable route. This is the opposite of
+  "Not doing" below, so it's recorded here as his decision. Tested in emulation only.</li>
+<li><strong>Still open:</strong> this plan's path C (the DUO driving the JOY bus by hand) for the <em>unchanged</em>
+  program, which needs phase 6's timing measurement.</li>
+<li><strong>Also found:</strong> <code>coupon.bin</code> is Japanese-only, unused by both Colosseum and XD, and a
+  GameCube-driven server.</li>
+</ul>
+</blockquote>
+<h2 id="the-ground-rules-that-apply-here">The ground rules that apply here</h2>
+<ul>
+<li><strong>Multiboot: "100% reproduce ... no guessing"</strong> (Fred, 18 November). Every step of the protocol must
+  come from a primary source: pret's decompilations (the games' receiving side), the Bonus Disc's own
+  GameCube code (the sending side), GBATEK, or a measurement. Anything none of those settles is marked
+  as needing a measurement, and nothing is built on a guess.</li>
+<li><strong>Nintendo data never goes in the repository.</strong> The disc images stay in
+  <code>C:\Users\&lt;you&gt;\ActionReplay\roms\Colosseum\</code>, and anything taken from them (the GBA programs, the
+  GameCube code) stays on Fred's PC or in the session's working area. Hashes and names, like those
+  below, are fine to record.</li>
+<li><strong>Hardware safety.</strong> The Jirachi program writes the cartridge's save: that's what it was for. Our own
+  code still never writes a save, and the DUO only passes on the original program. Sending it to a real
+  cartridge is Fred's decision, made at the end of this plan, with the save backed up first
+  (<code>maxduo_saves.py</code>). As in docs/MULTIBOOT.md, the tool must refuse without an explicit option.</li>
+<li><strong>Testing tiers and pushing</strong> as in docs/HANDOVER.md.</li>
+</ul>
+<h2 id="what-we-have-freds-own-discs">What we have (Fred's own discs)</h2>
+<p>Both are <code>.ciso</code> images (the Dolphin/WIT compact format, 2 MiB blocks). <code>tools/gamecube_disc.py</code>
+(21 November) reads them on Fred's PC: it lists files, opens the embedded <code>.tgc</code> disc and U8 archives,
+flags GBA programs, and copies files out to a folder outside the repository.</p>
+<table>
+<thead>
+<tr>
+<th>Disc</th>
+<th>Game ID</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pokémon Colosseum Bonus Disc (USA)</td>
+<td>PC6E01</td>
+<td><code>Pokemon Colosseum (USA) (Bonus Disc)\Pokemon Colosseum (USA) (Bonus Disc).ciso</code></td>
+</tr>
+<tr>
+<td>Pokémon Colosseum (USA)</td>
+<td>GC6E01</td>
+<td><code>Pokemon Colosseum (USA)\Pokemon Colosseum (USA).ciso</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Bonus Disc.</strong> The Jirachi download is its own little disc inside, <code>tgc/pokedownload.tgc</code> (a TGC:
+magic AE0F38A2, file offsets "virtual" as in Dolphin's TGCBlob). Inside it:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Size</th>
+<th>What it looks like</th>
+<th>SHA-1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.dol</code></td>
+<td>792,736</td>
+<td>The downloader's GameCube program (PowerPC); contains the text JIRACHI</td>
+<td>d9da26b12dfc3b6518c50f79988c41a864b227b7</td>
+</tr>
+<tr>
+<td><code>client.bin</code></td>
+<td>27,584</td>
+<td>GBA program (multiboot header, game code <code>AGBJ</code>); contains JIRACHI. <strong>Most likely the WISHMKR program</strong></td>
+<td>39287eeba84ca1c4c4e4eeed36fcc36390364b99</td>
+</tr>
+<tr>
+<td><code>client.2003_1112.bin</code></td>
+<td>24,364</td>
+<td>GBA program, game code <code>AGBJ</code>, dated in its name (12 Nov 2003); contains FLASH1M. A prototype; possibly the METEOR one</td>
+<td>446b9a3d3abe45236ef4a378e6469496ae85aa5c</td>
+</tr>
+<tr>
+<td><code>sample0519.bin</code></td>
+<td>71,400</td>
+<td>GBA program, empty game code. Project Pokémon found it waits for a "distribution server" handshake</td>
+<td>fe72fb983b623aa560df84e9d269e7a21db937e4</td>
+</tr>
+<tr>
+<td><code>download.bin</code></td>
+<td>6,716,648</td>
+<td>U8 archive of <code>.tm</code> files (screens), no GBA code found</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Which of these is WISHMKR and which METEOR is a guess from their contents until phase 2 settles it.
+TCRF and Project Pokémon say the WISHMKR program's main code is compressed inside it and that it carries
+working FireRed/LeafGreen and Japanese support, two checks disabling the latter; <strong>Emerald isn't
+supported at all</strong>, so the target games are Ruby, Sapphire, FireRed and LeafGreen.</p>
+<p><strong>The main Colosseum disc</strong> has GBA programs of its own, for later:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Size</th>
+<th>Note</th>
+<th>SHA-1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colbtl.bin</code></td>
+<td>92,412</td>
+<td>GBA program, game code <code>TEST</code>: Colosseum's link-battle program (pret's colosseum-mb is its decompilation; its hashes don't match this file as it stands, so compare after any padding or compression)</td>
+<td>106b51c41138fd8103c7b5b300741f050e6299eb</td>
+</tr>
+<tr>
+<td><code>coupon.bin</code></td>
+<td>59,964</td>
+<td>Starts with an ARM branch like a GBA program, but no logo: perhaps the Japanese Bonus Disc's Poké Coupon gifts (Pikachu) left in the game, as TCRF says some of its content was</td>
+<td>9f170f72a7b06ee1e533f1e3c6812e810f772784</td>
+</tr>
+<tr>
+<td><code>pkjb_test.bin</code></td>
+<td>6,948</td>
+<td>GBA program, empty game code: a test</td>
+<td>215e873588838def7c52e118682a1b33c6d6eb6a</td>
+</tr>
+<tr>
+<td><code>bg0..2thumbcode.bin</code></td>
+<td>~43,000</td>
+<td>Not GBA headers; unknown</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-real-thing-works-what-the-sources-already-say">How the real thing works (what the sources already say)</h2>
+<ul>
+<li><strong>The receiving end is in the game.</strong> Every Gen 3 game carries <code>libgcnmultiboot</code>
+  (pret: pokeruby, pokefirered, pokeemerald <code>src/libgcnmultiboot.s</code>). During the intro, if a GameCube
+  resets the link, the game hands over to it, takes a program over the JOY bus and runs it. So the
+  player switches on as normal, with no START+SELECT; this is not the BIOS's own multiboot.</li>
+<li><strong>The GameCube is the master; the GBA is always the slave</strong> (GBATEK). The four JOY bus commands are
+  FFh (reset), 00h (status: the GBA answers 00 04 and its JOYSTAT), 15h (write a word to the GBA) and
+  14h (read a word from it). The GameCube side is Nintendo's SDK GBA library (its "joy boot", then reads
+  and writes), which should be findable in the Bonus Disc's <code>main.dol</code>.</li>
+<li><strong>What GBATEK doesn't give:</strong> the bit timing on the wire ("unknown"). The JOY bus is one data line
+  with each bit a short low then high period, but the exact periods and the tolerance of the GBA's
+  receiver are what phase 6 measures.</li>
+<li><strong>The DUO's GBA can't be a JOY bus master with its link hardware.</strong> It would drive the line itself in
+  general-purpose mode (RCNT bit 15 set, bit 14 clear: SO as output, SI as input), from timed code in
+  IWRAM with interrupts and DMA off. A JOY bus bit is a few microseconds; at 16.78 MHz a microsecond
+  is about 17 cycles, which is tight but within reach.</li>
+</ul>
+<h2 id="the-plan-phase-by-phase">The plan, phase by phase</h2>
+<p>Each phase ends with something checkable. Write findings into this page as they come.</p>
+<h3 id="phase-1-inventory-started-21-november">Phase 1 - Inventory (started 21 November)</h3>
+<ul>
+<li>[x] Read both images, list files, find the GBA programs, record hashes (above).</li>
+<li>[ ] Copy the GBA programs and the downloader's <code>main.dol</code> into a working folder outside the repository
+  (<code>gamecube_disc.py ... --extract ... --out</code>), on Fred's PC; bring them across to the session only
+  when needed (they're small).</li>
+<li>[ ] Check the extraction against something independent: pret's colosseum-mb builds the colosseum
+  program found compressed in FireRed/LeafGreen/Emerald; compare <code>colbtl.bin</code> with it (after
+  decompression if need be) to prove the reader returns exact bytes.</li>
+</ul>
+<h3 id="phase-2-understand-the-gba-program-completely">Phase 2 - Understand the GBA program completely</h3>
+<p>For <code>client.bin</code> first, then the other two:</p>
+<ul>
+<li>[ ] Header and entry point; how the main code is unpacked (TCRF: compressed) and where it runs.</li>
+<li>[ ] Every hardware register it touches, especially the link port (RCNT 0x4000134, JOYCNT 0x4000140,
+  JOY_RECV/JOY_TRANS 0x4000150-0x4000156, JOYSTAT 0x4000158). <strong>The key question: does it talk to the
+  GameCube after it boots?</strong> If it reads or writes the JOY bus, the GameCube's side of that
+  conversation is part of what the DUO must play.</li>
+<li>[ ] Which games it accepts (game codes, languages; the two checks that turn Japanese support off).</li>
+<li>[ ] What it writes to the save and how: the Flash commands it uses, which sector, which fields.
+  It also repairs Ruby/Sapphire's berry clock, as the disc did.</li>
+<li>[ ] How it makes Jirachi (PID, IVs, the Salac/Ganlon berry choice), against Project Pokémon's
+  documented WISHMKR algorithm.</li>
+<li>[ ] Settle which file is WISHMKR and which METEOR.</li>
+</ul>
+<p>Tools: an ARM/Thumb disassembler in the session (capstone, or Ghidra headless if it can be installed),
+and the decompressor once identified. Keep annotated listings out of the repository; record only
+conclusions and addresses here.</p>
+<h3 id="phase-3-understand-the-gamecube-side-completely">Phase 3 - Understand the GameCube side completely</h3>
+<ul>
+<li>[ ] Find in the downloader's <code>main.dol</code> (PowerPC) the SDK's GBA routines and the code that calls
+  them: which file it sends, the order of commands, every delay, and what it does with each answer.
+  The XD decompilation (TeamOrre/xd-decomp) and Dolphin's SDK knowledge can help name functions.</li>
+<li>[ ] Write the result as a sequence: "reset, status until 00 04, ... send these words, read until
+  ..., wait N ms", each step with its address in <code>main.dol</code>. That sequence is what the DUO replays.</li>
+</ul>
+<h3 id="phase-4-the-receiving-side-from-pret">Phase 4 - The receiving side from pret</h3>
+<ul>
+<li>[ ] Read <code>libgcnmultiboot.s</code> (all three games) and write down what it expects: the boot handshake,
+  the keys and checks, the frame-by-frame timing, when it gives up, and what it does after the
+  program's header arrives (Emerald, for instance, swaps in its own copy if the game code is
+  Colosseum's: pret:pokeemerald/src/intro.c, COLOSSEUM_GAME_CODE).</li>
+<li>[ ] Phases 3 and 4 together are the protocol from both ends. Where they agree, it's settled; where
+  they don't, find out why before going on.</li>
+</ul>
+<h3 id="phase-5-simulate-it-command-by-command-then-bit-by-bit">Phase 5 - Simulate it, command by command, then bit by bit</h3>
+<ul>
+<li>[ ] <strong>A GameCube model at the command level.</strong> A small Python host that plays phase 3's sequence
+  into mGBA's JOY bus support (mGBA can link to Dolphin, so it already handles commands FFh/00h/14h/15h
+  on the GBA side), sending <code>client.bin</code> to a simulated Ruby at its intro. Success: the program runs,
+  the game saves, and the save holds a Jirachi matching the algorithm, with the berry clock fixed.
+  Run it on a copy of a test save only.</li>
+<li>[ ] <strong>Optional but strong: the real disc as reference.</strong> Dolphin with its integrated mGBA can run
+  the Bonus Disc itself; logging the JOY bus traffic there gives the real GameCube's sequence to
+  compare with phase 3's reading. Dolphin may not run headless in the session; Fred's PC is an option.</li>
+<li>[ ] <strong>The wire.</strong> A DUO firmware program (working name <code>gcnhost</code>) that drives the JOY bus by hand,
+  and a matching part of the Virtual DUO (<code>virtual/runner/vduo.c</code>): it times the DUO's pin changes,
+  decodes them into JOY bus bits and commands for the game's core, and encodes the game's answers back
+  onto the DUO's SI with real timing. As with the normal-mode wire (21 November), the model must be
+  exact enough that a timing mistake in the DUO's code fails in the simulator.</li>
+</ul>
+<h3 id="phase-6-measure-the-wire-timing-the-rules-missing-piece">Phase 6 - Measure the wire timing (the rule's missing piece)</h3>
+<p>GBATEK doesn't give the JOY bus timing, so it has to be measured rather than assumed. Options, in order
+of preference:</p>
+<ol>
+<li><strong>A tolerance sweep with only harmless commands.</strong> The DUO sends the status command (00h) to a GBA
+   whose game is at its intro, stepping through bit periods and low/high ratios, and records which ones
+   the GBA's JOY hardware answers with 00 04. Nothing is written anywhere; it's the same kind of lab run
+   as the four-player sweep. The working window's centre becomes the DUO's timing, and the window's width
+   says how much margin there is.</li>
+<li><strong>A real GameCube, if Fred has one and a GameCube-GBA cable:</strong> the DUO's GBA in general-purpose
+   mode sampling the line while the GameCube boots a GBA, as <code>lab4p --scope</code> did for the link cable.
+   That would need a way to tap the line, so it's a second choice.</li>
+</ol>
+<p>Also to settle here: <strong>the cable.</strong> In JOY bus mode the GBA takes data on SI and answers on SO
+(GBATEK). A cross-wired Game Boy Color cable (the CGB-003 Fred now has) joins each GBA's SO to the
+other's SI, which looks right, but check the GameCube-GBA cable's wiring (and whether SC and SD matter)
+from a reliable pin-out before relying on it.</p>
+<h3 id="phase-7-hardware-step-by-step">Phase 7 - Hardware, step by step</h3>
+<ol>
+<li>The status sweep (phase 6) - harmless.</li>
+<li>A boot of a <strong>harmless test program of our own</strong> through the identical protocol: it shows a screen
+   and touches no save. Proves the DUO can boot a game's GBA exactly as a GameCube does.</li>
+<li><strong>Decision point for Fred:</strong> <code>client.bin</code> to a Ruby or Sapphire with its save backed up, the tool
+   naming the program and asking for the explicit option first. Then FireRed/LeafGreen.</li>
+</ol>
+<h2 id="open-questions-to-answer-along-the-way">Open questions to answer along the way</h2>
+<ul>
+<li>Is <code>client.bin</code> WISHMKR? (phase 2)</li>
+<li>Does the program need the GameCube after it boots? (phase 2, then 3)</li>
+<li>Exactly when in the intro the game listens, and how long it waits. (phase 4)</li>
+<li>The JOY bus bit timing and the GBA receiver's tolerance. (phase 6)</li>
+<li>The cable wiring. (phase 6)</li>
+<li>Later, if wanted: the main disc's <code>coupon.bin</code> and the Japanese Bonus Disc's Celebi and Pikachu, which
+  came through Colosseum itself rather than a standalone program, so they'd need Colosseum's trade link
+  played instead.</li>
+</ul>
+<h2 id="not-doing">Not doing</h2>
+<ul>
+<li>No editing of the programs (for instance re-enabling Japanese support): the point is the exact
+  program. If that's ever wanted, it's a separate decision.</li>
+<li>No leaked distribution ROMs or programs from elsewhere: only Fred's own discs.</li>
+<li>Nothing sent to a real cartridge before phase 7's decision point.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-ciso-multiboot-progress.html">&larr; GameCube discs -&gt; GBA multiboot – progress</a><a class="next" href="lib-trade.html">The Cable Club trade, as the DUO plays it (Stage 9, step 3) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

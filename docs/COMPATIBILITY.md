@@ -2,7 +2,7 @@
 
 **The goal (Fred, 25 November):** full connectivity compatibility across the Gen 3 GBA games, and
 the GameCube's side recreated too. The feature-by-feature detail is in
-[ROADMAP.md](ROADMAP.md#everything-the-games-link-for). This page is the short scoreboard, with a
+[ROADMAP.md](ROADMAP.md#stage-12-every-link-and-wireless-feature-even-the-obscure-ones-asked-for-on-7-november-2026). This page is the short scoreboard, with a
 log of each working evening.
 
 Status words:

@@ -20,3 +20,9 @@ python duo_events.py blender --berry "Pecha Berry" --skill expert
 
 Status: simulator, two players. A second blend stuck on Japanese Emerald; the fix is in the simulator.
 Detail: {{gh:docs/BLENDER.md|docs/BLENDER.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:ruby_berry_blender|The Berry Blender in Ruby, with the DUO spinning for the other players.}}

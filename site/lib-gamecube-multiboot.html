@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameCube → GBA multiboot programs – what the Pokémon discs send, and replaying them · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="This page is for anyone who wants to know what the Pokémon GameCube discs send to a Game Boy Advance over the GameCube–GBA cable, how they send it, and how to run those programs wi…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html" aria-current="page">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>GameCube → GBA multiboot programs – what the Pokémon discs send, and replaying them</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-discs-and-their-programs">The discs and their programs</a></li>
+<li><a href="#quick-start-a-discs-jirachi-without-a-gamecube">Quick start: a disc's Jirachi without a GameCube</a></li>
+<li><a href="#how-the-gamecube-sends-them-the-cartridges-own-loader-not-the-gba-bios">How the GameCube sends them: the cartridge's own loader, not the GBA BIOS</a></li>
+<li><a href="#the-bonus-discs-jirachi-in-detail">The Bonus Disc's Jirachi in detail</a></li>
+<li><a href="#2599-save-with-slot-a-holding-the-older-copy-seed-0x5790">2599 save with slot A holding the older copy: seed 0x5790.</a><ul>
+<li><a href="#channels-jirachi-made-by-channels-own-code">Channel's Jirachi, made by Channel's own code</a></li>
+<li><a href="#the-berry-program-fix-in-every-firered-leafgreen-and-emerald-and-on-the-bonus-disc">The Berry Program fix: in every FireRed, LeafGreen and Emerald, and on the Bonus Disc</a></li>
+<li><a href="#colosseums-gba-program-carried-inside-firered-leafgreen-and-emerald">Colosseum's GBA program, carried inside FireRed, LeafGreen and Emerald</a></li>
+<li><a href="#e-reader-applications-the-programs-without-a-logo">e-Reader applications: the programs without a logo</a></li>
+<li><a href="#the-gamecubes-side-of-xds-trade-program-recreated-25-november">The GameCube's side of XD's trade program, recreated (25 November)</a></li>
+<li><a href="#related-projects-similarities-differences-and-what-is-new-here">Related projects: similarities, differences, and what is new here</a></li>
+<li><a href="#open-questions">Open questions</a></li>
+<li><a href="#reproducing">Reproducing</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/GAMECUBE_MULTIBOOT.md">docs/GAMECUBE_MULTIBOOT.md</a> in the repository.</p>
+
+<p>This page is for anyone who wants to know what the Pokémon GameCube discs send to a Game Boy Advance
+over the GameCube–GBA cable, how they send it, and how to run those programs without a GameCube. It
+is based on our own discs, read-only, with the tools in <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/tools/gcdisc"><code>tools/gcdisc/</code></a>. The working
+notes, with every step and its evidence, are in <a href="lib-ciso-multiboot-progress.html">CISO_MULTIBOOT_PROGRESS.md</a>.</p>
+<p>Nothing extracted from a disc is in this repository (<code>extracted/</code> is git-ignored). To get the files,
+run the tools on your own discs.</p>
+<p>Status: 23 November 2026, work in progress.</p>
+<ul>
+<li><strong>"Emulated"</strong> means our own GBA emulator (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/emu_client.py"><code>emu_client.py</code></a>), not hardware.
+  Since 23 November it can run the owner's own copy of the real GBA BIOS.</li>
+<li><strong>Through the real BIOS:</strong> every sendable gift has also been sent end to end, from the simulated Action
+  Replay MAX DUO to an emulated GBA that boots it from Nintendo's BIOS ("End to end against Nintendo's
+  real BIOS", below).</li>
+<li><strong>On hardware:</strong> the WISHMKR variant boots and runs. It refused on the owner's two Rubies for their
+  own reasons (no Pokédex; already received).</li>
+</ul>
+<h2 id="the-discs-and-their-programs">The discs and their programs</h2>
+<p>Every program's size and hashes, to check your own extraction against: <a href="lib-multiboot-catalogue.html">MULTIBOOT_CATALOGUE.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Disc (our copy)</th>
+<th>Program (where on the disc)</th>
+<th>What it is</th>
+<th>Replay without a GameCube</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colosseum Bonus Disc (USA) PC6E01</td>
+<td><code>client.bin</code> in <code>tgc/pokedownload.tgc</code> (27,584 bytes, AGBJ, LZ77-packed body)</td>
+<td>The WISHMKR Jirachi gift for N. American Ruby/Sapphire, plus the Berry Program fix. All gift and save code is inside the program</td>
+<td><strong>Works with a 4-byte change</strong> (emulated: gives Jirachi and saves correctly). Unchanged, it waits for ever for the GameCube. See below</td>
+</tr>
+<tr>
+<td></td>
+<td><code>client.2003_1112.bin</code>, <code>sample0519.bin</code> (same TGC; the disc never sends them)</td>
+<td>Two unused Jirachi senders. The 2003 prototype gives <strong>JIRACHI, OT METEOR, ID 30719</strong> (English cartridges); <code>sample0519</code> gives <strong>ジラーチ, OT ネガイボシ (Negaiboshi), ID 30719</strong> (Japanese cartridges only)</td>
+<td>Both wait at the same GameCube handshake. <strong>With it skipped (the same 4-byte idea, <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/skip_handshake.py"><code>skip_handshake.py</code></a>), both give their Jirachi and save correctly</strong> (emulated)</td>
+</tr>
+<tr>
+<td>Pokémon Box R&amp;S (Europe) GPXP01</td>
+<td><code>agbbin.bin</code> inside <code>gbarom.arc</code> / <code>gbaromD.arc</code> (RARC; the two copies are identical)</td>
+<td>A JOY bus <strong>command server</strong> for the cartridge's save: Box tells it to read and write boxes</td>
+<td>Starts, then waits for Box's commands. Nothing to do on its own. (Box's four gift Eggs, Swablu with False Swipe and so on, are made on the GameCube and withdrawn through this same server; there is no separate program for them)</td>
+</tr>
+<tr>
+<td>Colosseum (USA) GC6E01</td>
+<td><code>colbtl.bin</code> (game code TEST)</td>
+<td>Unpacks itself (decompressor copied to IWRAM, BIOS LZ77/RL), then runs the same GameCube-driven JOY bus server as Channel's program: the GBA end of Colosseum's link with Ruby/Sapphire</td>
+<td>Nothing to do alone: with no GameCube it waits about 4 s and restarts the cartridge (emulated)</td>
+</tr>
+<tr>
+<td>Colosseum &amp; XD</td>
+<td><code>coupon.bin</code> (59,964 bytes, identical on both; <strong>logo left blank</strong>, game code TEST)</td>
+<td>Not used by either game. Accepts only Japanese Ruby/Sapphire. Probably the Japanese Colosseum Bonus Disc's Poké Coupon gift program, left behind</td>
+<td>A GameCube-driven server like Channel's: it waits for the GameCube (emulated with Japanese Ruby). What was sent to it came from the Japanese disc</td>
+</tr>
+<tr>
+<td>Colosseum &amp; XD</td>
+<td><code>pkjb_test.bin</code> (6,948 bytes, identical on both)</td>
+<td>A small "PKJoyBoot" test: it unpacks pictures from memory the GameCube fills separately</td>
+<td>Nothing to replay (emulated: it idles on empty memory)</td>
+</tr>
+<tr>
+<td>XD (Europe) GXXP01</td>
+<td><code>maxbtl*.bin</code>, <code>maxcng*.bin</code> (one per language, TEST)</td>
+<td>Unpack themselves like <code>colbtl.bin</code>, then run the same JOY bus server: the GBA ends of XD's battle ("btl") and exchange ("cng") links</td>
+<td>Nothing to do alone: they wait for the GameCube indefinitely (emulated)</td>
+</tr>
+<tr>
+<td>Channel (Europe) GPAP01</td>
+<td><code>pokechan.bin</code> (TEST, not packed)</td>
+<td>Receiver for Channel's Jirachi gift: the GameCube sends two pictures and a 4-byte header + 100-byte party Pokemon (JOY command 0x99); the program puts it in the first free party slot, sets the Pokedex flags, saves and answers 0x88. The Pokemon is not inside the GBA program</td>
+<td>Not on its own (with no GameCube it reboots the cartridge after ~4 s). <strong>Works standalone with a stub that supplies what the GameCube sends</strong>, using a Jirachi made by Channel's own code (emulated); or trade that Jirachi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Completeness.</strong> Every file on these five discs was searched for the cartridge header every multiboot
+program starts with, including headers whose logo is left blank (the first sweep missed <code>coupon.bin</code>
+for exactly that reason). That covers the files as stored, after Yaz0 unpacking, and inside all 13,602
+LZSS blobs of the Colosseum and XD archives
+(<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/gcscan.c"><code>gcscan.c</code></a>, <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/sweep_gba.py"><code>sweep_gba.py</code></a>). Only
+Box's twenty complete Ruby/Sapphire cartridge images were left out. Nothing beyond the table above
+turned up.</p>
+<ul>
+<li>Colosseum's <code>bg0/1/2thumbcode.bin</code> are not programs the GBA boots. The game picks one at random and
+  queues it as a message to the already running <code>colbtl.bin</code>. Since 23 November we know more: they are
+  vpk0-packed GBA code with the same packing and start stub as the e-Reader applications in Emerald and
+  FR/LG (see "e-Reader applications" below). <code>colbtl.bin</code> contains no vpk0 unpacker, so it probably passes
+  them on to an e-Reader on the link, for the Japanese e-Reader+ features. That last step is not confirmed.</li>
+<li>XD's <code>pkx_gba_*</code> archives are 3D models of the GBA games' player characters.</li>
+</ul>
+<p>Other regions' discs may hold more. The Japanese Colosseum bonus discs gave the Ageto Celebi, a
+Pikachu and coupon rewards.</p>
+<p>Several programs carry the game code "TEST" and a header checksum (0xBD) that is not valid. That is
+explained by how they are sent (next section): the GameCube route goes through the cartridge's own
+loader, which never checks it.</p>
+<p>The GBA BIOS does check it. We read the BIOS from our own GBA with the Action Replay
+(<code>duo_events.py bios</code>; it matched the retail BIOS checksum). Its header check (Thumb code at 0x06E8)
+compares the logo, then requires 0x19 plus header bytes 0xA0-0xBD to sum to 0 modulo 256. The BIOS's
+multiboot receiver calls it for both the JOY bus and the link cable (0x301E, called at 0x2CE0 and
+0x2D1C) and abandons the boot if it fails. So <strong>a program with a wrong 0xBD cannot be sent over the
+link cable as it is.</strong> Every variant prepared here has a valid one.</p>
+<h2 id="quick-start-a-discs-jirachi-without-a-gamecube">Quick start: a disc's Jirachi without a GameCube</h2>
+<p>Just want the Jirachi? The step-by-step guide is <a href="lib-gifts.html">GIFTS.md</a> (<code>python duo_events.py gifts</code>).</p>
+<p><strong>All in one step:</strong> <code>python tools/gcdisc/make_gifts.py ROMS_DIR</code> finds your Bonus Disc, Channel disc and
+Emerald/FireRed/LeafGreen cartridges and writes every gift program the DUO can send into
+<code>extracted/ready/</code>, with a README saying which cartridge each one is for:</p>
+<ul>
+<li>the WISHMKR, METEOR and Negaiboshi Jirachi programs (handshake skipped);</li>
+<li>Channel's standalone Jirachi and its .pk3;</li>
+<li>one Berry Fix per language.</li>
+</ul>
+<p>Each file is byte-identical to the ones tested below, and each passes the DUO tool's checks and fits its
+buffer. The steps it automates follow.</p>
+<p>Everything here starts from <strong>your own disc image</strong> and your own cartridge. Nothing Nintendo made is
+in this repository. Back up your save first, and leave a free party slot.</p>
+<p><strong>1. Extract the program.</strong> List the disc and find the GBA programs on it, then open the containers
+they sit in:</p>
+<pre><code>python tools/gcdisc/ciso.py      roms/&lt;disc&gt;.ciso
+python tools/gcdisc/scan_gba.py  roms/&lt;disc&gt;.ciso
+</code></pre>
+<p>Then use <code>tgc.py</code> for the Bonus Disc's <code>pokedownload.tgc</code>, and <code>getdol.py</code> for Channel's <code>main.dol</code>.</p>
+<p><strong>2. Make the standalone program.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Jirachi</th>
+<th>Cartridge</th>
+<th>Command</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WISHMKR (Bonus Disc, USA)</td>
+<td>English R/S</td>
+<td><code>python tools/gcdisc/skip_handshake.py client.bin client.skip_handshake.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td>METEOR (Bonus Disc prototype, unused)</td>
+<td>English R/S</td>
+<td>the same, on <code>client.2003_1112.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Negaiboshi (Bonus Disc <code>sample0519</code>, unused)</td>
+<td>Japanese R/S</td>
+<td>the same, on <code>sample0519.bin</code></td>
+<td></td>
+</tr>
+<tr>
+<td>CHANNEL (Pokémon Channel, Europe)</td>
+<td>European R/S</td>
+<td><code>python tools/gcdisc/channel_jirachi.py main.dol --seed &lt;any 32-bit&gt; --lang 0 --out J.pk3</code>, then <code>python tools/gcdisc/make_pokechan_variant.py pokechan.bin main.dol J.pk3 pokechan.standalone.bin</code></td>
+<td>Or trade <code>J.pk3</code> instead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Check it in the emulator first</strong> (optional):</p>
+<pre><code>python tools/gcdisc/emu_client.py PROGRAM.bin YOUR_ROM.gba A_COPY_OF_YOUR.sav --out AFTER.sav
+</code></pre>
+<p><strong>4. Send it to a GBA.</strong></p>
+<ul>
+<li>With this repository's Action Replay MAX DUO toolkit:
+  <code>python duo_events.py multiboot PROGRAM.bin --send</code>. Switch the receiving GBA on holding
+  START+SELECT, with the cartridge already in. The tool reports "didn't finish" because these programs
+  never answer the sender's last check. That is expected; the result shows on the GBA.</li>
+<li>Any other GBA link-cable multiboot sender should behave the same, since nothing in these variants
+  depends on the sender. That is untested.</li>
+</ul>
+<p><strong>End to end against Nintendo's real BIOS (23 November):</strong>
+<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/realbios_mb.py"><code>realbios_mb.py</code></a> connects two simulations over a simulated MultiPlay link:</p>
+<ul>
+<li>the simulated DUO (firmware v4.2 in hwsim, running the real <code>mbsend</code> sender);</li>
+<li>an emulated GBA switched on from the real BIOS's reset vector, with the cartridge in and START+SELECT
+  held, as on hardware.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Receiving GBA</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English Berry Fix</td>
+<td>US Ruby, copy of a real save, clock 2000-01-02</td>
+<td>BIOS accepts the CRC and boots it after its logo (frame 386); the program's own handshake matches, so the DUO tool says "Done". The clock is moved to 2001-01-02 and the screen reads "Your Berry Program has been updated."</td>
+</tr>
+<tr>
+<td>WISHMKR variant</td>
+<td>Same Ruby and save</td>
+<td>Boots at frame 434. The DUO tool reports "the transfer started but didn't finish", <strong>exactly as on Fred's hardware</strong>, because the program never answers the last check. Meanwhile the GBA gives Jirachi (PID 6433A76F, seed 0x5790): the save is byte-identical to the stand-in emulator's run</td>
+</tr>
+<tr>
+<td>English Berry Fix</td>
+<td>No cartridge</td>
+<td>"Unable to update the Berry Program." (correct)</td>
+</tr>
+<tr>
+<td>METEOR variant</td>
+<td>Same Ruby and save</td>
+<td>Boots at frame 386; Jirachi (OT METEOR, PID 6433A76F) saved; the save is byte-identical to the direct-start emulator run</td>
+</tr>
+<tr>
+<td>Negaiboshi variant</td>
+<td>Japanese Ruby, blank save</td>
+<td>Boots at frame 438 and shows "セーブデータがみつかりません" ("no save data found"), its own refusal. On the way it reads EWRAM through its 256 KB mirror (0x020A6A78), so the emulator now mirrors EWRAM as the hardware does</td>
+</tr>
+<tr>
+<td>Channel standalone (rebuilt 23 Nov)</td>
+<td>Same Ruby and save</td>
+<td>Boots after 58,000 transfers; Channel's Jirachi picture on screen; save with Jirachi (OT CHANNEL) byte-identical to the stand-in runs. This run found that the first variant crashed: the BIOS writes 0xC4/0xC5, where pokechan.bin (made for the GameCube's loader) has code. The variant now starts with a branch to a small entry that restores those words</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A rule for anyone replaying GameCube-era programs over the link cable:</strong> the BIOS writes 0xC4 (boot mode)
+and 0xC5 (slave number) before it jumps to 0xC0. Programs built for the cable start with a branch over
+them, but programs built for the GameCube's loader may have code there. Of the disc programs, every
+"TEST" image does (colbtl, coupon, maxbtl, maxcng, pokechan, the FR/LG/E Colosseum build), and so do Box's
+agbbin and pkjb_test. They need an entry fix before a link-cable send. The catalogue has a column for
+this, and <code>make_gifts.py</code> refuses to write a program that would break.</p>
+<p>This also settles the two details GBATEK leaves open in the transfer: the pp/cc and hh/rr words are put
+together lowest byte first, and the lower 16-bit half goes first in MultiPlay. Nintendo's receiver
+accepted the CRC, so the model's choices are right. Other things seen:</p>
+<ul>
+<li>the BIOS keeps the block encrypted until its logo code decrypts it;</li>
+<li>it writes 0xC4 = 3 (MultiPlay) and 0xC5 = 1 (slave number);</li>
+<li>it turns byte 0 into a branch to 0xC0.</li>
+</ul>
+<p>As of 22 November 2026, every row has been tested in emulation, also with the real GBA BIOS
+(<code>emu_client.py --bios</code>, your own copy). <strong>On hardware, the WISHMKR variant boots and runs</strong>: so far
+it has refused to give, but only by its own checks ("no Pokédex", "already received"). A full
+receive is still to be seen.</p>
+<p>Two notes on those checks:</p>
+<ul>
+<li>"Already received" is a flag the program itself sets in the save (SaveBlock1 + 0x3131, bit 0). It
+  is not a Jirachi already in your party.</li>
+<li>The Pokédex comes from Professor Birch early in the game.</li>
+</ul>
+<p>Both refusals have since been reproduced in the emulator with the real BIOS, and the screens read
+(23 November; <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/save_edit.py"><code>save_edit.py</code></a> makes the test copies of a save):</p>
+<table>
+<thead>
+<tr>
+<th>Save</th>
+<th>What the GBA shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room in the party, no flag</td>
+<td>"The Game Boy Advance system is communicating with the Nintendo GameCube…", then at the bottom "You don't need to update your Berry Program." Jirachi is in the party and the save is written (the "You got JIRACHI!" message is the GameCube's to show)</td>
+</tr>
+<tr>
+<td>Pokédex flag cleared (FLAG_SYS_POKEDEX_GET, SaveBlock1 + 0x1320 bit 1)</td>
+<td>"Error / You don't have a POKéDEX. You cannot receive JIRACHI as a gift right now." Nothing written</td>
+</tr>
+<tr>
+<td>Flag at SaveBlock1 + 0x3131 set</td>
+<td>"Error / You already have been given JIRACHI as a gift. You can only receive one JIRACHI per Game Pak." Nothing written</td>
+</tr>
+</tbody>
+</table>
+<p>The bottom line is the Berry Program fix, which the Bonus Disc's program runs as well (next section).</p>
+<h2 id="how-the-gamecube-sends-them-the-cartridges-own-loader-not-the-gba-bios">How the GameCube sends them: the cartridge's own loader, not the GBA BIOS</h2>
+<p>All five discs boot their GBA program <strong>through the Pokémon cartridge</strong>, not through the GBA BIOS:</p>
+<ul>
+<li>Ruby, Sapphire, FireRed, LeafGreen and Emerald contain <code>libgcnmultiboot</code>
+  (<a href="https://github.com/pret/pokeemerald/blob/master/src/libgcnmultiboot.s">pret/pokeemerald <code>src/libgcnmultiboot.s</code></a>).
+  The game runs it while it shows the copyright/title screen.</li>
+<li>The disc uses the SDK's GBARead/GBAWrite (JOY commands 14h/15h):</li>
+<li>It reads the game code "AXVE" and echoes it.</li>
+<li>It exchanges KeyA and KeyB.</li>
+<li>It sends the image: header in clear, the rest encrypted.</li>
+<li>It recovers KeyC by trying all 256 VCount values.</li>
+<li>It sends the boot key 0xBB000000 | CRC.</li>
+</ul>
+<p>The cartridge then jumps to 0x020000C0. The SDK's GBAJoyBoot (the BIOS JOY-bus boot) is linked into
+  the discs but not called.
+- We transcribed the disc's side and ran it against pret's GBA side, word for word: 200 random runs
+  all pass and leave the image byte for byte (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/gcmb_model.py"><code>gcmb_model.py</code></a>).
+- The protocol is therefore fully known in software. The <strong>wire timing</strong> (bit length, gaps, how fast
+  the GBA must answer) is not. Only a capture of a real GameCube can give it.</p>
+<p>A GBA's link hardware cannot act as the GameCube in that mode: on the JOY bus it is always the slave.
+In principle a GBA could drive the line by hand from timed code. That is the other session's plan for
+the unchanged program (<code>docs/COLOSSEUM_BONUS_DISC.md</code>), but it needs the wire timing measured first. So a
+GBA-based device, such as the Action Replay MAX DUO this repository drives, replays these programs over
+the <strong>ordinary GBA-to-GBA link-cable multiboot</strong> instead (BIOS SWI 25h,
+<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/firmware/programs/mbsend.c"><code>firmware/programs/mbsend.c</code></a>, <code>duo_events.py multiboot</code>). That route
+has its own rules:</p>
+<ul>
+<li>The receiving GBA starts from the BIOS, not from the game. To keep the cartridge in the slot and
+  still multiboot, switch it on holding <strong>START+SELECT</strong>.</li>
+<li>The program starts with the link in multiplayer mode, not JOY bus mode. Any GameCube exchange in
+  the program will therefore never happen.</li>
+<li>The sender's final handshake (MultiBootHandShake) is answered by the received program. A
+  GameCube-era program never answers it, so the tool reports "didn't finish" even though the program
+  is running.</li>
+</ul>
+<h2 id="the-bonus-discs-jirachi-in-detail">The Bonus Disc's Jirachi in detail</h2>
+<ul>
+<li><strong>Boot:</strong> a LZ77 loader at 0xC0 unpacks the main program to 0x02010000.</li>
+<li><strong>The gate:</strong> main calls a JOY bus handshake (0x020139DC) before the gift. It waits for:</li>
+<li>a reset from the GameCube;</li>
+<li>the GameCube reading "PKEG";</li>
+<li>the GameCube writing "PKEG";</li>
+<li>one more command.</li>
+</ul>
+<p>There is no timeout. The result is ignored; only completing it matters.
+- <strong>The gift (0x020134B4)</strong> uses no link registers at all. It checks the cartridge (N. American R/S),
+  the save, the Pokédex flag, party room and an "already received" flag. It then builds Jirachi
+  (OT WISHMKR, ID 20043, level 5) and saves.
+- <strong>The result</strong> is put in JOY_TRANS for the GameCube (0x1000 = success, 0x0010 = party full, and so
+  on; full table in the progress notes). The disc maps it to its TV screens.
+- <strong>Our variant:</strong> replace the call at 0x0201036C (<code>03 F0 36 FB</code>) with two Thumb NOPs (<code>C0 46 C0 46</code>).
+  The header and ARM loader are unchanged; only the packed body is re-packed.
+  <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/pathA_client.py"><code>pathA_client.py</code></a> builds it from your own <code>client.bin</code>.
+- <strong>Emulated results</strong> (copies of a real US Ruby save; Ruby v1.1 ROM):</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unchanged</td>
+<td>Waits at the gate for all 1,200 frames; writes nothing</td>
+</tr>
+<tr>
+<td>4-byte variant</td>
+<td>"You got JIRACHI!" (0x1000); a new save copy with all 14 section checksums valid; Jirachi in party slot 6</td>
+</tr>
+<tr>
+<td>4-byte variant, party full</td>
+<td>"Your party is full" (0x0010); writes nothing</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Jirachi's PID and IVs</strong> come from the GBA's generator (PID high half, PID low half, two IV words)
+  from a <strong>16-bit seed</strong>. In our runs the seed was always the stored checksum of <strong>section 0 in the
+  first save slot</strong> (0x0000–0xDFFF), whichever copy is newer:</li>
+<li>
+<h1 id="2599-save-with-slot-a-holding-the-older-copy-seed-0x5790">2599 save with slot A holding the older copy: seed 0x5790.</h1>
+</li>
+<li>Same save with the slots swapped: seed 0x60B3.</li>
+</ul>
+<p>This agrees with the community's finding that the WISHMKR seed comes from the save's checksum (see
+  below), and pins down which checksum. So the Jirachi you get is predictable from your save.
+  <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/wishmaker_check.py"><code>wishmaker_check.py</code></a> checks any WISHMKR Jirachi in a save
+  against this rule.
+- <strong>The other two senders:</strong> the METEOR prototype seeds the same way (from the save). <code>sample0519</code>,
+  the Japanese Negaiboshi sender, seeds from the <strong>cartridge's real-time clock</strong>: the game clock in
+  minutes (days × 1440 + hours × 60 + minutes), folded to 16 bits by XOR-ing its two halves. It then
+  makes two draws before the PID (traced in the emulator).</p>
+<h3 id="channels-jirachi-made-by-channels-own-code">Channel's Jirachi, made by Channel's own code</h3>
+<p>The Jirachi comes from the GameCube. We therefore ran Channel's own maker, the PowerPC function the
+script command <code>JirachiStart</code> calls (0x8008EC50 in the European DOL), in an emulator
+(<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/channel_jirachi.py"><code>channel_jirachi.py</code></a>). Nothing is reimplemented; only the random
+seed and the language are inputs.</p>
+<p><strong>What it makes:</strong></p>
+<ul>
+<li>JIRACHI, OT CHANNEL (female), ID 40122, a random SID.</li>
+<li>Sapphire origin, Poké Ball, level 5, holding Salac or Ganlon Berry, knowing Wish, Confusion and Rest.</li>
+<li>Six random IVs.</li>
+</ul>
+<p><strong>How it is generated:</strong> with the Colosseum/XD generator (state × 0x343FD + 0x269EC3), drawing the
+SID, the PID's high half and its low half first.</p>
+<p><strong>How it is sent:</strong> as JOY command 0x99, a 4-byte header plus the 100-byte party Pokémon.</p>
+<p><strong>Checked against genuine Pokémon:</strong> for each of Project Pokémon's four
+<a href="https://github.com/projectpokemon/EventsGallery">CHANNEL Jirachi files</a> (two English shinies and two
+Spanish), the seed recovered from its IDs makes Channel's code produce exactly that Pokémon, all 80
+bytes. The gallery names those files by the same seeds.</p>
+<p><strong>The seed on a console:</strong> the script sets it, from the PowerPC time base when given 0 (<code>SetRandomSeed</code> calls
+<code>OSGetTick</code>, a single <code>mftb</code> instruction).
+Other draws come before the Jirachi, so any 32-bit state is a possible Channel Jirachi.</p>
+<p><strong>Ways to replay it without a GameCube.</strong> Both work in simulation; hardware is untested.</p>
+<ol>
+<li><strong>A trade.</strong> Give the generated Pokémon through an ordinary link trade (this repository's
+   <code>duo_events.py trade --pk3</code>).</li>
+<li>In the simulator the game receives exactly that Pokémon and saves
+     (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/sim_trade_pk3.py"><code>sim_trade_pk3.py</code></a>).</li>
+<li>Same Pokémon, different delivery.</li>
+<li><strong>Channel's own GBA program, standalone</strong>
+   (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/make_pokechan_variant.py"><code>make_pokechan_variant.py</code></a>).</li>
+<li>After boot the GameCube does four things:<ol>
+<li>command 0xAA (the GBA checks the cartridge, the save and room in the party, and answers with an
+    error byte);</li>
+<li>a flags word;</li>
+<li>0x1C00 bytes of pictures in the cartridge's language;</li>
+<li>0x99 with the Pokémon, then 0x88.</li>
+</ol>
+</li>
+<li>A 112-byte stub does the same, in the same order, inside the program. It calls the program's own
+     check, leaves through the program's own exit on any error, copies the same pictures (taken from
+     the DOL) and the Jirachi into the buffers the JOY handler would have filled, and sets the same
+     flags. The JOY watchdog is not installed, and the header checksum is corrected.</li>
+<li>Everything else is Nintendo's code: writing the party and the Pokédex, both saves, the pictures,
+     the final "press A" and the return to the game.</li>
+<li>
+<p><strong>Emulated results</strong> (English Ruby, a real save):</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Room in the party</td>
+<td>Jirachi written byte for byte; Pokédex marked; a valid new save; success word 0x88</td>
+</tr>
+<tr>
+<td>Party full</td>
+<td>Exits at once and writes nothing. The TV's explanation is of course missing</td>
+</tr>
+<tr>
+<td>French cartridge</td>
+<td>Accepted. The GameCube would first have warned about the language; the stub does not ask</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Over the DUO's link-cable route (simulator), the 116 KB image arrives intact and the BIOS boots it.</p>
+</li>
+</ol>
+<p><strong>Channel, emulated with no GameCube:</strong> the program turns the JOY bus on at frame 36, hears nothing, and
+its watchdog fires 256 frames later. It then clears memory and soft-resets back to the cartridge, so the
+GBA just restarts Ruby. Nothing is written.</p>
+<p><strong>A note on regions:</strong> English Ruby is a single ROM for the US and Europe (our two copies are
+byte-identical). The Bonus Disc's "North American Ruby/Sapphire" check therefore accepts European English
+cartridges. With French Ruby it answers "not compatible" and writes nothing (emulated).</p>
+<h2 id="the-berry-program-fix-in-every-firered-leafgreen-and-emerald-and-on-the-bonus-disc">The Berry Program fix: in every FireRed, LeafGreen and Emerald, and on the Bonus Disc</h2>
+<p>Ruby and Sapphire's first revisions have the "Berry glitch": a clock bug that stops berries and other
+daily events once a year has passed. Nintendo's fix is a small multiboot program, the <strong>Berry Program
+Update</strong>, which FireRed, LeafGreen and Emerald send over the link cable from a menu. pret has decompiled
+it (<a href="https://github.com/pret/berry-fix">pret/berry-fix</a>; English build, 15,348 bytes).</p>
+<ul>
+<li><strong>Where it is:</strong> inside every FR/LG/E cartridge, in that cartridge's language. Your own ROMs give seven
+  distinct images: English, German, French, Italian, Japanese and two Spanish ones (Emerald's and FR/LG's
+  differ in packing, and once unpacked by one byte of tile graphics). <code>python duo_events.py multiboot --from-rom YOUR.gba</code> cuts it out, and the DUO
+  can send it like any other program (it does answer the sender's last check, unlike the Jirachi
+  programs).</li>
+<li><strong>What it does</strong> (pret's source, confirmed in the emulator): checks the cartridge is Ruby or Sapphire
+  ("POKEMON RUBYAXV"/"POKEMON SAPPAXP", maker 01) and its revision against a per-language minimum (English
+  2, all others 1: revisions below need the fix); reads the cartridge clock and the save; and if the
+  clock is still in 2000 moves it on a year (a day more after 29 February), or out of 2001 to 2 January
+  2002 when the glitch has started. It may also reset the Pacifidlog TM day and save. It writes the
+  <strong>clock</strong>, and the save only in that last case.</li>
+<li><strong>The Bonus Disc's Jirachi program contains the same fix.</strong> With the clock set to 2 January 2000 the
+  emulated variant moved the clock to 2 January 2001 and showed "Your Berry Program was updated." under
+  its Jirachi message, even when it refused the Jirachi.</li>
+</ul>
+<p><strong>All six languages, emulated end to end</strong> (real BIOS, the sending GBA's last step simulated, an
+emulated S-3511A clock set to 2 January 2000 12:00, a copy of a US Ruby save; each language's program
+from Emerald, on the same-language Ruby and Sapphire):</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Cartridge (header revision)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td>US Ruby v1.1 (1), Europe Ruby/Sapphire Rev 1 (1)</td>
+<td>Clock moved to 2001-01-02; "Your Berry Program has been updated."</td>
+</tr>
+<tr>
+<td>German</td>
+<td>Ruby (0) / Sapphire Rev 1 (1)</td>
+<td>Updated ("Das Beeren-Programm wurde aktualisiert.") / "…muss nicht aktualisiert werden!"</td>
+</tr>
+<tr>
+<td>French</td>
+<td>Ruby, Sapphire Rev 1 (1)</td>
+<td>"Le Programme Baie n'a pas besoin d'être mis à jour."</td>
+</tr>
+<tr>
+<td>Italian</td>
+<td>Ruby Rev 1 (1) / Sapphire (0)</td>
+<td>"Non è necessario aggiornare…" / updated ("L'aggiornamento è completato.")</td>
+</tr>
+<tr>
+<td>Spanish</td>
+<td>Ruby, Sapphire Rev 1 (1)</td>
+<td>"No hace falta actualizar el programa de bayas."</td>
+</tr>
+<tr>
+<td>Japanese</td>
+<td>Ruby, Sapphire (0)</td>
+<td>Updated ("しゅうりを しました")</td>
+</tr>
+</tbody>
+</table>
+<p>Every case matches pret's revision table. <strong>The save-writing path too:</strong> with a copy of the save whose
+Pacifidlog TM day (VAR_PACIFIDLOG_TM_RECEIVED_DAY, SaveBlock1 + 0x14C4) is set ahead of the clock
+(0xFFFF), the English program reset it to 1 and wrote a new save (#2600, all 14 sections valid). It
+showed "Your Berry Program has been updated."; the only byte change in the save data was that variable. With the clock at 2026 the same programs say no update is
+needed, and with 2000-03-15 the clock moves to 2001-03-16 (the leap day). The emulator's clock is set with
+<code>emu_client.py --rtc 'YYYY-MM-DD HH:MM'</code>, and it reports any date the program writes.</p>
+<p><strong>Caution for real cartridges:</strong> these programs change the cartridge's clock when it reads 2000 or 2001.
+That is their purpose, but treat a send as a write to the cartridge.</p>
+<h2 id="colosseums-gba-program-carried-inside-firered-leafgreen-and-emerald">Colosseum's GBA program, carried inside FireRed, LeafGreen and Emerald</h2>
+<p>Every non-Japanese FR/LG/E cartridge also holds a second multiboot image after the Berry Fix: header
+code "TEST", blank title, header checksum not valid, <strong>92,636 bytes</strong> (0x169DC), and the <strong>same bytes in
+all 15 cartridges</strong> (FR/LG/E, five languages each). pret's Emerald explains it: during the intro, if the
+GameCube has loaded a program whose header code is <strong>"Gc6e"</strong> (Colosseum, USA), the game overwrites it
+with its own copy and runs that instead (<code>src/intro.c</code>, <code>COLOSSEUM_GAME_CODE</code>,
+<code>gMultiBootProgram_PokemonColosseum_Start</code>).</p>
+<p>Compared with Colosseum's own <code>colbtl.bin</code> (92,412 bytes, also "TEST"):</p>
+<ul>
+<li>The header and crt0 match; from 0x238 on the packed bodies differ.</li>
+<li>Both unpack themselves the same way. After 240 emulated frames (real BIOS), the unpacked EWRAM
+  images are <strong>93% word-identical once aligned</strong> (45,654 of 49,152 words). The differences sit mostly in
+  the first 0x800 bytes of the main program, plus the addresses that moved because of them.</li>
+<li>Both carry the same libraries (FLASH1M_V103, SIIRTC_V001) and the same Ruby/Sapphire tables: the ten
+  AXV/AXP game codes and a "pokemon ruby version" table of addresses inside the Ruby ROM. Neither names
+  FireRed, LeafGreen or Emerald.</li>
+</ul>
+<p>So the cartridge copy is <strong>a later build of the same program</strong>, not a different one. Nintendo shipped the
+corrected Colosseum GBA program inside the later GBA games.</p>
+<p><strong>The first change found (disassembly of main at 0x020002B4 in both builds):</strong> <code>colbtl.bin</code> always runs a
+loop at the start of main that calls 0x0200E37C until it returns 5, 6, 7 or 0xB (5 and 0xB pick a mode
+byte of 1 or 2). The FR/LG/E build wraps that loop in one new test: it runs the loop only when the word
+at [[0x020251E8] + 4] equals 2, and otherwise goes straight on with mode 0. The rest of main is the same
+code at shifted addresses: the same call with the header's game-code address 0x020000AC, which checks for
+"TE…"/"Gc6e". <strong>The state word is the game's language.</strong> 0x020251E8 points to a 32-bit <code>version, language,
+"pokemon … version", pointers…</code> record: pret's <code>GFRomHeader</code> (<code>src/rom_header_gf.c</code>), "used by Colosseum and
+XD to access Pokémon graphics". FireRed, LeafGreen, Emerald and the later European Ruby/Sapphire carry this
+record at 0x08000100: US Emerald {3, 2, "pokemon emerald version"}, US FireRed {4, 2, "pokemon red
+version"}, German Ruby {2, 5, …}, German Emerald {3, 5, …}. US (and Japanese) Ruby/Sapphire don't, so the
+program brings four records of its own, built in for English Ruby and Sapphire (version 2 / 1, language 2).
+In the emulator the pointer goes to the built-in record with a US Ruby cartridge and to 0x08000100 with US
+Emerald. <strong>So the FR/LG/E build runs main's first wait loop only for English games (language 2) and skips
+it for the others</strong>, where <code>colbtl.bin</code> always runs it (emulated with German Ruby and German Emerald: 0 calls
+against 7 and 1). The loop repeatedly calls a 12-state machine (0x0200E37C in <code>colbtl.bin</code>). Its first step checks the
+cartridge header (maker "01" at 0x080000B0, 0x96 at 0x080000B2; otherwise result 6), and its other
+states set WAITCNT and call the flash routines. So it is the program's <strong>cartridge and save check</strong>: the
+newer build doesn't do it at start-up on non-English cartridges.</p>
+<p>XD's GBA programs (<code>maxbtl</code>, <code>maxcng</code>) go further. Each carries 14 built-in records: Ruby and Sapphire in
+every language, with language numbers 1 Japanese, 2 English (two each), 3 French, 4 Italian, 5 German and
+7 Spanish. Those are pret's <code>LANGUAGE_*</code> values.
+(<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/extracted/colo_in_gba"><code>extracted/colo_in_gba/</code></a> is git-ignored, so rebuild it from your own ROM and
+disc.)</p>
+<h2 id="e-reader-applications-the-programs-without-a-logo">e-Reader applications: the programs without a logo</h2>
+<p>Some programs in these games are meant for the <strong>Nintendo e-Reader</strong>, not for a bare GBA. They are not
+BIOS multiboot images (no cartridge header, no logo), so a logo search misses them. Their mark is
+Nintendo's <strong>vpk0</strong> compression. <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/gcdisc/vpk0.py"><code>vpk0.py</code></a> unpacks it, written from the
+format as the <a href="https://crates.io/crates/vpk0">tehzz/vpk0</a> decoder describes it, and <code>gcscan</code> now reports
+vpk0 blobs too.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Name</th>
+<th>Packed → unpacked</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emerald, all six languages (identical)</td>
+<td>"ポケモンエメラルド　カードｅ＋" (Pokémon Emerald Card e+)</td>
+<td>12,428 → 51,764</td>
+<td>0x36-byte header (title in Shift-JIS, sizes), then vpk0. pret: <code>gMultiBootProgram_EReader_Start</code>, sent by <code>ereader_screen.c</code> over the link cable</td>
+</tr>
+<tr>
+<td>FireRed and LeafGreen, all six languages (identical)</td>
+<td>"ポケモンＦＲ・ＬＧ　カードｅ＋" (Pokémon FR·LG Card e+)</td>
+<td>14,101 → 71,524</td>
+<td>Same header layout</td>
+</tr>
+<tr>
+<td>Colosseum (USA) and XD (Europe), identical on both</td>
+<td><code>bg0thumbcode.bin</code>, <code>bg1thumbcode.bin</code>, <code>bg2thumbcode.bin</code></td>
+<td>42,648 → 64,956; 43,082 → 64,944; 46,397 → 67,856</td>
+<td>A 2-byte prefix, then vpk0. Japanese UI text inside ("コメント未設定", "comment not set"). The disc sends one at random to the running <code>colbtl.bin</code>, which has no vpk0 unpacker of its own. <strong>Probably</strong> e-Reader apps relayed onwards, but not confirmed</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>All five unpack to the same kind of start: an ARM stub (<code>ldr r1,[pc]; bx r1</code>) that jumps to Thumb code
+  at 0x0200000D (the GBA games' apps) or 0x02000245 (the disc apps). So they are the e-Reader's native GBA
+  applications, loaded at 0x02000000.</li>
+<li>They reach the e-Reader over the link cable with the e-Reader's own protocol (pret
+  <code>ereader_helpers.c</code>, <code>EReaderHandleTransfer</code>), not SWI 25h. In the overseas games the menus that send
+  them can't be reached; the e-Reader+ card features were Japanese only.</li>
+<li><strong>Not runnable here yet.</strong> They need an e-Reader (its ROM provides the card scanner and the
+  application's services). The DUO's GBA could in principle play the sending side of pret's protocol.
+  That would only help someone who has an e-Reader+ and the Japanese cards.</li>
+</ul>
+<h2 id="the-gamecubes-side-of-xds-trade-program-recreated-25-november">The GameCube's side of XD's trade program, recreated (25 November)</h2>
+<p>Pokémon XD sends Ruby/Sapphire a GBA program for its trades, <code>maxcng</code> (one per language,
+<code>extracted/xd_eur/maxcng_*.bin</code>). On its own it does nothing: it waits for the GameCube. Reading
+the program and then driving it in the emulator gave the GameCube's half of the link.
+<code>tools/gcdisc/virtual_gamecube.py</code> plays that half. It works in the emulator only: it reads a save
+file, and anything it changes goes to a new file.</p>
+<p><strong>The protocol</strong> (JOY Bus; evidence: the program's JOY handlers at 0x02008F5C (receive),
+0x020091E0 (send done) and 0x020092F8 (reset), and its main loop at 0x02000A0C, all in the
+unpacked English image):</p>
+<ul>
+<li><strong>Every exchange is a session.</strong> The GameCube resets the JOY link and reads the GBA's ID word,
+  "TEST". It then writes the key "TEST" (0x54534554), then a command (the top byte of a word).</li>
+<li>A second key, "test", puts the GBA's JOYSTAT general flag up instead; its use is not known.</li>
+<li>After one command, the next read ends the session.</li>
+<li><strong>0xAA, status.</strong> The GBA answers 0xAA, with a halfword above it (0 here).</li>
+<li><strong>0x99, read.</strong> The GBA answers 0x99, then 632 bytes, one word per read:</li>
+<li>a header word (0x4423 with these saves; meaning not known);</li>
+<li>the trainer's name (8 bytes, game text);</li>
+<li>4 bytes;</li>
+<li>the trainer ID (4 bytes);</li>
+<li>the party: 6 × 100 bytes, the game's own party format.</li>
+</ul>
+<p>The data is a snapshot taken when the program starts.
+- <strong>0x55, write.</strong> The GameCube writes, in order:
+  - the party slot (0-5);
+  - a word whose low half is the species (for the Pokédex);
+  - the 100-byte Pokémon, as 25 words;
+  - 12 bytes more (zeros here).
+- <strong>0x44, continue.</strong> Once it has the Pokémon, the GBA checks it and saves through the game's own
+  save code, in two halves. Between the halves it posts a status word in JOY_TRANS: 0 means saved,
+  0xFFFFFFFF means refused. After each half it waits for a 0x44 session.
+- <strong>0x60 and 0x61</strong> end the program.
+- The program must be past its "Link standby..." start (about 5 seconds) before a write counts.
+  Before that, the Pokémon arrives but nothing happens.</p>
+<p><strong>Results in the emulator</strong> (US Ruby v1.1 ROM, copies of Fred's saves):</p>
+<ul>
+<li><code>read</code> lists exactly the party the save explorer shows for the same save. For the champion save
+  #2610 that is Castform, Salamence, Aggron, Registeel and two WISHMKR Jirachi.</li>
+<li><code>trade --slot 4 --pk3 &lt;Channel's Jirachi&gt;</code> on save #2610 writes a full save:</li>
+<li>14 sectors erased and programmed;</li>
+<li>the save counter goes from 2610 to 2611, and all 14 sections are valid;</li>
+<li>slot 4 is now the Jirachi.</li>
+<li>The same trade into Arthur (no National Pokédex) is <strong>refused</strong>: status 0xFFFFFFFF, and nothing
+  is written. The check behind it calls 0x02008C34 and tests flag 0x801 (0x02008A9A).
+  Interpretation, not yet confirmed: this is the game's rule that XD trades need the National
+  Pokédex.</li>
+</ul>
+<p>So the GameCube's side of XD's trades now exists outside a GameCube. The JOY Bus master can't be a
+GBA (the GameCube is always the master), so on real hardware this needs a GameCube-side device.
+Here, the emulated GameCube is driven by Python.</p>
+<p><strong>Colosseum's battle program (<code>colbtl</code>), first map (25 November, emulator).</strong> It uses the same
+sessions (key "TEST"; its state block is at 0x02025090). Its watchdog returns the GBA to the
+cartridge after 256 quiet frames, so the virtual GameCube starts its sessions at frame 60.</p>
+<p>What each command sets up, read from the state block after the command:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Data</th>
+<th>Direction (interpretation, from the reads)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xAA</td>
+<td>status</td>
+<td>GBA to GameCube</td>
+</tr>
+<tr>
+<td>0x99</td>
+<td>632 bytes from 0x02023DF0</td>
+<td>GBA to GameCube: the trainer and party, as in XD's programs</td>
+</tr>
+<tr>
+<td>0x88</td>
+<td>0x780 bytes to 0x02024070</td>
+<td>GameCube to GBA. 0x780 is 1920 bytes, for example the other side's teams</td>
+</tr>
+<tr>
+<td>0x77</td>
+<td>0x780 bytes, the same buffer</td>
+<td>the other direction, or a second team</td>
+</tr>
+<tr>
+<td>0x66</td>
+<td>0x24 bytes to 0x02024800</td>
+<td>GameCube to GBA, 36 bytes a time (a turn's choices?)</td>
+</tr>
+<tr>
+<td>0x55</td>
+<td>0x24 bytes, the same buffer</td>
+<td>as 0x66</td>
+</tr>
+<tr>
+<td>0x33</td>
+<td>0x32 bytes from 0x02031F58</td>
+<td>GBA to GameCube, 50 bytes; the first words were 0, 0, 0x10, 0x60032</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>0x32 bytes</td>
+<td>as 0x33</td>
+</tr>
+<tr>
+<td>0x44</td>
+<td>none (back to idle)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>So <code>colbtl</code> looks like the GBA's half of a link battle run move by move between Colosseum and a
+GBA game. Recreating it means the battle exchange itself, not just a read; that is left for later.</p>
+<p><strong>The battle's first steps, driven (26 November;</strong> <code>tools/gcdisc/colbtl_probe.py</code><strong>).</strong> colbtl is
+the older build of XD's <code>maxbtl</code>: the same JOY handler (0x0200D2B8, unpacked EWRAM in
+<code>extracted/colosseum_usa/disasm/colbtl_thumb.txt</code>), with S2 = 0x02024800.</p>
+<ol>
+<li><strong>0x77, the rules:</strong> one word, two bytes. S2+0x858 = word &gt;&gt; 24 (1 single, 2 double battle) and
+   S2+0x859 = word &amp; 0xFF (how many to choose). S2+0x878 = 1 marks them received. XD adds a third
+   byte.</li>
+<li><strong>0x88, 1920 bytes</strong> (0x02024070), then opens the selection with the cartridge's own party:
+   <strong>"Please select 3 POKéMON."</strong> Unlike XD's, the message gives the number from the rules.</li>
+<li><strong>The choice.</strong> Picking slots 0, 1 and 2 and OK returns to "Link standby...". The order is left at
+   <strong>0x02025080</strong> as nibbles (<code>10 02</code>: 0, 1, 2), and the rules' count is cleared. Battle structures
+   around 0x02022900-0x02022B20 are filled in at the same moment, for example 0x012C (300) values.
+   The 0x99 snapshot does not change.</li>
+<li><strong>0x55, the opponent's team in the GBA's own format.</strong> It is a multi-part message: after a
+   36-byte first part the GBA asks for <strong>100-byte</strong> parts (struct Pokemon, the GBA's party format)
+   into 0x02022D94, and later a 12-byte part into S2+0x85C; flags go to S2+0x84C. That is the
+   counterpart of XD's 0x66, whose records are 340 bytes (XD's own format).</li>
+<li><strong>0x44</strong> sets S2+0x84C bits 2 and 3 (continue). <strong>0x33/0x22</strong> have the GBA send its 50-byte
+   records from a 16-byte header at 0x02025068 in stages (sub-states 0-4). The first words are the
+   same before and after the choice: 0, 0, 0x10, 0x60032, 0x1005e...</li>
+</ol>
+<p>Next: send a real team through 0x55 (six 100-byte party Pokémon from a save copy), then see
+whether the GBA starts the battle scene and what its 0x33 records carry per turn.</p>
+<p><strong>XD's battle program (<code>maxbtl</code>), its other commands (26 November).</strong> Read from its code (the
+unpacked EWRAM, <code>extracted/xd_eur/disasm/maxbtl_thumb.txt</code>; JOY handler at 0x0200F928, state block
+J = 0x0202BB90), then driven in the emulator (<code>tools/gcdisc/maxbtl_probe.py</code>). S2 is 0x0202B2D0.
+Each command is a "TEST" session like the trade program's.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Data</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x99</td>
+<td>the GBA streams 632 bytes from 0x0202A8C0</td>
+<td>the trainer and party snapshot, as in the trade program</td>
+</tr>
+<tr>
+<td>0x77</td>
+<td>one word from the GameCube</td>
+<td>the battle's <strong>rules</strong>: S2+0x888 = word &gt;&gt; 24 (<strong>1 single, 2 double battle</strong>: the selection screen lays out one or two leads), S2+0x889 = word &amp; 0xFF (<strong>how many Pokémon to choose</strong>, capped at the party size; 0 = no selection), S2+0x88A = (word &gt;&gt; 8) &amp; 0xFF (a third rule passed to the screen; level 50 showed no difference). S2+0x8A8 bit 0 = rules received</td>
+</tr>
+<tr>
+<td>0x88</td>
+<td>0x780 bytes (1920 = 6 × 320) from the GameCube into 0x0202AB40</td>
+<td>flag 0x0202B2C0 cleared, then set when the block is complete. With the rules set, the block <strong>opens the party selection</strong>: "Please select a POKéMON", the cartridge's own party, "No. 1, 2..." as you choose, and OK. Its contents aren't shown on that screen (zeros work as well); six 320-byte records are probably the opponent's team for the battle itself</td>
+</tr>
+<tr>
+<td>0x66</td>
+<td>a three-part message from the GameCube</td>
+<td>1) 36 bytes into S2: its first word's low 24 bits are six 4-bit party slots (0xF = none), and their count goes to S2+0x8A9; 2) that many <strong>340-byte records</strong> into S2+0x24; 3) S2[7] × 24 bytes into 0x0202BAEC; then S2+0x8AA is set. The other side's chosen team and its per-turn data, presumably</td>
+</tr>
+<tr>
+<td>0x60 / 0x61</td>
+<td>none</td>
+<td>end the program (interrupts off, then back to the cartridge or a reset)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The selection's result.</strong> Choosing three (party slots 0, 1, 2) and OK returns to "Link standby..."
+and leaves the order at <strong>0x0202BB80</strong> as <code>10 F2 FF</code>, that is slots 0, 1, 2, then 0xF ×3. That is the
+same six-nibble form as 0x66's first word, so each side tells the other its order the same way. The
+632-byte 0x99 snapshot doesn't change, and the 0xAA status stays 0x000000AA. How the GameCube
+collects the order is the next thing to find, probably the GBA's half of the 0x66 exchange.</p>
+<p><strong>Pokémon Box's program (<code>agbbin.bin</code>) in the emulator (25 November, unfinished).</strong> Started on
+its own, it returns the GBA to the cartridge after about 13 frames (RegisterRamReset 0xE0, then
+SoftReset).</p>
+<p>Its main loop (0x020003EA) counts frames in S+2 (S = 0x0201DA80). Past 10 it re-initialises the
+JOY port (0x02000F4C) and resets. So it expects the GameCube to be talking from the moment it
+boots, within about a sixth of a second.</p>
+<p>Its JOY port is set up at 0x020003DC, but with interrupts still off (IE and IME 0) in this start.
+The interpretation is that the cartridge's own libgcnmultiboot leaves interrupts enabled when it
+hands over. Starting it in that state is the next step for a virtual Pokémon Box.</p>
+<p>Its commands are the low byte of each word (0xAA, 0x55, 0xCC, 0xEE, 0x88, 0x77, 0x33), after a
+key at S+0x10. This is a different scheme from the XD/Colosseum programs' "TEST" sessions.</p>
+<p><strong>The opening, found at 21:00</strong> (<code>tools/gcdisc/box_probe.py</code>). The program turns its own JOY port
+and interrupts on at about frame 9. From then on:</p>
+<ol>
+<li><strong>One JOY reset only.</strong> A second reset while the handshake is open sends it back to the
+   cartridge (0x02000F18). That is what ended the earlier attempts.</li>
+<li><strong>The reset's reply</strong> is the cartridge's game code, "AXVE".</li>
+<li><strong>The key</strong> is the word at S+0x10: 0 here. Writing it authenticates the GameCube (JOYSTAT
+   0x30).</li>
+<li><strong>Commands</strong> go in the low byte, and the reply comes on the next read. 0x55 returns the
+   cartridge's word at 0x08000100 (0xEAFFFFF2 on US Ruby).</li>
+<li><strong>0xAA (status)</strong> keeps answering a plain 0xAA. Its full status waits for the program's
+   ready flag (0x0200AF10 + 2), which hadn't come after 150 frames. That is the next thing to find.</li>
+</ol>
+<p><strong>The ready flag, traced at 22:00.</strong> The program's main loop (0x020003EA) calls a mode dispatcher
+at 0x0200185C every frame. It switches on 0x0200AF10[0] (jump table at 0x0200194C):</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Handler</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0x02001960</td>
+<td>an on-screen status print</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0x020011CC</td>
+<td>loads the save, including the Hall of Fame sectors 0x1C and 0x1D, then sets the ready flag (+2) and goes back to mode 0 (0x02001298)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0x020019AA</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>0x020019C2</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>0x020019C8</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The GameCube's key puts it in mode 1 (0x02000926), and modes 2 and 4 come from 0xEE and 0x88. In
+the emulator, mode 1 is set, yet 0x020011CC is never reached after the key. So the main loop stops
+reaching the dispatcher once the GameCube is talking. Finding where it waits is next.</p>
+<p>The GBA shows Box's title screen (the Spanish-language disc's logo, "RUBÍ y ZAFIRO") all the way
+through.</p>
+<p><strong>The virtual Pokémon Box, working at 23:30</strong> (<code>tools/gcdisc/virtual_box.py</code>,
+<code>tests/test_virtual_box.py</code>). The dispatcher was never starved for good: it needs <strong>idle frames</strong>
+between exchanges. With four quiet frames before each 0xAA, mode 1 loads the save within a few polls.
+Box's own program then reads every box of a copy of save #2610 and deposits a Pokémon into it,
+and the result is a save Box's program loads back cleanly.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>GameCube</th>
+<th>GBA program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>connect</td>
+<td>JOY reset, read, write the key (0)</td>
+<td>answers the game code ("AXVE"), then loads the save in the gaps</td>
+</tr>
+<tr>
+<td>status</td>
+<td>0xAA, then reads</td>
+<td>0xAA while loading, then the <strong>save counter</strong> in the top half (0x0A32 = 2610) and the load result below (0 fine, 1 one half of the flash damaged, 2-4 other results)</td>
+</tr>
+<tr>
+<td>read</td>
+<td>keep reading</td>
+<td>the loaded save, one big-endian word per read, from offset 0 of one address space: SaveBlock2 (0x890) | SaveBlock1 (0x3AC0) | PC boxes (0x83D0), 0xC720 bytes in all</td>
+</tr>
+<tr>
+<td>write</td>
+<td>0xCC, then (start &lt;&lt; 16 | end), then the words</td>
+<td>stored straight into the loaded save at those offsets (word 0 instead opens a 12-byte parameter block)</td>
+</tr>
+<tr>
+<td>reconnect</td>
+<td>a read ends the write state, so reset, read, key again</td>
+<td>the loaded save stays in RAM</td>
+</tr>
+<tr>
+<td>save</td>
+<td>0xEE, then reads</td>
+<td>writes all 14 sectors into the other half of the flash, all but one byte: 0x22 busy, then 0x11 written (0xFF failed)</td>
+</tr>
+<tr>
+<td>commit</td>
+<td>0x99</td>
+<td>writes the last sector's signature byte (the 0x25 of 0x08012025); only now does the new save count. 0x44 instead abandons it, and the old save stays the one loaded</td>
+</tr>
+</tbody>
+</table>
+<p>The commit step is the game's two-phase link save, and leaving it out gives a save that both the
+game and Box treat as damaged. The first deposit hit exactly that (status flag 1 on reloading). The
+regression test checks the read against the save's own sections and the deposit byte for byte.
+It also checks the counter step (2610 to 2611), all 28 checksums and signatures, and that Box
+reloads the new save with 44 Pokémon in the PC.</p>
+<p>Still open: what 0x88 and 0x77 (the parameter-block reads) are for, and which of modes 2-4 handle
+the Hall of Fame.</p>
+<h2 id="related-projects-similarities-differences-and-what-is-new-here">Related projects: similarities, differences, and what is new here</h2>
+<p>Links marked † were found by search but not opened.</p>
+<p><strong>Earlier dumps of these programs</strong></p>
+<ul>
+<li><a href="https://new.tcrf.net/Pok%C3%A9mon_Colosseum/Bonus_Discs">TCRF: Pokémon Colosseum/Bonus Discs</a></li>
+<li><em>What it says:</em> the US disc's WISHMKR program has disabled support for FireRed/LeafGreen and
+    Japanese games, re-enabled by NOPing game-code checks at 0x020134CC and 0x020134D4 (credited to
+    ShinyQuagsire).</li>
+<li><em>Same idea as ours:</em> a NOP patch to the unpacked program.</li>
+<li><em>Different:</em> that patch widens the cartridge check; ours removes the GameCube gate. Their
+    addresses are inside our gift function.</li>
+<li><a href="https://projectpokemon.org/home/forums/topic/40430-announcement-several-new-gen-3-jirachi-events-found-by-me">Project Pokémon: "several new gen 3 Jirachi events found"</a></li>
+<li><em>What it says:</em> the same files (<code>client.2003_1112.bin</code>, <code>sample0519.bin</code>) were extracted with
+    tgcToGCM and sent from a Wii/GameCube and in emulators, but only reached a white screen.</li>
+<li><em>Our explanation, now tested in emulation:</em> both programs wait at the same GameCube handshake
+    as <code>client.bin</code>, which looks exactly like a white screen. With that one call skipped, the prototype
+    gives an English METEOR Jirachi and <code>sample0519</code> a Japanese Negaiboshi Jirachi. That confirms what
+    the thread suspected about the two files.</li>
+<li><em>Different:</em> we read the .ciso and the TGC directly, without converting the disc.</li>
+<li><a href="https://bulbapedia.bulbagarden.net/wiki/Pokemon_Colosseum_Bonus_Disk">Bulbapedia: Colosseum Bonus Disc</a></li>
+<li><em>What it gives:</em> user-facing facts (English R/S, a free party slot, WISHMKR / 20043). They match
+    the checks we found in the code.</li>
+</ul>
+<p><strong>WISHMKR seed research</strong></p>
+<ul>
+<li><a href="https://projectpokemon.org/home/forums/topic/44978-how-to-change-the-seed-for-wishmkr-jirachi">Project Pokémon: how to change the seed for WISHMKR Jirachi</a>
+  and <a href="https://gist.github.com/zaksabeast/600fdd9579aaa4dde5b93f7207ea6550">zaksabeast's script</a></li>
+<li><em>What they say:</em> the seed is tied to the save-block checksum.</li>
+<li><em>Our addition:</em> we confirm this by running the real program in emulation, and show it is the first
+    slot's section-0 checksum regardless of which copy is current.</li>
+</ul>
+<p><strong>The GameCube side and the receiving library</strong></p>
+<ul>
+<li><a href="https://github.com/pret/pokeemerald/blob/master/src/libgcnmultiboot.s">pret/pokeemerald libgcnmultiboot.s</a></li>
+<li><em>What it is:</em> the GBA half of the protocol. We used it as the reference.</li>
+<li><em>Our addition:</em> the disc half, transcribed from the Bonus Disc's <code>__main.dol</code>, plus a model of
+    both ends.</li>
+<li><a href="https://github.com/pret/colosseum-mb">pret/colosseum-mb</a></li>
+<li><em>What it is:</em> a decompilation of the "Colosseum multiboot image" stored inside FireRed/LeafGreen/Emerald.</li>
+<li><em>Relevance:</em> compare with Colosseum's <code>colbtl.bin</code> (game code TEST).</li>
+<li><em>The <a href="https://archives.glitchcity.info/forums/board-10/thread-7187/page-0.html">Glitch City thread</a>
+    reports:</em> when those games receive an image for US Colosseum, they run their own built-in copy
+    instead. Still to be checked against our dumps.</li>
+<li><a href="https://github.com/TeamOrre/xd-decomp">TeamOrre/xd-decomp</a></li>
+<li><em>What it is:</em> a matching decompilation of XD. Its README says nothing about the GBA link.</li>
+<li><em>Relevance:</em> a likely source for how XD sends <code>maxbtl</code>/<code>maxcng</code>.</li>
+<li>StarsMmd's Colosseum/XD tools and .fsys/LZSS notes
+  (<a href="https://projectpokemon.org/home/tutorials/rom/stars-pok%C3%A9mon-colosseum-and-xd-hacking-tutorial/">tutorial</a>†)</li>
+<li><em>Relevance:</em> for opening the .fsys archives we have not yet looked inside.</li>
+</ul>
+<p><strong>Acting as the GameCube (JOY bus master)</strong></p>
+<ul>
+<li><a href="https://github.com/FIX94/gba-link-cable-rom-sender">FIX94 gba-link-cable-rom-sender</a>
+  (<a href="https://www.wiibrew.org/wiki/GBA_Link_Cable_ROM_Sender">WiiBrew</a>)</li>
+<li><em>What it does:</em> GameCube/Wii homebrew that sends a multiboot ROM to a GBA. It uses the BIOS's JOY
+    boot, so the GBA needs no cartridge.</li>
+<li><em>Different from the discs:</em> they use the cartridge's libgcnmultiboot and its "AXVE"/KeyC exchange.
+    So FIX94's sender can deliver these programs, but they then run without the game's loader state
+    and without the PKEG handshake.</li>
+<li><a href="https://dolphin-emu.org/blog/68">Dolphin: Integrated GBA</a></li>
+<li><em>What it is:</em> Dolphin with mGBA built in. The Colosseum/XD bonus-disc links work there.</li>
+<li><em>Relevance:</em> the easiest way to capture a full GameCube-side exchange in emulation.</li>
+<li><a href="https://github.com/stack-teapot/libjoybus">stack-teapot/libjoybus</a></li>
+<li><em>What it is:</em> a JOY bus host/device library for RP2040/RP2350 (it does not mention the GBA).</li>
+<li><em>Relevance:</em> a possible base for a microcontroller that plays the GameCube's part, which would
+    allow the <strong>unchanged</strong> programs. It would still need a timing capture.</li>
+<li><a href="https://github.com/Starport75/Pokemon_Mirror">Poké Transporter GB</a></li>
+<li><em>Relevance:</em> a precedent for delivering a Pokémon multiboot program through FIX94's sender.</li>
+</ul>
+<p><strong>GBA link-cable multiboot senders (what our replay uses)</strong></p>
+<ul>
+<li><a href="https://github.com/afska/gba-link-connection">afska/gba-link-connection</a></li>
+<li><em>What it is:</em> LinkCableMultiboot (a GBA as master, sending 448 B–256 KiB images to up to three
+    GBAs), plus a JOY bus slave library (LinkCube).</li>
+<li><em>Closest to:</em> the DUO's <code>mbsend.c</code>, which follows pret's <code>multiboot.c</code> function for function.</li>
+<li><a href="https://gist.github.com/AlexApps99/9e7707b87a2f81c64421b76cfd5d0733">AlexApps99's SWI 25h notes</a>
+  and <a href="https://problemkaputt.de/gbatek.htm">GBATEK</a></li>
+<li><em>Relevance:</em> the BIOS multiboot protocol our simulator model follows.</li>
+</ul>
+<p><strong>What is new here</strong> (as far as we could find, 22 Nov 2026):</p>
+<ul>
+<li><strong>Tools:</strong> read-only extraction straight from .ciso images, including the embedded TGC.</li>
+<li><strong>The protocol:</strong> the disc side of the GameCube→cartridge boot, transcribed and modelled against
+  pret.</li>
+<li><strong>The gate:</strong> identifying the PKEG handshake as the only reason the Jirachi program needs a
+  GameCube.</li>
+<li><strong>The Jirachi:</strong> a working 4-byte variant, tested in emulation with real saves; and the exact seed
+  rule.</li>
+<li><strong>Box and Channel:</strong> the first descriptions of their GBA programs (a save-command server; a
+  delivery server for a Pokémon made by the GameCube).</li>
+<li><strong>Channel's Jirachi:</strong> made by running the disc's own PowerPC code, and verified byte for byte
+  against genuine Pokémon.</li>
+<li>
+<p><strong>Replay:</strong> replaying GameCube-era programs from a GBA-based device (Action Replay MAX DUO) over the
+  link-cable BIOS route.</p>
+</li>
+<li>
+<p><strong>GBA-ROM programs</strong> (23 Nov): every Berry Program fix, in seven versions, emulated to its end in all
+  six languages, including the clock writes and the save write. Colosseum's GBA program inside FR/LG/E,
+  shown to be a later build of <code>colbtl.bin</code>, and its first change read. Five e-Reader applications found
+  by their vpk0 compression (Emerald, FR/LG, and Colosseum/XD's <code>bg0-2thumbcode.bin</code>).</p>
+</li>
+<li><strong>Emulator:</strong> the real GBA BIOS, an S-3511A clock, the sending GBA's last step, cartridge hot-plug and
+  screenshots, enough to read every program's screens.</li>
+</ul>
+<p>No public analysis of the Box, Channel, <code>maxbtl</code>/<code>maxcng</code> or <code>pkjb_test</code> programs turned up.</p>
+<p>An assessment of how much of the Action Replay MAX DUO itself this work uses (RAM, flash, USB) is in
+<a href="lib-duo-resources.html">DUO_RESOURCES.md</a>.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>The GameCube's wire timing. It needs a capture, and is only needed for a JOY bus master replay
+  (unchanged programs).</li>
+<li>Hardware confirmation of a full Jirachi receive (prepared; to be run by the owner). Its two refusals
+  have been seen on hardware and match the emulator's screens.</li>
+<li>The Berry Program fix on hardware, on a cartridge whose clock is still in 2000.</li>
+<li>What the five e-Reader applications do, in detail (they need an e-Reader to run).</li>
+<li>What the FR/LG/E build of Colosseum's GBA program changes against <code>colbtl.bin</code>, and whether the disc
+  writes "Gc6e" into the header it sends (<code>colbtl.bin</code> itself says "TEST").</li>
+</ul>
+<h2 id="reproducing">Reproducing</h2>
+<p>You need your own disc images (.ciso or plain) and, for the emulator, your own cartridge ROM and save.
+The tools only read them.</p>
+<pre><code>python tools/gcdisc/ciso.py      roms/&lt;disc&gt;.ciso                  # list the disc
+python tools/gcdisc/scan_gba.py  roms/&lt;disc&gt;.ciso                  # find GBA headers anywhere on it
+python tools/gcdisc/sweep_gba.py roms/&lt;disc&gt;.ciso OUT_DIR          # ... also inside Yaz0 and LZSS (.fsys) archives
+python tools/gcdisc/tgc.py / rarc.py / u8.py / lz10.py ...         # open the containers
+python tools/gcdisc/pathA_client.py                                # Jirachi: checks, 4-byte variant, link simulation
+python tools/gcdisc/emu_client.py IMAGE ROM.gba SAVE.sav --out AFTER.sav   # run a program on an emulated GBA
+python tools/gcdisc/wishmaker_check.py SAVE.sav                    # check a WISHMKR Jirachi's PID/IVs/seed
+python tools/gcdisc/channel_jirachi.py Channel.main.dol --seed 0x3B03D5CF --lang 0 --out J.pk3   # Channel's Jirachi, by the disc's code
+python tools/gcdisc/mbcheck.py                                     # the DUO's header checks over all programs
+</code></pre></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-wireless-host.html">&larr; The game as host – the DUO joins the game&#x27;s group</a><a class="next" href="lib-ciso-multiboot-progress.html">GameCube discs -&gt; GBA multiboot – progress &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

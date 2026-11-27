@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual DUO rehearsals · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The real games in an emulator, wired to an emulated MAX DUO running the Reckless firmware – every link feature rehearsed and recorded before it touches hardware.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details open><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html" aria-current="page">Virtual DUO</a></li></ul></details><details><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Evidence</p>
+    <div class="titlerow"><h1>Virtual DUO rehearsals</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-recordings">The recordings</a><ul>
+<li><a href="#trading">Trading</a></li>
+<li><a href="#record-mixing-and-secret-bases">Record Mixing and Secret Bases</a></li>
+<li><a href="#mystery-event">Mystery Event</a></li>
+<li><a href="#link-battles">Link battles</a></li>
+<li><a href="#battle-tower">Battle Tower</a></li>
+<li><a href="#contests-and-the-berry-blender">Contests and the Berry Blender</a></li>
+</ul>
+</li>
+<li><a href="#the-cross-language-matrix">The cross-language matrix</a></li>
+<li><a href="#how-a-rehearsal-works">How a rehearsal works</a></li>
+</ul>
+</div>
+</div>
+    <article><p>The <strong>Virtual DUO</strong> is the toolkit's dress rehearsal. Two GBAs run in one process (mGBA 0.10.5 with a 63-line cartridge-bus hook), joined by a link cable. One has the real game; the other has the DUO in its cartridge slot – a behavioural model of the board's three chips (SST flash, Actel switch, Cypress USB controller) in shared C, running the <strong>same Reckless firmware image</strong> that goes on the real device. The DUO's USB end is a TCP port, so the unchanged <code>duo_events.py</code> talks to it exactly as it talks to the hardware.</p>
+<p>Nothing here replaces a hardware test, but it catches most mistakes before they cost an evening at the console: every feature on this page was rehearsed here first, and the ones marked <span class="badge s-proven">Proven on hardware</span> elsewhere then worked on a real DUO. The design is written up in full in the library: <a href="lib-virtual-duo.html">Virtual DUO (design)</a>, and the save generator that makes the test saves from a ROM alone in <a href="lib-savegen.html">Save generator</a>.</p>
+<h2 id="the-recordings">The recordings</h2>
+<p>Each video is cut straight from a rehearsal run: the left half is the game, the right half the emulated DUO's own screen and log. Saves are synthetic (made by the save generator; the trainer is TESTER). Game audio has been removed.</p>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/duo_highlights.jpg"><source src="media/virtual/duo_highlights.mp4" type="video/mp4"></video><figcaption>Highlights: one DUO, every link feature. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="trading">Trading</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_trade.jpg"><source src="media/virtual/ruby_trade.mp4" type="video/mp4"></video><figcaption>Ruby trades with the DUO, which plays the other player and offers a Swellow. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="record-mixing-and-secret-bases">Record Mixing and Secret Bases</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_record_mixing.jpg"><source src="media/virtual/ruby_record_mixing.mp4" type="video/mp4"></video><figcaption>Record Mixing in Ruby: a Secret Base from the Record Workshop arrives in the game. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="mystery-event">Mystery Event</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_eon_ticket.jpg"><source src="media/virtual/ruby_eon_ticket.mp4" type="video/mp4"></video><figcaption>Ruby receives the Eon Ticket from the DUO by Mystery Event. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="link-battles">Link battles</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_colosseum_single.jpg"><source src="media/virtual/ruby_colosseum_single.mp4" type="video/mp4"></video><figcaption>A single battle in Ruby&#x27;s Colosseum, the DUO as the opponent. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_colosseum_double.jpg"><source src="media/virtual/ruby_colosseum_double.mp4" type="video/mp4"></video><figcaption>A double battle: two of the DUO&#x27;s Pokémon at once. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="battle-tower">Battle Tower</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/emerald_battle_tower.jpg"><source src="media/virtual/emerald_battle_tower.mp4" type="video/mp4"></video><figcaption>Emerald&#x27;s Battle Tower multi battle with the DUO as the partner. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h3 id="contests-and-the-berry-blender">Contests and the Berry Blender</h3>
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/emerald_link_contest.jpg"><source src="media/virtual/emerald_link_contest.mp4" type="video/mp4"></video><figcaption>An Emerald link contest with the DUO&#x27;s entrants. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/ruby_berry_blender.jpg"><source src="media/virtual/ruby_berry_blender.mp4" type="video/mp4"></video><figcaption>The Berry Blender in Ruby, with the DUO spinning for the other players. <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>
+
+<h2 id="the-cross-language-matrix">The cross-language matrix</h2>
+<p>The rehearsals were then run against every cartridge language the save generator knows (English Ruby's seven; Emerald's ten; LeafGreen's three). Result of the last full run (toolkit at <code>86260ce</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Passed</th>
+<th>Failed</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruby (English)</td>
+<td>7</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Emerald (Japanese)</td>
+<td>10</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Emerald (Spanish)</td>
+<td>9</td>
+<td>1</td>
+<td>Battle Tower, DUO as player 0</td>
+</tr>
+<tr>
+<td>Emerald (English, USA/Europe)</td>
+<td>8</td>
+<td>2</td>
+<td>Battle Tower, both seats</td>
+</tr>
+<tr>
+<td>Emerald (German)</td>
+<td>9</td>
+<td>1</td>
+<td>Battle Tower, DUO as player 1</td>
+</tr>
+<tr>
+<td>Emerald (French)</td>
+<td>9</td>
+<td>1</td>
+<td>Battle Tower, DUO as player 1</td>
+</tr>
+<tr>
+<td>Emerald (Italian)</td>
+<td>8</td>
+<td>2</td>
+<td>Battle Tower, both seats</td>
+</tr>
+<tr>
+<td>LeafGreen (Japanese, German, Spanish, European English, French, Italian)</td>
+<td>3 each</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Everything except the Battle Tower passes in every language. The Tower's failures are why it is marked <strong>simulator</strong> on <a href="compatibility.html">the features matrix</a>: the Japanese build passes both seats, the other languages fail one or both, and the cause is still being worked on (see <a href="battle-tower.html">Battle Tower</a>).</p>
+<h2 id="how-a-rehearsal-works">How a rehearsal works</h2>
+<ol>
+<li><strong>A save from nothing.</strong> <code>virtual/savegen</code> boots the ROM in the emulator and lets the game's own code write a new save, then walks it to the Cable Club (no copyrighted save is used or published).</li>
+<li><strong>The DUO boots for real.</strong> The emulated DUO starts Datel's firmware with the Reckless patches, exactly as the hardware does – including the borrowed Nintendo logo and the USB SERVER MODE start.</li>
+<li><strong>The toolkit drives it.</strong> The rehearsal script runs the same <code>duo_events.py</code> command a user would run, over the TCP stand-in for USB, with the same strict one-packet-each-way turn-taking.</li>
+<li><strong>The game is checked, not just watched.</strong> Each rehearsal checks the outcome in the game itself (for example, that the traded Pokémon or the ticket really arrived) and fails if it didn't.</li>
+</ol>
+<p>One correction to mGBA came out of this work: a master's START while the others aren't ready still transfers on real hardware, and the emulator now does the same. See <a href="lib-virtual-duo.html#the-link-correction">the design notes</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="history.html">&larr; How it got here</a><a class="next" href="lib-index.html">Technical library &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

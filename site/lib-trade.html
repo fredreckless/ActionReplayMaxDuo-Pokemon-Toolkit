@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cable Club trade, as the DUO plays it (Stage 9, step 3) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Decided on 31 October – every Gen 3 Pokémon goes by trade (docs/PK3EVENTS.md). The DUO&#x27;s GBA plays the second player in a Pokémon Center&#x27;s Cable Club Trade Center, over the GBA link…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html" aria-current="page">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The Cable Club trade, as the DUO plays it (Stage 9, step 3)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-link-underneath-what-the-e-reader-route-already-does">The link underneath: what the e-Reader route already does</a></li>
+<li><a href="#1-the-room-walking-to-the-table">1. The room: walking to the table</a></li>
+<li><a href="#2-the-trade-screen-a-fresh-link">2. The trade screen: a fresh link</a></li>
+<li><a href="#3-the-trade-menu">3. The trade menu</a></li>
+<li><a href="#4-the-trade-and-the-save">4. The trade and the save</a></li>
+<li><a href="#the-games-own-rules-to-model-before-building">The game's own rules (to model before building)</a></li>
+<li><a href="#what-was-built">What was built</a></li>
+<li><a href="#back-to-the-room-and-out-lab-session-29">Back to the room, and out (lab session 29)</a></li>
+<li><a href="#several-pokemon-in-one-sitting-1-november-2026">Several Pokémon in one sitting (1 November 2026)</a></li>
+<li><a href="#the-duos-trainer-card-and-link-player-1-november-2026">The DUO's trainer card and link player (1 November 2026)</a></li>
+<li><a href="#how-each-event-was-given-out">How each event was given out</a></li>
+<li><a href="#on-the-duos-screen">On the DUO's screen</a></li>
+<li><a href="#emerald-and-fireredleafgreen-read-from-pokeemerald-and-pokefirered-1-november-2026">Emerald and FireRed/LeafGreen (read from pokeemerald and pokefirered, 1 November 2026)</a></li>
+<li><a href="#walking-round-the-player-lab-session-31-5-november-2026">Walking round the player (lab session 31, 5 November 2026)</a></li>
+<li><a href="#still-to-check-on-hardware">Still to check on hardware</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/TRADE.md">docs/TRADE.md</a> in the repository.</p>
+
+<p><strong>Status (1 November 2026): works on hardware, start to finish.</strong> English Ruby received the
+WISHMKR Jirachi (lab sessions 29 and 30), saved, and the DUO kept what it was given; since session
+30 the DUO also walks out of the room cleanly afterwards.
+<code>python duo_events.py trade --pk3 FILE</code> runs <code>firmware/programs/trade.c</code> against the game. The model
+of the game's side is <code>tests/trade_game_model.py</code>; four tests and nine planted bugs cover it.</p>
+<p>Decided on 31 October: every Gen 3 Pokémon goes by trade (docs/PK3_EVENTS.md). The DUO's GBA
+plays the second player in a Pokémon Center's Cable Club <strong>Trade Center</strong>, over the GBA link
+cable, and offers the event Pokémon; the game checks it, shows it, asks the player, trades and
+<strong>saves it itself</strong>. Read from pokeruby (<code>cable_club.c</code>, <code>overworld.c</code>, <code>trade.c</code>, <code>link.c</code>,
+<code>data/scripts/cable_club.inc</code>, the Trade Center's map and layout). Emerald and FireRed/LeafGreen
+follow; their trade code is close but needs its own reading.</p>
+<h2 id="the-link-underneath-what-the-e-reader-route-already-does">The link underneath: what the e-Reader route already does</h2>
+<p>The Cable Club uses the same link layer as Mystery Event (docs/EREADER.md): four-player mode at
+115,200 bit/s, the 0xB9A0/0x8FFF handshake, commands of 8 words plus a checksum slot, one command
+cycle per frame, <code>0x2222</code> to ask for link players, <code>0xBBBB size id+128</code> then <code>0x8888</code> + 7 words a
+command for a block, <code>0x5FFF</code> to close. <code>ereader.c</code> already does all of that, copies the game's
+link type and language into its own link-player block, and follows the game closing and reopening
+the link. <strong>Unlike Mystery Event, a trade works with the DUO on either end of the cable.</strong></p>
+<p>New commands the trade needs (link.c <code>ProcessRecvCmds</code>, <code>BuildSendCmd</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+<th>The DUO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xCAFE key</code></td>
+<td>one player's key for this frame, in the room (below)</td>
+<td>sends one every frame</td>
+</tr>
+<tr>
+<td><code>0xCCCC n</code></td>
+<td>the master asks everyone for a block from their send buffer: 200, 200, 100, 220 or 40 bytes for n = 0-4</td>
+<td>answers with its own block of that size; as master, asks</td>
+</tr>
+<tr>
+<td><code>0x2FFE</code></td>
+<td>"ready": a barrier the games wait at, e.g. around saving</td>
+<td>answers when the game says it</td>
+</tr>
+<tr>
+<td><code>0x5FFF</code></td>
+<td>close</td>
+<td>as now</td>
+</tr>
+</tbody>
+</table>
+<p>(German Ruby/Sapphire answer <code>0xCCCC</code> a little differently, <code>deUnkValue2</code>; to check.)</p>
+<h2 id="1-the-room-walking-to-the-table">1. The room: walking to the table</h2>
+<ul>
+<li>The player talks to the Cable Club attendant and chooses TRADE CENTER: link type <strong>0x1133</strong>
+  (<code>cable_club.c</code> <code>sub_80834E4</code>; the first build assumed 0x1111, which is only the link test
+  screen's, and on hardware the DUO stood still at the door), link players exchanged, then each
+  player's <strong>trainer card</strong> (the master asks with <code>0xCCCC 2</code>, 100 bytes each; the DUO's is blank,
+  which is why its card shows 00:00 and $0). <strong>The same link stays open</strong> while both games warp
+  into the Trade Center (<code>MAP_TRADE_CENTER</code>, warp 0).</li>
+<li>Each player appears on the door row: player <em>i</em> at (5 + <em>i</em>, 8). The room (layout
+  <code>TradeCenter</code>, 12 x 9) is open floor from y = 3 to 7, with the table at (5,5)-(6,5). The seats
+  are coordinate triggers beside it: <strong>(4,5)</strong> for player 0 and <strong>(7,5)</strong> for player 1.</li>
+<li>The room runs in lockstep: every frame each game sends <code>0xCAFE</code> with a key code and moves
+  every player's character from everyone's keys (overworld.c): <strong>17</strong> nothing, <strong>18</strong> down,
+  <strong>19</strong> up, <strong>20</strong> left, <strong>21</strong> right, <strong>24</strong> START, <strong>25</strong> A (26-29 are the games' own
+  states).</li>
+<li><strong>The DUO walks to its seat</strong> with a fixed list of keys: player 1 goes up, up, right, up, onto
+  (7,5) (player 0: up, up, left, up). Stepping onto the seat runs the seat script (<code>special
+  sub_8083B5C</code>), which waits for the other player; once both are seated, the games close this
+  link and go to the trade screen. The exact timing of a link player's steps is to be confirmed
+  in the model.</li>
+</ul>
+<h2 id="2-the-trade-screen-a-fresh-link">2. The trade screen: a fresh link</h2>
+<ul>
+<li>The trade screen (<code>trade.c</code>, <code>sub_8047EC0</code>) opens a <strong>new link, type 0x1122</strong>: handshake, link
+  players again (the master waits ~30 frames, then asks), then the parties.</li>
+<li><strong>The parties</strong>, each a block the master asks for with <code>0xCCCC 1</code>: party slots 0-1 (200 bytes),
+  2-3, 4-5; then the mail, <code>0xCCCC 3</code> (6 x 36 + 4 = 220 bytes); then the gift ribbons, <code>0xCCCC 4</code>
+  (11 bytes used of 40). Each Pokémon is the game's 100-byte party form: encrypted, blocks
+  shuffled, with the party stats after. <code>duo_events.pk3_game_form</code> already makes the first 80;
+  the party's 20 (status, level, HP and stats) need working out from the species' base stats.</li>
+<li><strong>The DUO's party</strong>: the event Pokémon, alone or with filler. What the game sends is its whole
+  party; the DUO keeps it only to know what it receives.</li>
+</ul>
+<h2 id="3-the-trade-menu">3. The trade menu</h2>
+<p>20-byte messages (<code>Trade_SendData</code>: a block of <code>linkData[10]</code>), first word the code:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>From</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xAABB, n</code></td>
+<td>the slave</td>
+<td>"I've chosen my Pokémon n"</td>
+</tr>
+<tr>
+<td><code>0xEEAA</code></td>
+<td>the slave</td>
+<td>"I've chosen CANCEL"</td>
+</tr>
+<tr>
+<td><code>0xDDDD, n</code></td>
+<td>the master</td>
+<td>both have chosen: show "trade X for Y?"</td>
+</tr>
+<tr>
+<td><code>0xBBBB</code> / <code>0xBBCC</code></td>
+<td>the slave</td>
+<td>yes / no to the trade</td>
+</tr>
+<tr>
+<td><code>0xCCDD</code></td>
+<td>the master</td>
+<td>both said yes: trade</td>
+</tr>
+<tr>
+<td><code>0xDDEE</code></td>
+<td>the master</td>
+<td>someone said no: back to choosing</td>
+</tr>
+<tr>
+<td><code>0xEEBB</code> / <code>0xEECC</code></td>
+<td>the master</td>
+<td>both cancelled: leave / one cancelled</td>
+</tr>
+</tbody>
+</table>
+<p>The master decides; the slave proposes. As the slave (the cable as fitted now), the DUO sends
+<code>0xAABB</code> with its event Pokémon's slot, then <code>0xBBBB</code> when asked; as master it will send the
+decisions itself.</p>
+<h2 id="4-the-trade-and-the-save">4. The trade and the save</h2>
+<p>The trade animation, then a save that both games make together, waiting for each other at
+<code>0x2FFE</code> barriers. After it, the trade screen exchanges parties again (for another trade); the
+player chooses CANCEL to leave, and the link closes.</p>
+<p><strong>What the DUO receives</strong> in return, the player's Pokémon, is kept by the tool as a <code>.pk3</code> on
+the PC, so nothing is lost. The player is told up front that a trade is one for one, and to offer
+a spare.</p>
+<h2 id="the-games-own-rules-to-model-before-building">The game's own rules (to model before building)</h2>
+<p>The game refuses some trades (<code>trade.c</code> checks after the parties arrive): eggs and species a game
+can't receive yet (FireRed/LeafGreen need the National Dex for non-Kanto Pokémon), a Shedinja
+nickname fix-up, and more. The tool should know them and say so before a trade, not leave it to
+fail.</p>
+<h2 id="what-was-built">What was built</h2>
+<ul>
+<li><strong><code>trade.c</code></strong> (7.4 KB with its buffers): ereader.c's link engine, then the room's walk and key
+  22, block requests answered (and, as master, made 40 then 12 frames apart so the game has filled
+  its buffer), the menu messages, 0xABCD/0xDCBA, barriers answered, the link closes. After the
+  trade it swaps its own copy too, so the parties exchanged on the way out are right. It never
+  sends lp_field_2 = 0x8000.</li>
+<li><strong>The tool:</strong> checks the <code>.pk3</code>, builds the party form (game-encrypted box data plus the party
+  fields; see below), names the partner after the Pokémon's own trainer, follows each stage, and
+  keeps what the game gave as <code>received\&lt;date&gt; &lt;species&gt; (for &lt;event species&gt;).pk3</code> in a
+  <code>received</code> folder beside the tools (never inside the event collection; lab session 29).</li>
+<li><strong>Party fields.</strong> Ruby keeps the level, HP and stats exactly as sent, so the tool works them out
+  as <code>pokemon.c</code> does (base stats and growth rate from pokeemerald's <code>species_info.h</code>, the
+  experience tables, IVs, EVs, nature). Against the gallery's 48 released party files that carry
+  stats, all match; 5 unreleased debug ones differ by a point or two, as the games only refresh
+  stats at a level-up. A file that carries its own stats keeps them.</li>
+<li><strong>The model</strong> plays Ruby through all four links, in either role, and refuses what Ruby would:
+  wrong link types, a party with gaps, a Pokémon failing its checksum or with no level or HP, a
+  partner that never sits down or never answers a barrier.</li>
+</ul>
+<h2 id="back-to-the-room-and-out-lab-session-29">Back to the room, and out (lab session 29)</h2>
+<p>On hardware the first trade worked, but leaving froze the game. After the trade screen closes,
+Ruby goes back to the Trade Center over <strong>a new link, type 0x1111</strong> (<code>cable_club.c</code>
+<code>sub_8083664</code>, opened by the field callback <code>task_mpl_807DD60</code>): link players again, then the
+room's lockstep. If no partner answers within 300 frames, it's a link error. Everyone stands
+(status 0x80) where they sat.</p>
+<p>To leave, a player presses DOWN on the door row facing out (a south-arrow warp): "Will the link
+be terminated?" YES sends key <strong>23</strong> (status 0x83). Any other player who sees a 0x83 runs the
+same TerminateLink script and sends 23 too; once everyone has, both games warp back to the
+Pokémon Center (<code>gUnknown_081A4508</code>) and close the link.</p>
+<p>The DUO now walks back to the door (player 1: down, down, left, down; player 0: down, down,
+right, down), presses DOWN there and sends 23; if the player leaves first, it follows at once.
+It reports "done" only after its own 0x5FFF has gone out.</p>
+<h2 id="several-pokemon-in-one-sitting-1-november-2026">Several Pokémon in one sitting (1 November 2026)</h2>
+<p><code>trade --pk3</code> takes up to six files: they make up the DUO's party, and it offers them one at a
+time. After each trade the games go back to the trade screen (link type 0x1122, as before), and
+instead of choosing CANCEL the DUO offers the next event Pokémon; the player chooses another of
+theirs. After the last, the DUO chooses CANCEL and both walk out. Each received Pokémon takes its
+event Pokémon's slot in the DUO's copy of its party, so the tool reads them all back at the end and
+keeps each as a <code>.pk3</code>. As master, the DUO now picks each link's type from the trade's state (the
+scene after an agreed trade, the trade screen otherwise, the room after leaving), not from a
+fixed order. If the player says NO to one, the sitting ends there.</p>
+<h2 id="the-duos-trainer-card-and-link-player-1-november-2026">The DUO's trainer card and link player (1 November 2026)</h2>
+<p>The trainer card the DUO sends at the attendant (<code>0xCCCC 2</code>, 100 bytes) was blank, so it showed
+00:00 and $0. It now carries the event trainer's gender (0x00), trainer ID (0x0E) and name (0x30),
+in <code>struct TrainerCard</code>'s layout (pokeruby <code>trainer_card.h</code>; pokeemerald and pokefirered add the
+version at 0x38), with no stars, play time, money or Pokédex. The link player carries the same
+gender (Ruby keeps it at byte 0x10; Emerald and FireRed/LeafGreen at 0x13), so the DUO's
+character in the room matches the event trainer.</p>
+<h2 id="how-each-event-was-given-out">How each event was given out</h2>
+<p>At the start the tool prints, for each file, how its event originally reached the games
+(<code>PK3_EVENTS</code> in <code>duo_events.py</code>, from docs/PK3_EVENTS.md): by its gallery folder, or failing that
+its trainer name. A trade is the original route only for the Mystery Mew; for the rest the tool
+says what the original was and that a trade is the nearest route that leaves the game in charge.
+All 3,344 gallery files are recognised, in the catalogue's proportions.</p>
+<h2 id="on-the-duos-screen">On the DUO's screen</h2>
+<p>The program writes short lines to the DUO's own screen: what it is playing ("Playing: trade
+partner", "Offering JIRACHI"), then where it has got to. A line costs the GBA over a frame (the
+firmware redraws, then waits for the next frame), which a link session can't spare, so each line
+waits for a gap between sessions and shows the latest stage: "Seated at the table", "Both said
+yes: trading", "Traded and saved", "Back to the Trade Center", "Done: the link is closed". The
+simulator now stalls the GBA for ~1.3 frames on every log line, so a line shown mid-session fails
+the tests.</p>
+<h2 id="emerald-and-fireredleafgreen-read-from-pokeemerald-and-pokefirered-1-november-2026">Emerald and FireRed/LeafGreen (read from pokeemerald and pokefirered, 1 November 2026)</h2>
+<p>The wired Cable Club trade is the same protocol in all five games: the same link types (0x1133,
+0x1122, 0x1144, 0x1111), commands, block requests, menu messages, room keys and Trade Center map.
+FireRed/LeafGreen add a fourth save barrier in a later revision; the DUO answers however many come.
+What differs is what the games check:</p>
+<ul>
+<li><strong>Progress flags.</strong> Emerald and FireRed/LeafGreen put flags in the link player (byte 0x10:
+  0x0F has the National Dex, 0xF0 has cleared the game) and check the partner's. Without them
+  the player could only offer the DUO regional Pokémon (FireRed/LeafGreen: Kanto; Emerald: Hoenn),
+  and FireRed/LeafGreen wouldn't trade with a Ruby/Sapphire/Emerald partner at all
+  (<code>GetGameProgressForLinkTrade</code>). The DUO copies the game's version and sends 0x11, as a
+  finished game would. (Ruby keeps its gender there and sends no flags, so nothing changes for it.)</li>
+<li><strong>Mew and Deoxys</strong> are only accepted with the fateful-encounter mark (bit 31 of the ribbons
+  word), which event files carry.</li>
+<li><strong>Emerald without the National Dex</strong> won't take an Egg or a Pokémon outside the Hoenn Pokédex.</li>
+<li>Ruby and Sapphire check neither.</li>
+</ul>
+<p>The program now reports the game's version and flags; at link-up the tool names the game ("English
+Emerald, no National Pokedex") and warns if the game will refuse the Pokémon. The model plays
+each game's rules; tests cover Emerald (no National Dex), FireRed (the player offering a
+non-Kanto Pokémon) and a Mew without the mark.</p>
+<h2 id="walking-round-the-player-lab-session-31-5-november-2026">Walking round the player (lab session 31, 5 November 2026)</h2>
+<p>On LeafGreen the player stood in the DUO's fixed way out; its steps failed, it pressed DOWN and sent
+23 away from the door, and the screen went black. Now both rooms' walks use <code>room_walk.h</code>: the DUO
+follows both characters from the keys the games exchange every frame (the same rules as the
+models' rooms), walks a shortest way to its seat or to a door tile around the player (planned
+between frames, giving way to any transfer), presses DOWN only on the door facing down, and waits
+while every way is blocked - the PC says so ("the DUO's way is blocked by your character"). Tests:
+the player on the DUO's nearest door tile, and right below its seat; and in the Record Corner.</p>
+<p><strong>The trainer card</strong> (<code>duo_events.trade_card</code>, 5 November): as realistic as the event allows - the
+event trainer's name, ID and gender; the game the event Pokémon came from (Emerald and FireRed/
+LeafGreen draw the card in that game's style); a Pokédex (the Cable Club opens only to a trainer
+with one) counting at least the Pokémon on offer; where the event says nothing, a new save's money
+(3000) and trainer-card profile phrase; no stars, play time or link records; and the party, which
+FireRed/LeafGreen show on the card's back.</p>
+<h2 id="still-to-check-on-hardware">Still to check on hardware</h2>
+<ul>
+<li>
+<p>The walk round a player in the way, and the trainer card in each game.</p>
+</li>
+<li>
+<p>The walk's timing (40 frames after the room's first key, then a step every 20 frames).</p>
+</li>
+<li>That nothing else happens between the attendant and the room that needs an answer.</li>
+<li>Emerald and FireRed/LeafGreen: their own trade code (not yet read).</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-colosseum-bonus-disc.html">&larr; The DUO as a GameCube – the Colosseum Bonus Disc&#x27;s Jirachi (hand-over plan, 21 November)</a><a class="next" href="lib-battle.html">A battle partner in the Colosseum (design, 5 November 2026; the probe, 7 November; the PC choosing, 8 November) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Union Room (Emerald, FireRed/LeafGreen) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The Mystery Gift distributor (firmware/programs/adapter.c, WIRELESS.md, DISTRIBUTOR.md) already does most of the wireless plumbing, working on hardware with Japanese Emerald and Le…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html" aria-current="page">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The Union Room (Emerald, FireRed/LeafGreen)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#what-is-already-there">What is already there</a></li>
+<li><a href="#milestone-1-listed-in-the-room-card-readable-simulator-done-18-november">Milestone 1: listed in the room, card readable (simulator: done 18 November)</a></li>
+<li><a href="#milestone-2-a-trade-from-the-trading-board-simulator-done-18-november">Milestone 2: a trade from the trading board (simulator: done 18 November)</a></li>
+<li><a href="#chat-simulator-done-18-november">Chat (simulator: done 18 November)</a></li>
+<li><a href="#later">Later</a></li>
+<li><a href="#size">Size</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/UNION_ROOM.md">docs/UNION_ROOM.md</a> in the repository.</p>
+
+<p><strong>Goal:</strong> the DUO as a player in the game's Union Room: listed in the room, its trainer card
+readable, then trades (and later battles and chat), all over the Mystery Gift cable (MGB-010, or any
+Game Boy Color cable: a GBA link cable won't do, see WIRELESS.md). No Wireless Adapter: the DUO
+plays the adapter <em>and</em> the player behind it, as it already does for Mystery Gift.</p>
+<p><strong>Status (18 November):</strong> milestones 1 and 2 and chat work in the simulator - <code>python duo_events.py
+union</code>, the <code>union</code> program (adapter.c built with <code>-DUNION_ROOM</code>, 11.1 KB). Nothing on hardware yet -
+it needs the cable swapped.</p>
+<p><strong>Fixed 18 November, afternoon:</strong> the trade request's activity was taken as 3; it is
+<code>ACTIVITY_TRADE</code>, 4 (pret:pokeemerald/include/constants/union_room.h:24 - 3 is a multi battle). The
+model had the same slip, so the simulator agreed with the program; on hardware the DUO would have
+said no to every trade. Both now cite the header, and a planted bug brings back the old value.</p>
+<p><strong>Try it (when the MGB-010 or another Game Boy Color cable is in):</strong> <code>python duo_events.py union</code>,
+then in Emerald, FireRed or LeafGreen go to the Union Room, walk up to the trainer called DUO, press
+A and choose GREETINGS. The trace lists each step: the connection, the link players, the cards, the
+game's request and the DUO's answer. With <code>--pk3 FILE --want TYPE</code> the DUO also puts that Pokemon on
+the trading board: check the board, pick its offer and choose one of yours of that type.</p>
+<h2 id="what-is-already-there">What is already there</h2>
+<p>The Mystery Gift distributor (<code>firmware/programs/adapter.c</code>, WIRELESS.md, DISTRIBUTOR.md) already
+does most of the wireless plumbing, working on hardware with Japanese Emerald and LeafGreen:</p>
+<ul>
+<li>the adapter's ID exchange and command layer at 2 MHz, with the first-bit and ready-flick fixes;</li>
+<li>hosting with a broadcast (serial number, game name, user name), the game connecting as child;</li>
+<li>the child's name over librfu's NI channel, then "you may join";</li>
+<li>link_rfu_2's UNI command table every frame, blocks (<code>0x8800</code>/<code>0x8900</code>), the link-player exchange
+  (<code>0x7700</code>, <code>0xA100</code>), the standby and close barriers (<code>0x6600</code>, <code>0x5F00</code>).</li>
+</ul>
+<p>The game's side of that is modelled in <code>tests/rfu_game_model.py</code> (<code>ChildLink</code>: link_rfu_2's child).</p>
+<p>So the Union Room is mostly <em>what is said</em> on an existing link, not a new link.</p>
+<h2 id="milestone-1-listed-in-the-room-card-readable-simulator-done-18-november">Milestone 1: listed in the room, card readable (simulator: done 18 November)</h2>
+<p>In the simulator (<code>tests/union_room_model.py</code>, the game's side, cited to pokeemerald) the game finds
+the DUO, connects, exchanges link players and cards, asks for Greetings, reads the DUO's card and
+leaves; asked for a trade, the DUO declines and the game closes the link. Three planted bugs (the
+wrong serial, declining Greetings, accepting a trade) are each caught.</p>
+<p>The DUO hosts (multiplayer id 0); the game, walking up and pressing A, connects as its child.</p>
+<ol>
+<li><strong>Broadcast</strong> (pret:pokeemerald/src/link_rfu_2.c:2066 SetHostRfuGameData,
+   pret:pokeemerald/include/link_rfu.h:102 RfuGameData):</li>
+<li>serial number <code>RFU_SERIAL_GAME</code> = <code>0x0002</code> (pret:pokeemerald/include/link_rfu.h:23), not the
+     distributor's <code>0x7F7D</code>;</li>
+<li>game name: <code>RfuGameData</code> - compatibility (language = the game's own, version, trainer ID),
+     <code>activity = IN_UNION_ROOM | ACTIVITY_NONE</code> (<code>0x40</code>), <code>playerGender</code>, <code>startedActivity = 0</code>;</li>
+<li>user name: "DUO".</li>
+<li><strong>Who appears</strong> (pret:pokeemerald/src/union_room.c:3465 Task_SearchForChildOrParent): a parent
+   whose serial number is accepted (pret:pokeemerald/src/link_rfu_2.c:1563 IsRfuSerialNumberValid)
+   and whose activity is in the Union Room's list (pret:pokeemerald/src/data/union_room.h:1029
+   sAcceptedActivityIds_Resume). The English game drops Japanese partners
+   (pret:pokeemerald/src/union_room.c:3478); the DUO broadcasts the game's own language, as the
+   distributor does.</li>
+<li><strong>Talking to the DUO</strong> (pret:pokeemerald/src/union_room.c:2640 UR_STATE_INTERACT_WITH_PLAYER,
+   2659 UR_STATE_TRY_COMMUNICATING): <code>TryConnectToUnionRoomParent</code>, then the same connect, NI name
+   and join as Mystery Gift, then the link players.</li>
+<li><strong>Cards</strong> (pret:pokeemerald/src/union_room.c:1517 Task_ExchangeCards): player 0 - the DUO -
+   asks for blocks of 100 bytes (<code>0xA100</code>, <code>BLOCK_REQ_SIZE_100</code>); both send their <code>struct
+   TrainerCard</code> (pret:pokeemerald/include/trainer_card.h). The DUO's: name "DUO", the broadcast
+   trainer ID, a gender, a few plausible counts.</li>
+<li><strong>The game's choice</strong> (pret:pokeemerald/src/union_room.c:2707
+   UR_STATE_HANDLE_DO_SOMETHING_PROMPT_INPUT): the player picks from the menu; the game sends one
+   packet, <code>0x2F00</code> + six words, the first <code>IN_UNION_ROOM | activity</code>
+   (pret:pokeemerald/src/link_rfu_2.c:1280 Rfu_SendPacket, 1233 RfuPrepareSendBuffer).</li>
+<li><strong>The DUO's answer</strong> (pret:pokeemerald/src/union_room.c:4289 PollPartnerYesNoResponse): a packet
+   from player 0 whose first word is <code>IN_UNION_ROOM | ACTIVITY_ACCEPT</code> (<code>0x51</code>) or <code>| ACTIVITY_DECLINE</code>
+   (<code>0x52</code>). For "Greetings" (<code>ACTIVITY_CARD</code>) it accepts; the game then shows the DUO's card
+   (pret:pokeemerald/src/union_room.c:4440 ViewURoomPartnerTrainerCard) and stands by
+   (<code>0x6600</code>, already answered). Anything not yet built is declined politely.</li>
+<li><strong>Leaving:</strong> the game closes (<code>0x5F00</code>, already answered) or disconnects.</li>
+</ol>
+<h2 id="milestone-2-a-trade-from-the-trading-board-simulator-done-18-november">Milestone 2: a trade from the trading board (simulator: done 18 November)</h2>
+<p>The Union Room's own trades go through its <strong>trading board</strong>, not the talk menu (whose choices are
+Greetings, Battle, Chat and Exit: pret:pokeemerald/src/data/union_room.h:795
+sInviteToActivityMenuItems). A player puts a Pokemon on the board and names the type they want;
+another picks that offer, chooses one of their own of that type, and asks.</p>
+<ul>
+<li><strong>The DUO's offer</strong> rides in its broadcast: <code>RfuGameData</code>'s <code>tradeSpecies</code>, <code>tradeType</code> (the type
+  it wants) and <code>tradeLevel</code>. <code>python duo_events.py union --pk3 FILE --want TYPE</code> loads the Pokemon
+  (its party form, 100 bytes) and sets the offer.</li>
+<li><strong>The request</strong> (pret:pokeemerald/src/union_room.c:2766 UR_STATE_SEND_TRADE_REQUST): after the
+  cards, the game sends <code>0x2F00</code>, <code>IN_UNION_ROOM | ACTIVITY_TRADE</code>, its species, its level. The DUO
+  accepts if it has something on the board.</li>
+<li><strong>The swap</strong> (pret:pokeemerald/src/union_room.c:1477 Task_StartUnionRoomTrade): a standby, then
+  each sends its Pokemon (one 100-byte block), then its mail (220 bytes; the DUO's is empty).</li>
+<li><strong>The animation and the save</strong> (pret:pokeemerald/src/trade.c:4627 CB2_UpdateLinkTrade,
+  4650 CB2_WaitTradeComplete, 4676 CB2_SaveAndEndTrade): when its animation ends the game trades the
+  Pokemon and says so (<code>0xABCD</code>, LINKCMD_READY_FINISH_TRADE); the leader - the DUO - then sends the
+  go-ahead (<code>0xDCBA</code>). It must not come sooner: received during the animation it skips the trade
+  itself (a planted bug checks this). Then three standbys around the save, and the close.</li>
+<li><strong>The PC</strong> keeps the game's Pokemon as a <code>.pk3</code> in <code>received\</code>, as a cable trade does.</li>
+</ul>
+<p>The full trade screen (choosing from the whole party) is the Direct Corner's wireless Trade Center:
+a group link-up, then the Cable Club trade over wireless. That's a later milestone.</p>
+<h2 id="chat-simulator-done-18-november">Chat (simulator: done 18 November)</h2>
+<p>From the talk menu, CHAT (<code>IN_UNION_ROOM | ACTIVITY_CHAT</code>, 0x45): the DUO says yes, a standby, then
+both are in pret:pokeemerald/src/union_room_chat.c. Every message there is a 40-byte block: its kind
+(CHAT 1, JOIN 2, LEAVE 3, DROP 4), the sender's name (8 bytes), then the text - or, for the others,
+the sender's player number (pret:pokeemerald/src/union_room_chat.c:1830 PrepareSendBuffer_Join and
+the rest). The DUO is the leader, player 0:</p>
+<ul>
+<li>when the player's JOIN arrives, it joins too and says "HELLO! I'M THE DUO.";</li>
+<li>each message the player sends, it says back, and the PC prints it (<code>"NAME: text"</code>);</li>
+<li>when the player leaves (LEAVE), the DUO ends the chat with DROP, as a leader left on its own does
+  (<code>Task_ReceiveChatMessage</code>, then <code>Chat_Exit</code>); the game then closes the link as usual.</li>
+</ul>
+<p>FireRed and LeafGreen use the same messages (pret:pokefirered/src/union_room_chat.c:72, a
+<code>sendMessageBuffer</code> of 0x28 bytes, the same kinds and layout); a test runs the chat with FireRed too.
+Both the chat and the trade have a test with every seventh packet lost on the way. The model is
+<code>URoomChild.chat_frame</code> in <code>tests/union_room_model.py</code>.</p>
+<h2 id="later">Later</h2>
+<ul>
+<li>The player contacting the game first (the DUO as child: the game's <code>UR_STATE_PLAYER_CONTACTED_YOU</code>).</li>
+<li>Battles (<code>union_room_battle.c</code>).</li>
+<li>Mystery Gift with a friend: done the other way round (the game sends, the DUO keeps it) in the
+  <code>join</code> program - docs/WIRELESS_HOST.md.</li>
+<li>The wireless minigames and groups of more than two.</li>
+</ul>
+<h2 id="size">Size</h2>
+<p>The distributor program is 11,656 of 11,760 bytes. The Union Room is a new program, <code>union</code>, from
+the same parts with the Mystery Gift server left out: 11,384 bytes with chat.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-four-players.html">&larr; Four players – a wide look at the ways in, and which to take (19 November)</a><a class="next" href="lib-record-mixing.html">Record Mixing and Secret Bases &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

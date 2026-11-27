@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The game as host – the DUO joins the game&#x27;s group · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Plan – docs/WIRELESSHOST.md.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html" aria-current="page">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The game as host – the DUO joins the game&#x27;s group</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#what-the-game-does-as-host-librfu-1026-emerald-and-fireredleafgreen">What the game does as host (librfu 1026, Emerald and FireRed/LeafGreen)</a></li>
+<li><a href="#what-the-duo-answers-the-adapter-emulation-reversed">What the DUO answers (the adapter emulation, reversed)</a></li>
+<li><a href="#stages">Stages</a></li>
+<li><a href="#how-h2b-works-built-simulator">How H2b works (built, simulator)</a></li>
+<li><a href="#how-h3-works-built-simulator">How H3 works (built, simulator)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/WIRELESS_HOST.md">docs/WIRELESS_HOST.md</a> in the repository.</p>
+
+<p><strong>Why:</strong> everything wireless so far has the DUO host and the game join (Mystery Gift from a
+distributor, the Union Room's DUO trainer). Several features need it the other way round: the game
+leads and the DUO joins as its child.</p>
+<ul>
+<li><strong>Mystery Gift with a friend, "Send"</strong> (pret:pokeemerald/src/union_room.c:1880
+  Task_SendMysteryGift): the game shares its Wonder Card or News with the DUO, so the PC can keep a
+  copy - the one wireless way to back up a card the game already has.</li>
+<li><strong>The Direct Corner</strong> when the game "becomes the leader" of a Trade Center, Colosseum, Berry Crush,
+  and so on.</li>
+<li><strong>The Union Room</strong> when the DUO talks to the game first (the game is then the parent).</li>
+</ul>
+<p>Plan: docs/WIRELESS_HOST.md.</p>
+<p><strong>Status (18 November):</strong> stage H1 works in the simulator: the <code>join</code> build of <code>adapter.c</code>
+(<code>-DGAME_HOSTS</code>, 8.4 KB) is listed as the game's child after a few polls and sends its name over NI
+in a child's 2-byte-headed frames; <code>tests/host_game_model.py</code>, the game as leader (cited), reads it
+and accepts its serial. The first half of H2 too: the game's answer, <code>RFU_STATUS_JOIN_GROUP_OK</code>, sent
+over NI in the parent's 3-byte-headed sub-frames of 8, reaches the DUO and is acknowledged chunk by
+chunk. Stage H2b too (18 November, afternoon): with the slots finalized, link_rfu_2 runs with the
+game as parent and the DUO as player 1 - the game's 70-byte command table each frame, the DUO's
+14-byte answers with sequence numbers the game accepts, player IDs, then both link players exchanged
+as 200-byte blocks. And stage H3, the same afternoon: Mystery Gift with a friend, "Send" - the game's
+Mystery Gift server checks the DUO's game data and sends its Wonder Card and RAM script (or its Wonder
+News); the DUO runs the client scripts it is sent, keeps what arrives, agrees to close the link, and the
+PC writes a <code>.wc3</code> (or a news file) into the <code>received</code> folder. The <code>join</code> build is now 11.4 KB (it
+leaves out the distributor's host answers, which it never gives, to make room).</p>
+<p><strong>On the command line:</strong> <code>python duo_events.py friend [--out FILE]</code>, with the MGB-010 cable. Not yet
+run on hardware: the first real run is item 18 of docs/HARDWARE_QUEUE.md.</p>
+<h2 id="what-the-game-does-as-host-librfu-1026-emerald-and-fireredleafgreen">What the game does as host (librfu 1026, Emerald and FireRed/LeafGreen)</h2>
+<p>The leader's link manager (pret:pokeemerald/src/AgbRfu_LinkManager.c:432 rfu_LMAN_manager_entity's
+states) runs, in order:</p>
+<ol>
+<li><strong>reset, config system, config game data</strong> - <code>0x10</code>, <code>0x17</code>, <code>0x16</code>, as today; the broadcast now
+   carries the <em>game's</em> activity (for a friend's gift, <code>ACTIVITY_WONDER_CARD2</code> or <code>_NEWS2</code>).</li>
+<li><strong>start searching for children</strong> - <code>0x19</code> (pret:pokeemerald/src/librfu_rfu.c:505
+   rfu_REQ_startSearchChild), after a system-status request (<code>0x13</code>) for the adapter's own ID.</li>
+<li><strong>poll</strong> - <code>0x1A</code>, again and again (pret:pokeemerald/src/librfu_rfu.c:557
+   rfu_REQ_pollSearchChild). Each answer lists the children connected so far, four bytes each: the
+   child's ID (2), its slot (1), one spare (pret:pokeemerald/src/librfu_rfu.c:592
+   rfu_STC_readChildList). With librfu 1026 one listing is enough: the slot is connected at once
+   (no four polls of signal strength, which older versions wanted).</li>
+<li><strong>the child's name</strong> - the newly connected child must send its serial number, game name and user
+   name over the NI channel, data type 1, before a timer runs out
+   (pret:pokeemerald/src/AgbRfu_LinkManager.c:1001 rfu_LMAN_PARENT_checkRecvChildName). A serial
+   outside the game's accepted list (<code>0x0002</code> game, <code>0x7F7D</code> distributor:
+   pret:pokeemerald/src/link_rfu_2.c:227 sAcceptedSerialNos) is disconnected.</li>
+<li><strong>the answer</strong> - the leader asks its player, then sends <code>RFU_STATUS_JOIN_GROUP_OK</code> (or <code>_NO</code>) to
+   that child over NI (pret:pokeemerald/src/link_rfu_2.c:1691 (SendRfuStatusToPartner's
+   rfu_NI_setSendData)).</li>
+<li><strong>the link</strong> - link_rfu_2 as parent: each frame the game sends its command table to the children
+   (pret:pokeemerald/src/link_rfu_2.c:892 rfu_UNI_setSendData(gRfu.parentSlots, gRfu.recvCmds ...))
+   and reads each child's commands; link players, blocks, standby and close as before, only now the
+   DUO is player 1.</li>
+</ol>
+<h2 id="what-the-duo-answers-the-adapter-emulation-reversed">What the DUO answers (the adapter emulation, reversed)</h2>
+<table>
+<thead>
+<tr>
+<th>The game sends</th>
+<th>The DUO answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x13</code> system status</td>
+<td>its own adapter ID (as today)</td>
+</tr>
+<tr>
+<td><code>0x19</code> start host</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>0x1A</code> poll host</td>
+<td>no children for a moment, then one: ID <code>0x2468</code> (any), slot 0</td>
+</tr>
+<tr>
+<td><code>0x1B</code> end host</td>
+<td>the same list</td>
+</tr>
+<tr>
+<td><code>0x26</code> receive data</td>
+<td>the DUO-child's frames: first the NI name (data type 1: serial <code>0x0002</code>, a game name, "DUO"), then link_rfu_2's child UNI frames</td>
+</tr>
+<tr>
+<td><code>0x24</code>/<code>0x25</code> send data</td>
+<td>the game's frames: its NI join answer, then its command table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The receive format, as parent</strong> (pret:pokeemerald/src/librfu_rfu.c:1924
+rfu_STC_PARENT_analyzeRecvPacket): the <code>0x26</code> answer's first data word, shifted right 8, holds four
+5-bit byte counts, one per child slot; the frames follow from byte 8, slot 0's first. Each frame
+starts with the <em>child's</em> 2-byte header (pret:pokeemerald/src/librfu_rfu.c:85 llsf_struct, the
+MODE_CHILD entry: slot state at bit 10, ack bit 9, n at 7, phase at 5, length in the low bits) -
+the same header the game writes today as the distributor's child, which <code>adapter.c</code> already parses.</p>
+<p>Every piece of that already exists in <code>adapter.c</code>, facing the other way: the NI sender (<code>nis_*</code>,
+used for "you may join"), the NI receiver (<code>ni_*</code>, used for the game's name), the parent's and
+child's UNI frame formats. The work is the parent-search answers and the turned-round link_rfu_2
+roles.</p>
+<h2 id="stages">Stages</h2>
+<ol>
+<li><strong>H1, the DUO appears and is named:</strong> the game's list of joiners shows "DUO". Simulator first: a
+   game-side model of the leader (link manager states above) beside <code>rfu_game_model.py</code>'s child.</li>
+<li><strong>H2, accepted and linked:</strong> the join answer, then link players with the DUO as player 1.</li>
+<li><strong>H3, Mystery Gift with a friend:</strong> the game's Mystery Gift server sends its card
+   (pret:pokeemerald/src/mystery_gift_server.c), the DUO runs the client side
+   (pret:pokeemerald/src/mystery_gift_client.c), the PC keeps the card as a <code>.wc3</code>.</li>
+</ol>
+<h2 id="how-h2b-works-built-simulator">How H2b works (built, simulator)</h2>
+<ul>
+<li>The game as parent, each frame (pret:pokeemerald/src/link_rfu_2.c:778 RfuMain1_Parent): read every
+  player's commands into the table it sends (<code>gRfu.recvCmds</code>, 70 bytes: its own in row 0, each child's
+  as last received in that child's row), send it as one UNI sub-frame with the clock handed over
+  (<code>0x25</code>). Then (pret:pokeemerald/src/link_rfu_2.c:824 RfuMain2_Parent), once the adapter says data
+  are ready, receive (<code>0x26</code>): a child's 14-byte UNI answer has a sequence number in its first byte's
+  top three bits, which must count up by one (five misses in a row is an error); its seven words
+  become that player's row in <code>gRecvCmds</code>, the parent's own command goes in row 0, and the commands
+  are handled as usual. Before the first table, while Task_SendMysteryGift waits 120 frames after its
+  "OK", the parent sends only librfu's one-byte null frames, without handing the clock over (<code>0x24</code>).</li>
+<li>The initial exchange is pret:pokeemerald/src/link_rfu_2.c:1754 Task_PlayerExchange (not
+  <code>Task_PlayerExchangeUpdate</code>, which is for children arriving later): <code>SEND_PLAYER_IDS</code> (two
+  players, slot 0 is player 1), then <code>BLOCK_REQ</code> size NONE; the game sends its own block too (row 0,
+  announced four times, no checks) and takes the child's four frames after its last chunk.</li>
+<li>The DUO's side (<code>join_link</code> in <code>adapter.c</code>): its player number from <code>SEND_PLAYER_IDS</code>, its link
+  player as a 200-byte block once asked - announced until its own row shows the announcement,
+  then the chunks, then any chunk its row never echoed, again - and the game's block read from row 0.
+  It answers each table at once (a real child answers with last frame's command; the game takes
+  either). Trace events: 0x0A (the game's link player, with its trainer ID), 0x7D (every chunk of
+  ours echoed).</li>
+<li>Model: <code>ParentLink</code>, <code>null_frames</code>, <code>lead_link</code> and <code>lead_and_link</code> in <code>tests/host_game_model.py</code>.</li>
+</ul>
+<h2 id="how-h3-works-built-simulator">How H3 works (built, simulator)</h2>
+<ul>
+<li>The game's side (pret:pokeemerald/src/mystery_gift_menu.c:1522 MG_STATE_SEND onwards): once the link
+  players are in, the leader's standby (<code>Task_SendMysteryGift</code> state 16) and the Mystery Gift server
+  (pret:pokeemerald/src/mystery_gift_server.c, scripts <code>gMysteryGiftServerScript_SendWonderCard</code> and
+  <code>_SendWonderNews</code> in pret:pokeemerald/src/mystery_gift_scripts.c:193) start together; the server's
+  first send waits for the standby to finish, which needs the DUO's <code>READY_EXIT_STANDBY</code>. When the
+  server returns, <code>Rfu_SetCloseLinkCallback</code>; once the DUO is ready to close too, the game disconnects
+  (<code>0x30</code>).</li>
+<li>What the server checks: the client's game data (pret:pokeemerald/src/mystery_gift.c:390
+  MysteryGift_ValidateLinkGameData: <code>0x101</code> at 0, odd words at 4 and 8, gift-type bits at 0xC and
+  0x10) and its Wonder Card flag (0x14: 0 means no card, so the card goes straight out). The DUO sends
+  the news form of the gift-type bits, which passes for cards too.</li>
+<li>Two quirks kept: the server sends its card with <code>sendType</code> "allowed" turned to "disallowed"
+  (<code>DisableWonderCardSending</code>), so the copy can't be shared on; and it sends the RAM script as 1024
+  bytes, because <code>SVR_COPY_SAVED_RAM_SCRIPT</code> sets the pointer but not the size and a size of 0 means
+  the whole link buffer. The DUO keeps the first 1000 (the script) and checks the CRC over all 1024.
+  The client's "ready to end" is 1024 bytes for the same reason.</li>
+<li>The DUO's client (<code>cli_run</code>, <code>mr_block</code>, <code>ms_load</code>/<code>ms_step</code> in <code>adapter.c</code>): the client
+  instructions those scripts use; blocks in both directions with <code>mystery_gift_link.c</code>'s header (ident,
+  CRC-16, size). Our blocks wait ten tables after the last one is echoed, so the game has read the one
+  before (it holds a child's finished block for four frames, then the server takes it). Trace events:
+  0x7C (a block from the server, with its ident and size), 0x7B (the client's result), 0x0D (closing).</li>
+<li>The PC reads the buffer (polls 31 and 32) and writes a <code>.wc3</code> in the layout <code>parse_wc3</code> reads: the
+  game sends no metadata, so those 0x50 bytes are empty.</li>
+<li>Model: <code>MGServer</code> and <code>lead_and_share</code> in <code>tests/host_game_model.py</code>.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-wireless.html">&larr; Pretending to be a Wireless Adapter (work in progress)</a><a class="next" href="lib-gamecube-multiboot.html">GameCube → GBA multiboot programs – what the Pokémon discs send, and replaying them &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

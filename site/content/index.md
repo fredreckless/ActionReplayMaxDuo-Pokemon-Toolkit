@@ -34,6 +34,15 @@ second GBA does everything through its own menus and saves by itself.
 <a class="card" href="evidence.html"><span class="card-title">Evidence</span><span class="card-sum">Every hardware session, and what it proved.</span></a>
 </div>
 
+## For researchers
+
+<div class="start">
+<a class="card" href="findings.html"><span class="card-title">Findings & addresses</span><span class="card-sum">The DUO's memory map, USB protocol, adapter timing, GameCube program state blocks.</span></a>
+<a class="card" href="lib-index.html"><span class="card-title">Technical library</span><span class="card-sum">All 37 working notes, rendered in full and searchable.</span></a>
+<a class="card" href="lab-index.html"><span class="card-title">Lab notebook</span><span class="card-sum">Every hardware session's set-up, results and conclusions.</span></a>
+<a class="card" href="virtual-duo.html"><span class="card-title">Virtual DUO</span><span class="card-sum">Real games against an emulated DUO, recorded on video.</span></a>
+</div>
+
 ## Every feature
 
 {{catalogue}}

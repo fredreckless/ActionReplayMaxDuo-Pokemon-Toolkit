@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue – every GBA program found in the Pokémon discs and cartridges · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Hashes only, no Nintendo data. Use this to check your own extraction. Regenerate it with python tools/gcdisc/catalogue.py extracted &gt; docs/MULTIBOOTCATALOGUE.md (see GAMECUBE_MULTI…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html" aria-current="page">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Catalogue – every GBA program found in the Pokémon discs and cartridges</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/MULTIBOOT_CATALOGUE.md">docs/MULTIBOOT_CATALOGUE.md</a> in the repository.</p>
+
+<p>Hashes only, no Nintendo data. Use this to check your own extraction. Regenerate it with
+<code>python tools/gcdisc/catalogue.py extracted &gt; docs/MULTIBOOT_CATALOGUE.md</code> (see
+<a href="lib-gamecube-multiboot.html">GAMECUBE_MULTIBOOT.md</a> for what each program is and how it was found).</p>
+<p>Sources (the owner's own copies): Colosseum (USA) and its Bonus Disc, XD (Europe), Pokémon Box R&amp;S
+(Europe), Pokémon Channel (Europe); Emerald, FireRed and LeafGreen in six languages each.</p>
+<ul>
+<li><strong>0xBD complement:</strong> the GBA BIOS refuses a header whose complement byte is wrong on the link cable
+  (BIOS 0x06E8), so the "invalid" ones can't be sent as they are. The GameCube's own loader doesn't check
+  it.</li>
+<li><strong>Logo "blank":</strong> the GameCube fills in the logo when sending.</li>
+<li><strong>Entry at 0xC0:</strong> the link-cable BIOS writes the boot mode and slave number to 0xC4/0xC5 before it
+  jumps to 0xC0. A program that starts with a branch, or with zeros, survives that. One with code there
+  (made for the GameCube's loader) needs an entry fix, as <code>make_pokechan_variant.py</code> does for Channel.</li>
+<li><strong>e-Reader apps:</strong> sent to an e-Reader with its own protocol, not booted by the BIOS.</li>
+<li><strong>Not listed:</strong> our variants (<code>*skip_handshake*</code>, <code>pokechan.standalone_en.bin</code>), which are made from
+  these by the tools.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>File(s)</th>
+<th>Bytes</th>
+<th>CRC-32</th>
+<th>MD5</th>
+<th>Header code</th>
+<th>0xBD complement</th>
+<th>Logo</th>
+<th>Entry at 0xC0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, D).mb</code><br><code>berry_fix/Berry Fix (from your FireRed, D).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, D).mb</code></td>
+<td>16980</td>
+<td>154CD7CA</td>
+<td><code>cc94a4cdd230039659b1d15209e918fd</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, E).mb</code><br><code>berry_fix/Berry Fix (from your FireRed, E).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, E).mb</code></td>
+<td>15348</td>
+<td>D57903A5</td>
+<td><code>7b8da5b8dcddccc88696c9a546d1e5e3</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, F).mb</code><br><code>berry_fix/Berry Fix (from your FireRed, F).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, F).mb</code></td>
+<td>16680</td>
+<td>137091A0</td>
+<td><code>1c4c2213a0bdf436f103a3001e2f12c8</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, I).mb</code><br><code>berry_fix/Berry Fix (from your FireRed, I).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, I).mb</code></td>
+<td>16460</td>
+<td>B9618AE1</td>
+<td><code>68c59a07d44d365af9ebcbf7310db8bc</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, J).mb</code><br><code>berry_fix/Berry Fix (from your FireRed, J).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, J).mb</code></td>
+<td>13452</td>
+<td>7998E6EB</td>
+<td><code>0064d63cd5abb2f80ad10aa6e87be20c</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your Emerald, S).mb</code></td>
+<td>16664</td>
+<td>D4A83181</td>
+<td><code>7c53eb27fba5a767f85d7d392d3829a7</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>berry_fix/Berry Fix (from your FireRed, S).mb</code><br><code>berry_fix/Berry Fix (from your LeafGreen, S).mb</code></td>
+<td>16672</td>
+<td>B4917F17</td>
+<td><code>0143e06b1832b2bda1cf800ffebfb93f</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>zeros (safe)</td>
+</tr>
+<tr>
+<td><code>box_eur/gbarom/gbarom/agbbin.bin</code><br><code>box_eur/gbaromD/gbaromd/agbbin.bin</code></td>
+<td>44740</td>
+<td>86F1982E</td>
+<td><code>f45402a417935754d4c7c62d5039b6fe</code></td>
+<td>(blank)</td>
+<td>valid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>channel_eur/pokechan.bin</code></td>
+<td>70236</td>
+<td>2D9B3099</td>
+<td><code>70b99d33657ce95d98f297b094b9ac78</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>colo_in_gba/emerald_colosseum.bin</code></td>
+<td>92636</td>
+<td>3C45F74A</td>
+<td><code>945379c7b35e518d30e78191d1fe0d60</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>colosseum_bonus_usa/pokedownload/client.2003_1112.bin</code></td>
+<td>24364</td>
+<td>D9C282C5</td>
+<td><code>c927a63666d517f878f6dffbaba89e43</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>branch (safe)</td>
+</tr>
+<tr>
+<td><code>colosseum_bonus_usa/pokedownload/client.bin</code></td>
+<td>27584</td>
+<td>0CDD8F06</td>
+<td><code>75c057d7b378076b7796c9074bdeddf4</code></td>
+<td>AGBJ</td>
+<td>valid</td>
+<td>yes</td>
+<td>branch (safe)</td>
+</tr>
+<tr>
+<td><code>colosseum_bonus_usa/pokedownload/sample0519.bin</code></td>
+<td>71400</td>
+<td>33D7963C</td>
+<td><code>27390cabc408533a635df8d9890790d1</code></td>
+<td>(blank)</td>
+<td>valid</td>
+<td>yes</td>
+<td>branch (safe)</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/colbtl.bin</code></td>
+<td>92412</td>
+<td>C7998BA7</td>
+<td><code>347460e80d19db9b763af3860579b276</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/coupon.bin</code></td>
+<td>59964</td>
+<td>9AD1B072</td>
+<td><code>cffc69945e4f9f26a4256f224b502a5a</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>blank</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/pkjb_test.bin</code><br><code>xd_eur/pkjb_test.bin</code></td>
+<td>6948</td>
+<td>F41ED030</td>
+<td><code>e1c8ef53c4a466f0f878917a77883371</code></td>
+<td>(blank)</td>
+<td>valid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/thumbcode/bg0thumbcode.bin</code><br><code>ereader/colosseum_usa_bg0thumbcode.bin</code><br><code>ereader/xd_eur_bg0thumbcode.bin</code></td>
+<td>42650</td>
+<td>9949A527</td>
+<td><code>416f323e84e34b7a632fe996863518d6</code></td>
+<td>vpk0 (e-Reader app)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/thumbcode/bg1thumbcode.bin</code><br><code>ereader/colosseum_usa_bg1thumbcode.bin</code><br><code>ereader/xd_eur_bg1thumbcode.bin</code></td>
+<td>43084</td>
+<td>82AC29F7</td>
+<td><code>5894536524be343078e5b7181c8b68de</code></td>
+<td>vpk0 (e-Reader app)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>colosseum_usa/thumbcode/bg2thumbcode.bin</code><br><code>ereader/colosseum_usa_bg2thumbcode.bin</code><br><code>ereader/xd_eur_bg2thumbcode.bin</code></td>
+<td>46399</td>
+<td>2CF8C3E0</td>
+<td><code>eaf0229c13346d313b8511385df32369</code></td>
+<td>vpk0 (e-Reader app)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ereader/Emerald_ereader_app.bin</code></td>
+<td>51764</td>
+<td>3CF0482F</td>
+<td><code>29e1a1758ad9cd236475e28e1f917c26</code></td>
+<td>e-Reader app (unpacked)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ereader/Firered_ereader_app.bin</code></td>
+<td>71524</td>
+<td>90DBE2C3</td>
+<td><code>b0c211e24cf345d187f8fda97f2c0626</code></td>
+<td>e-Reader app (unpacked)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl.bin</code></td>
+<td>98944</td>
+<td>3638DD7F</td>
+<td><code>0d428e87f38d6b2a742e7458bd5116a4</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl_english.bin</code></td>
+<td>107328</td>
+<td>E6BA41E6</td>
+<td><code>2ead4496b865739e0e3fbe0838378f0c</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl_france.bin</code></td>
+<td>107296</td>
+<td>A527C4D9</td>
+<td><code>9c92e68e582431d4a0f4464d78716d04</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl_germany.bin</code></td>
+<td>106848</td>
+<td>9C83A207</td>
+<td><code>d413bf4151d803645ef8985a934d530e</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl_italy.bin</code></td>
+<td>107200</td>
+<td>0290D0E4</td>
+<td><code>d2fad25d196628692fafb3a852be763a</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxbtl_spain.bin</code></td>
+<td>106624</td>
+<td>05F73C08</td>
+<td><code>229573bad1cbe09a0eadafeb248c3b5e</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng.bin</code></td>
+<td>65184</td>
+<td>11EE2589</td>
+<td><code>566ef74687436a1dfc9b72f88bb77bd1</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng_english.bin</code></td>
+<td>72736</td>
+<td>9A3C3EED</td>
+<td><code>20cfc21773200b6869b6ada8cde380d0</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng_france.bin</code></td>
+<td>72704</td>
+<td>D3EB54AF</td>
+<td><code>145726be28d1319b81f14f34a1af1f0a</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng_germany.bin</code></td>
+<td>72384</td>
+<td>6660CDCA</td>
+<td><code>9952a5d84753fa068377d6e7b1b1caab</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng_italy.bin</code></td>
+<td>72608</td>
+<td>0E8D1A58</td>
+<td><code>5cac553ada8b5b43baa482d1ad4de131</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+<tr>
+<td><code>xd_eur/maxcng_spain.bin</code></td>
+<td>72480</td>
+<td>B804A595</td>
+<td><code>d70d724de7b2499ee18537d63b1c9a76</code></td>
+<td>TEST</td>
+<td>invalid</td>
+<td>yes</td>
+<td>code at 0xC4 (needs an entry fix)</td>
+</tr>
+</tbody>
+</table>
+<p>33 distinct programs.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-multiboot.html">&larr; Multiboot – what the Gen 3 games use it for, and what the DUO could do (plan, 19 November)</a><a class="next" href="lib-wireless.html">Pretending to be a Wireless Adapter (work in progress) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

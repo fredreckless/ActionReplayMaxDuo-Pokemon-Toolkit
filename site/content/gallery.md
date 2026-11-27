@@ -9,6 +9,12 @@ summary: Photos of the hardware, the explainer video, the save explorer's screen
 <figure><video controls preload="none" poster="media/mystic-ticket-explainer-poster.jpg" width="540"><source src="media/mystic-ticket-explainer.mp4" type="video/mp4"></video>
 <figcaption>Handing out a Pokémon event with an Action Replay: the Mystic Ticket to LeafGreen by real Mystery Gift, from the PC through the DUO over a link cable.</figcaption></figure>
 
+## Virtual DUO recordings
+
+Every link feature rehearsed in the emulator against the real games, then recorded (game audio removed). All nine are on [Virtual DUO rehearsals](virtual-duo.html), with the cross-language results.
+
+{{video:duo_highlights|Highlights: one DUO, every link feature.}}
+
 ## The hardware
 
 <div class="shots">

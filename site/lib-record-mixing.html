@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record Mixing and Secret Bases · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="This reads pokeruby and pokeemerald to see how the DUO can sit in a Record Corner as the other player and hand the game Secret Bases, so that the game merges them and saves them it…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html" aria-current="page">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Record Mixing and Secret Bases</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-short-answer">The short answer</a></li>
+<li><a href="#the-link-the-record-corner">The link: the Record Corner</a><ul>
+<li><a href="#what-a-ruby-record-holds-offsets-in-the-record">What a Ruby record holds (offsets in the record)</a></li>
+<li><a href="#who-takes-whose-record">Who takes whose record</a></li>
+</ul>
+</li>
+<li><a href="#how-a-game-files-the-bases-it-receives">How a game files the bases it receives</a></li>
+<li><a href="#what-one-base-is-160-bytes-the-same-in-both-games">What one base is (160 bytes, the same in both games)</a></li>
+<li><a href="#the-gift-item-and-the-eon-ticket">The gift item (and the Eon Ticket)</a></li>
+<li><a href="#what-the-duo-sends-mixc">What the DUO sends (mix.c)</a><ul>
+<li><a href="#lab-session-31-the-black-screen-and-the-fix-5-november-2026">Lab session 31: the black screen, and the fix (5 November 2026)</a></li>
+<li><a href="#still-to-see-on-hardware-step-3">Still to see on hardware (step 3)</a></li>
+</ul>
+</li>
+<li><a href="#the-secret-base-card">The Secret Base card</a></li>
+<li><a href="#appendix-the-75-secret-base-locations-from-emeralds-maps">Appendix: the 75 Secret Base locations (from Emerald's maps)</a></li>
+<li><a href="#appendix-decoration-ids-pokeemerald-includeconstantsdecorationsh">Appendix: decoration IDs (pokeemerald include/constants/decorations.h)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/RECORD_MIXING.md">docs/RECORD_MIXING.md</a> in the repository.</p>
+
+<p><strong>Status (4 November 2026): step 2 done in the simulator.</strong> <code>python duo_events.py mix</code> runs
+<code>firmware/programs/mix.c</code> against the game; <code>tests/mix_game_model.py</code> models Ruby's Record Corner and
+its filing rules, ported from pokeruby on their own, and checks the tool's copy of them
+(<code>secret_bases.py</code>). Six tests and nineteen planted bugs cover it. Step 3, hardware (Ruby, then
+Emerald), is next. The <code>.sb3</code> file is specified in <code>docs/SB3_FORMAT.md</code>.</p>
+<p>This reads pokeruby and pokeemerald to see how the DUO can sit in a Record Corner as the other
+player and hand the game Secret Bases, so that the game merges them and <strong>saves them itself</strong>, the
+same way the trade works.</p>
+<p>Sources: pokeruby <code>record_mixing.c</code>, <code>secret_base.c</code>, <code>global.h</code>, <code>mystery_event_script.c</code>,
+<code>data/scripts/cable_club.inc</code>; pokeemerald <code>src/record_mixing.c</code>, <code>src/secret_base.c</code>,
+<code>src/pokemon.c</code> (<code>CreateSecretBaseEnemyParty</code>), <code>include/global.h</code>, <code>include/link.h</code>,
+<code>include/constants/secret_bases.h</code>, <code>include/constants/decorations.h</code>, <code>data/maps/*/map.json</code>.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Yes, and it fits what the DUO already does.</p>
+<ul>
+<li>The Record Corner is the Cable Club again: the same link layer, the same "please wait" set-up
+  as the trade (<code>docs/TRADE.md</code>), link type <strong>0x3311</strong> while joining and <strong>0x3322</strong> back in the
+  room afterwards, two to four players.</li>
+<li>Each player sends one record of about 4.6 KB in 200-byte blocks. The first part of it is the
+  sender's <strong>twenty Secret Bases</strong>, each exactly as it sits in their save (160 bytes).</li>
+<li>The game checks almost nothing about a received base. It does not checksum it, and it does not
+  check the team or the decorations. It only decides <em>where</em> to file it (below). So a base we
+  write ourselves is received exactly like one from a real player.</li>
+<li>After mixing, the game runs its own link save. <strong>We never touch the cartridge save.</strong></li>
+<li>One sitting can deliver <strong>up to twenty bases</strong>: the "owner's" base in slot 0 and nineteen
+  others in slots 1 to 19, just as a real player passes on the bases they have collected.</li>
+<li>The game only takes bases at all once the player has <strong>Secret Power</strong> (<code>FLAG_RECEIVED_SECRET_POWER</code>);
+  without it, the rest of the record is still mixed, but bases are ignored.</li>
+<li>The same sitting can hand over a <strong>gift item</strong>, which is how the Eon Ticket was passed on, but
+  only from player 0 (below).</li>
+</ul>
+<h2 id="the-link-the-record-corner">The link: the Record Corner</h2>
+<p>The player talks to the right-hand attendant on the Pokémon Center's upper floor and chooses the
+Record Corner. Everyone joins with link type 0x3311 (<code>LINKTYPE_RECORD_MIX_BEFORE</code>), enters the room
+and walks onto a seat; stepping on a seat (<code>RecordMixingPlayerSpotTriggered</code>) starts
+<code>Task_RecordMixing_Main</code> on that GBA. It clears the link callback, waits for the link players, and
+then exchanges records:</p>
+<ul>
+<li>the master (player 0) asks for each block in turn with <code>0xCCCC 1</code> (<code>sub_8007E9C(1)</code> in Ruby);</li>
+<li>every player copies the next 200 bytes of its own record into <code>gBlockSendBuffer</code> and sends it;</li>
+<li>everyone stores every player's blocks at <code>record + player × sizeof(record)</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Who is mixing</th>
+<th>Record layout</th>
+<th>Size</th>
+<th>Blocks of 200 bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruby/Sapphire with anyone</td>
+<td><code>struct PlayerRecords</code> (Ruby) / <code>PlayerRecordRS</code> (Emerald)</td>
+<td>0x1230 (4,656)</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Emerald with only Emeralds</td>
+<td><code>struct PlayerRecordEmerald</code></td>
+<td>0x1444 (5,188)</td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<p>The block count is <code>size / 200 + 1</code>, so the last block is partly filler.</p>
+<p>Then each game merges what it received (<code>RecordMixing_ReceiveExchangePacket</code> in Ruby,
+<code>ReceiveExchangePacket</code> in Emerald), runs its link save (<code>sub_8125E2C</code>/<code>sub_8125E6C</code> in Ruby), and
+goes back to the room with link type 0x3322 (<code>LINKTYPE_RECORD_MIX_AFTER</code>). Leaving is the same walk
+to the door and close that the trade already does.</p>
+<p><strong>Emerald follows Ruby's layout whenever any partner reports Ruby or Sapphire</strong>
+(<code>Link_AnyPartnersPlayingRubyOrSapphire</code>). So if the DUO's link player says "Ruby" (version 2), one
+record format serves Ruby, Sapphire and Emerald alike. That is my suggestion for the first version.</p>
+<p><strong>Emerald's own layout, as an option (19 November, after Japanese Emerald took no base).</strong> International
+Emerald calls a Japanese Ruby/Sapphire, or an English one beside a Japanese Emerald, a "foreign game" and
+won't mix (<code>pret:pokeemerald/src/cable_club.c:677 if (isEnglishRSLinked &amp;&amp; isJapaneseEmeraldLinked)</code>);
+the Japanese build isn't in pret, but on hardware it mixed with the DUO-as-Ruby and kept nothing. Emeralds
+mix with each other whatever the language, so <code>mix --layout emerald</code> makes the DUO an Emerald player
+(version 3, progress flags 0x11, the gender at 0x13, as <code>trade.c</code>) and sends <code>struct PlayerRecordEmerald</code>
+in 26 rounds. After the merge Emerald saves in step (<code>Task_LinkFullSave</code>: three "ready" barriers, which
+the DUO answers as always) and closes as Ruby does. Parts we don't bring - now including Emerald's Battle
+Tower record, the Lilycove lady, the apprentices and the hall records - are handed back from the game's
+own chunks, which is what a twin Emerald would send: its lady comes back to it, its apprentices are
+already saved, its hall streaks aren't beaten. A base from Ruby has no language byte (0x0D), so the DUO
+writes the game's own there. To a Ruby or Sapphire the DUO stays a Ruby player whatever was asked.
+The workshop's whole-record tab has the same choice (Layout), and opens and saves 0x1444-byte records.</p>
+<h3 id="what-a-ruby-record-holds-offsets-in-the-record">What a Ruby record holds (offsets in the record)</h3>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0000</td>
+<td><code>secretBases[20]</code></td>
+<td>20 × 0xA0</td>
+</tr>
+<tr>
+<td>0x0C80</td>
+<td><code>tvShows[25]</code></td>
+<td>25 × 0x24</td>
+</tr>
+<tr>
+<td>0x1004</td>
+<td><code>pokeNews[16]</code></td>
+<td>16 × 4</td>
+</tr>
+<tr>
+<td>0x1044</td>
+<td>the Mauville old man</td>
+<td>0x40</td>
+</tr>
+<tr>
+<td>0x1084</td>
+<td>Dewford trends (<code>easyChatPairs[5]</code>)</td>
+<td>5 × 8</td>
+</tr>
+<tr>
+<td>0x10AC</td>
+<td>day-care mail</td>
+<td>0x78</td>
+</tr>
+<tr>
+<td>0x1124</td>
+<td>Battle Tower record</td>
+<td>0xA4</td>
+</tr>
+<tr>
+<td>0x11C8</td>
+<td><code>giftItem</code> (u16)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>0x11CA</td>
+<td>filler</td>
+<td>0x66</td>
+</tr>
+</tbody>
+</table>
+<p>Emerald's own layout adds the Lilycove lady, two apprentices and the Battle Frontier hall records
+after the gift item.</p>
+<h3 id="who-takes-whose-record">Who takes whose record</h3>
+<p>Each game reads the other records in a fixed rotation by its own player number. With two players
+the game blanks the two missing records itself (<code>memset</code> of slots 2 and 3), so the partner's record
+is the only one it learns from, and an all-zero record is something every receiver already sees
+in an ordinary two-player sitting.</p>
+<h2 id="how-a-game-files-the-bases-it-receives">How a game files the bases it receives</h2>
+<p>Ruby <code>ReceiveSecretBasesData</code> → <code>sub_80BD610</code>; Emerald <code>ReceiveSecretBasesData</code> →
+<code>SaveRecordMixBases</code>. They are the same rules with new names. For each partner's twenty bases:</p>
+<ol>
+<li><strong>The player's own base is removed from what came in.</strong> The first incoming base whose gender,
+   trainer ID and name match the player is cleared (<code>SecretBaseBelongsToPlayer</code>). So a card can't
+   overwrite the player's own base, even by accident.</li>
+<li><strong>Duplicates are resolved.</strong> Two bases "belong to the same trainer" when gender, all four
+   trainer-ID bytes and the name match. If the player already has a base from that trainer, the
+   one with the higher <code>numSecretBasesReceived</code> wins; incoming copies among partners are cleared.
+   A registered base deleted this way is marked to be re-registered afterwards.</li>
+<li><strong>Bases are saved in order:</strong> registered duplicates first, then each partner's own base
+   (slot 0), then their registered bases (<code>registryStatus</code> 1), then the unregistered ones (0).</li>
+<li><strong>Where one goes</strong> (<code>sub_80BD1FC</code> / <code>TrySaveFriendsSecretBase</code>):</li>
+<li>a base with <code>secretBaseId</code> 0 is empty and skipped;</li>
+<li>if the player's <strong>own</strong> base is at that location, the incoming one is dropped;</li>
+<li>if another base is already at that location, it is replaced, unless that one is registered,
+     or new from this same sitting (and the incoming one isn't marked to register);</li>
+<li>otherwise it takes an empty slot (1 to 19), or else replaces the first unregistered base;</li>
+<li>if all nineteen are registered, it is dropped.</li>
+<li>A saved base is marked new (<code>registryStatus</code> 2) for the sort, then unregistered (0). The player
+   can register it later at its PC, which protects it from being replaced.</li>
+<li><code>battledOwnerToday</code> is cleared on everything received. The player's own
+   <code>numSecretBasesReceived</code> goes up by one.</li>
+</ol>
+<p><strong>Emerald's extras:</strong> <code>struct SecretBase</code> uses the spare byte at 0x0D for <code>language</code>. Bases arriving
+from Ruby or Sapphire get the receiving game's language; a Japanese Emerald base with a name longer
+than five characters is relabelled; and Emerald never sends Japanese bases to Ruby
+(<code>ClearJapaneseSecretBases</code>). None of that gets in our way.</p>
+<h2 id="what-one-base-is-160-bytes-the-same-in-both-games">What one base is (160 bytes, the same in both games)</h2>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td><code>secretBaseId</code></td>
+<td>the location (table below); 0 means empty</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>bits 0–3 <code>toRegister</code>, bit 4 <code>gender</code>, bit 5 <code>battledOwnerToday</code>, bits 6–7 <code>registryStatus</code></td>
+<td>send 0 except gender</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>owner's name, 7 bytes</td>
+<td>Gen 3 text, 0xFF-padded</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>trainer ID, 4 bytes</td>
+<td>public ID then secret ID; byte 0 also picks the owner's look</td>
+</tr>
+<tr>
+<td>0x0D</td>
+<td>Ruby: padding. Emerald: <code>language</code></td>
+<td></td>
+</tr>
+<tr>
+<td>0x0E</td>
+<td><code>numSecretBasesReceived</code> (u16)</td>
+<td>decides duplicates; 0 is fine</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td><code>numTimesEntered</code></td>
+<td></td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>unused</td>
+<td></td>
+</tr>
+<tr>
+<td>0x12</td>
+<td><code>decorations[16]</code></td>
+<td>decoration IDs (list at the end); 0 = none</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td><code>decorationPos[16]</code></td>
+<td>x in the high four bits, y in the low four</td>
+</tr>
+<tr>
+<td>0x32</td>
+<td>padding (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>0x34</td>
+<td>team: <code>personality[6]</code> (u32)</td>
+<td></td>
+</tr>
+<tr>
+<td>0x4C</td>
+<td>team: <code>moves[24]</code> (u16, four per Pokémon)</td>
+<td></td>
+</tr>
+<tr>
+<td>0x7C</td>
+<td>team: <code>species[6]</code> (u16)</td>
+<td>0 = no Pokémon</td>
+</tr>
+<tr>
+<td>0x88</td>
+<td>team: <code>heldItems[6]</code> (u16)</td>
+<td></td>
+</tr>
+<tr>
+<td>0x94</td>
+<td>team: <code>levels[6]</code></td>
+<td></td>
+</tr>
+<tr>
+<td>0x9A</td>
+<td>team: <code>EVs[6]</code></td>
+<td>one number per Pokémon</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The owner's team in battle</strong> (Emerald <code>CreateSecretBaseEnemyParty</code>): each Pokémon is made with its
+species, level and personality (so its nature, gender and ability follow from the personality),
+<strong>IVs all 15</strong>, a random trainer ID that is never shiny, its held item, its four moves with full
+PP, and <strong>the one EV number in every stat</strong>. So a base's team can't be shiny and can't have chosen
+IVs; everything else is ours to choose.</p>
+<p><strong>The owner's look:</strong> Emerald picks the trainer class from <code>trainerId[0] % 5</code> and the gender (five
+classes each for boys and girls). Ruby is believed to do the same; hardware will confirm it.</p>
+<h2 id="the-gift-item-and-the-eon-ticket">The gift item (and the Eon Ticket)</h2>
+<p>Only player 0 fills in <code>giftItem</code> (from its own stored Record Mixing gift, <code>GetRecordMixingGift</code>),
+and only players other than 0 accept one (<code>ReceiveGiftItem</code>):</p>
+<ul>
+<li>a <strong>key item</strong> is given only if the player has none in the Bag or PC; the Eon Ticket also sets
+  the flag that opens the Southern Island ferry (<code>FLAG_SYS_HAS_EON_TICKET</code> in Ruby,
+  <code>FLAG_ENABLE_SHIP_SOUTHERN_ISLAND</code> in Emerald);</li>
+<li>Ruby also accepts an ordinary item, if the Bag has room.</li>
+</ul>
+<p><strong>For the DUO to give a gift, it must be player 0</strong>: the GBA on the master end of the cable, which is
+the other way round from how the cable is usually set up for trades now. Bases themselves flow
+both ways, so either end works for those.</p>
+<h2 id="what-the-duo-sends-mixc">What the DUO sends (mix.c)</h2>
+<p>A record in Ruby's layout:</p>
+<ul>
+<li><strong>slot 0</strong> the first <code>.sb3</code>'s base (in a real record, its owner's own), slots 1 to 19 the rest,
+  all with <code>registryStatus</code> 0 and <code>toRegister</code> 0. That is rounds 0 to 15 exactly (20 x 160 = 16 x 200);</li>
+<li><strong>from round 16 on, the game's own sections handed straight back</strong>: its TV shows, PokéNews, Mauville
+  old man, Dewford trends and day-care mail. Each game takes the other's old man outright and merges
+  the rest, so mixing with a copy of itself changes nothing: trends with equal words are merged
+  (<code>GetEqualEasyChatPairIndex</code>), a TV show the game already has goes back where it came from, and
+  day-care mail swaps with an identical copy. An empty record would have been worse: an all-zero
+  Mauville old man, and the player's TV shows moved out into the DUO's list and lost. To hand them
+  back, the DUO waits for the game's block of each of these rounds before sending its own (the game
+  waits for every player's block, so this costs only time: about 16 frames a round);</li>
+<li><strong>the Battle Tower record empty</strong>, as from a friend who hasn't been there (sub_8134AC0 files an
+  empty record into an empty slot);</li>
+<li><code>giftItem</code> from <code>--gift</code> (only player 0's is read), the filler zero.</li>
+</ul>
+<p>The game's own rounds 0 to 15, its twenty bases, are kept in the same buffer as each of ours goes
+out, and read by the PC afterwards: its own base (slot 0) arrives with its team, as the game fills
+that in when it mixes. The PC then runs secret_base.c's filing on both sets to say which of ours the
+game kept.</p>
+<p>The rest of the sitting, as the program plays it:</p>
+<ul>
+<li><strong>Joining:</strong> the attendant's link (0x3311) is the trade's: link players, then the trainer cards
+  (0xCCCC 2), then room keys (0xCAFE) one a frame. The DUO's trainer card and link player show the
+  first base's owner.</li>
+<li><strong>Sitting down:</strong> the room is 20 x 10 with four seats round a table, (6,4), (13,4), (6,6) and
+  (13,6). Players arrive side by side at (8,9) and (9,9). The DUO walks to a seat on its own side:
+  player 0 up, up, left, left, up to (6,6); player 1 up, up, right x4, up to (13,6). Then it sends
+  key 22 ("seated"). When every player is seated, each game starts <code>Task_RecordMixing_Main</code>: its
+  room keys stop (<code>ClearLinkCallback_2</code>), so the DUO's do too.</li>
+<li><strong>The rounds:</strong> 20 + 60 frames, then 24 rounds. In each, the master asks with 0xCCCC 1 and every
+  player sends 200 bytes from its <code>gBlockSendBuffer</code>. A game copies its next chunk two frames after a
+  round completes, so as master the DUO waits 8 frames between rounds, and 150 frames before the
+  first.</li>
+<li><strong>The save:</strong> the game merges, then saves by itself (<code>sub_8125E2C</code>, no link barrier), and after 10
+  frames closes the link (0x5FFF).</li>
+<li><strong>Back in the room:</strong> the game reopens the link as 0x3322 (<code>sub_8083664</code>, <code>VAR_0x8004</code> = 4). The
+  room is not reloaded and everyone is still "seated" (status 0x82), so a player must send 26 before
+  moving. The DUO sends 26, walks back to the door and leaves (23), or follows the player out as
+  soon as they leave.</li>
+</ul>
+<h3 id="lab-session-31-the-black-screen-and-the-fix-5-november-2026">Lab session 31: the black screen, and the fix (5 November 2026)</h3>
+<p>On hardware Ruby's screen stayed black, music playing, as it warped into the Record Corner (three
+runs, either role). After a cable-club warp the fade-in (<code>field_fadetransition.c sub_8080A5C</code>)
+sends "ready" (0x2FFE, <code>link.c sub_80084A4</code>) and waits for every player's; <code>mix.c</code> never answered
+it, and the model never asked. Both models now send it after the warp (the trade program already
+answered it), <code>mix.c</code> answers it, and a planted bug checks the answer stays.</p>
+<p>The walk to the seat and to the door now goes round the player (<code>room_walk.h</code>, docs/TRADE.md).</p>
+<h3 id="still-to-see-on-hardware-step-3">Still to see on hardware (step 3)</h3>
+<ul>
+<li>
+<p>That Ruby's room now fades in and the 24 rounds go across.</p>
+</li>
+<li>
+<p>How long Ruby takes between the last round and closing the link (the model allows 19 frames).</p>
+</li>
+<li>That the DUO, sitting first, never blocks the player's way to their seat.</li>
+<li>Emerald (8 November, simulator): the DUO says "Ruby" to Emerald, in its link player and card, so
+  Emerald uses Ruby's layout (<code>Link_AnyPartnersPlayingRubyOrSapphire</code>): it sends its record
+  sanitised for Ruby (<code>PrepareExchangePacketForRubySapphire</code>), files ours with
+  <code>ReceiveExchangePacket</code>'s Ruby branch, saves by itself and closes the link after 10 frames, as
+  Ruby does (<code>Task_DoRecordMixing</code> states 2-5). The Record Corner's seats and doors are the same in
+  both games. Emerald's own extras (the Lilycove lady, apprentices, the Battle Frontier's records)
+  don't travel in Ruby's layout. The tool's prediction of which bases are kept uses Ruby's rules;
+  Emerald's differ only in small ways (the language byte).</li>
+</ul>
+<h2 id="the-secret-base-card">The Secret Base card</h2>
+<p>Decided on 4 November: the shared file is <strong><code>.sb3</code>, one base per file, the game's own 160-byte
+record</strong>, in the spirit of <code>.pk3</code> and <code>.wc3</code>. Several files go together for one sitting, bases
+can be read out of save backups in the first version, and a text "base card" makes hand-made
+ones (most bases will be hand-made). The specification is <code>docs/SB3_FORMAT.md</code>.</p>
+<h2 id="appendix-the-75-secret-base-locations-from-emeralds-maps">Appendix: the 75 Secret Base locations (from Emerald's maps)</h2>
+<p>The ID's tens digit picks the room (the same room shape for every location in that group); the
+units digit tells apart the locations sharing that room. The x, y are the entrance's tile on the
+route.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kind</th>
+<th>Route</th>
+<th>Entrance (x, y)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Red cave, room 1</td>
+<td>Route 118</td>
+<td>47, 14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Red cave, room 1</td>
+<td>Route 125</td>
+<td>53, 10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Red cave, room 1</td>
+<td>Route 113</td>
+<td>49, 8</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Red cave, room 2</td>
+<td>Route 118</td>
+<td>67, 6</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Red cave, room 2</td>
+<td>Route 121</td>
+<td>40, 11</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Red cave, room 2</td>
+<td>Route 111</td>
+<td>35, 1</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Red cave, room 3</td>
+<td>Route 115</td>
+<td>20, 53</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Red cave, room 3</td>
+<td>Route 121</td>
+<td>18, 13</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Red cave, room 3</td>
+<td>Route 119</td>
+<td>26, 81</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Red cave, room 4</td>
+<td>Route 127</td>
+<td>59, 67</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Red cave, room 4</td>
+<td>Route 125</td>
+<td>55, 11</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Red cave, room 4</td>
+<td>Route 111</td>
+<td>27, 27</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Brown cave, room 1</td>
+<td>Route 114</td>
+<td>9, 47</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Brown cave, room 1</td>
+<td>Route 115</td>
+<td>32, 39</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Brown cave, room 1</td>
+<td>Route 115</td>
+<td>23, 8</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Brown cave, room 2</td>
+<td>Route 114</td>
+<td>30, 51</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Brown cave, room 2</td>
+<td>Route 115</td>
+<td>26, 15</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Brown cave, room 2</td>
+<td>Route 115</td>
+<td>32, 46</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Brown cave, room 3</td>
+<td>Route 114</td>
+<td>11, 62</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Brown cave, room 3</td>
+<td>Route 115</td>
+<td>21, 18</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Brown cave, room 3</td>
+<td>Route 115</td>
+<td>25, 24</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Brown cave, room 4</td>
+<td>Route 114</td>
+<td>19, 70</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Brown cave, room 4</td>
+<td>Route 115</td>
+<td>32, 6</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Brown cave, room 4</td>
+<td>Route 114</td>
+<td>32, 57</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Blue cave, room 1</td>
+<td>Route 116</td>
+<td>71, 4</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Blue cave, room 1</td>
+<td>Route 123</td>
+<td>47, 3</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Blue cave, room 1</td>
+<td>Route 123</td>
+<td>57, 5</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Blue cave, room 2</td>
+<td>Route 116</td>
+<td>79, 11</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Blue cave, room 2</td>
+<td>Route 123</td>
+<td>49, 3</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Blue cave, room 2</td>
+<td>Route 120</td>
+<td>18, 12</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Blue cave, room 3</td>
+<td>Route 120</td>
+<td>28, 62</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Blue cave, room 3</td>
+<td>Route 116</td>
+<td>56, 6</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Blue cave, room 3</td>
+<td>Route 119</td>
+<td>16, 81</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Blue cave, room 4</td>
+<td>Route 120</td>
+<td>30, 62</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Blue cave, room 4</td>
+<td>Route 116</td>
+<td>55, 15</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Blue cave, room 4</td>
+<td>Route 119</td>
+<td>16, 28</td>
+</tr>
+<tr>
+<td>121</td>
+<td>Yellow cave, room 1</td>
+<td>Route 111</td>
+<td>33, 34</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Yellow cave, room 1</td>
+<td>Route 118</td>
+<td>29, 5</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Yellow cave, room 1</td>
+<td>Route 127</td>
+<td>45, 24</td>
+</tr>
+<tr>
+<td>131</td>
+<td>Yellow cave, room 2</td>
+<td>Route 111</td>
+<td>24, 36</td>
+</tr>
+<tr>
+<td>132</td>
+<td>Yellow cave, room 2</td>
+<td>Route 125</td>
+<td>7, 25</td>
+</tr>
+<tr>
+<td>133</td>
+<td>Yellow cave, room 2</td>
+<td>Route 115</td>
+<td>8, 30</td>
+</tr>
+<tr>
+<td>141</td>
+<td>Yellow cave, room 3</td>
+<td>Route 111</td>
+<td>34, 50</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Yellow cave, room 3</td>
+<td>Route 127</td>
+<td>59, 72</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Yellow cave, room 3</td>
+<td>Route 127</td>
+<td>61, 21</td>
+</tr>
+<tr>
+<td>151</td>
+<td>Yellow cave, room 4</td>
+<td>Route 127</td>
+<td>67, 63</td>
+</tr>
+<tr>
+<td>152</td>
+<td>Yellow cave, room 4</td>
+<td>Route 125</td>
+<td>24, 32</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Yellow cave, room 4</td>
+<td>Route 111</td>
+<td>35, 31</td>
+</tr>
+<tr>
+<td>161</td>
+<td>Tree, room 1</td>
+<td>Route 111</td>
+<td>13, 19</td>
+</tr>
+<tr>
+<td>162</td>
+<td>Tree, room 1</td>
+<td>Route 121</td>
+<td>43, 7</td>
+</tr>
+<tr>
+<td>163</td>
+<td>Tree, room 1</td>
+<td>Route 118</td>
+<td>47, 5</td>
+</tr>
+<tr>
+<td>164</td>
+<td>Tree, room 1</td>
+<td>Route 111</td>
+<td>14, 19</td>
+</tr>
+<tr>
+<td>171</td>
+<td>Tree, room 2</td>
+<td>Route 118</td>
+<td>46, 5</td>
+</tr>
+<tr>
+<td>172</td>
+<td>Tree, room 2</td>
+<td>Route 121</td>
+<td>42, 7</td>
+</tr>
+<tr>
+<td>173</td>
+<td>Tree, room 2</td>
+<td>Route 119</td>
+<td>19, 76</td>
+</tr>
+<tr>
+<td>174</td>
+<td>Tree, room 2</td>
+<td>Route 115</td>
+<td>7, 20</td>
+</tr>
+<tr>
+<td>181</td>
+<td>Tree, room 3</td>
+<td>Route 110</td>
+<td>16, 25</td>
+</tr>
+<tr>
+<td>182</td>
+<td>Tree, room 3</td>
+<td>Route 114</td>
+<td>11, 27</td>
+</tr>
+<tr>
+<td>183</td>
+<td>Tree, room 3</td>
+<td>Route 115</td>
+<td>8, 20</td>
+</tr>
+<tr>
+<td>191</td>
+<td>Tree, room 4</td>
+<td>Route 110</td>
+<td>17, 25</td>
+</tr>
+<tr>
+<td>192</td>
+<td>Tree, room 4</td>
+<td>Route 114</td>
+<td>12, 27</td>
+</tr>
+<tr>
+<td>193</td>
+<td>Tree, room 4</td>
+<td>Route 119</td>
+<td>18, 76</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Shrub, room 1</td>
+<td>Route 119</td>
+<td>5, 2</td>
+</tr>
+<tr>
+<td>202</td>
+<td>Shrub, room 1</td>
+<td>Route 119</td>
+<td>4, 89</td>
+</tr>
+<tr>
+<td>203</td>
+<td>Shrub, room 1</td>
+<td>Route 120</td>
+<td>38, 54</td>
+</tr>
+<tr>
+<td>204</td>
+<td>Shrub, room 1</td>
+<td>Route 120</td>
+<td>5, 76</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Shrub, room 2</td>
+<td>Route 119</td>
+<td>5, 15</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Shrub, room 2</td>
+<td>Route 119</td>
+<td>7, 101</td>
+</tr>
+<tr>
+<td>213</td>
+<td>Shrub, room 2</td>
+<td>Route 120</td>
+<td>31, 23</td>
+</tr>
+<tr>
+<td>221</td>
+<td>Shrub, room 3</td>
+<td>Route 119</td>
+<td>34, 24</td>
+</tr>
+<tr>
+<td>222</td>
+<td>Shrub, room 3</td>
+<td>Route 120</td>
+<td>26, 10</td>
+</tr>
+<tr>
+<td>223</td>
+<td>Shrub, room 3</td>
+<td>Route 119</td>
+<td>4, 15</td>
+</tr>
+<tr>
+<td>231</td>
+<td>Shrub, room 4</td>
+<td>Route 119</td>
+<td>31, 73</td>
+</tr>
+<tr>
+<td>232</td>
+<td>Shrub, room 4</td>
+<td>Route 120</td>
+<td>29, 85</td>
+</tr>
+<tr>
+<td>233</td>
+<td>Shrub, room 4</td>
+<td>Route 119</td>
+<td>6, 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-decoration-ids-pokeemerald-includeconstantsdecorationsh">Appendix: decoration IDs (pokeemerald <code>include/constants/decorations.h</code>)</h2>
+<p>0 is no decoration. 1 Small Desk, 2 Pokemon Desk, 3 Heavy Desk, 4 Ragged Desk, 5 Comfort Desk, 6 Pretty Desk, 7 Brick Desk, 8 Camp Desk, 9 Hard Desk, 10 Small Chair, 11 Pokemon Chair, 12 Heavy Chair, 13 Pretty Chair, 14 Comfort Chair, 15 Ragged Chair, 16 Brick Chair, 17 Camp Chair, 18 Hard Chair, 19 Red Plant, 20 Tropical Plant, 21 Pretty Flowers, 22 Colorful Plant, 23 Big Plant, 24 Gorgeous Plant, 25 Red Brick, 26 Yellow Brick, 27 Blue Brick, 28 Red Balloon, 29 Blue Balloon, 30 Yellow Balloon, 31 Red Tent, 32 Blue Tent, 33 Solid Board, 34 Slide, 35 Fence Length, 36 Fence Width, 37 Tire, 38 Stand, 39 Mud Ball, 40 Breakable Door, 41 Sand Ornament, 42 Silver Shield, 43 Gold Shield, 44 Glass Ornament, 45 Tv, 46 Round Tv, 47 Cute Tv, 48 Glitter Mat, 49 Jump Mat, 50 Spin Mat, 51 C Low Note Mat, 52 D Note Mat, 53 E Note Mat, 54 F Note Mat, 55 G Note Mat, 56 A Note Mat, 57 B Note Mat, 58 C High Note Mat, 59 Surf Mat, 60 Thunder Mat, 61 Fire Blast Mat, 62 Powder Snow Mat, 63 Attract Mat, 64 Fissure Mat, 65 Spikes Mat, 66 Ball Poster, 67 Green Poster, 68 Red Poster, 69 Blue Poster, 70 Cute Poster, 71 Pika Poster, 72 Long Poster, 73 Sea Poster, 74 Sky Poster, 75 Kiss Poster, 76 Pichu Doll, 77 Pikachu Doll, 78 Marill Doll, 79 Togepi Doll, 80 Cyndaquil Doll, 81 Chikorita Doll, 82 Totodile Doll, 83 Jigglypuff Doll, 84 Meowth Doll, 85 Clefairy Doll, 86 Ditto Doll, 87 Smoochum Doll, 88 Treecko Doll, 89 Torchic Doll, 90 Mudkip Doll, 91 Duskull Doll, 92 Wynaut Doll, 93 Baltoy Doll, 94 Kecleon Doll, 95 Azurill Doll, 96 Skitty Doll, 97 Swablu Doll, 98 Gulpin Doll, 99 Lotad Doll, 100 Seedot Doll, 101 Pika Cushion, 102 Round Cushion, 103 Kiss Cushion, 104 Zigzag Cushion, 105 Spin Cushion, 106 Diamond Cushion, 107 Ball Cushion, 108 Grass Cushion, 109 Fire Cushion, 110 Water Cushion, 111 Snorlax Doll, 112 Rhydon Doll, 113 Lapras Doll, 114 Venusaur Doll, 115 Charizard Doll, 116 Blastoise Doll, 117 Wailmer Doll, 118 Regirock Doll, 119 Regice Doll, 120 Registeel Doll.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-union-room.html">&larr; The Union Room (Emerald, FireRed/LeafGreen)</a><a class="next" href="lib-record-formats.html">Record files – every part of a Record Mixing record &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

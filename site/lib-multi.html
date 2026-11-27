@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi battles – a design (8 November 2026) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The last kinds of link battle – battles with four battlers on the field. They split by how many GBAs the game expects on the cable, which decides how hard each is. Sources – pret&#x27;s p…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html" aria-current="page">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Multi battles – a design (8 November 2026)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#1-emeralds-battle-tower-link-multi-battle-two-gbas-built-8-november-simulator">1. Emerald's Battle Tower link multi battle: two GBAs (built 8 November, simulator)</a><ul>
+<li><a href="#the-design-as-first-written">The design, as first written</a></li>
+</ul>
+</li>
+<li><a href="#2-four-player-battles-in-the-colosseum-four-gbas-on-the-cable">2. Four-player battles in the Colosseum: four GBAs on the cable</a><ul>
+<li><a href="#the-lab-program-built-8-november-simulator">The lab program (built 8 November, simulator)</a></li>
+</ul>
+</li>
+<li><a href="#3-the-union-room-emerald-fireredleafgreen-wireless-only-now-planned-in-union_roommd">3. The Union Room (Emerald, FireRed/LeafGreen): wireless only - now planned in UNION_ROOM.md</a></li>
+<li><a href="#order">Order</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/MULTI.md">docs/MULTI.md</a> in the repository.</p>
+
+<p>The last kinds of link battle: battles with four battlers on the field. They split by how many
+GBAs the game expects on the cable, which decides how hard each is. Sources: pret's pokeemerald
+(<code>battle_main.c</code>, <code>include/link.h</code>, <code>include/constants/battle.h</code>) and pokeruby.</p>
+<h2 id="1-emeralds-battle-tower-link-multi-battle-two-gbas-built-8-november-simulator">1. Emerald's Battle Tower link multi battle: two GBAs (built 8 November, simulator)</h2>
+<p><strong>Built:</strong> <code>firmware/programs/tower.c</code>, <code>python duo_events.py tower --pk3 A.pk3 B.pk3 [--level ...]
+[--retire-after N]</code>, <code>duo_battle.TowerLink</code>, and <code>tests/tower_game_model.py</code>. What it does, from
+pret's sources (cable_club.c, battle_tower.c, field_specials.c, start_menu.c, save.c, battle_main.c):</p>
+<ol>
+<li><strong>The lobby</strong> (0x2266 level 50 / 0x2277 open): link players (the DUO says Emerald, with the
+   progress flags), the trainer cards (the DUO's two species at 0x54; the game refuses a partner with
+   the same species, <code>AreBattleTowerLinkSpeciesSame</code>), the link save (<code>Task_LinkFullSave</code>: three
+   "ready" barriers), the win streaks (4 bytes each) and the Tower trainers' list (40 bytes; the game
+   keeps player 0's, so the DUO only echoes the game's), then closed.</li>
+<li><strong>Each battle</strong> (0x2288, <code>CB2_HandleStartMultiPartnerBattle</code>): link players, then seven blocks each
+   way: the header (the game's own signature: player 0, the game, runs the battle), the party (two
+   Pokemon, then a third, empty), three blocks of the Tower trainers' party (the follower's are
+   ignored: zeros), the recorded battle's seed. Four battlers: the player 0, the DUO 2, the Tower's
+   trainers 1 and 3 (the game's AI). The DUO answers battler 2's choices, the PC choosing (as in the
+   Colosseum, aimed only at the Tower's trainers); its Pokemon are party slots 3 and 4.</li>
+<li><strong>After a win that isn't the seventh</strong> (<code>Task_LinkRetireStatusWithBattleTowerPartner</code>): the link
+   again; the DUO, the follower, sends its choice first (carry on, or retire after the battle given by
+   <code>--retire-after</code>), the game its verdict, a "ready" barrier, closed. A loss, the seventh win or a
+   verdict to stop ends the challenge.</li>
+</ol>
+<p><strong>The DUO as player 0 (11 November)</strong>, its GBA on the master end. Player 0's copy of the trainers'
+list and of their party is the one the battle uses; the DUO has no Tower data of its own, but the
+game, as player 1, sends its own copies first, so the DUO sends them straight back and the game
+battles the trainers it chose itself. The rest of player 0's jobs:</p>
+<ul>
+<li>the lobby: it asks for the trainer cards (0xCCCC 2), as a link-up's leader does;</li>
+<li>the header: signature 0x0001. <code>FindLinkBattleMaster</code> (two players on different versions): the
+  lowest-numbered player on 0x0300 or above is master, so the game, player 1 on 0x0300, runs the
+  battle (0x0100 would have made player 0 the master; 0x0300 too, as the same version);</li>
+<li>the battle: the link players' ids are fixed (<code>gLinkPlayers[0].id = 0</code>, <code>[1].id = 2</code>), and the
+  parties are filed by them: the DUO's Pokemon in party slots 0-2, the player's in 3-5. But
+  <code>InitLinkBtlControllers</code> gives the battle's master (the game) battler 0 and the other GBA battler 2
+  whatever the ids, and battler 0 commands slots 0-2. So <strong>the player commands the DUO's Pokemon
+  and the DUO, still battler 2, commands the player's</strong> (14 November, found against the real game in
+  the Virtual DUO: as battler 0 the DUO answered for the player's battler and the game waited at
+  "Link standby..." for battler 2's choice). The tool says so; for their own Pokemon, the player puts
+  the DUO's GBA on the other end. The game's engine sends every command; the DUO answers battler 2's;</li>
+<li>after a win: the game, the member, sends its choice; the DUO, the leader, sends the verdict
+  (<code>BOTH_RETIRE</code> 1, <code>MEMBER_RETIRE</code> 2 when only the player retires, <code>LEADER_RETIRE</code> 3 when only the
+  DUO does, else <code>CONTINUE</code> 0), and the game says "your partner has retired" for 3.
+The recorded battle's seed is the master's, the game's, so the DUO's zeros are never read.</li>
+</ul>
+<p>Tested in the simulator: a three-battle challenge (with the carry-on exchanges), the DUO retiring
+after the first battle, a lost battle, a link-up refused for the same species, one battle at the
+impossible level; as player 0, a three-battle challenge (the model checking the DUO's header, its
+trainers' list and Tower party, its card request and its battler) and the verdicts both ways;
+planted bugs for each. Hardware next: Emerald with the Battle Frontier open.</p>
+<h3 id="the-design-as-first-written">The design, as first written</h3>
+<p><strong>What it is.</strong> In the Battle Tower's multi room, two Emerald players team up, each with two
+Pokemon, against two of the Tower's trainers, over a normal two-player cable
+(<code>LINKTYPE_BATTLE_TOWER_50</code> 0x2266, <code>_OPEN</code> 0x2277, then 0x2288). The battle is
+<code>BATTLE_TYPE_TOWER_LINK_MULTI | BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_LINK</code>; its start
+is <code>CB2_HandleStartMultiPartnerBattle</code>.</p>
+<p><strong>What's different from the Colosseum.</strong></p>
+<ul>
+<li>The link players get fixed battle positions (<code>gLinkPlayers[0].id = 0</code>, <code>[1].id = 2</code>), and the
+  two Tower trainers fill players 2 and 3 locally (names and languages from the Tower's data).</li>
+<li>The header has signature 0x0300 (Emerald), and both players must be Emerald: the DUO has to say
+  Emerald here, not Ruby, so the recorded battle's seed step (Colosseum notes) comes back.</li>
+<li>The parties are exchanged as partners: two Pokemon, then the third, each copied into the
+  player's party beside the partner's (<code>MULTI_PARTY_SIZE</code>).</li>
+<li>In the battle, the DUO is the player's <strong>partner</strong>, battler 2 (on the player's side), not an
+  opponent. The game runs the battle and the Tower's trainers (its AI); every command still comes
+  over the link. The DUO answers only for battler 2, and its target is one of the Tower's trainers'
+  Pokemon (battlers 1 and 3). The PC's double-battle chooser serves with "foes" and "partner"
+  swapped round.</li>
+<li>Before the battle: the lobby (choosing the partner, the level, the Pokemon), which has its own
+  link exchanges in the Battle Tower's scripts and <code>frontier_util.c</code>/<code>battle_tower.c</code>. These need
+  reading before anything is built.</li>
+<li>After it: the Tower's streak, and Emerald's recorded-battle offer.</li>
+</ul>
+<p><strong>Steps.</strong> Read the lobby and the start (<code>battle_tower.c</code>, <code>frontier_util.c</code>, the multi room's
+scripts); a model of it in the simulator (<code>tests/battle_game_model.py</code> as a Tower variant); then a
+<code>tower</code> program (or <code>colosseum.c</code> with a Tower mode, if space allows: about 650 bytes are free).
+Hardware: Emerald with a Battle Tower open (after the Hall of Fame).</p>
+<h2 id="2-four-player-battles-in-the-colosseum-four-gbas-on-the-cable">2. Four-player battles in the Colosseum: four GBAs on the cable</h2>
+<p><strong>What they are.</strong> RS's <code>DoubleBattleColosseum</code> and E/FRLG's <code>BattleColosseum_4P</code> (the room with
+the wider door), link type <code>LINKTYPE_MULTI_BATTLE</code> (0x2255): four players, two teams of two, each
+with three Pokemon. The game expects <strong>four units</strong> on the link.</p>
+<p><strong>The hard part is the cable itself.</strong> In multiplayer mode the four units share one data line:
+the master sends its word in slot 0, then each slave in turn sends in its own slot once the unit
+before it has finished (SI/SO daisy-chain). One GBA's serial hardware only ever sends its own slot.
+With the game and the DUO alone, slots 2 and 3 stay empty (0xFFFF), so the game would see two
+players, not four.</p>
+<p><strong>An idea to test, not a promise.</strong> As player 0 the DUO drives the clock. During slots 2 and 3 it
+could drive the data line itself, bit by bit in general-purpose mode (at 115,200 baud, about 146
+CPU cycles a bit), so that the game hears three players besides itself. The firmware already times
+the link closely in places (the Wireless Adapter work), but this would have to be exact to the
+bit, and only real hardware can tell whether the game's GBA accepts it. The PC would then play
+three link players: the user's partner and both opponents, each answering as a link partner does.</p>
+<p><strong>Steps if it works.</strong> A lab program that sends a known pattern in slots 2 and 3 while the game
+sits in the Cable Club, and the game's own view of how many players there are (the Cable Club says
+"Please wait" until four have joined). Only then the room (the 4P layout, four spots) and the
+battle (four sets of answers, three parties).</p>
+<h3 id="the-lab-program-built-8-november-simulator">The lab program (built 8 November, simulator)</h3>
+<p><code>firmware/programs/lab4p.c</code>, run with <code>python duo_events.py lab4p</code> (<strong>the DUO's GBA on the cable's
+master end</strong>, the purple plug; the opposite of the Tower, Blender and Contest). The DUO leaves its
+multi-player hardware alone and drives the port in general-purpose mode (RCNT), timed by timer 0
+(145.64 CPU cycles a bit): SC low; its word on SD (a low start bit, 16 bits from the lowest, a
+high stop bit); SO low to give the game its turn; the game's word read off SD at the middle of
+each bit; then, as children 2 and 3, two more words a bit apart (<code>--gap</code>, in quarter bits); SC
+high. Above the bits, link.c's link layer for four slots: the handshake (<code>DoHandshake</code> counts the
+handshake words in a row), commands of eight words and a checksum over four slots, and, with
+<code>--link trade</code>, link players: 0x2222 from slot 0 and a link player from each of the DUO's slots
+("DUO", "DUO2", "DUO3"). <code>--players 1</code> is the control: the same bit-by-bit link as one player.</p>
+<p>What to look for, in the Trade Center (two players only):</p>
+<ul>
+<li><code>--players 1</code>: the trade goes on as usual (the game's link player arrives; its checksums match).
+  That proves the bit-by-bit link itself.</li>
+<li><code>--players 3</code>: a game that counted four players says the number of participants is wrong and
+  closes the link; the tool also sees the game's checksums take in slots 2 and 3. A game that
+  counted two carries on as usual: then the game's hardware didn't take slots 2 and 3 (try a
+  shorter <code>--gap</code>; the record shows how soon the game's own start bit followed its turn).</li>
+</ul>
+<p><strong>Hardware, 14 November (12a, the control):</strong> the game answered every transfer, but the DUO read
+its handshake 0xB9A0 as 0xB8A0 every time: one sample late at the same point of each transfer, the
+mark of an HBlank DMA left running on the DUO's GBA (a line is about 8.5 bits, and the transfers
+start on the same line each frame). <code>lab4p</code> now pauses running DMAs during each transfer, names
+them, and measures how late its samples are; the model reproduces the misread with such a stall.</p>
+<p>Tested against <code>tests/gp_link_model.py</code>, a model of the game's serial hardware at the level of the
+lines (it reads SD as a GBA's hardware would, and needs each unit's start bit within a window
+after the previous stop bit) and of its link layer. The real hardware's window, how soon a child
+answers, and whether the DUO's timing from EWRAM is steady enough are what the hardware run tells.</p>
+<h2 id="3-the-union-room-emerald-fireredleafgreen-wireless-only-now-planned-in-union_roommd">3. The Union Room (Emerald, FireRed/LeafGreen): wireless only - now planned in UNION_ROOM.md</h2>
+<p>Battles and trades in the Union Room go through the Wireless Adapter's RFU protocol, not the
+cable. The project already plays the adapter for Mystery Gift (<code>adapter.c</code>), but the Union Room
+needs the adapter's full multi-player side. It's out of reach while the cable stays fitted, and is
+noted here only so the list is complete.</p>
+<h2 id="order">Order</h2>
+<ol>
+<li>The Battle Tower link multi battle (section 1): built (simulator), hardware next.</li>
+<li>The four-player experiment (section 2): the lab program is built (<code>lab4p</code>, simulator); a short
+   hardware run next, then the four-player features only if it works.</li>
+<li>The Union Room (section 3): with the Wireless Adapter work, later.</li>
+</ol></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-battle.html">&larr; A battle partner in the Colosseum (design, 5 November 2026; the probe, 7 November; the PC choosing, 8 November)</a><a class="next" href="lib-four-players.html">Four players – a wide look at the ways in, and which to take (19 November) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiboot – what the Gen 3 games use it for, and what the DUO could do (plan, 19 November) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="1. Link-cable multiboot, GBA to GBA (Normal or Multi-Player mode). The sending GBA runs Nintendo&#x27;s multiboot library – a handshake written in C, then the BIOS&#x27;s own transfer, SWI 25…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html" aria-current="page">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Multiboot – what the Gen 3 games use it for, and what the DUO could do (plan, 19 November)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#where-multiboot-appears-in-the-five-games-and-their-events">Where multiboot appears in the five games and their events</a></li>
+<li><a href="#what-the-duo-could-do-and-how-sure-each-is">What the DUO could do, and how sure each is</a></li>
+<li><a href="#safety">Safety</a></li>
+<li><a href="#a-fourth-player-19-november">A fourth player? (19 November)</a></li>
+<li><a href="#plan-in-order">Plan, in order</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/MULTIBOOT.md">docs/MULTIBOOT.md</a> in the repository.</p>
+
+<p><strong>The rule for this one (Fred, 18 November):</strong> only if the DUO does it exactly the way the original
+hardware did - no guessing. So every step below names its primary source (pret's decompilation of the
+games, which includes Nintendo's own multiboot library, and GBATEK), and anything those don't settle
+is marked as needing a measurement before it's built.</p>
+<p><strong>Status (19 November, night): path A is built and passes in the simulator; hardware next.</strong>
+<code>python duo_events.py multiboot FILE --send</code> (or <code>--from-rom EMERALD.gba --send</code> for the Berry Fix,
+taken from the user's own ROM) sends a program the way Emerald's Berry Fix screen does:
+<code>firmware/programs/mbsend.c</code> is pret's multiboot.c function for function (each cited and checked by
+tests/source_anchors.py), driven as berry_fix_program.c drives it (once a frame; started after one GBA
+has answered steadily for 180 frames; palette colour 4, speed 1), and the transfer is the DUO's own BIOS
+(SWI 25h with r1 = 1, as pokefirered's libagbsyscall.s calls it). In the simulator the receiving GBA
+(<code>tests/multiboot_model.py</code>) answers as GBATEK's table says, and hwsim stands in for SWI 25h; on hardware
+both are the real BIOS. Two details GBATEK leaves open (the byte order inside its <code>dword(pp,cc,cc,cc)</code>,
+and which 16-bit half goes first) are only in the simulator's stand-in, never in our code on the cable.
+The last handshake after the transfer is answered by the received program itself; the model gives the
+only answers the library accepts (each word echoed, then the program's game code).</p>
+<h2 id="where-multiboot-appears-in-the-five-games-and-their-events">Where multiboot appears in the five games and their events</h2>
+<ol>
+<li><strong>Link-cable multiboot, GBA to GBA (Normal or Multi-Player mode).</strong> The sending GBA runs Nintendo's
+   multiboot library: a handshake written in C, then the BIOS's own transfer, SWI 25h
+   (pret:pokeemerald/src/multiboot.c: <code>MultiBootInit</code>, <code>MultiBootMain</code> - which calls the BIOS <code>MultiBoot</code>
+   at line 228 - <code>MultiBootStartMaster</code>; the same file in pokefirered). The receiving GBA needs no
+   cartridge, or one held with START and SELECT at power-on (GBATEK, "BIOS Multi Boot"):</li>
+<li><strong>The Berry Fix sender in Emerald and FireRed/LeafGreen.</strong> Emerald's title screen with B and SELECT
+     held (pret:pokeemerald/src/title_screen.c:799) opens <code>CB2_InitBerryFixProgram</code>, which sends
+     <code>gMultiBootProgram_BerryGlitchFix</code> (0x3BF4 bytes) to a Ruby or Sapphire GBA
+     (pret:pokeemerald/src/berry_fix_program.c:231). That program repairs Ruby/Sapphire's berry-growth
+     clock bug in the cartridge's save. Nintendo also gave out a shiny Zigzagoon with it
+     (docs/PK3_EVENTS.md).</li>
+<li><strong>Event distribution cartridges</strong> - the Aura Mew family, 10th Anniversary, Top 10 - about 500 of
+     the gallery's event Pokemon (docs/PK3_EVENTS.md): the player's GBA boots holding START and SELECT,
+     receives a program, and the program puts the Pokemon in the party and saves. Their programs aren't
+     in pret; the route is documented by the cartridges' dumpers (sources in PK3_EVENTS.md).</li>
+<li><strong>GameCube to GBA over the JOY bus.</strong> Every main game carries the receiving end: when a GameCube
+   resets the link during the intro, the game hands over to <code>libgcnmultiboot</code>
+   (pret:pokeemerald/src/libgcnmultiboot.s; also pokeruby and pokefirered), which takes a program from
+   the GameCube and runs it. Colosseum, XD, Pokemon Box and Pokemon Channel use this (for example the
+   Colosseum bonus disc's Jirachi, written into the save by the program it sends). GBATEK: in JOY bus
+   mode <strong>the GBA is always the slave</strong>; it can't send commands, and <strong>the bit timing is not known</strong>.
+   Emerald's side in detail (19 November): at the copyright screen it runs <code>GameCubeMultiBoot_Main</code>
+   each frame; if a GameCube boots it and the loaded header's game code is Colosseum's, it copies its
+   <em>own</em> 0x28000-byte copy of Colosseum's GBA program into EWRAM and runs that
+   (pret:pokeemerald/src/intro.c:1127 if (<em>(u32 </em>)(EWRAM_START + 0xAC) == COLOSSEUM_GAME_CODE)). So the
+   GBA side of "Colosseum's multiboot" is entirely in the game; what's missing is a JOY bus host, which
+   the DUO's GBA can't be with its link hardware (path C).</li>
+<li><strong>Not multiboot:</strong> Japanese Emerald and FireRed/LeafGreen send the e-Reader a program of their own
+   over an ordinary 32-bit link (<code>EReader_Load</code>); the DUO already answers that route (docs/EREADER.md).</li>
+</ol>
+<h2 id="what-the-duo-could-do-and-how-sure-each-is">What the DUO could do, and how sure each is</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+<th>Source for every step</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. The DUO sends a link-cable multiboot</strong></td>
+<td>The DUO's GBA plays Emerald's Berry Fix sender (or a distribution cartridge): Nintendo's handshake, then the DUO's own BIOS SWI 25h - the very routine the original cartridges called</td>
+<td>pret multiboot.c (Nintendo's library, line by line) and the DUO GBA's own BIOS; GBATEK for the parameter block (4Ch bytes, transfer modes 0/1/2)</td>
+<td><strong>Built (simulator), 19 November.</strong> Can be done with no guessing. The program sent must come from the user's own dump (Emerald/FireRed/LeafGreen ROM for the Berry Fix; a distribution cartridge's dump for an event) - nothing Nintendo-made goes in the repository</td>
+</tr>
+<tr>
+<td><strong>B. The DUO receives a link-cable multiboot</strong></td>
+<td>The DUO's GBA plays the receiving GBA, keeping what Emerald's Berry Fix screen sends (so the PC has the program without a ROM dump)</td>
+<td>The receiving side is the BIOS of the <em>other</em> GBA, not in pret; GBATEK documents its handshake (6200/720x, 610y, 60xx header, 62/63/64 info, llll 73rr, 0065/0074/0075) and the encryption (Normal: c=C387h, x=C37Bh, k=43202F2Fh; Multi-Player: c=FFF8h, x=A517h, k=6465646Fh; m = 6F646573h*m + 1)</td>
+<td>Possible from GBATEK, checked against pret's sending side in the simulator first</td>
+</tr>
+<tr>
+<td><strong>C. The DUO plays a GameCube</strong></td>
+<td>Sending a GameCube program (Colosseum bonus disc, Channel) to a game at its intro</td>
+<td>The game's receiver is in pret (libgcnmultiboot); the GameCube's <em>wire timing</em> is not in GBATEK ("unknown"), and the GBA's hardware can't be the JOY bus master, so the DUO would have to drive the line by hand (general-purpose mode)</td>
+<td><strong>Blocked by the rule:</strong> it would be a guess until measured. The safe first step: the DUO's GBA in JOY bus mode is a genuine slave, so with a real GameCube it could <em>receive</em> and record a GameCube's program and timing - read-only - and only then could anything be sent</td>
+</tr>
+</tbody>
+</table>
+<h2 id="safety">Safety</h2>
+<p>The programs in A and C write the receiving cartridge's save: that's what they were for (the Berry Fix
+repairs it; the event programs add a Pokemon). That's the original route, but it's still a save written
+outside the game's own menus, so the tool refuses without an explicit option (<code>--send</code>), says first
+which program it will send, and tells the user to back up that cartridge's save beforehand
+(<code>maxduo_saves.py</code>). The DUO's own code never writes a save: it only passes on the original program.
+Until the user asks to go ahead, docs/PK3_EVENTS.md's decision stands (event Pokemon by trade, the
+nearest route).</p>
+<h2 id="a-fourth-player-19-november">A fourth player? (19 November)</h2>
+<p>The library sends to up to three GBAs at once (<code>MULTIBOOT_NCHILD</code> 3: <code>client_bit</code> bits 1-3), as the
+Berry Fix could. That is the way four GBAs on a four-player cable could all run something of the DUO's
+choosing - see docs/FOUR_PLAYERS.md, approach 2.</p>
+<h2 id="plan-in-order">Plan, in order</h2>
+<ol>
+<li><strong>Simulator first.</strong> Port <code>multiboot.c</code>'s handshake (with citations) as the sending game's model,
+   and write the receiving BIOS's side from GBATEK as a second model; make them agree on a test
+   program (made up, not Nintendo's). This gives both ends to test the DUO against.</li>
+<li><strong>Path A on the DUO:</strong> a <code>multiboot</code> program: the handshake as multiboot.c, then SWI 25h with the
+   parameter block as the library fills it. The PC side takes the program from the user's ROM dump
+   (the Berry Fix: found by its multiboot header in an Emerald, FireRed or LeafGreen ROM) and checks
+   it before sending. Hardware test: a Ruby/Sapphire GBA held with START+SELECT at power-on.</li>
+<li><strong>Path B</strong> (receiving), if wanted: capture what a real Emerald sends, to compare with the dump.</li>
+<li><strong>Path C</strong> (the plan is now docs/COLOSSEUM_BONUS_DISC.md, 21 November, from Fred's own Bonus Disc): only after the timing is measured; the DUO's GBA would record a GameCube in
+   JOY bus mode first (a real GameCube and its GBA cable needed).</li>
+</ol>
+<p>See also <a href="lib-gamecube-multiboot.html">GAMECUBE_MULTIBOOT.md</a>: the programs the Pokémon GameCube discs send to a GBA, how they boot through the cartridge's libgcnmultiboot, and replaying them over path A.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-duo-resources.html">&larr; How much of the MAX DUO the toolkit uses</a><a class="next" href="lib-multiboot-catalogue.html">Catalogue – every GBA program found in the Pokémon discs and cartridges &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

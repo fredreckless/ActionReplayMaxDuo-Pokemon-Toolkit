@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActionReplayMaxDuo-Pokemon-Toolkit · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The MAX DUO was only ever able to back up DS saves, and Datel&#x27;s drivers stopped working long ago. This project gives it a second life. One small firmware update for the DUO works w…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html" aria-current="page">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>ActionReplayMaxDuo-Pokemon-Toolkit</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#quick-start">Quick start</a><ul>
+<li><a href="#you-will-need">You will need</a></li>
+<li><a href="#1-download-this-project-and-install-its-helpers">1. Download this project and install its helpers</a></li>
+<li><a href="#2-let-windows-talk-to-the-duo-one-time-only">2. Let Windows talk to the DUO (one time only)</a></li>
+<li><a href="#3-build-and-install-the-new-firmware-one-time-only">3. Build and install the new firmware (one time only)</a></li>
+<li><a href="#4-back-up-a-save">4. Back up a save</a></li>
+</ul>
+</li>
+<li><a href="#is-it-safe">Is it safe?</a></li>
+<li><a href="#other-things-it-can-do">Other things it can do</a></li>
+<li><a href="#mystery-gift-wonder-cards-and-wonder-news">Mystery Gift: Wonder Cards and Wonder News</a></li>
+<li><a href="#mystery-event-the-e-reader-route">Mystery Event: the e-Reader route</a></li>
+<li><a href="#trading-a-pokemon-the-cable-club">Trading a Pokémon: the Cable Club</a></li>
+<li><a href="#secret-bases-record-mixing">Secret Bases: Record Mixing</a></li>
+<li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li><a href="#for-tinkerers">For tinkerers</a><ul>
+<li><a href="#building-and-testing">Building and testing</a></li>
+<li><a href="#read-more">Read more</a></li>
+</ul>
+</li>
+<li><a href="#credits">Credits</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/README.md">docs/README.md</a> in the repository.</p>
+
+<p><strong>Back up your Game Boy Advance Pokémon saves to a Windows 10/11 PC, and receive Mystery Gift and Mystery Event distributions, using a Datel Action Replay MAX DUO.</strong></p>
+<p>The MAX DUO was only ever able to back up DS saves, and Datel's drivers stopped working long ago. This project gives it a second life. One small firmware update for the DUO works with two Python tools:</p>
+<ul>
+<li><strong><code>maxduo_saves.py</code></strong> copies a GBA cartridge's save to your PC as a normal <code>.sav</code> file, which you can open in PKHeX or an emulator. It's tested on Pokémon Ruby, Sapphire, FireRed and LeafGreen. A full 128 KB save takes about 50 seconds and is double-checked: the GBA and the PC each compute a checksum, and they must agree.</li>
+<li><strong><code>duo_events.py</code></strong> has the DUO's GBA play the hardware a distribution used, so a Pokémon game on a second GBA receives the event through its own menus and saves it itself:</li>
+<li><strong>Mystery Gift</strong>, playing a GBA Wireless Adapter with a Wonder Card distributor in range. On real hardware it has delivered the 2005 Old Sea Map to a Japanese Emerald and the Aurora Ticket to an English LeafGreen (<a href="#mystery-gift-wonder-cards-and-wonder-news">below</a>).</li>
+<li><strong>Mystery Event</strong>, playing the Card e-Reader+ for Ruby and Sapphire. It works end to end on real hardware: English Ruby received the Eon Ticket (lab session 26) (<a href="#mystery-event-the-e-reader-route">below</a>).</li>
+</ul>
+<blockquote>
+<p>Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel. Use at your own risk; see <a href="#is-it-safe">Is it safe?</a></p>
+</blockquote>
+<hr />
+<h2 id="quick-start">Quick start</h2>
+<h3 id="you-will-need">You will need</h3>
+<ul>
+<li>An <strong>Action Replay MAX DUO</strong> (the silver GBA/DS model, USB ID <code>05FD:DAAE</code>) and its USB cable.</li>
+<li>A <strong>Game Boy Advance</strong> and your game.</li>
+<li>A <strong>Windows 10 or 11 PC</strong> with <a href="https://www.python.org/downloads/">Python 3.10 or newer</a>. Tick "Add Python to PATH" when you install it.</li>
+<li>
+<p><strong>Datel's official 1.06 firmware update file for the MAX DUO</strong>, from <a href="http://us.codejunkies.com/support/article.aspx?article_id=245">Datel's Code Junkies support page</a> (the download unzips to <code>us_update_v1_06.bin</code>). It isn't included here, because it is Datel's copyrighted software. The build step checks you have the right file, which has CRC-32 <code>1767E827</code>.</p>
+</li>
+<li>
+<p><strong>For events:</strong> the event files themselves, which aren't included either. <a href="https://github.com/projectpokemon/EventsGallery">Project Pokémon's EventsGallery</a> has every Gen 3 distribution (Wonder Cards, e-Cards, <code>.me3</code>, <code>.pk3</code> and more); download it as a zip from its green <strong>Code</strong> button and unzip it beside the tools.</p>
+</li>
+</ul>
+<h3 id="1-download-this-project-and-install-its-helpers">1. Download this project and install its helpers</h3>
+<p>Download the project with <strong>Code → Download ZIP</strong> on GitHub and unzip it. Then open a command prompt in that folder and run:</p>
+<pre><code>pip install -r requirements.txt
+</code></pre>
+<h3 id="2-let-windows-talk-to-the-duo-one-time-only">2. Let Windows talk to the DUO (one time only)</h3>
+<ol>
+<li>Plug in the DUO and switch the GBA on.</li>
+<li>Open <a href="https://zadig.akeo.ie/">Zadig</a> and choose <strong>Options → List All Devices</strong>.</li>
+<li>Pick the device with USB ID <strong>05FD DAAE</strong>.</li>
+<li>Choose <strong>WinUSB</strong> and click <strong>Install Driver</strong>.</li>
+</ol>
+<h3 id="3-build-and-install-the-new-firmware-one-time-only">3. Build and install the new firmware (one time only)</h3>
+<p>Build the firmware from Datel's file:</p>
+<pre><code>python firmware/build_firmware.py PATH\TO\DATELS_1.06_UPDATE_FILE
+</code></pre>
+<p>It should say <code>matches the released v4.1</code>. It also builds <strong><code>duo_1.06_reckless_v4.2.bin</code></strong>, update CRC <code>DD59ED8A</code>. That's v4.1 plus the ability to run this project's programs from the GBA's RAM, and it's the one firmware for both tools. Then put the DUO in <strong>USB SERVER MODE</strong> from its menu and install it:</p>
+<pre><code>python maxduo_saves.py --update firmware/build/duo_1.06_reckless_v4.2.bin
+</code></pre>
+<p>(If you only ever want save backups, v4.1 works too. Everything in this README also works on v4.2.)</p>
+<p>Type <code>UPDATE</code> when asked, then wait about 30 seconds for it to finish. <strong>Don't unplug anything while it's writing.</strong> Finally, switch the GBA off and on again.</p>
+<p>After the update, the DUO looks just as before, except the USB screen says <strong>RECKLESS V4 - READY</strong> and System Test shows <strong>V1.06 RM4</strong>.</p>
+<h3 id="4-back-up-a-save">4. Back up a save</h3>
+<ol>
+<li>With the GBA <strong>off</strong>, put your game in the DUO's slot.</li>
+<li>Run:</li>
+</ol>
+<p><code>python maxduo_saves.py --gba-save</code></p>
+<ol>
+<li>Switch the GBA on when the tool asks. It starts USB server mode by itself; or you can choose USB SERVER MODE from the menu first.</li>
+</ol>
+<p>Your save appears in <code>saves\&lt;game name&gt;\</code> with the date in its name, for example:</p>
+<pre><code>Saved: saves\BPGE POKEMON LEAF\2026-10-25 064412 May #33.sav
+  Trainer May (ID 12345), play time 9h 10m 42s, save #33, 14/14 sections valid
+</code></pre>
+<p>Back up as often as you like: an identical save is never stored twice. The tool also warns you if the trainer on the cartridge has changed since your last backup.</p>
+<p><strong>Always switch the GBA off before swapping cartridges.</strong></p>
+<hr />
+<h2 id="is-it-safe">Is it safe?</h2>
+<ul>
+<li><strong>Your game's save is only ever read.</strong> The tool can only send USB commands on an allow-list. The GBA-side code refuses the commands that start an erase or a write on a save chip, and the PC tool checks the same rules before sending anything.</li>
+<li><strong>Datel's own delete and overwrite commands are blocked outright,</strong> including DeleteFile (0x1C). Another GBA Action Replay tool sends that command at start-up, and on a MAX DUO it would delete a stored file. More on that in <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/PROTOCOL.md#a-warning-about-other-tools">the protocol notes</a>.</li>
+<li><strong>The wireless tool reads and writes nothing on either cartridge.</strong> When you receive a Wonder Card, the game saves it itself, as at a real distribution. That's why backing up first is worth it.</li>
+<li><strong>The firmware update is the one step that writes,</strong> and only to the DUO itself, never to your games. It asks you to type <code>UPDATE</code> first, and it uses Datel's own update process. You can go back to Datel's official firmware the same way.</li>
+<li><strong>Every change is tested before real hardware.</strong> That means about 106 automated tests against a simulator of the DUO, plus "planted bugs" that check the tests themselves catch mistakes. Then it is confirmed on a real DUO: 21 saves in a row came out byte-for-byte identical.</li>
+</ul>
+<h2 id="other-things-it-can-do">Other things it can do</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--gba-save</code></td>
+<td>Back up the inserted GBA game's save</td>
+</tr>
+<tr>
+<td><code>--cart-report</code></td>
+<td>Cartridge health check: header, ROM size, a whole-ROM checksum to compare with known good dumps, read stability, and the save type</td>
+</tr>
+<tr>
+<td><code>--restart</code></td>
+<td>Restart the DUO from the PC, straight back into USB server mode</td>
+</tr>
+<tr>
+<td><code>--list</code>, no options</td>
+<td>List or export the <strong>DS</strong> saves stored on the DUO, as Datel's software did</td>
+</tr>
+<tr>
+<td><code>--lab script FILE.json</code></td>
+<td>Run a small read-only experiment on the GBA (see <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/lab">lab/</a>)</td>
+</tr>
+<tr>
+<td><code>--help</code></td>
+<td>Everything else</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mystery-gift-wonder-cards-and-wonder-news">Mystery Gift: Wonder Cards and Wonder News</h2>
+<p><code>duo_events.py</code> is the second tool. It needs firmware v4.2, and <code>maxduo_saves.py</code> in the same folder (it shares the USB code). For Mystery Gift, the DUO's GBA plays a GBA Wireless Adapter over a link cable, with a Wonder Card distributor "in range". The game on the second GBA goes through Nintendo's real Mystery Gift exchange and saves the card itself.</p>
+<p><strong>What works on real hardware.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Distributor serial</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese Emerald</td>
+<td>0x7F7F (found with <code>--sweep-serial</code>)</td>
+<td>Old Sea Map (item collected) and MysticTicket received</td>
+</tr>
+<tr>
+<td>English LeafGreen</td>
+<td>0x7F7D (from the decomps)</td>
+<td>The full-size Aurora Ticket card received, first time</td>
+</tr>
+</tbody>
+</table>
+<p>The tool reads the game's language and version from its first broadcast and chooses the serial itself. English and European Emerald, FireRed, and other languages use the same protocol and work in the simulator, but haven't been tried on hardware yet. If a game never finds the distributor, <code>gift --sweep-serial</code> finds its serial in about six minutes, and <code>gift --serial XXXX</code> then uses it. <strong>Testers welcome.</strong></p>
+<p><strong>You will need:</strong></p>
+<ul>
+<li>Two GBAs: the DUO's, and one for the game.</li>
+<li>A cross-wired Game Boy / Game Boy Color link cable. A Nintendo MGB-010 has been used. GBA link cables aren't cross-wired, so they won't work here.</li>
+<li>Your own <code>.wc3</code> file for your game and language, e.g. from <a href="https://github.com/projectpokemon/EventsGallery">Project Pokémon's EventsGallery</a>. None is included. Project Pokémon's file names start with the game ("E - " Emerald, "FL - " FireRed/LeafGreen); the tool warns if that doesn't match the game it finds.</li>
+<li><strong>Mystery Gift unlocked in the game.</strong> In FireRed, LeafGreen and Emerald, enter <strong>LINK TOGETHER WITH ALL</strong> at the questionnaire in a Poké Mart, then save and restart: MYSTERY GIFT appears on the title menu.</li>
+</ul>
+<p><strong>Receiving a card:</strong></p>
+<ol>
+<li><strong>Back up your save first</strong> with <code>maxduo_saves.py</code>. The game keeps one Wonder Card and one script: a new card replaces both, so collect the item from the old one first.</li>
+<li><strong>Both GBAs off.</strong> Put the game in the second GBA and connect the cable.</li>
+<li><strong>Run</strong> <code>python duo_events.py gift --card "YOUR CARD.wc3"</code> and switch on the DUO's GBA when it asks. Leave the game's GBA off.</li>
+<li><strong>Wait for "Ready".</strong> Progress bars show the DUO's GBA being set up and the card loading. (If the DUO misses part of the upload, the tool waits about 16 s and sends it again.) The card's and script's checksums are checked, as the game would.</li>
+<li><strong>Now switch on the game</strong> and follow the menu the tool shows:</li>
+<li>FireRed, LeafGreen, English or European Emerald: <strong>MYSTERY GIFT → WONDER CARDS → WIRELESS COMMUNICATION</strong>.</li>
+<li>Japanese Emerald: <strong>ふしぎな おくりもの → ふしぎな カード → じゅしん スポット → よみこむ</strong>, then B back to the title menu. The title menu shows ふしぎな おくりもの only when the game finds the adapter. If it shows ふしぎな もらいもの (the e-Reader), the game was switched on too early: switch it off and on again.</li>
+<li><strong>The tool stops by itself</strong> once the game has the card and has closed the link (<code>--keep-going</code> keeps it listening). Then collect the item as the card describes: in Emerald, upstairs in any Pokémon Center.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python duo_events.py gift --card FILE.wc3</code></td>
+<td>Offers the Wonder Card from your <code>.wc3</code> file over Mystery Gift, and lists every adapter command the game sends (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/DISTRIBUTOR.md">docs/DISTRIBUTOR.md</a>). Nothing from the file is kept</td>
+</tr>
+<tr>
+<td><code>python duo_events.py news --news FILE</code></td>
+<td>Offers Wonder News instead (your own file: the bare news, or the save's form with its CRC in front). On the game: Mystery Gift → Wonder News → Wireless. If it already has the same news, it keeps its own and says so</td>
+</tr>
+<tr>
+<td><code>python duo_events.py gift</code></td>
+<td>No card: the distributor tells the game it has nothing to send</td>
+</tr>
+<tr>
+<td><code>python duo_events.py gift --sweep-serial</code></td>
+<td>Offers every distributor serial number in turn until the game connects to one (about 6 minutes). For a game or language not tried yet</td>
+</tr>
+<tr>
+<td><code>python duo_events.py gift --serial 7F7D --card ...</code></td>
+<td>Use this distributor serial rather than the one chosen for the game</td>
+</tr>
+<tr>
+<td><code>python duo_events.py gift --lab ...</code></td>
+<td>The lab build: also reports flick tuning, a link-port scope and the game's first data commands</td>
+</tr>
+<tr>
+<td><code>python duo_events.py gift --check-search</code></td>
+<td>Link check: the game restarts its search after every answer only if our answers arrive intact</td>
+</tr>
+<tr>
+<td><code>python duo_events.py find-serial [--deep]</code></td>
+<td>Read-only search of the cartridge in the DUO for the distributor serial. <code>--deep</code> reads the ROM into memory (never to disk)</td>
+</tr>
+<tr>
+<td><code>python duo_events.py adapter-test</code></td>
+<td>Detection only: answers a Pokémon game's Wireless Adapter check (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/WIRELESS.md">docs/WIRELESS.md</a>)</td>
+</tr>
+<tr>
+<td><code>python duo_events.py probe</code></td>
+<td>Lab: the 2 MHz answer-encoding probe</td>
+</tr>
+</tbody>
+</table>
+<p><code>--seconds N</code> sets how long to run (default 600), and <code>--wait N</code> how long to wait for the DUO's GBA. The old <code>duo_wireless.py</code> options still work: <code>duo_wireless.py</code> is now a small stub that passes them on and shows the new command.</p>
+<p>The DUO writes nothing to either cartridge. The only write is the game saving what it received, as it would at a real distribution.</p>
+<h2 id="mystery-event-the-e-reader-route">Mystery Event: the e-Reader route</h2>
+<p>Ruby and Sapphire received their events through <strong>Mystery Event</strong>, from the Card e-Reader+ over an ordinary GBA link cable. The DUO's GBA can play the e-Reader:</p>
+<pre><code>python duo_events.py event --event &quot;YOUR EVENT.me3&quot;
+python duo_events.py event --event &quot;YOUR BERRY.ecb&quot;     (an e-Reader Enigma Berry)
+python duo_events.py event --event &quot;YOUR CARD.raw&quot;      (an e-Card scan, sent as the e-Reader sent it)
+python duo_events.py event --event &quot;YOUR TRAINER.ect&quot;   (a saved e-Reader trainer)
+python duo_events.py pk3-info FILE.pk3 ...              (describe Gen 3 Pokémon files; no DUO needed)
+python duo_events.py trade --pk3 FILE.pk3              (trade the game a Pokémon: see below)
+python duo_events.py mix --base FILE.sb3               (Secret Bases by Record Mixing: see below)
+python duo_events.py event                      (a dry run: link players only)
+</code></pre>
+<p><strong>You will need:</strong></p>
+<ul>
+<li>a <strong>GBA</strong> link cable. Game Boy and Game Boy Color cables lack the SD line this mode needs. Unofficial cables often have two identical ends.</li>
+<li>your own event file for your game and language, as <a href="https://github.com/projectpokemon/EventsGallery">Project Pokémon's EventsGallery</a> has them:</li>
+<li>an <strong>e-Card scan</strong> (<code>.raw</code>): the tool reads the dot code (checking its error correction), unpacks the card and sends the card's own Mystery Event, exactly as the e-Reader did. For a card of several strips, give any one of them; the others are found beside it. Berries, Battle-e trainers and promos all work;</li>
+<li>a saved event (<code>.me3</code>) or a saved Enigma Berry (<code>.ecb</code>): these are what the game <em>stores</em>, not what the e-Reader sent, so the tool wraps each in the script that makes the game store exactly that;</li>
+<li>or a Mystery Event script;</li>
+<li>for <strong>Japanese Emerald</strong>, its <strong>Trainer Hill e-Cards</strong> (<code>.raw</code>), up to four at once: <code>event --event CARD1.raw CARD2.raw</code>. On Emerald, choose the title menu's ふしぎなおくりもの with no Wireless Adapter attached: it opens the e-Reader screen;</li>
+<li>for <strong>Japanese FireRed/LeafGreen</strong>, its <strong>Trainer Tower e-Cards</strong>, up to four floors at once, the same way.</li>
+</ul>
+<p>Japanese, English and German games (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/EREADER.md">docs/EREADER.md</a>).
+- <strong>Mystery Event unlocked.</strong> Tell the man by the PC in <strong>Petalburg City's Pokémon Center</strong> "<strong>MYSTERY EVENT IS EXCITING</strong>" (after beating Norman), then save and restart: MYSTERY EVENT appears on the title menu (ふしぎな できごと in Japanese).</p>
+<p><strong>Which end of the cable.</strong> The game must be the link's <strong>master</strong>: Ruby's MYSTERY EVENT menu only carries on as master. Which end makes a GBA master depends on the cable (on Nintendo's own, the small purple plug). You don't need to know in advance: if the DUO comes up as player 0, the tool says so, and you switch both GBAs off and swap the ends.</p>
+<p><strong>Sending an event:</strong></p>
+<ol>
+<li><strong>Back up your save first.</strong> The game saves after the event.</li>
+<li><strong>Both GBAs off</strong>, cable connected. Run the command and switch on the DUO's GBA when asked.</li>
+<li><strong>Wait for "Ready"</strong>, then switch on the game, choose <strong>MYSTERY EVENT</strong>, and press A when it asks.</li>
+<li>The tool stops by itself once the game has the event and has closed the link. The game then runs it, saves, and shows its message. Press A, and the tool tells you where to go: for the Eon Ticket or an Enigma Berry, to your Dad in Petalburg City Gym (a berry comes after you've beaten him); for an e-Card trainer, to the old man's house in Mossdeep City.</li>
+</ol>
+<p>The DUO copies the game's link type and language into its own link-player details, so the game's checks agree. If the game opens the link again (for another event), the DUO starts over with it (with <code>--keep-going</code>).</p>
+<p><strong>Status:</strong> English Ruby received the Eon Ticket on real hardware, and Norman gave it (lab session 26). The PUMKIN BERRY, an e-Reader Enigma Berry, followed (lab session 27), then the DRASH BERRY from an e-Card scan (lab session 28). Short cards, such as the Battle-e trainers, were "loaded" but stored nothing until lab session 29 showed why: Ruby only runs an event that arrives as a block of over 256 bytes, so every event now goes as the game's full 2,004-byte buffer. Since then, Cool Trainer Devin arrived in Mossdeep (lab session 30), and a Trainer Hill e-Card went into Japanese Emerald. See <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/EREADER.md">docs/EREADER.md</a>.</p>
+<h2 id="trading-a-pokemon-the-cable-club">Trading a Pokémon: the Cable Club</h2>
+<p>Every Gen 3 Pokémon file (<code>.pk3</code>) goes to the game by trade, the way two players would swap: the DUO's GBA sits at the other side of a Pokémon Center's Trade Center and offers the Pokémon; the game checks it, asks you, trades and saves by itself.</p>
+<pre><code>python duo_events.py trade --pk3 &quot;YOUR POKEMON.pk3&quot;
+python duo_events.py trade --pk3 &quot;FIRST.pk3&quot; &quot;SECOND.pk3&quot; &quot;THIRD.pk3&quot;     (up to six, one sitting)
+</code></pre>
+<ol>
+<li><strong>Back up your save first.</strong> A GBA link cable, either way round; both GBAs off.</li>
+<li>Run the command, switch on the DUO's GBA when asked, then the game when the tool says <strong>Ready</strong>.</li>
+<li>Go up to the 2nd floor of any Pokémon Center, choose <strong>TRADE CENTER</strong> with the Cable Club attendant and let the game save.</li>
+<li>In the room, sit at the table: the DUO walks to the other seat. Choose a Pokémon you can spare, then YES.</li>
+<li>With several files, the trade screen comes back after each trade with the next Pokémon on offer: choose another of yours each time. After the last (or whenever you've had enough), choose CANCEL. Back in the room, the DUO walks to the door and leaves; the game follows it out.</li>
+</ol>
+<p>A trade is one for one. <strong>Whatever you give is kept</strong> as a <code>.pk3</code> in a <code>received</code> folder beside the tools, named with the date, the Pokémon and the event it was traded for.</p>
+<p><strong>How each event was really given out.</strong> For each file the tool says how its event originally reached the games, from the project's catalogue of the gallery (docs/PK3_EVENTS.md): the Mystery Mew by trade (so the trade <em>is</em> the original route), the Aura Mew and others by a multiboot program, the PCNY and Japanese events by event machines, the Wishmaker Jirachi by a GameCube disc (all of which wrote the save directly, which this project doesn't do: a trade is the nearest route that leaves the game in charge), and the unreleased ones marked as never distributed. <code>pk3-info</code> says the same.</p>
+<p><strong>The DUO's trainer card</strong> shows the event's own trainer (name, ID and gender, e.g. WISHMKR), as a distribution's partner would.</p>
+<p><strong>Status:</strong> English Ruby received the WISHMKR Jirachi on real hardware, start to finish, leaving the room included (lab sessions 29–30). Emerald and FireRed/LeafGreen use the same Cable Club and work in the simulator; they turn down a Mew or Deoxys without its event mark, and Emerald turns down Pokémon outside the Hoenn Pokédex until it has the National Pokédex. The tool names the game it finds and warns before a trade the game will refuse. See <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/TRADE.md">docs/TRADE.md</a>.</p>
+<p><strong>On the DUO's own screen</strong> you'll see short lines about what it's playing and how far it has got ("Playing: trade partner", "Offering JIRACHI", "Traded and saved"…). They appear between the link's stages, never during one, because drawing a line costs the GBA over a frame, which a link can't spare. Mystery Gift is stricter still, as the wireless link must never wait: its lines ("Playing: Wireless Adapter", "Wonder Card loaded", "Waiting for the game", "Card sent: the game saves") appear only before the game has said a word, and after the tool has stopped the program.</p>
+<h2 id="secret-bases-record-mixing">Secret Bases: Record Mixing</h2>
+<p>The DUO can sit in a Pokémon Center's <strong>Record Corner</strong> as the other player and mix records with Ruby or Sapphire. Up to twenty Secret Bases go in. The game files them by its own rules and saves by itself, just as it would with a friend's. Its own bases come back to the PC.</p>
+<pre><code>python duo_events.py mix --base &quot;WILLOW - Tree 1, Route 121 (ENG).sb3&quot; &quot;ODA - Red cave 1, Route 118 (ENG).sb3&quot;
+python duo_events.py mix                                   (no bases: just read the game's)
+python duo_events.py mix --base ... --gift &quot;Eon Ticket&quot;    (a gift item too: the DUO must be player 0)
+</code></pre>
+<ol>
+<li><strong>Back up your save first.</strong> A GBA link cable, either way round (for a gift item, the DUO's GBA on the cable's master end); both GBAs off.</li>
+<li>Run the command, switch on the DUO's GBA when asked, then the game when the tool says <strong>Ready</strong>.</li>
+<li>Go up to the 2nd floor of any Pokémon Center (after visiting Mauville City), choose the <strong>RECORD CORNER</strong> with the attendant on the right, and let the game save.</li>
+<li>In the room, sit at the table on your side: the DUO walks to a seat on its side. The game mixes records and saves.</li>
+<li>Walk out of the door, or wait: the DUO stands up and leaves, and the game follows.</li>
+</ol>
+<p>The tool then says which bases the game kept, by the game's own rules. It turns away a base at the player's own spot, one where the player has registered a base at their PC, and one with the player's own name and IDs. The game keeps up to 19 bases from others, and <strong>only takes bases once the player has Secret Power</strong>. Everything else in the record, such as TV shows, news, the Mauville old man, Dewford's trends and day-care mail, is handed straight back to the game unchanged, so nothing else in the game moves. The Battle Tower record goes empty, as from a friend who hasn't been there. The game's own bases are kept as <code>.sb3</code> files in a <code>bases</code> folder beside the tools.</p>
+<p><strong><code>.sb3</code> files</strong> hold one Secret Base each: exactly the 160 bytes the game keeps, as <code>.pk3</code> and <code>.wc3</code> hold the game's own data. There are two ways to make them, with no DUO needed:</p>
+<pre><code>python duo_events.py base make &quot;Willow.txt&quot;         (a base card: a short text file, below)
+python duo_events.py base show &quot;WILLOW - Tree 1, Route 121 (ENG).sb3&quot;
+python duo_events.py bases &quot;saves\AXVE POKEMON RUBY\2026-11-01 145321 ... .sav&quot;   (a save backup's bases)
+</code></pre>
+<p><strong>The Secret Base Workshop</strong> (<code>secret_base_workshop.html</code>, also on the web at <a href="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/">https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/</a>) does all of this in a browser, no Python needed. Open the file, lay out the room tile by tile (or press <strong>Generate</strong> for a themed base that follows the game's rules, with a clear way from the door to the owner and the PC), choose the owner and team, and save the <code>.sb3</code>. It checks everything as the toolkit does, can open an existing <code>.sb3</code> to edit, and shows the 160 bytes as you go. "How to use the workshop" at the top explains the controls. To draw the rooms with the game's own pictures, <code>python duo_rom.py</code> copies just the parts it needs from a Ruby, Sapphire or Emerald cartridge in the DUO (English versions so far; <code>--whole</code> copies any cartridge whole, slowly), and "Use my ROM's graphics…" loads the file.</p>
+<p>A base card looks like this:</p>
+<pre><code>owner      = WILLOW
+gender     = girl
+language   = English
+id         = 01234
+location   = Tree, room 1, Route 121          (or its ID: 162)
+decoration = Heavy Desk at 3, 5               (up to 16; X, Y is the bottom-left tile)
+decoration = Pikachu Doll at 4, 4             (dolls and cushions sit on a desk or a mat)
+pokemon    = Swampert Lv 45 @ Leftovers : Surf, Earthquake, Protect, Rest  EV 85  nature Brave  male
+</code></pre>
+<p>The tool checks everything the game needs, and warns about anything a real player couldn't have made: a doll on the bare floor, a poster off the back wall, overlapping furniture, a move the Pokémon can't learn. <code>--strict</code> refuses those instead. <code>base show</code> turns any <code>.sb3</code> back into a card, so a real player's base can be copied, changed and passed on.</p>
+<p><strong>Status:</strong> done in the simulator (4 November 2026), against a model of Ruby's Record Corner and its filing rules ported from pokeruby. Hardware next: Ruby, then Emerald. See <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/RECORD_MIXING.md">docs/RECORD_MIXING.md</a> and <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/SB3_FORMAT.md">docs/SB3_FORMAT.md</a>.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Message or problem</th>
+<th>Try this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"pyusb is missing"</td>
+<td><code>pip install -r requirements.txt</code></td>
+</tr>
+<tr>
+<td>The DUO isn't found</td>
+<td>Re-do step 2 (Zadig), check the cable, and check the DUO's switch is on</td>
+</tr>
+<tr>
+<td>"The Action Replay stopped answering"</td>
+<td>Check the batteries, make sure the screen shows USB SERVER MODE, or run <code>--restart</code></td>
+</tr>
+<tr>
+<td>"The header's checksum doesn't match… reading it again"</td>
+<td>Harmless: the tool re-reads it. If it keeps happening, clean the cartridge contacts</td>
+</tr>
+<tr>
+<td>"bank N gave different data twice – not saving it"</td>
+<td>Nothing was saved, and nothing was changed. Clean the contacts, reseat the cartridge with the GBA off, and try again</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="for-tinkerers">For tinkerers</h2>
+<p>This repository holds the whole project, not just the finished tool.</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What's inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxduo_saves.py</code>, <code>duo_events.py</code>, <code>lab_runner.py</code></td>
+<td>The save tool, the events tool (Mystery Gift and Mystery Event; <code>duo_wireless.py</code> is a stub for its old options), and a runner for queued read-only lab jobs (handy from Thonny)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/firmware"><code>firmware/</code></a></td>
+<td>The build scripts that patch Datel's firmware, step by step from v1 to v4.2. They contain all the GBA (ARM7 Thumb) assembly we wrote. <code>programs/adapter.c</code> is the Wireless Adapter and distributor, and <code>programs/ereader.c</code> the e-Reader, in C. <code>history/</code> has the original v3, whose transfers stalled on real hardware</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/tests"><code>tests/</code></a></td>
+<td>The simulator (Datel's real firmware running in an ARM emulator, wrapped in a model of the DUO's hardware), the test suite, and the planted-bug checker. <code>history/</code> holds the v3 and v3.1 suites</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/lab"><code>lab/</code></a></td>
+<td>Every experiment run on the real DUO, session by session, with the scripts, the complete output log and the conclusions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs"><code>docs/</code></a></td>
+<td>How it works, the hardware (with board photos), the USB protocol, the findings and the project history</td>
+</tr>
+<tr>
+<td><code>tools/reverse-engineering/</code></td>
+<td>The small scripts used to study Datel's firmware: Ghidra export, disassembly and cross-references</td>
+</tr>
+</tbody>
+</table>
+<h3 id="building-and-testing">Building and testing</h3>
+<pre><code>pip install -r requirements.txt
+python firmware/build_firmware.py PATH\TO\DATELS_1.06_UPDATE_FILE --all
+python tests/run_each.py      # about 106 tests, each in its own process; around 10-15 minutes
+python tests/mutate4.py       # plants known bugs; each must be caught
+</code></pre>
+<p>The GBA programs (<code>firmware/programs/*.c</code>) are built with clang and lld (LLVM 18). You only need them to rebuild them: <code>duo_events.py</code> carries copies (refresh it with <code>python firmware/embed_programs.py</code>), which a test checks against a fresh build.</p>
+<p>The firmware build is reproducible: the same input always gives the same v4.1, update CRC <code>A5303402</code>, and v4.2, update CRC <code>DD59ED8A</code>. The tests use synthetic saves and ROMs, so they need no game data.</p>
+<h3 id="read-more">Read more</h3>
+<ul>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/HOW_IT_WORKS.md">How it works</a>: the plain-English version</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/HARDWARE.md">Hardware</a>: the board, chips, photos and memory map</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/PROTOCOL.md">USB protocol</a>: Datel's commands, our additions, and a comparison with other Action Replay tools</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/FINDINGS.md">Findings</a>: what the lab measured</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/HISTORY.md">History</a>: how it got here, including what went wrong</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/WIRELESS.md">Wireless</a>: the Wireless Adapter protocol, as recreated here</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/DISTRIBUTOR.md">Distributor</a>: the Wonder Card distributor, stage by stage</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/lab/README.md">Lab sessions 16–20</a>: from the first wireless answers to the Old Sea Map arriving</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/EREADER.md">e-Reader</a>: Mystery Event over the link cable, as the DUO plays it</li>
+<li><a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/docs/ROADMAP.md">Roadmap</a>: what's next for the events tool. Testers with English or European Emerald, FireRed or LeafGreen are very welcome</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>Developed by fredreckless, working with Claude (Anthropic). Thanks to earlier Action Replay researchers whose work pointed the way: Parasyte (Kodewerx) and <a href="https://github.com/kirschju/gameshark-gba-tooling">kirschju/gameshark-gba-tooling</a>. Also thanks to GBATEK, devkitPro and the Unicorn, Keystone and Capstone projects; to mGBA, whose e-Reader code documents the dot-code layout; and to tehzz's <code>vpk0</code> crate, which documents the vpk0 format.</p>
+<h2 id="licence">Licence</h2>
+<p>MIT, for the code and documents in this repository; see <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/LICENSE">LICENSE</a>. Datel's firmware remains Datel's, and is never included.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-savegen.html">&larr; The save generator</a><a class="next" href="lib-how-it-works.html">How it works &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

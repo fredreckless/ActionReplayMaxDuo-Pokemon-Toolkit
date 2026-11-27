@@ -69,3 +69,7 @@ thead th{background:var(--code)}
 .stat.s-proven{background:#1e7a46}.stat.s-sim{background:#2b5fa8}.stat.s-progress{background:#a86b12}.stat.s-planned{background:#5d6168}
 .badge.s-proven{background:#1e7a46}.badge.s-sim{background:#2b5fa8}.badge.s-progress{background:#a86b12}.badge.s-planned{background:#5d6168}
 .theme svg{display:block}
+
+.libsrc{font-size:.85em;color:var(--muted,#666);border-left:3px solid currentColor;padding-left:.6em;margin:0 0 1.2em}
+figure.vid video{width:100%;max-width:960px;height:auto;border-radius:8px;background:#000}
+figure.vid figcaption .muted{opacity:.7;font-size:.9em}

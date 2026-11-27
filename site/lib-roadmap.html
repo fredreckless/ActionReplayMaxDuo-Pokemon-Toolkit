@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap – the events tool (duo_events.py) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Each stage builds on the last. The cheapest and most useful steps come first. Every stage goes through the simulator (with a planted bug for each new behaviour) before it touches r…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html" aria-current="page">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Roadmap – the events tool (duo_events.py)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-goal-agreed-30-october-2026">The goal (agreed 30 October 2026)</a></li>
+<li><a href="#stage-0-make-room-and-tidy-up-done-29-october-2026">Stage 0: Make room and tidy up (done, 29 October 2026)</a></li>
+<li><a href="#stage-1-wonder-cards-for-every-gen-3-game-simulator-done-japanese-emerald-confirmed-on-hardware">Stage 1: Wonder Cards for every Gen 3 game (simulator done; Japanese Emerald confirmed on hardware)</a></li>
+<li><a href="#stage-2-wonder-news-simulator-done-29-october-2026-hardware-to-come">Stage 2: Wonder News (simulator done, 29 October 2026; hardware to come)</a></li>
+<li><a href="#stage-3-mystery-event-for-ruby-and-sapphire-the-e-reader-route-done-on-hardware-the-eon-ticket-session-26">Stage 3: Mystery Event for Ruby and Sapphire (the e-Reader route; done on hardware: the Eon Ticket, session 26)</a></li>
+<li><a href="#stage-4-enigma-berries-done-on-hardware-the-pumkin-berry-session-27">Stage 4: Enigma Berries (done on hardware: the PUMKIN BERRY, session 27)</a></li>
+<li><a href="#stage-5-wonder-cards-for-every-game-waiting">Stage 5: Wonder Cards for every game (waiting)</a></li>
+<li><a href="#stage-6-e-card-scans-simulator-done-31-october-2026-hardware-next">Stage 6: e-Card scans (simulator done, 31 October 2026; hardware next)</a></li>
+<li><a href="#stage-7-japanese-ruby-and-sapphire-simulator-done-31-october-2026">Stage 7: Japanese Ruby and Sapphire (simulator done, 31 October 2026)</a></li>
+<li><a href="#stage-8-the-other-e-reader-protocols-japanese-part-1-done-in-the-simulator-1-november-2026">Stage 8: The other e-Reader protocols (Japanese; part 1 done in the simulator, 1 November 2026)</a></li>
+<li><a href="#stage-9-pokemon-pk3-step-1-done-31-october-2026">Stage 9: Pokémon (.pk3; step 1 done, 31 October 2026)</a></li>
+<li><a href="#stage-10-secret-bases-by-record-mixing-working-on-hardware-with-english-ruby-6-7-november-2026">Stage 10: Secret Bases by Record Mixing (working on hardware with English Ruby, 6-7 November 2026)</a></li>
+<li><a href="#stage-11-everything-upstairs-in-the-pokemon-centre-asked-for-on-5-november-2026-to-plan-first">Stage 11: Everything upstairs in the Pokémon Centre (asked for on 5 November 2026; to plan first)</a></li>
+<li><a href="#stage-12-every-link-and-wireless-feature-even-the-obscure-ones-asked-for-on-7-november-2026">Stage 12: Every link and wireless feature, even the obscure ones (asked for on 7 November 2026)</a></li>
+<li><a href="#tidying-done-on-30-october">Tidying done on 30 October</a></li>
+<li><a href="#throughout">Throughout</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/ROADMAP.md">docs/ROADMAP.md</a> in the repository.</p>
+
+<p>Each stage builds on the last. The cheapest and most useful steps come first. Every stage goes
+through the simulator (with a planted bug for each new behaviour) before it touches real hardware.</p>
+<h2 id="the-goal-agreed-30-october-2026">The goal (agreed 30 October 2026)</h2>
+<blockquote>
+<p>Support every Gen 3 Project Pokémon file meant for a GBA Pokémon game, by the route it
+originally came by, wherever that route leaves the game to save the event itself. Where it
+doesn't, offer the nearest route that does, and say so.</p>
+</blockquote>
+<p>The files are those in Project Pokémon's events gallery (<code>projectpokemon/EventsGallery</code>,
+<code>Released/Gen 3</code> and <code>Unreleased/Gen 3</code>). They stay on the user's PC and never enter this
+repository.</p>
+<table>
+<thead>
+<tr>
+<th>Files</th>
+<th>Authentic route</th>
+<th>Where we are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.wc3</code> Wonder Cards (68)</td>
+<td>Mystery Gift, as the distributions sent them</td>
+<td>Japanese Emerald and English LeafGreen on hardware; other games and languages next (Stage 1)</td>
+</tr>
+<tr>
+<td>Wonder News</td>
+<td>The same route</td>
+<td>Simulator only; the gallery has no Gen 3 news files yet (Stage 2)</td>
+</tr>
+<tr>
+<td><code>.me3</code> Mystery Events (13, all the Eon Ticket)</td>
+<td>e-Reader to Ruby/Sapphire</td>
+<td>Working on hardware: English Ruby received the Eon Ticket (lab session 26)</td>
+</tr>
+<tr>
+<td><code>.ecb</code> e-Card berries (18)</td>
+<td>e-Reader Mystery Event (<code>setenigmaberry</code>)</td>
+<td>English: working on hardware, the PUMKIN BERRY (lab session 27); Japanese: simulator done (Stage 7)</td>
+</tr>
+<tr>
+<td>e-Card <code>.raw</code> scans (R/S trainers and promos; Emerald and FRLG trainers, Japanese)</td>
+<td>Decode the dot codes and do what the e-Reader did</td>
+<td>Ruby/Sapphire: all cards decode and pass the model; the DRASH BERRY on hardware (lab session 28); short cards fixed after lab session 29. Japanese Emerald's 66 Trainer Hill cards and Japanese FireRed/LeafGreen's 37 Trainer Tower cards: simulator done (Stage 8). The Berry Glitch Fixing Program is refused (it writes the save)</td>
+</tr>
+<tr>
+<td><code>.pk3</code> Pokémon (3,344)</td>
+<td>Varies by event: see docs/PK3_EVENTS.md</td>
+<td><strong>By trade for all</strong> (decided 31 October), each labelled with its original route: working on hardware into English Ruby (lab sessions 29–30); Emerald and FireRed/LeafGreen in the simulator; up to six per sitting (Stage 9)</td>
+</tr>
+<tr>
+<td><code>.ect</code> e-Reader trainers (166)</td>
+<td>e-Reader Mystery Event (<code>addtrainer</code>)</td>
+<td>Simulator done: each matches its card's trainer byte for byte</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Out of scope:</strong> files meant for other games or for the GameCube (the Channel, Colosseum and
+Pinball e-Cards; Pokémon from GameCube bonus discs).</p>
+<p><strong>Routes that write the save directly.</strong> Some original routes (many Pokémon distributions, as
+far as we know, and the Berry Glitch Fixing Program) sent a program over the cable that wrote
+the save itself, without the game's menus. That conflicts with the rule that our code never
+writes cartridge saves. <strong>The user decides</strong> how to handle these; until then, the nearest route
+that leaves the game in charge (for Pokémon, a trade through the game's own Trade Centre) is the
+one to plan for, labelled as such.</p>
+<h2 id="stage-0-make-room-and-tidy-up-done-29-october-2026">Stage 0: Make room and tidy up (done, 29 October 2026)</h2>
+<ul>
+<li><strong>Free up memory.</strong> Move the lab instrumentation (flick tables, link scope, command capture,
+  timing calibration) into a separate lab build, so the everyday distributor has room to grow.
+  Before this, 64 bytes were left below <code>0x0203AE00</code>.</li>
+<li><strong>Settings from the PC.</strong> The serial number and the host's language come from the PC (or the
+  game; see Stage 1) rather than being fixed in the code.</li>
+<li><strong>Check cards before sending them.</strong> When loading a <code>.wc3</code>, check the card's and the script's
+  CRC-16 (the game's own <code>CalcCRC16WithTable</code>), the script's magic and empty map fields, and the
+  card size against the language. Warn about anything odd.</li>
+<li><strong>Small fixes.</strong></li>
+<li>Ignore the harmless echoed acknowledgements ("unknown command 0xBD / 0x96"). Done: a word is
+    ignored only when it is exactly our own last acknowledgement, so a genuinely unknown command
+    is still refused.</li>
+<li>The "second visit" to the Mystery Gift menu: the game had been started before the adapter
+    was ready. On opening ふしぎな おくりもの, it found no adapter and offered the e-Reader instead
+    (corrected in lab session 22). The fix is the start-up order: see the hand-over's to-do list.</li>
+</ul>
+<p>Results:</p>
+<ul>
+<li>The everyday adapter build is 10,792 bytes, with about 960 bytes spare.</li>
+<li>The lab build (<code>--lab</code>) is 11,660 bytes. It keeps the instruments but leaves out the serial
+  sweep.</li>
+</ul>
+<h2 id="stage-1-wonder-cards-for-every-gen-3-game-simulator-done-japanese-emerald-confirmed-on-hardware">Stage 1: Wonder Cards for every Gen 3 game (simulator done; Japanese Emerald confirmed on hardware)</h2>
+<ul>
+<li><strong>Recognise the game.</strong> The adapter reads the version and language from the game's own
+  broadcast data (command 0x16), then picks the distributor serial and card size itself.</li>
+<li><strong>A table of serials</strong>, with a <code>--serial</code> override:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Serial</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese Emerald</td>
+<td>0x7F7F</td>
+<td>confirmed on hardware (lab session 19); chosen automatically (session 21)</td>
+</tr>
+<tr>
+<td>English LeafGreen</td>
+<td>0x7F7D</td>
+<td>confirmed on hardware (lab session 23)</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>0x7F7D</td>
+<td>from the English decomps; confirm with <code>--sweep-serial</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each confirmed result goes into the table.
+- <strong>FireRed and LeafGreen.</strong> Their Mystery Gift is the same protocol (pret/pokefirered), and
+  <code>Rfu_GetWonderDistributorPlayerData</code> is identical. In the simulator, an English FireRed now
+  receives a full-size (0x14C) card from serial 0x7F7D with an English host.
+- <strong>The host's language follows the game,</strong> both in its broadcast data and in its link-player
+  block. The trace names the game, for example "broadcast data (0x16) … - Japanese Emerald".
+- <strong>Hardware.</strong> Japanese Emerald: game recognised, serial chosen and two cards received back to
+  back without <code>--serial</code> (lab session 21). English LeafGreen: the full-size Aurora Ticket card, first time, serial 0x7F7D (lab session 23).
+  Still to do, a short session per cartridge: English and European Emerald, FireRed, and
+  LeafGreen in other languages. <strong>Testers welcome.</strong></p>
+<h2 id="stage-2-wonder-news-simulator-done-29-october-2026-hardware-to-come">Stage 2: Wonder News (simulator done, 29 October 2026; hardware to come)</h2>
+<p>The same Mystery Gift steps, but the server tells the game to save news rather than a card.
+After receiving news, the delivery man gives berries.</p>
+<ul>
+<li><code>news --news FILE</code> (formerly <code>--wonder-news</code>): the distributor advertises news (hasNews, <code>ACTIVITY_WONDER_NEWS</code>).</li>
+<li>It sends the news under <code>MG_LINKID_NEWS</code>, and reads the game's answer: FALSE if the game saved
+    it, TRUE if it already had the same news.</li>
+<li>It then ends with "news received" or "you already had it", as the decomp's server does.</li>
+<li><strong>Sizes.</strong></li>
+<li>English news is 444 bytes (pokeemerald).</li>
+<li><strong>Japanese news is taken to be 202 bytes.</strong> That's unconfirmed: the Japanese Old Sea Map card
+    showed that Japanese text fields are 18 bytes, against 40 in English. A real Japanese news
+    item will settle it.</li>
+<li><strong>File checks.</strong> Files can be the bare news, or the save's form with the CRC-16 in front. The
+  CRC is checked, and news ID 0 is reported, since the game treats it as no news.</li>
+<li><strong>The lab build</strong> leaves Wonder News out, to stay inside the memory limit.</li>
+</ul>
+<p><strong>Needs:</strong> a real Wonder News file for the game and language, and one hardware run.</p>
+<h2 id="stage-3-mystery-event-for-ruby-and-sapphire-the-e-reader-route-done-on-hardware-the-eon-ticket-session-26">Stage 3: Mystery Event for Ruby and Sapphire (the e-Reader route; done on hardware: the Eon Ticket, session 26)</h2>
+<p>Done in the simulator:</p>
+<ul>
+<li><code>firmware/programs/ereader.c</code> (4 KB) plays the e-Reader in either cable role.</li>
+<li><code>tests/link_game_model.py</code> is a Ruby written from the behaviour in docs/EREADER.md.</li>
+<li>The simulator models the four-player link mode (<code>attach_mp_game</code>).</li>
+<li>Three tests (game as master, game as slave, dry run) and seven planted bugs.</li>
+</ul>
+<p>On hardware (sessions 24–25):</p>
+<ul>
+<li>With the game as master, link players were exchanged with 0 mismatches, and a 1,012-byte
+  block went across.</li>
+<li>Ruby's menu needs the game to be master; the tool now says to swap the ends otherwise.</li>
+<li>The <code>.me3</code> file is the game's <em>saved</em> form: sent raw, the game stores nothing. The tool now
+  wraps it in a Mystery Event script that makes the game store exactly its contents, checked
+  with a model of Ruby's engine (<code>tests/mevent_model.py</code>).</li>
+</ul>
+<p>On hardware (session 26): the wrapped Eon Ticket went across with 0 mismatches, Ruby saved it,
+and Norman gave the ticket in Petalburg City Gym.</p>
+<p>Still to come: Sapphire and other languages. (The Eon Ticket as a Record Mixing gift works on hardware too: Stage 12's table.)</p>
+<ul>
+<li><strong>The DUO plays the e-Reader</strong> on the standard link (two-player mode at 115 kbit/s), as a
+  separate GBA program.</li>
+<li><strong>How Ruby receives an event</strong> (pret/pokeruby):</li>
+<li>the link-player exchange, where the languages must match;</li>
+<li>one block of up to about 2 KB, holding a Mystery Event script;</li>
+<li>the game runs the script, then saves.</li>
+<li><strong>The simulator</strong> gains a model of two-player link mode and Ruby's Mystery Event menu.</li>
+<li><strong>Needs</strong> a GBA link cable (AGB-005), because two-player mode uses the SD line, which Game Boy
+  and Game Boy Color cables don't carry.</li>
+<li><strong>First goal:</strong> the English Eon Ticket, from carefully checked data.</li>
+</ul>
+<h2 id="stage-4-enigma-berries-done-on-hardware-the-pumkin-berry-session-27">Stage 4: Enigma Berries (done on hardware: the PUMKIN BERRY, session 27)</h2>
+<ul>
+<li>A <code>.ecb</code> is the saved <code>EnigmaBerry</code> record (1,328 bytes; docs/EREADER.md). The tool checks it
+  (checksum with the pointers as 0, growth time, yield) and wraps it: <code>checkcompat</code>, <code>checksum</code>,
+  <code>setenigmaberry</code>, <code>end</code>.</li>
+<li>The model of Ruby's engine (<code>tests/mevent_model.py</code>) now carries out <code>setenigmaberry</code> and the
+  game's validity check. Two tests and three planted bugs.</li>
+<li>Checked locally with the six English e-Card berries: each stored exactly, in Ruby and Sapphire.</li>
+<li><strong>On hardware (session 27):</strong> the PUMKIN BERRY went across with 0 mismatches, and Norman gave
+  it. He won't give one while the bag or PC holds an e-Reader berry already.</li>
+<li><strong>Found on the way:</strong> the "player 0" report can be wrong (session 27). To fix: decide the role
+  from SIOCNT's player ID after each transfer, not from SI.</li>
+</ul>
+<h2 id="stage-5-wonder-cards-for-every-game-waiting">Stage 5: Wonder Cards for every game (waiting)</h2>
+<p>Check all 68 <code>.wc3</code> files with the tool's own checks, then hardware runs on the cartridges to
+hand. <strong>Waiting:</strong> the user's cable stays fitted for the e-Reader route for now.</p>
+<h2 id="stage-6-e-card-scans-simulator-done-31-october-2026-hardware-next">Stage 6: e-Card scans (simulator done, 31 October 2026; hardware next)</h2>
+<ul>
+<li><code>duo_events.py</code> reads <code>.raw</code> strips: blocks, interleaved Reed-Solomon codewords (parity
+  checked), strip headers and titles, strips joined, vpk0 unpacked; then it finds the card's own
+  Mystery Event script and sends it as the e-Reader did (docs/EREADER.md).</li>
+<li>All 186 Ruby/Sapphire cards in the gallery decode (berries, Battle-e trainers, the US Eon
+  Ticket, the Japanese Decoration Present); the model accepts each in its own language, every
+  trainer passes the game's checksum, and the berries and the Eon Ticket match the community's
+  saved files byte for byte.</li>
+<li>The model now carries out <code>addtrainer</code> (the game's own check) and records <code>runscript</code>.</li>
+<li>Two tests (with made-up cards built by <code>tests/ecard_fixtures.py</code>) and five planted bugs.</li>
+<li><strong>On hardware:</strong> send a trainer card, e.g. <code>08-A001 RS - Cool Trainer Devin (USA).raw</code>, then
+  visit the old man's house in Mossdeep City.</li>
+</ul>
+<h2 id="stage-7-japanese-ruby-and-sapphire-simulator-done-31-october-2026">Stage 7: Japanese Ruby and Sapphire (simulator done, 31 October 2026)</h2>
+<ul>
+<li>The Japanese language mask is <strong>0x0001</strong>, read from Nintendo's own Japanese cards. Japanese
+  <code>.me3</code> and <code>.ecb</code> files are wrapped with it; Japanese cards go as they are.</li>
+<li>The tool warns at link-up when the event's language isn't the game's.</li>
+<li>The guided start-up gives the Japanese menu (ふしぎな できごと). The Japanese unlock phrase is
+  still unconfirmed.</li>
+<li><strong>Needs</strong> a Japanese Ruby or Sapphire for a hardware run.</li>
+</ul>
+<h2 id="stage-8-the-other-e-reader-protocols-japanese-part-1-done-in-the-simulator-1-november-2026">Stage 8: The other e-Reader protocols (Japanese; part 1 done in the simulator, 1 November 2026)</h2>
+<ol>
+<li><strong>Emerald's Trainer Hill e-Cards: simulator done.</strong> Not a new protocol after all: the e-Reader
+   screen gives a partner 10 frames, and one that answers in time is treated as an e-Reader
+   already running Emerald's program, so the Mystery Event link carries the Trainer Hill set.
+   All 66 cards decode (docs/EREADER.md). Hardware next, with the user's Japanese Emerald.</li>
+<li><strong>FireRed/LeafGreen's Trainer Tower e-Cards: simulator done</strong> (link type 0x5502, the same
+   screen; one floor per card; all 37 decode). Japanese cartridges only.</li>
+</ol>
+<h2 id="stage-9-pokemon-pk3-step-1-done-31-october-2026">Stage 9: Pokémon (<code>.pk3</code>; step 1 done, 31 October 2026)</h2>
+<ol>
+<li><strong>Done: how each event was given out</strong> (docs/PK3_EVENTS.md). <code>duo_events.py pk3-info</code> reads
+   both PKHeX's decrypted form and the game's own. Of 3,344 files: 435 by trade (the Mystery
+   Mew), about 2,700 by routes that wrote the save (multiboot cartridges such as Aura Mew, event
+   machines such as PCNY's, GameCube discs), 167 never distributed, 17 unknown.</li>
+<li><strong>Decided (31 October): the trade route for all.</strong> Authentic for the Mystery Mew; for the
+   rest, labelled as the nearest route that leaves the game in charge. Never-distributed
+   Pokémon are offered the same way, marked as such. No multiboot save writer of our own; since 19 November
+   the DUO can send a multiboot program from the user's own file or ROM, exactly as the games do
+   (docs/MULTIBOOT.md), behind <code>--send</code>.</li>
+<li><strong>The trade distributor: working on hardware with English Ruby (lab session 29)</strong>, both cable
+   roles in the simulator (docs/TRADE.md). <code>duo_events.py trade --pk3 FILE</code>. Leaving the room
+   fixed afterwards in the simulator.</li>
+<li><strong>Emerald and FireRed/LeafGreen: working on hardware (lab session 31).</strong> The same protocol;
+   the DUO sends the progress flags they check, and the tool warns before a trade they'd refuse.
+   A Jirachi into Japanese Emerald, the Aura Mew into English LeafGreen, and two of four in one
+   LeafGreen sitting. The walk out when the player stands in the way was fixed afterwards, and since
+   8 November the walk waits a moment for a player in its way, then goes round, and never gives up.</li>
+</ol>
+<h2 id="stage-10-secret-bases-by-record-mixing-working-on-hardware-with-english-ruby-6-7-november-2026">Stage 10: Secret Bases by Record Mixing (working on hardware with English Ruby, 6-7 November 2026)</h2>
+<p>Not part of the original goal; asked for on 3 November. The DUO sits in the Record Corner as the
+other player and hands the game up to twenty Secret Bases (<code>.sb3</code>, docs/SB3_FORMAT.md, made from
+base cards or read from save backups); the game files them and saves itself, and its own bases come
+back to the PC. <code>python duo_events.py mix --base FILE.sb3 ...</code>. Details: docs/RECORD_MIXING.md.</p>
+<ul>
+<li>Step 1 (research) and step 2 (<code>secret_bases.py</code>, <code>mix.c</code>, the Record Corner model, six tests)
+  done.</li>
+<li>Step 3: hardware. The black screen of lab session 31 (the fade-in's "ready" barrier) was fixed;
+  on 6-7 November English Ruby mixed bases, an old man, a trend, TV shows and news, and a whole
+  record made in the Record Workshop, and the game's own record came back. The user considers Secret
+  Bases and Record Mixing done for now. Emerald's own layout built 19 November (<code>mix --layout emerald</code>, simulator; for Japanese Emerald).</li>
+<li>7 November (hardware): the DUO paced along the left wall when the player stood in its way. The
+  cause was the route planner reading leftover bytes beside the room; fixed on 8 November, with a
+  walk that waits, then goes round, and never crosses another seat.</li>
+</ul>
+<h2 id="stage-11-everything-upstairs-in-the-pokemon-centre-asked-for-on-5-november-2026-to-plan-first">Stage 11: Everything upstairs in the Pokémon Centre (asked for on 5 November 2026; to plan first)</h2>
+<p>The user would like the DUO to be a partner for every service on a Pokémon Centre's upper floor.
+<strong>A plan is to be agreed before any coding.</strong> Where each service stands:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Games</th>
+<th>Where we are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trade Center</td>
+<td>all five</td>
+<td>Working on hardware (Stage 9)</td>
+</tr>
+<tr>
+<td>Record Corner</td>
+<td>Ruby, Sapphire, Emerald</td>
+<td>Working on hardware with Ruby (6 November). Every part of a record, not only bases: formats docs/RECORD_FORMATS.md, plan docs/RECORD_WORKSHOP.md</td>
+</tr>
+<tr>
+<td><strong>Colosseum: single and double battles</strong></td>
+<td>all five</td>
+<td><strong>A battle partner</strong>: the probe's battle worked on hardware with English Ruby (7 November); since 8 November the PC chooses the DUO's moves (easy, medium, elite, impossible), singles and doubles, in the simulator; hardware next. Ruby and Sapphire so far</td>
+</tr>
+<tr>
+<td>Colosseum: multi battle</td>
+<td>all five</td>
+<td>Needs four players: Stage 12, step C (cable) or W (wireless)</td>
+</tr>
+<tr>
+<td>Union Room, wireless trade/battle/Record Mixing, Berry Crush and the rest</td>
+<td>Emerald, FireRed/LeafGreen</td>
+<td>Wireless Adapter only: all of them listed in Stage 12</td>
+</tr>
+<tr>
+<td>Mystery Gift</td>
+<td>Emerald, FireRed/LeafGreen</td>
+<td>Working (Stage 1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The battle partner: the design is docs/BATTLE.md</strong> (5 November): a set of <code>.pk3</code> files for its
+team; easy, medium and elite levels (easy not stupidly easy; elite highly intelligent and
+strategic). Its outline: In a Gen 3 link battle the master's GBA runs the battle and
+sends the other GBA a stream of controller commands for its own Pokémon (show this, play that,
+choose an action, choose a move); the other GBA answers each one. With the cable as fitted the
+game is the master, so the DUO plays the follower: it answers every command, and for the choices it
+asks the PC, which picks moves for a team given as files (<code>.pk3</code>s, a Secret Base's team, an
+e-Reader trainer). Steps: read pokeruby/pokeemerald's link battle (setup, the controller commands,
+the follower's controller); a hardware probe that only records what the game sends; a model; the
+program; then the PC's choices.</p>
+<h2 id="stage-12-every-link-and-wireless-feature-even-the-obscure-ones-asked-for-on-7-november-2026">Stage 12: Every link and wireless feature, even the obscure ones (asked for on 7 November 2026)</h2>
+<p>The user would like the DUO to take part in <strong>every</strong> multiplayer feature of Ruby, Sapphire,
+Emerald, FireRed and LeafGreen. This is the full list, with where each stands. Sources: pret's
+pokeruby, pokeemerald and pokefirered (<code>cable_club.c</code>, <code>record_mixing.c</code>, <code>berry_blender.c</code>,
+<code>contest_link.c</code>, <code>union_room*.c</code>, <code>berry_crush.c</code>, <code>pokemon_jump.c</code>, <code>dodrio_berry_picking.c</code>,
+<code>battle_tower.c</code>, <code>mystery_gift*.c</code>, <code>link_rfu*.c</code>); Bulbapedia's multiplayer and Wireless
+Adapter pages for the player counts.</p>
+<p><strong>Two ways in.</strong> <em>The cable as fitted</em> is a two-player Game Link Cable: with the serial port
+working normally the DUO's GBA is one player. To fill the extra places of a four-player feature
+on the cable it would have to drive the data line by hand and play three GBAs at once (step C
+below: possible in principle, untried). <em>The Wireless Adapter</em> (Emerald, FireRed, LeafGreen only) goes through the
+adapter the DUO already plays for Mystery Gift (docs/WIRELESS.md): there, every other player's
+traffic comes through the adapter, so in principle the DUO can be <strong>several players at once</strong>
+(up to the four others a wireless group allows). That is the only route to the four-player
+features. Each wireless feature first needs the adapter emulation to grow from Mystery Gift's
+one exchange to a game's full wireless session (finding and joining a group, then the feature's
+own link traffic): step W below.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Games</th>
+<th>Link</th>
+<th>Players</th>
+<th>The DUO's part</th>
+<th>Where we are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trade Center</strong></td>
+<td>all five</td>
+<td>cable; wireless (E, FRLG)</td>
+<td>2</td>
+<td>trade partner: Pokémon in, Pokémon out</td>
+<td><strong>Working on hardware</strong> (Ruby, Japanese Emerald, LeafGreen); wireless after step W</td>
+</tr>
+<tr>
+<td><strong>Record Corner</strong> (Record Mixing)</td>
+<td>R, S, E</td>
+<td>cable; wireless (E with E only)</td>
+<td>2-4</td>
+<td>a whole record (docs/RECORD_FORMATS.md)</td>
+<td><strong>Working on hardware with Ruby</strong> (bases); the rest of the record in the simulator; <strong>Emerald in Ruby's layout (the DUO a Ruby player) built 8 November, simulator</strong>; <strong>Emerald's own layout built 19 November (simulator)</strong>; 3-4 players only over wireless, or with multibooted helper GBAs (docs/FOUR_PLAYERS.md)</td>
+</tr>
+<tr>
+<td><strong>Colosseum: single and double battles</strong></td>
+<td>all five</td>
+<td>cable; wireless (E, FRLG)</td>
+<td>2</td>
+<td>the battle partner (docs/BATTLE.md)</td>
+<td>The battle link worked on hardware (7 November); the PC choosing, singles and doubles, four levels (8 November): hardware next. Emerald and FRLG next</td>
+</tr>
+<tr>
+<td>Colosseum: multi battle</td>
+<td>all five</td>
+<td>cable; wireless (E, FRLG)</td>
+<td>4</td>
+<td>three of the four trainers</td>
+<td>Needs step C (cable) or step W (wireless), and doubles in the battle model</td>
+</tr>
+<tr>
+<td><strong>Battle Tower link multi battle</strong></td>
+<td>E</td>
+<td>cable; wireless</td>
+<td>2</td>
+<td>the player's Tower partner (two Pokémon each)</td>
+<td><strong>Built 8 November (<code>duo_events.py tower</code>, the DUO as player 1); 11 November the DUO as player 0 too (the game's own trainers sent back, the game still running the battles): simulator, hardware next.</strong></td>
+</tr>
+<tr>
+<td><strong>Berry Blender</strong></td>
+<td>R, S, E</td>
+<td>cable; wireless (E)</td>
+<td>2-4</td>
+<td>a blending partner: presses on the beat</td>
+<td><strong>Built (two players, either GBA leading, 8 and 11 November): <code>duo_events.py blender</code>, docs/BLENDER.md; simulator, hardware next.</strong> 3-4 players need step C</td>
+</tr>
+<tr>
+<td><strong>Pokémon Contests (link)</strong></td>
+<td>R, S, E</td>
+<td>cable; wireless (E)</td>
+<td>2-4 (NPCs fill the rest)</td>
+<td>a contest entrant: a Pokémon, its condition, its appeals</td>
+<td><strong>Emerald E MODE built (either GBA as player 0; the PC plans the moves, then chooses each round's from the contest so far; 8 and 11 November): simulator, hardware next.</strong> Ruby/Sapphire and G MODE need exactly four players: step C</td>
+</tr>
+<tr>
+<td><strong>Union Room</strong></td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>up to 5</td>
+<td>a player in the room: greetings, chat (Easy Chat words), trainer cards, invitations to trade and battle, the trade board</td>
+<td>After step W</td>
+</tr>
+<tr>
+<td>Union Room chat</td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>up to 5</td>
+<td>a chatting player (fixed or scripted lines, or the PC typing)</td>
+<td>After step W</td>
+</tr>
+<tr>
+<td>Trainer Card exchange</td>
+<td>all five (in the Colosseum and Trade Center; Union Room)</td>
+<td>cable; wireless</td>
+<td>2</td>
+<td>a realistic card</td>
+<td><strong>Working</strong> (the trade's card, 6 November)</td>
+</tr>
+<tr>
+<td><strong>Berry Crush</strong></td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>2-5</td>
+<td>a crusher: presses with good timing</td>
+<td>After step W: <code>berry_crush.c</code></td>
+</tr>
+<tr>
+<td><strong>Pokémon Jump</strong></td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>2-5</td>
+<td>a jumper</td>
+<td>After step W: <code>pokemon_jump.c</code></td>
+</tr>
+<tr>
+<td><strong>Dodrio Berry Picking</strong></td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>2-5</td>
+<td>a picker</td>
+<td>After step W: <code>dodrio_berry_picking.c</code></td>
+</tr>
+<tr>
+<td><strong>Mystery Gift: a distribution</strong></td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>1 + the distributor</td>
+<td>the distributor</td>
+<td><strong>Working on hardware</strong> (Stage 1; Wonder News in the simulator, Stage 2)</td>
+</tr>
+<tr>
+<td>Mystery Gift: "Send" and "Receive" with a friend</td>
+<td>E, FRLG</td>
+<td>wireless</td>
+<td>2</td>
+<td>the friend: takes a game's Wonder Card or News (so the PC can keep it), or gives one</td>
+<td>Not started: <code>mystery_gift_menu.c</code>'s Send/Receive and the Union Room's Wonder Card/News activities; small once step W is done</td>
+</tr>
+<tr>
+<td>Mystery Event (e-Reader)</td>
+<td>R, S</td>
+<td>cable (the e-Reader's)</td>
+<td>1</td>
+<td>the e-Reader</td>
+<td><strong>Working on hardware</strong> (Eon Ticket, berries, Battle e-Card trainers: Stages 3, 4, 6)</td>
+</tr>
+<tr>
+<td>e-Reader Trainer Hill / Trainer Tower cards</td>
+<td>Japanese E; Japanese FRLG</td>
+<td>cable</td>
+<td>1</td>
+<td>the e-Reader</td>
+<td>Simulator done (Stage 8); hardware next</td>
+</tr>
+<tr>
+<td>Eon Ticket by Record Mixing (the gift item)</td>
+<td>R, S, E</td>
+<td>cable</td>
+<td>2</td>
+<td>player 0's gift</td>
+<td><strong>Working on hardware</strong> (Ruby)</td>
+</tr>
+<tr>
+<td>Ruby/Sapphire with FireRed/LeafGreen</td>
+<td>R, S, E with FRLG</td>
+<td>cable; wireless (E-FRLG)</td>
+<td>2</td>
+<td>trade and battle across the regions (FRLG need the National Pokédex for trades with Hoenn)</td>
+<td>Trades working; battles with the battle partner</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Obscure, and why they're harder or out of reach:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Games</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Four-player cable features (multi battle, 3-4 player Record Mixing, Blender, Contests) on the cable</td>
+<td>R, S, E, FRLG</td>
+<td>In the GBA's multiplayer serial mode each GBA sends one word per exchange, so the way the DUO links today it is one player. But players 2 and 3 are only time slots on the cable's shared data line, which a two-player cable carries too: if the DUO drives that line itself (the serial port's general-purpose mode, bit by bit at the games' 115,200 baud, about 145 GBA cycles a bit), it could send three players' words in a row and be three GBAs. Possible in principle: <strong>the lab program is built (8 November, <code>duo_events.py lab4p</code>, docs/MULTI.md), simulator only; a hardware run next</strong> (step C below).</td>
+</tr>
+<tr>
+<td>GameCube connections: Pokémon Colosseum and XD (trading, the Jirachi bonus disc), Pokémon Box Ruby &amp; Sapphire, Pokémon Channel (Jirachi)</td>
+<td>R, S, E, FRLG</td>
+<td>The GameCube is the master of the JOY Bus; a GBA can only be the follower, so the DUO's GBA can't stand in for a GameCube. Out of reach (and out of scope: Stage 0's goal).</td>
+</tr>
+<tr>
+<td>The Berry Glitch Fixing Program</td>
+<td>R, S</td>
+<td>Sent by the e-Reader or a cable as a program that rewrites the save's clock: it writes the save directly, which our rule forbids. Refused, unless the user decides otherwise.</td>
+</tr>
+<tr>
+<td>Wireless Record Mixing between Emerald and Ruby/Sapphire</td>
+<td>E with R/S</td>
+<td>The games don't do it (Ruby and Sapphire have no wireless); cable only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Order of work</strong> (each step through the simulator, with planted bugs, before hardware):</p>
+<ol>
+<li>Done: Record Mixing's whole record on hardware with Ruby (7 November). Emerald's own layout
+   and parts (the DUO saying "Emerald") when the user wants them.</li>
+<li>The battle partner on the DUO: singles and doubles chosen by the PC (8 November, simulator);
+   Emerald and FireRed/LeafGreen's Colosseums and elite in doubles followed the same day; hardware
+   next; then the multi battles (docs/MULTI.md: the Battle Tower's link multi battle first).</li>
+<li>The Berry Blender and link Contests (cable, Ruby/Sapphire/Emerald): one model each, from pret.</li>
+<li><strong>Step W, the wireless session</strong>: the adapter emulation from Mystery Gift grown into a full
+   wireless group (pret's <code>link_rfu*.c</code>, then a hardware probe that only records), first as one
+   player (wireless Trade Center and Colosseum), then as several.</li>
+<li><strong>Step C, three players on the cable</strong> (for Ruby and Sapphire especially, which have no
+   wireless): a probe that drives the data line by hand and answers in players 2 and 3's slots
+   while the game is only looking for players; then the link stages of the four-player features.</li>
+<li>On top of step W: the Union Room (cards, chat, invitations), Mystery Gift with a friend, the
+   wireless minigames (Berry Crush, Pokémon Jump, Dodrio Berry Picking), and the four-player
+   features (multi battle, 3-4 player Record Mixing, Blender and Contests) over wireless.</li>
+</ol>
+<h2 id="tidying-done-on-30-october">Tidying done on 30 October</h2>
+<ul>
+<li><strong>One events tool</strong>, <code>duo_events.py</code>, with <code>gift</code>, <code>news</code> and <code>event</code> commands.
+  <code>duo_wireless.py</code> is a stub that translates the old options.</li>
+<li><strong>A guided start-up.</strong> Both GBAs off; the DUO's on; progress bars; "Ready", then the game, with
+  each game's menu and unlock phrase.</li>
+<li><strong>It finishes by itself</strong> when the game has the gift.</li>
+<li><strong>It warns</strong> when a card's file name names another game.</li>
+<li><strong>Missing Datel builds</strong> skip tests rather than failing them.</li>
+</ul>
+<h2 id="throughout">Throughout</h2>
+<ul>
+<li>The DUO never writes to cartridges. Back up before any gift.</li>
+<li>No Nintendo files (ROMs, <code>.wc3</code> files, distribution software) or personal data in the
+  repository.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-hardware-queue.html">&larr; What&#x27;s waiting for real hardware</a><a class="next" href="lib-history.html">How it got here &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

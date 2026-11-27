@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The .sb3 file – one Secret Base · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content=".pk3, .wc3 and .me3 files all hold the game&#x27;s own structure, byte for byte, with no header or wrapper of their own. A .pk3 is the 80 or 100 bytes of a Pokémon as the game stores it…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html" aria-current="page">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The .sb3 file – one Secret Base</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-idea">The idea</a></li>
+<li><a href="#layout">Layout</a><ul>
+<li><a href="#why-some-fields-are-always-0-in-a-file">Why some fields are always 0 in a file</a></li>
+<li><a href="#the-language-byte">The language byte</a></li>
+</ul>
+</li>
+<li><a href="#what-a-valid-sb3-is">What a valid .sb3 is</a></li>
+<li><a href="#sending-several">Sending several</a></li>
+<li><a href="#reading-bases-out-of-a-game">Reading bases out of a game</a></li>
+<li><a href="#making-one-by-hand-the-base-card">Making one by hand: the base card</a></li>
+<li><a href="#appendix-the-24-rooms">Appendix: the 24 rooms</a></li>
+<li><a href="#version">Version</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/SB3_FORMAT.md">docs/SB3_FORMAT.md</a> in the repository.</p>
+
+<p><strong>Status (4 November 2026): specification, version 1. <code>secret_bases.py</code> reads, checks and writes it;
+<code>duo_events.py mix</code> sends it.</strong>
+Background and the Record Mixing protocol are in <code>docs/RECORD_MIXING.md</code>.</p>
+<h2 id="the-idea">The idea</h2>
+<p><code>.pk3</code>, <code>.wc3</code> and <code>.me3</code> files all hold <strong>the game's own structure, byte for byte</strong>, with no
+header or wrapper of their own. A <code>.pk3</code> is the 80 or 100 bytes of a Pokémon as the game stores
+it. A <code>.wc3</code> is the Wonder Card as the game stores it. A <code>.me3</code> is the Mystery Event as the game
+receives it. Anything that knows the game knows the file, and the file name carries the human
+description.</p>
+<p><code>.sb3</code> follows the same pattern. <strong>An <code>.sb3</code> file is exactly 160 bytes: one <code>struct SecretBase</code>,
+as it sits in a Gen 3 save's list of twenty bases and as it travels in a Record Mixing record.</strong></p>
+<ul>
+<li><strong>One base per file.</strong> The tool loads several files for one sitting, up to twenty.</li>
+<li><strong>Byte order:</strong> little-endian throughout, as on the GBA.</li>
+<li><strong>Layout:</strong> Emerald's, which is the same as Ruby's and Sapphire's except for one byte (0x0D, the
+  language). The file therefore works for all three games.</li>
+<li><strong>No checksum.</strong> The game keeps none for a base, so the file has none either. The tool's
+  checks (below) do that job.</li>
+</ul>
+<h2 id="layout">Layout</h2>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>In a file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>1</td>
+<td>location (<code>secretBaseId</code>)</td>
+<td>one of the 75 location IDs (appendix of <code>RECORD_MIXING.md</code>); never 0</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>1</td>
+<td>flags</td>
+<td>bit 4 = owner's gender (0 boy, 1 girl); <strong>all other bits 0</strong></td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>7</td>
+<td>owner's name</td>
+<td>Gen 3 text, ended and padded with 0xFF; at most 7 characters (Japanese: 5)</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>2</td>
+<td>owner's trainer ID</td>
+<td>u16, the public ID players see</td>
+</tr>
+<tr>
+<td>0x0B</td>
+<td>2</td>
+<td>owner's secret ID</td>
+<td>u16</td>
+</tr>
+<tr>
+<td>0x0D</td>
+<td>1</td>
+<td>language</td>
+<td>the name's language: 1 Japanese, 2 English, 3 French, 4 Italian, 5 German, 7 Spanish; 0 = not known</td>
+</tr>
+<tr>
+<td>0x0E</td>
+<td>2</td>
+<td>bases the owner has received</td>
+<td>u16 (<code>numSecretBasesReceived</code>); 0 for a hand-made base</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td>1</td>
+<td>times entered</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>1</td>
+<td>unused</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>0x12</td>
+<td>16</td>
+<td>decorations</td>
+<td>decoration IDs 1–120, used slots first, then 0s</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>16</td>
+<td>decoration positions</td>
+<td>for each decoration: x in the high four bits, y in the low four; 0 for an empty slot</td>
+</tr>
+<tr>
+<td>0x32</td>
+<td>2</td>
+<td>padding</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>0x34</td>
+<td>24</td>
+<td>team: personality</td>
+<td>six u32</td>
+</tr>
+<tr>
+<td>0x4C</td>
+<td>48</td>
+<td>team: moves</td>
+<td>six × four u16 move IDs (1–354), 0 = no move</td>
+</tr>
+<tr>
+<td>0x7C</td>
+<td>12</td>
+<td>team: species</td>
+<td>six u16, the games' internal species numbers (the same numbers a <code>.pk3</code> uses); 0 = empty</td>
+</tr>
+<tr>
+<td>0x88</td>
+<td>12</td>
+<td>team: held items</td>
+<td>six u16 item IDs, 0 = none</td>
+</tr>
+<tr>
+<td>0x94</td>
+<td>6</td>
+<td>team: levels</td>
+<td>1–100</td>
+</tr>
+<tr>
+<td>0x9A</td>
+<td>6</td>
+<td>team: EVs</td>
+<td>0–255, one number per Pokémon (the game puts it in all six stats)</td>
+</tr>
+</tbody>
+</table>
+<p>The team's six entries line up across the arrays: entry <em>k</em> is <code>personality[k]</code>, <code>moves[4k..4k+3]</code>,
+<code>species[k]</code>, <code>heldItems[k]</code>, <code>levels[k]</code> and <code>EVs[k]</code>.</p>
+<h3 id="why-some-fields-are-always-0-in-a-file">Why some fields are always 0 in a file</h3>
+<p>A few bytes describe <strong>the receiving player's</strong> copy of a base, not the base itself:</p>
+<ul>
+<li>whether that player has registered the base, and the "new" and "to register" markers (bits 0–3
+  and 6–7 of 0x01);</li>
+<li>whether they've battled the owner today (bit 5);</li>
+<li>how often they've entered it (0x10).</li>
+</ul>
+<p>A file is the base as its owner would hand it over, so these are 0. A reader <strong>accepts</strong> a file
+with them set and clears them. The game clears most of them itself on receipt anyway.</p>
+<h3 id="the-language-byte">The language byte</h3>
+<p>Ruby and Sapphire have no language byte (0x0D is padding there, normally 0). Emerald stores one,
+and overwrites it with its own language when the base comes from a Ruby or Sapphire. In a file,
+0x0D says <strong>which alphabet the name is written in</strong>, so the tool can show it and refuse to send
+a Japanese name to a European game or the other way round. A base read from a Ruby or Sapphire
+save gets the language from the cartridge's game code (AXV<strong>E</strong> English, AXV<strong>D</strong> German, and so
+on). A base whose language really isn't known keeps 0, and the tool treats it as matching the
+game it's sent to.</p>
+<h2 id="what-a-valid-sb3-is">What a valid <code>.sb3</code> is</h2>
+<p>The tool refuses a file, and gives the reason, when any of these fail.</p>
+<p><strong>Structure</strong> (the game would misbehave otherwise):</p>
+<ol>
+<li>The file is exactly 160 bytes.</li>
+<li>The location is one of the 75 real IDs.</li>
+<li>The name has 1 to 7 characters (Japanese: 1 to 5), uses only characters of its language's
+   alphabet, and is padded with 0xFF.</li>
+<li>Decorations: IDs 1–120, packed from the first slot, each with its position. Empty slots are 0
+   in both arrays.</li>
+<li>Team: between 1 and 6 Pokémon, packed from the first entry. Each has:</li>
+<li>a real species (internal 1–411, excluding the unused 252–276, and never the Egg, 412);</li>
+<li>a level from 1 to 100;</li>
+<li>at least one move, all moves real (1–354) and none repeated;</li>
+<li>an item that's 0 or one the target game has (Ruby and Sapphire 1–348, Emerald 1–376) and isn't
+     a key item.
+   Entries after the team are all 0.</li>
+</ol>
+<p><strong>Fair play</strong> (the game would accept it, but a real player couldn't have made it): the tool warns
+by default, and refuses with <code>--strict</code>.</p>
+<ol>
+<li>Every decoration sits on the floor of its location's room, and none overlap. The room's size
+   and walls come from its map. The 24 room shapes are listed below.</li>
+<li>No more decorations of a kind than a player's decoration bag holds (desks, chairs, plants and
+   posters 10 each; ornaments and mats 30; dolls 40; cushions 10).</li>
+<li>Each Pokémon's moves are ones its species can know at that level, and its EV number is at most
+   85 (the most a real Pokémon's average can be: 510 ÷ 6).</li>
+</ol>
+<p>What a base <strong>can't</strong> carry: a shiny Pokémon or chosen IVs. In battle the game makes every base
+Pokémon with IVs of 15 and a random, never-shiny trainer ID, so the personality decides only its
+nature, gender and ability.</p>
+<h2 id="sending-several">Sending several</h2>
+<p><code>duo_events.py mix</code> takes a list, for example:</p>
+<pre><code>python duo_events.py mix --base &quot;WILLOW - Tree 1, Route 121 (ENG).sb3&quot; &quot;ODA - Red cave 1, Route 118 (ENG).sb3&quot;
+</code></pre>
+<ul>
+<li><strong>Up to 20 files.</strong> The first one goes in slot 0, where a real player's own base would be; the
+  rest go in slots 1 to 19. The game can keep at most 19 bases from others, so a twentieth is
+  only worth sending if one of the others is sure to be refused.</li>
+<li><strong>The tool refuses a set</strong> that would trip the game's own filing rules:</li>
+<li>two bases at the same location (the game keeps only the first);</li>
+<li>two bases with the same owner, i.e. the same gender, IDs and name (the game keeps only one).</li>
+<li><strong>It warns at the link</strong> when a base's owner matches the player in the game (the game would
+  delete it as the player's own). The game's link player gives its name and trainer ID.</li>
+<li><strong>After the sitting</strong> it says which bases the game kept. The game's own twenty come back in the
+  same exchange, so the tool runs the game's filing on both sets: a base at the player's own spot,
+  or where the player has registered a base, or with all nineteen slots registered, isn't kept, and
+  the tool says why. It can't see whether the player has Secret Power; without it, the game keeps
+  none.</li>
+</ul>
+<h2 id="reading-bases-out-of-a-game">Reading bases out of a game</h2>
+<p><code>duo_events.py bases SAVE</code> reads a save backup made by <code>maxduo_saves.py</code>, on the PC. It never
+touches the cartridge. (<code>mix</code> with no bases reads them over the link instead, and keeps them as
+<code>.sb3</code> files in a <code>bases</code> folder.)</p>
+<ul>
+<li>It finds the newest valid copy of the save, puts SaveBlock 1 together from sections 1 to 4, and
+  reads the twenty bases. They start at 0x1A08 in Ruby and Sapphire and at 0x1A9C in Emerald.
+  FireRed and LeafGreen have no Secret Bases.</li>
+<li><strong>It tells the game apart by the cartridge's game code</strong>, which <code>maxduo_saves.py</code> puts in the
+  backup's folder name (AXV/AXP Ruby/Sapphire, BPE Emerald, BPR/BPG FireRed/LeafGreen). A save's
+  own bytes don't reliably say: a test on an English Ruby save looked like Emerald.</li>
+<li>It writes one <code>.sb3</code> for every slot that holds a base. Each file is cleaned up as above:
+  receiver-only fields set to 0, the language byte filled in.</li>
+<li><strong>Slot 0 is the player's own base, and its team in the save is out of date.</strong> The game only
+  fills that team in at the moment it mixes records (<code>SetPlayerSecretBaseParty</code>), from the party
+  it has then. So for slot 0 the tool builds the team the same way, from the save's party:</li>
+<li>species, level, personality, held item and moves;</li>
+<li>the average of each Pokémon's six EVs;</li>
+<li>Eggs left out.
+  That's exactly what a real Record Mixing would hand over.</li>
+<li><strong>File names</strong> follow the EventsGallery's style, with the owner, the room and the route, for
+  example <code>WILLOW - Tree 1, Route 121 (ENG).sb3</code>. When read from a save, the save it came from is
+  added, so the file can be traced.</li>
+</ul>
+<p><em>Checked against a real save:</em> an English Ruby backup holds the player's own base in slot 0 at
+location 222 (shrub, room 3, Route 120). Its team was empty, as expected, and the language byte
+was 0.</p>
+<h2 id="making-one-by-hand-the-base-card">Making one by hand: the base card</h2>
+<p>Most <code>.sb3</code> files will be written by hand, so the tool also turns a short text <strong>base card</strong>
+into an <code>.sb3</code>, and an <code>.sb3</code> back into a card:</p>
+<pre><code>python duo_events.py base make &quot;Willow.txt&quot;         # writes &quot;WILLOW - Tree 1, Route 121 (ENG).sb3&quot;
+python duo_events.py base show &quot;WILLOW - Tree 1, Route 121 (ENG).sb3&quot;
+</code></pre>
+<p>The card is only a way of writing an <code>.sb3</code>. <strong>The <code>.sb3</code> is what's shared, checked and sent.</strong> A
+card looks like this:</p>
+<pre><code># Secret Base card
+owner      = WILLOW
+gender     = girl
+language   = English
+id         = 01234
+secret id  = 56789          # optional: chosen at random if left out
+received   = 0              # optional
+location   = Tree, room 1, Route 121   # or the ID: 162 (Route 121 has two trees)
+
+decoration = Small Desk at 2, 3        # up to 16
+decoration = Pikachu Doll at 5, 4
+decoration = Red Plant at 6, 3
+
+# up to 6: species, level, item, moves, EV number, and a nature (or an exact personality)
+pokemon = Swampert  Lv 45 @ Leftovers : Surf, Earthquake, Protect, Rest   EV 85  nature Brave  male
+pokemon = Manectric Lv 43 @ Magnet    : Thunderbolt, Roar, Quick Attack, Bite   EV 60
+</code></pre>
+<ul>
+<li>Names of species, moves, items, decorations and locations are matched without minding capitals
+  or spaces. A misspelling is answered with the nearest real name. A location needs the room
+  number, or the entrance (<code>at 43,7</code>), when one route has two of a kind, and the tool lists them.</li>
+<li><code>nature</code>, <code>male</code>/<code>female</code> and <code>ability 1</code>/<code>ability 2</code> make the tool choose a personality value that
+  gives them. <code>personality = 0x1234ABCD</code> sets one exactly.</li>
+<li><code>base make</code> runs every check above and won't write a file that fails the structural ones.</li>
+<li><code>base show</code> prints the card for any <code>.sb3</code>, including ones read from saves, so a real player's
+  base can be copied, changed and sent on.</li>
+</ul>
+<h2 id="appendix-the-24-rooms">Appendix: the 24 rooms</h2>
+<p>A location's room is decided by its ID's tens digit. These are the rooms' map sizes in tiles,
+walls included, from pokeemerald's layouts. Decoration positions are tiles inside them (0–15 each
+way).</p>
+<table>
+<thead>
+<tr>
+<th>Room</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red cave</td>
+<td>11 × 9</td>
+<td>7 × 16</td>
+<td>15 × 8</td>
+<td>9 × 15</td>
+</tr>
+<tr>
+<td>Brown cave</td>
+<td>11 × 9</td>
+<td>14 × 9</td>
+<td>15 × 11</td>
+<td>14 × 12</td>
+</tr>
+<tr>
+<td>Blue cave</td>
+<td>11 × 9</td>
+<td>15 × 7</td>
+<td>10 × 17</td>
+<td>9 × 17</td>
+</tr>
+<tr>
+<td>Yellow cave</td>
+<td>11 × 9</td>
+<td>14 × 9</td>
+<td>12 × 11</td>
+<td>13 × 14</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>11 × 9</td>
+<td>7 × 16</td>
+<td>17 × 8</td>
+<td>14 × 14</td>
+</tr>
+<tr>
+<td>Shrub</td>
+<td>11 × 9</td>
+<td>15 × 7</td>
+<td>13 × 11</td>
+<td>14 × 11</td>
+</tr>
+</tbody>
+</table>
+<p><code>secret_bases.py</code> carries each room's tiles, read from its map and the Secret Base tilesets: floor,
+back wall, walls, the owner's spot, the PC, the doorway, holes. It also carries each decoration's
+size and the tiles it leaves behind, such as the tops of desks and big mats that hold a doll. The
+checks follow decoration.c's <code>CanPlaceDecoration</code>:</p>
+<ul>
+<li>furniture stands on bare floor;</li>
+<li>plants and other tall things may reach up onto the back wall;</li>
+<li>posters go on the back wall;</li>
+<li>dolls and cushions sit on a desk or a mat, and a big doll needs a large spot.</li>
+</ul>
+<h2 id="version">Version</h2>
+<p>This is version 1. If it ever needs to change, the 160-byte record stays as it is. Anything extra
+would go beside it, never inside it, so every <code>.sb3</code> stays exactly what the game holds.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-record-workshop.html">&larr; The Record Workshop – a plan</a><a class="next" href="lib-pk3-events.html">Gen 3 Pokémon in Project Pokémon&#x27;s gallery, and how each was given out &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

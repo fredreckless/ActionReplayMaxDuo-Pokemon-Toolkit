@@ -41,3 +41,9 @@ traded for. The DUO's trainer card shows the event's own trainer (e.g. WISHMKR),
   stages, never during one.
 
 Detail: {{gh:docs/TRADE.md|docs/TRADE.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:ruby_trade|Ruby trades with the DUO, which plays the other player and offers a Swellow.}}

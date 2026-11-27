@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical library · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Every technical note in the repository, rendered in full – hardware, protocols, addresses, formats and methods.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html" aria-current="page">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Technical library</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p>The toolkit's working notes, exactly as they live in the repository's <code>docs/</code> folder, rendered here so they are searchable and linkable. They are the primary record: when a feature page and a note disagree, the note (and the lab session it cites) wins. For the short version, start with <a href="findings.html">Findings, addresses and methods</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Note</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="lib-readme.html">Repository README</a></td>
+<td>The MAX DUO was only ever able to back up DS saves, and Datel's drivers stopped working long ago. This project gives it a second life. One small firmware update for the DUO works w…</td>
+</tr>
+<tr>
+<td><a href="lib-virtual-duo.html">Virtual DUO (design)</a></td>
+<td>The emulated DUO: its C core, the mGBA hooks and the rehearsals against real games.</td>
+</tr>
+<tr>
+<td><a href="lib-savegen.html">Save generator</a></td>
+<td>Making a fresh save and test states from a ROM alone, written by the game's own code.</td>
+</tr>
+<tr>
+<td><a href="lib-how-it-works.html">How It Works</a></td>
+<td>This is the plain-English tour. The details live in HARDWARE.md, PROTOCOL.md and FINDINGS.md.</td>
+</tr>
+<tr>
+<td><a href="lib-hardware.html">Hardware</a></td>
+<td>As far as we could find, this is the first published teardown of the Action Replay MAX DUO. The board is marked REF1662. The chip identities come from photos; the behaviour comes f…</td>
+</tr>
+<tr>
+<td><a href="lib-protocol.html">Protocol</a></td>
+<td>This was worked out from Datel's 2005 PC program (NintendoDSMaxDrive.exe) and from Datel's firmware, read offline. Nothing was learned by sending unknown commands to the device.</td>
+</tr>
+<tr>
+<td><a href="lib-findings.html">Findings</a></td>
+<td>Everything here was measured on one real DUO in October 2026, using read-only lab scripts (maxduosaves.py --lab script ...) and photos of the board. The scripts and the complete ou…</td>
+</tr>
+<tr>
+<td><a href="lib-duo-resources.html">DUO Resources</a></td>
+<td>This page answers one question: are we using everything the Action Replay MAX DUO offers? It covers the GBA's RAM, the DUO's own flash, the USB link, and the parts the toolkit does…</td>
+</tr>
+<tr>
+<td><a href="lib-multiboot.html">Multiboot</a></td>
+<td>1. Link-cable multiboot, GBA to GBA (Normal or Multi-Player mode). The sending GBA runs Nintendo's multiboot library: a handshake written in C, then the BIOS's own transfer, SWI 25…</td>
+</tr>
+<tr>
+<td><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></td>
+<td>Hashes only, no Nintendo data. Use this to check your own extraction. Regenerate it with python tools/gcdisc/catalogue.py extracted &gt; docs/MULTIBOOTCATALOGUE.md (see GAMECUBE_MULTI…</td>
+</tr>
+<tr>
+<td><a href="lib-wireless.html">Wireless</a></td>
+<td>When the main menu opens, the game calls IsWirelessAdapterConnected(). That resets the adapter and runs librfu's Sio32ID exchange:</td>
+</tr>
+<tr>
+<td><a href="lib-wireless-host.html">Wireless Host</a></td>
+<td>Plan: docs/WIRELESSHOST.md.</td>
+</tr>
+<tr>
+<td><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></td>
+<td>This page is for anyone who wants to know what the Pokémon GameCube discs send to a Game Boy Advance over the GameCube–GBA cable, how they send it, and how to run those programs wi…</td>
+</tr>
+<tr>
+<td><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></td>
+<td>(Whether the disc reads it, and what it then shows - "Look at the TV screen." is in the image but unused here - is for the main.dol step.) - What this means for the DUO (conclusion…</td>
+</tr>
+<tr>
+<td><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></td>
+<td>Both are .ciso images (the Dolphin/WIT compact format, 2 MiB blocks). tools/gamecubedisc.py (21 November) reads them on Fred's PC: it lists files, opens the embedded .tgc disc and …</td>
+</tr>
+<tr>
+<td><a href="lib-trade.html">Trade</a></td>
+<td>Decided on 31 October: every Gen 3 Pokémon goes by trade (docs/PK3EVENTS.md). The DUO's GBA plays the second player in a Pokémon Center's Cable Club Trade Center, over the GBA link…</td>
+</tr>
+<tr>
+<td><a href="lib-battle.html">Battle</a></td>
+<td>Asked for on 5 November as part of using every service upstairs in the Pokémon Centre (ROADMAP Stage 11). The user's choices: the DUO's team is a set of .pk3 files; it plays at thr…</td>
+</tr>
+<tr>
+<td><a href="lib-multi.html">Multi</a></td>
+<td>The last kinds of link battle: battles with four battlers on the field. They split by how many GBAs the game expects on the cable, which decides how hard each is. Sources: pret's p…</td>
+</tr>
+<tr>
+<td><a href="lib-four-players.html">Four Players</a></td>
+<td>Fred asked for a wide look. Here are the approaches, each judged on what it needs, what we know, and how likely it is to work.</td>
+</tr>
+<tr>
+<td><a href="lib-union-room.html">Union Room</a></td>
+<td>The Mystery Gift distributor (firmware/programs/adapter.c, WIRELESS.md, DISTRIBUTOR.md) already does most of the wireless plumbing, working on hardware with Japanese Emerald and Le…</td>
+</tr>
+<tr>
+<td><a href="lib-record-mixing.html">Record Mixing</a></td>
+<td>This reads pokeruby and pokeemerald to see how the DUO can sit in a Record Corner as the other player and hand the game Secret Bases, so that the game merges them and saves them it…</td>
+</tr>
+<tr>
+<td><a href="lib-record-formats.html">Record Formats</a></td>
+<td>Sources: pokeemerald src/recordmixing.c (the record and the order the game takes its parts in), include/global.h, include/global.tv.h, include/constants/tv.h, include/battletower.h…</td>
+</tr>
+<tr>
+<td><a href="lib-record-workshop.html">Record Workshop</a></td>
+<td>The Secret Base Workshop (secretbaseworkshop.html) grows into a Record Workshop: one page, still a single file that works offline and on GitHub Pages, with a tab for each part of a…</td>
+</tr>
+<tr>
+<td><a href="lib-sb3-format.html">SB3 Format</a></td>
+<td>.pk3, .wc3 and .me3 files all hold the game's own structure, byte for byte, with no header or wrapper of their own. A .pk3 is the 80 or 100 bytes of a Pokémon as the game stores it…</td>
+</tr>
+<tr>
+<td><a href="lib-pk3-events.html">PK3 Events</a></td>
+<td>Stage 9's first step (31 October 2026). The goal (docs/ROADMAP.md) asks for each file to go by the route it originally came by, wherever that route leaves the game to save it itsel…</td>
+</tr>
+<tr>
+<td><a href="lib-gifts.html">Gifts</a></td>
+<td>This page goes from "I have these discs and cartridges" to "the Jirachi is on my Ruby", using the Action Replay MAX DUO as the sending GBA. The research behind it is in GAMECUBE_MU…</td>
+</tr>
+<tr>
+<td><a href="lib-distributor.html">Distributor</a></td>
+<td>This is a working plan, written from the Emerald decompilation (pret/pokeemerald) and the notes of others who have taken GBA wireless apart. It's for the step after the adapter's c…</td>
+</tr>
+<tr>
+<td><a href="lib-ereader.html">e-Reader</a></td>
+<td>Roadmap Stage 3. This describes, in our own words, how Ruby and Sapphire (and Japanese Emerald) receive a Mystery Event, as read from pret/pokeruby (src/link.c, src/mysteryeventmen…</td>
+</tr>
+<tr>
+<td><a href="lib-blender.html">Blender</a></td>
+<td>The DUO blends berries with you at a link Berry Blender in Ruby, Sapphire or Emerald: it puts in a berry of its own, presses A as its arrow passes, answers "blend another berry?", …</td>
+</tr>
+<tr>
+<td><a href="lib-contest.html">Contest</a></td>
+<td>The DUO enters a Pokémon of its own (a .pk3) in Emerald's link Contest against yours. The game works out the contest, as the leader of a link contest always does; the DUO's Pokémon…</td>
+</tr>
+<tr>
+<td><a href="lib-direct-corner.html">Direct Corner</a></td>
+<td>1. The group. One player becomes the leader (pret:pokeemerald/src/unionroom.c:389 TaskTryBecomeLinkLeader: hosting, ACTIVITYTRADE etc. in its broadcast, not INUNIONROOM); the other…</td>
+</tr>
+<tr>
+<td><a href="lib-unlocking.html">Unlocking</a></td>
+<td>A game won't offer MYSTERY GIFT or MYSTERY EVENT on its title menu until you've told someone in the game a secret phrase. The phrase is four words from the game's easy chat word li…</td>
+</tr>
+<tr>
+<td><a href="lib-compatibility.html">Compatibility</a></td>
+<td>Status words:</td>
+</tr>
+<tr>
+<td><a href="lib-connectivity-sources.html">Connectivity Sources</a></td>
+<td>The rule (17 November, Fred): every connectivity routine starts from the games' own source, and that source is built into the simulator. This page lists each routine, the source it…</td>
+</tr>
+<tr>
+<td><a href="lib-hardware-queue.html">Hardware Queue</a></td>
+<td>Everything the simulator has passed but a real GBA hasn't seen yet, in one list (11 November 2026). There's also a page to tick them off at the console: the "DUO Hardware Checklist…</td>
+</tr>
+<tr>
+<td><a href="lib-roadmap.html">Roadmap</a></td>
+<td>Each stage builds on the last. The cheapest and most useful steps come first. Every stage goes through the simulator (with a planted bug for each new behaviour) before it touches r…</td>
+</tr>
+<tr>
+<td><a href="lib-history.html">History</a></td>
+<td>The whole project took five days, 21–25 October 2026. Here's the story, including the parts that went wrong, because those taught the most.</td>
+</tr>
+</tbody>
+</table></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="virtual-duo.html">&larr; Virtual DUO rehearsals</a><a class="next" href="lib-virtual-duo.html">Virtual DUO &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

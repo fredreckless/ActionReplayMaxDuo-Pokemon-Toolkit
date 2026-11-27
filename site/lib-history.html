@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it got here · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The whole project took five days, 21–25 October 2026. Here&#x27;s the story, including the parts that went wrong, because those taught the most.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html" aria-current="page">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>How it got here</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#21-october-a-driver-that-wouldnt-install">21 October: a driver that wouldn't install</a></li>
+<li><a href="#reading-datels-firmware">Reading Datel's firmware</a></li>
+<li><a href="#v1-and-v2-reading-nothing">v1 and v2: reading nothing</a></li>
+<li><a href="#the-lab-edition-and-the-wake-read-22-october">The lab edition, and the wake read (22 October)</a></li>
+<li><a href="#v3-fast-and-stalled">v3: fast, and stalled</a></li>
+<li><a href="#v31-the-first-fast-save-24-october">v3.1: the first fast save (24 October)</a></li>
+<li><a href="#v4-restart-a-known-games-list-the-cartridge-report-24-october">v4: restart, a known-games list, the cartridge report (24 October)</a></li>
+<li><a href="#v41-25-october">v4.1 (25 October)</a></li>
+<li><a href="#v42-and-the-wireless-adapter-26-october">v4.2 and the Wireless Adapter (26 October)</a></li>
+<li><a href="#lessons-worth-passing-on">Lessons worth passing on</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/HISTORY.md">docs/HISTORY.md</a> in the repository.</p>
+
+<p>The whole project took five days, 21–25 October 2026. Here's the story, including the parts that went wrong, because those taught the most.</p>
+<h2 id="21-october-a-driver-that-wouldnt-install">21 October: a driver that wouldn't install</h2>
+<p>The MAX DUO's Datel drivers are 32-bit and unsigned, so Windows 11 won't load them. Rather than write a kernel driver, we attached the DUO to Windows' generic <strong>WinUSB</strong> driver with Zadig, and talked to it from Python.</p>
+<ul>
+<li>Datel's protocol came from their 2005 PC program: 8-byte <code>CBW</code> / <code>SBW</code> messages.</li>
+<li>The first version of <code>maxduo_saves.py</code> listed and exported the <strong>DS</strong> saves stored on the DUO, as Datel's software had.</li>
+<li>One early dead end is kept in <code>tools/reverse-engineering/ar_dump_dsi_early_attempt.py</code>. It's a dumper written for the Action Replay DSi's protocol, before we knew which device we had.</li>
+</ul>
+<h2 id="reading-datels-firmware">Reading Datel's firmware</h2>
+<p>Datel's firmware turned out to have <strong>no way to read a GBA save at all</strong>. Its "cartridge" commands are for DS cards. Reading the firmware offline (Ghidra, Capstone; see <code>tools/reverse-engineering/</code>) showed:</p>
+<ul>
+<li>the command table;</li>
+<li>Datel's send and receive routines;</li>
+<li>the mapping register that swaps the game in;</li>
+<li>a large empty padding area inside the image.</li>
+</ul>
+<p>That padding is where all of this project's code lives.</p>
+<h2 id="v1-and-v2-reading-nothing">v1 and v2: reading nothing</h2>
+<ul>
+<li><strong>v1</strong> added command 0x03: swap the game in, read 0x0E000000, swap back, and send the data using Datel's own send routine. It ran without errors, and returned nothing but FF.</li>
+<li><strong>v2</strong> let the PC choose the mapping value, defaulting to Datel's own in-game value. It also added a guard: if the DUO's program doesn't come back after a swap, the routine waits safely in RAM instead of crashing into the game. It still returned nothing useful.</li>
+<li>The cosmetic "Reckless Modding" edition recoloured the menus at this point. v4 later restored Datel's original look.</li>
+</ul>
+<h2 id="the-lab-edition-and-the-wake-read-22-october">The lab edition, and the wake read (22 October)</h2>
+<p>Guessing wasn't working, so the next firmware added a <strong>lab</strong>. The PC uploads a small CRC-checked script interpreter, which runs read-only experiments on the GBA. Within an hour on 22 October:</p>
+<ul>
+<li>reading the save straight after a swap gave <strong>FF, every time</strong>;</li>
+<li>reading <strong>the game's header first</strong> gave the real save.</li>
+</ul>
+<p>The save chip ignores everything until the game's ROM has been read once after each swap. This is now called the <strong>wake read</strong>, and it doesn't seem to be documented anywhere else. That morning the first complete save came off the cartridge through the lab.</p>
+<h2 id="v3-fast-and-stalled">v3: fast, and stalled</h2>
+<p>v3 made backups fast and automatic:</p>
+<ul>
+<li>compressed 4 KB blocks with CRCs;</li>
+<li>fast uploads;</li>
+<li>save-type detection from the game's own save-library tag, rather than by sending commands to the chip.</li>
+</ul>
+<p>It passed every simulator test, and on the real DUO it stopped with <strong>"LAB: upload timed out"</strong>.</p>
+<p>Re-reading Datel's code explained why. The link between the GBA and the USB chip is a single byte-wide channel, and every one of Datel's transfers <strong>strictly takes turns</strong>. v3 sent packets back to back, and the second one never arrived. The simulator hadn't known that rule, so it couldn't catch the mistake.</p>
+<p>The rule went into the simulator first, which reproduced the stall exactly (<code>tests/test_v4.py</code>, "reproduction"). Only then was it fixed.</p>
+<h2 id="v31-the-first-fast-save-24-october">v3.1: the first fast save (24 October)</h2>
+<p>v3.1 kept everything from v3 but takes turns strictly. On the real DUO it read a 128 KB Pokémon Ruby save in 58 seconds, checked by both sides. The same evening, the PCB photos identified the chips (<a href="lib-hardware.html">HARDWARE.md</a>), and lab sessions 1–4 measured where the time went, the flash layout, the header overlay and the memory timing.</p>
+<h2 id="v4-restart-a-known-games-list-the-cartridge-report-24-october">v4: restart, a known-games list, the cartridge report (24 October)</h2>
+<p>v4 added several things:</p>
+<ul>
+<li>a <strong>restart</strong> command (a BIOS soft reset, because the DUO has no logo of its own for a hard reset to check);</li>
+<li>Datel's original look;</li>
+<li>a resident interpreter, so uploads are smaller;</li>
+<li>a list of known games, which skips the 33-second search;</li>
+<li><code>--cart-report</code>;</li>
+<li>smarter backups.</li>
+</ul>
+<p>Two problems surfaced:</p>
+<ul>
+<li><strong>A restart race, caught by the simulator.</strong> Once the simulator modelled real USB delay, v4's restart sometimes beat the PC's hello and landed in the menu. v4.1 waits until the hello has arrived before resetting.</li>
+<li><strong>The 8-bit save bus, caught by real hardware.</strong> v4 checksummed the save with fast 32-bit reads. The save bus is 8 bits wide, so each 32-bit read returns one byte repeated, and the checksums never matched. Nothing wrong was saved: the tool refused, exactly as designed. v4.1 checksums the save byte by byte. The simulator now models the 8-bit bus, and a planted bug checks that the tests notice.</li>
+</ul>
+<h2 id="v41-25-october">v4.1 (25 October)</h2>
+<p>v4.1 was confirmed on the real DUO:</p>
+<ul>
+<li>13 of 13 restarts landed in server mode;</li>
+<li>21 consecutive saves were byte-identical;</li>
+<li>the cartridge checksum for LeafGreen matched the No-Intro value we had on record.</li>
+</ul>
+<p>One question remains open: twice, the first save after a start-up showed a garbled title. It hasn't been seen since, and the tool now guards against it (<a href="lib-findings.html#open-questions">FINDINGS.md</a>).</p>
+<h2 id="v42-and-the-wireless-adapter-26-october">v4.2 and the Wireless Adapter (26 October)</h2>
+<p>The next goal was genuine Mystery Gift events, starting with the Japanese Old Sea Map for Emerald. Those
+games deliver Wonder Cards only through the Wireless Adapter. v4.2 lets the DUO's GBA run small programs
+from RAM: they are CRC-checked, and the PC tool runs only the ones built from this repository. The first
+program answers the adapter detection a Pokémon game runs at its title screen.</p>
+<ul>
+<li>To test it, the simulator gained a link-port partner: a bit-exact model of the game's side of
+  Nintendo's detection exchange.</li>
+<li>The words exchanged match a published capture of a real adapter, word for word.</li>
+<li>It hasn't been tried on real hardware yet. See <a href="lib-wireless.html">WIRELESS.md</a>.</li>
+</ul>
+<h2 id="lessons-worth-passing-on">Lessons worth passing on</h2>
+<ul>
+<li><strong>Measure, model, test, correct the model.</strong> The simulator only knows what has been observed. When the hardware disagrees, reproduce the failure in the simulator before fixing it.</li>
+<li><strong>Test the tests.</strong> <code>mutate4.py</code> plants each bug we've ever met and checks it's caught.</li>
+<li><strong>Make failure safe.</strong> Every real-hardware failure in this project ended in a refusal or a timeout, never in a damaged save.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-roadmap.html">&larr; Roadmap – the events tool (duo_events.py)</a><a class="next" href="lab-index.html">The lab – experiments on a real MAX DUO &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

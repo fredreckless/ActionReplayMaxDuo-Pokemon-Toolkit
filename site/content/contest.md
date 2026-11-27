@@ -21,3 +21,9 @@ crowd, no repeats - then picks each round's as it goes, following the applause m
 - Ruby and Sapphire's link contests need four players: [the four-player experiment](roadmap.html).
 
 Detail: {{gh:docs/CONTEST.md|docs/CONTEST.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:emerald_link_contest|An Emerald link contest with the DUO's entrants.}}

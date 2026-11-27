@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record files – every part of a Record Mixing record · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Sources – pokeemerald src/recordmixing.c (the record and the order the game takes its parts in), include/global.h, include/global.tv.h, include/constants/tv.h, include/battletower.h…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html" aria-current="page">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Record files – every part of a Record Mixing record</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-idea-as-for-sb3">The idea, as for .sb3</a></li>
+<li><a href="#the-whole-record-rm3">The whole record: .rm3</a><ul>
+<li><a href="#its-parts">Its parts</a></li>
+</ul>
+</li>
+<li><a href="#the-part-files">The part files</a><ul>
+<li><a href="#sb3-secret-base-160-bytes">.sb3 Secret Base (160 bytes)</a></li>
+<li><a href="#tv3-one-tv-show-36-bytes-tvshow">.tv3 one TV show (36 bytes, TVShow)</a></li>
+<li><a href="#pn3-pokenews-64-bytes-the-set-of-16">.pn3 PokéNews (64 bytes: the set of 16)</a></li>
+<li><a href="#om3-the-mauville-old-man-64-bytes-oldman">.om3 the Mauville old man (64 bytes, OldMan)</a></li>
+<li><a href="#dt3-one-dewford-trend-8-bytes-dewfordtrend">.dt3 one Dewford trend (8 bytes, DewfordTrend)</a></li>
+<li><a href="#dm3-one-day-care-letter-56-bytes-daycaremail">.dm3 one day-care letter (56 bytes, DaycareMail)</a></li>
+<li><a href="#bt3-one-battle-tower-trainer-164-or-236-bytes">.bt3 one Battle Tower trainer (164 or 236 bytes)</a></li>
+<li><a href="#ll3-the-lilycove-lady-64-bytes-emerald-only">.ll3 the Lilycove lady (64 bytes, Emerald only)</a></li>
+<li><a href="#ap3-one-apprentice-68-bytes-emerald-only">.ap3 one apprentice (68 bytes, Emerald only)</a></li>
+<li><a href="#hr3-battle-frontier-hall-records-344-bytes-emerald-only">.hr3 Battle Frontier hall records (344 bytes, Emerald only)</a></li>
+<li><a href="#the-gift-item-2-bytes-in-the-record-no-file">The gift item (2 bytes in the record, no file)</a></li>
+</ul>
+</li>
+<li><a href="#what-stays-the-same-for-every-part">What stays the same for every part</a></li>
+<li><a href="#ruby-and-sapphire-what-the-research-found-step-1-begun-6-november">Ruby and Sapphire: what the research found (step 1, begun 6 November)</a></li>
+<li><a href="#decisions-the-user-6-november">Decisions (the user, 6 November)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/RECORD_FORMATS.md">docs/RECORD_FORMATS.md</a> in the repository.</p>
+
+<p><strong>Status (6 November 2026): specification, draft 1, in use for Ruby and Sapphire; the user's decisions are
+at the end.</strong> <code>records.py</code> reads, checks, writes and predicts every part; <code>duo_events.py mix</code> sends any of
+them; the Record Workshop page makes old men, trends and whole records. It extends
+<code>.sb3</code> (docs/SB3_FORMAT.md) to everything else a Record Mixing record carries. The tool and the web
+page that will use it are planned in docs/RECORD_WORKSHOP.md.</p>
+<p>Sources: pokeemerald <code>src/record_mixing.c</code> (the record and the order the game takes its parts in),
+<code>include/global.h</code>, <code>include/global.tv.h</code>, <code>include/constants/tv.h</code>, <code>include/battle_tower.h</code>,
+<code>include/daycare.h</code>, <code>include/record_mixing.h</code>, <code>src/tv.c</code>, <code>src/dewford_trend.c</code>,
+<code>src/mauville_old_man.c</code>, <code>src/lilycove_lady.c</code>, <code>src/battle_tower.c</code>; pokeruby
+<code>src/record_mixing.c</code>, <code>include/global.h</code>. All sizes below were checked against the offsets the
+sources give for <code>struct PlayerRecordEmerald</code>.</p>
+<h2 id="the-idea-as-for-sb3">The idea, as for <code>.sb3</code></h2>
+<ul>
+<li><strong>Each file holds the game's own bytes</strong>, exactly as the game keeps them and sends them, with no
+  header or wrapper of ours. Anything that knows the game knows the file; the file name carries the
+  human description ("BARD - song by WILLOW (ENG).om3").</li>
+<li><strong>One thing per file</strong>: one TV show, one trend, one Battle Tower trainer. A sitting loads as many
+  as the record has room for, as the tool already does for bases.</li>
+<li><strong>Little-endian</strong>, as on the GBA. Text is Gen 3 text, ended and padded with 0xFF.</li>
+<li><strong>Emerald's layout where the games differ only by additions</strong>, so that one file serves Ruby,
+  Sapphire and Emerald. Where the layouts really differ (the Battle Tower trainer), both forms are
+  allowed and told apart by size, and the tool converts between them as Emerald does.</li>
+<li><strong>Fields that describe the receiving player's copy, not the thing itself, are 0 in a file</strong>
+  (as with a base's "registered" and "times entered"). A reader accepts other values and warns.</li>
+<li><strong>Checksums</strong>: where the game keeps one (the Battle Tower trainer, apprentices), the file keeps
+  it too and the tool recomputes it on writing. Elsewhere there is none, as in the game.</li>
+</ul>
+<h2 id="the-whole-record-rm3">The whole record: <code>.rm3</code></h2>
+<p>A <code>.rm3</code> is one player's whole record, exactly as it travels over the link: the bytes a game sends
+in its 200-byte blocks, without the filler of the last block. Its size says its layout:</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Layout</th>
+<th>Used when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4,656 (0x1230)</td>
+<td>Ruby/Sapphire (<code>PlayerRecordRS</code>)</td>
+<td>any player in the sitting is Ruby or Sapphire</td>
+</tr>
+<tr>
+<td>5,188 (0x1444)</td>
+<td>Emerald (<code>PlayerRecordEmerald</code>)</td>
+<td>only Emeralds are mixing</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>.rm3</code> is what the DUO will send (today it sends only bases of its own and hands the game's other
+parts back: docs/RECORD_WORKSHOP.md), and what it keeps from the game after a sitting ("what the
+game sent"). The tool builds one from part files and takes one apart into them. Because a record's
+meaning depends on who sent it (version and language: Emerald rewrites Ruby's TV shows and
+Japanese text on receipt), a <code>.rm3</code> on its own doesn't say whose it is; the tool records the
+sender's version and language in the file name, and asks when it isn't there.</p>
+<h3 id="its-parts">Its parts</h3>
+<table>
+<thead>
+<tr>
+<th>Offset (Ruby)</th>
+<th>Offset (Emerald)</th>
+<th>Part</th>
+<th>Size</th>
+<th>Part file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0000</td>
+<td>0x0000</td>
+<td>Secret Bases, 20</td>
+<td>20 × 160</td>
+<td><code>.sb3</code> (exists)</td>
+</tr>
+<tr>
+<td>0x0C80</td>
+<td>0x0C80</td>
+<td>TV shows, 25</td>
+<td>25 × 36</td>
+<td><code>.tv3</code></td>
+</tr>
+<tr>
+<td>0x1004</td>
+<td>0x1004</td>
+<td>PokéNews, 16</td>
+<td>16 × 4</td>
+<td><code>.pn3</code> (the set of 16)</td>
+</tr>
+<tr>
+<td>0x1044</td>
+<td>0x1044</td>
+<td>The Mauville old man</td>
+<td>64</td>
+<td><code>.om3</code></td>
+</tr>
+<tr>
+<td>0x1084</td>
+<td>0x1084</td>
+<td>Dewford trends, 5</td>
+<td>5 × 8</td>
+<td><code>.dt3</code></td>
+</tr>
+<tr>
+<td>0x10AC</td>
+<td>0x10AC</td>
+<td>Day-care mail</td>
+<td>120</td>
+<td><code>.dm3</code> (one letter)</td>
+</tr>
+<tr>
+<td>0x1124</td>
+<td>0x1124</td>
+<td>Battle Tower trainer</td>
+<td>164 / 236</td>
+<td><code>.bt3</code></td>
+</tr>
+<tr>
+<td>0x11C8</td>
+<td>0x1210</td>
+<td>Gift item</td>
+<td>2</td>
+<td>none: a setting</td>
+</tr>
+<tr>
+<td>0x11CA</td>
+<td>—</td>
+<td>(filler)</td>
+<td>102</td>
+<td>—</td>
+</tr>
+<tr>
+<td>—</td>
+<td>0x1214</td>
+<td>Lilycove lady</td>
+<td>64</td>
+<td><code>.ll3</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td>0x1254</td>
+<td>Apprentices, 2</td>
+<td>2 × 68</td>
+<td><code>.ap3</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td>0x12DC</td>
+<td>Battle Frontier hall records</td>
+<td>344</td>
+<td><code>.hr3</code> (the set)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>0x1434</td>
+<td>(filler)</td>
+<td>16</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-part-files">The part files</h2>
+<p>For each: what it holds, what the game does with it when it arrives (pokeemerald's
+<code>ReceiveExchangePacket</code> takes the parts in the order of the table above), and what the tool checks.
+"Structural" problems are refused; "fair play" ones (things a real player's game couldn't have
+made) are warnings, refused with <code>--strict</code>, as for <code>.sb3</code>.</p>
+<h3 id="sb3-secret-base-160-bytes"><code>.sb3</code> Secret Base (160 bytes)</h3>
+<p>Specified in docs/SB3_FORMAT.md; unchanged.</p>
+<h3 id="tv3-one-tv-show-36-bytes-tvshow"><code>.tv3</code> one TV show (36 bytes, <code>TVShow</code>)</h3>
+<ul>
+<li><strong>Layout:</strong> byte 0 the kind (<code>TVSHOW_*</code>, 1-41), byte 1 "on the air", then the kind's own fields
+  (<code>include/global.tv.h</code>: about thirty layouts: Fan Club letters, Bravo Trainer, Contest Live
+  Updates, the Lotto winner, Secret Base visits, mass outbreaks and so on). Bytes 0x1C-0x23 of most
+  kinds hold up to four trainer IDs: whose show it was and who passed it on.</li>
+<li><strong>In a record:</strong> the first five slots are the sender's own local shows; the other twenty are
+  shows that can travel. The receiving game merges them (<code>ReceiveTvShowsData</code>, <code>SetMixedTVShows</code>):
+  it skips shows it already has and shows that came from itself, keeps a limited number, takes
+  shows off the air if they mention a Pokémon the player hasn't seen, or post-game things before
+  the player has finished the game. Emerald translates Ruby's shows and Japanese Emerald's
+  (<code>TranslateRubyShows</code>, <code>TranslateJapaneseEmeraldShows</code>).</li>
+<li><strong>In a file:</strong> "on the air" = 1; the kind's fields as the game would fill them.</li>
+<li><strong>Checks:</strong> a known kind that can travel; species, items, moves and Easy Chat words that exist;
+  text that fits; fair play: values a game could produce (a Lotto number of five digits, a win
+  streak a real player could have).</li>
+<li><strong>To settle in research step 1:</strong> which kinds travel at all, and Ruby's kind numbers against
+  Emerald's.</li>
+</ul>
+<h3 id="pn3-pokenews-64-bytes-the-set-of-16"><code>.pn3</code> PokéNews (64 bytes: the set of 16)</h3>
+<ul>
+<li><strong>Layout:</strong> 16 × {kind, state, days left (u16)}: the news items (Slateport sale, Gamer, Lilycove
+  festival, Blend Master) that make in-game events happen for a few days.</li>
+<li><strong>In a record:</strong> mixed by <code>SetMixedPokeNews</code>; items the game already has, or that it can't use
+  yet, are cleared. Kept as one file because a single item is four bytes and means little alone.</li>
+<li><strong>Checks:</strong> known kinds; days left within what the game sets.</li>
+</ul>
+<h3 id="om3-the-mauville-old-man-64-bytes-oldman"><code>.om3</code> the Mauville old man (64 bytes, <code>OldMan</code>)</h3>
+<ul>
+<li><strong>Layout:</strong> byte 0 says which of the five characters he is: the <strong>Bard</strong> (a six-word song),
+  the <strong>Hipster</strong> (teaches an Easy Chat word), the <strong>Trader</strong> (four decorations and who traded
+  them), the <strong>Storyteller</strong> (four tales of game records and whose they were), or <strong>Giddy</strong> (ten
+  random words, eight questions). Each has its own layout in <code>include/global.h</code>.</li>
+<li><strong>In a record:</strong> the receiving game takes the old man of the player it is paired with, whole,
+  after tidying his text for its language (<code>ReceiveOldManData</code>). <strong>With the DUO as the only
+  partner, the player gets exactly the DUO's old man.</strong></li>
+<li><strong>Checks:</strong> a known character; real Easy Chat words, decorations and game-record kinds; names
+  that fit; fair play: a Storyteller's numbers a game could reach.</li>
+</ul>
+<h3 id="dt3-one-dewford-trend-8-bytes-dewfordtrend"><code>.dt3</code> one Dewford trend (8 bytes, <code>DewfordTrend</code>)</h3>
+<ul>
+<li><strong>Layout:</strong> trendiness (7 bits), maximum trendiness (7 bits), rising or falling (1 bit); a random
+  number (u16); the two-word phrase (two Easy Chat words).</li>
+<li><strong>In a record:</strong> up to five. The game pools everyone's, keeps the trendier copy of any phrase it
+  already has, sorts by trendiness and keeps the top five (<code>ReceiveDewfordTrendData</code>). The top
+  phrase is what Dewford's people talk about.</li>
+<li><strong>Checks:</strong> two real Easy Chat words from the groups the game allows for trends; trendiness not
+  above its maximum (at most 98 and 120 in the game's own rules: to confirm).</li>
+</ul>
+<h3 id="dm3-one-day-care-letter-56-bytes-daycaremail"><code>.dm3</code> one day-care letter (56 bytes, <code>DaycareMail</code>)</h3>
+<ul>
+<li><strong>Layout:</strong> the letter (<code>struct Mail</code>: nine Easy Chat words, the writer's name and ID, the
+  species and the kind of Mail) and the names of the Pokémon's trainer and the Pokémon, and their
+  languages. In a record, two of these, how many Pokémon are in the day care, and whether each
+  can hold an item.</li>
+<li><strong>In a record:</strong> the games <strong>swap letters</strong> between Pokémon in their day cares that hold Mail
+  (<code>ReceiveDaycareMailData</code>, the same random choice on every GBA, seeded by player 0's ID). So a
+  letter can reach the player only if their own day-care Pokémon is holding Mail.</li>
+<li><strong>Checks:</strong> real words, a real Mail item, names that fit.</li>
+</ul>
+<h3 id="bt3-one-battle-tower-trainer-164-or-236-bytes"><code>.bt3</code> one Battle Tower trainer (164 or 236 bytes)</h3>
+<ul>
+<li><strong>Two forms:</strong> Ruby/Sapphire's (<code>RSBattleTowerRecord</code>, 164 bytes: level mode, trainer class, win
+  streak, name, ID, a six-word greeting, three Pokémon, checksum) and Emerald's
+  (<code>EmeraldBattleTowerRecord</code>, 236 bytes: the same plus won and lost speeches, four Pokémon and
+  the language). Each Pokémon is 44 bytes: species, item, moves, level, PP bonuses, six EVs, OT ID,
+  IVs and ability bit, personality, nickname, friendship.</li>
+<li><strong>In a record:</strong> the receiving game adds the trainer to the ones it can meet in its Battle Tower
+  (<code>ReceiveBattleTowerData</code>, <code>PutNewBattleTowerRecord</code>), converting Ruby's form to Emerald's.</li>
+<li><strong>Checksum:</strong> the sum of the record's 32-bit words before the checksum (<code>CalcRubyBattleTowerChecksum</code>;
+  Emerald's is the same over its own size: to confirm). The tool writes it.</li>
+<li><strong>Checks:</strong> legal Pokémon (species, moves it can learn, items, EVs totalling at most 510, IVs
+  0-31, level 50 or 100 for the mode); no duplicate species or items as the Tower requires; fair
+  play: a win streak a real player could have.</li>
+</ul>
+<h3 id="ll3-the-lilycove-lady-64-bytes-emerald-only"><code>.ll3</code> the Lilycove lady (64 bytes, Emerald only)</h3>
+<ul>
+<li><strong>Layout:</strong> byte 0 says which lady: the <strong>Favor</strong> lady (an item she wanted and who gave the best),
+  the <strong>Quiz</strong> lady (a nine-word question, its answer and a prize) or the <strong>Contest</strong> lady
+  (Pokéblocks for a contest category).</li>
+<li><strong>In a record:</strong> the game swaps ladies with its partner (<code>ReceiveLilycoveLadyData</code>): the player
+  meets the DUO's lady, and the quiz is reset for a new challenger.</li>
+<li><strong>Checks:</strong> a known lady; real words and items.</li>
+</ul>
+<h3 id="ap3-one-apprentice-68-bytes-emerald-only"><code>.ap3</code> one apprentice (68 bytes, Emerald only)</h3>
+<ul>
+<li><strong>Layout:</strong> which apprentice (id), level mode, number of questions answered, three Pokémon
+  (species, moves, item), a six-word winning speech, the player's ID, name and language, checksum.</li>
+<li><strong>In a record:</strong> two; the game keeps those it hasn't already got (<code>ReceiveApprenticeData</code>). They
+  appear at the Battle Tower as trainers to battle.</li>
+<li><strong>Checks:</strong> a real apprentice id; legal Pokémon; the checksum.</li>
+</ul>
+<h3 id="hr3-battle-frontier-hall-records-344-bytes-emerald-only"><code>.hr3</code> Battle Frontier hall records (344 bytes, Emerald only)</h3>
+<ul>
+<li><strong>Layout:</strong> for nine facilities × two level modes, the best single-player streak (ID, streak,
+  name, language), and the best two-player streaks: the Ranking Hall's lists.</li>
+<li><strong>In a record:</strong> merged into the receiving game's rankings (<code>ReceiveRankingHallRecords</code>).</li>
+<li><strong>Checks:</strong> streaks a real player could have (fair play), names that fit.</li>
+</ul>
+<h3 id="the-gift-item-2-bytes-in-the-record-no-file">The gift item (2 bytes in the record, no file)</h3>
+<p>A Key Item that player 0 passes on to everyone else (<code>ReceiveGiftItem</code>): the Eon Ticket, in the
+games' own Mystery Gift route. Only from player 0, only a Key Item the player hasn't got. The tool
+already sends it (<code>mix --gift</code>).</p>
+<h2 id="what-stays-the-same-for-every-part">What stays the same for every part</h2>
+<ul>
+<li><strong>Names in files:</strong> <code>KIND - description (LANG).ext</code>, as for <code>.sb3</code>, made by the tool and the
+  workshop; the name is never read for data.</li>
+<li><strong>Language:</strong> a part's text is the sender's language. The tool writes the <code>language</code> fields where
+  a part has them and refuses a Japanese name in a non-Japanese part (and the other way round).</li>
+<li><strong>From a save backup:</strong> every part can be read from a Ruby, Sapphire or Emerald save backup, as
+  the bases already are (<code>duo_events.py bases</code>), so a player's real shows, trends and old man can be
+  kept and passed on.</li>
+<li><strong>Versioning:</strong> each file format is version 1 as specified here; a later version may only add
+  meaning to bytes this version requires to be 0.</li>
+</ul>
+<h2 id="ruby-and-sapphire-what-the-research-found-step-1-begun-6-november">Ruby and Sapphire: what the research found (step 1, begun 6 November)</h2>
+<p>Read in pokeruby (<code>record_mixing.c</code>, <code>tv.c</code>, <code>mauville_man.c</code>, <code>battle_tower.c</code>, <code>daycare.c</code>):</p>
+<ul>
+<li><strong>Order:</strong> bases, TV shows, news, old man, trends, day-care letters, Battle Tower, gift
+  (<code>RecordMixing_ReceiveExchangePacket</code>).</li>
+<li><strong>TV shows:</strong> Ruby and Sapphire know only 12 kinds: 1-6 (interviews: Fan Club letter and
+  opinions, Recent happenings, Name Rater, two Bravo Trainer profiles), 21-25 (Pokémon Today
+  caught and failed, Smart Shopper, Fishing advice, World of Masters) and 41 (mass outbreak).
+  Before sending, a game takes its own interviews in the first five slots off the air
+  (<code>sub_80C045C</code>). On receipt, a show is passed on only if it didn't come from the receiver (the
+  trainer IDs in bytes 0x1C-0x23 are checked and shifted along, <code>sub_80C004C</code>/<code>sub_80C00B4</code>); shows
+  about a Pokémon the player hasn't registered, and Battle Tower and outbreak shows before the
+  player has beaten the game, are taken off the air; other kinds are always taken off.</li>
+<li><strong>The old man</strong> (Ruby's layout has no language byte): swapped whole with the paired player's
+  (<code>ReceiveOldManData</code>), then his "already" flag reset, so he talks afresh.</li>
+<li><strong>Battle Tower:</strong> the paired player's trainer replaces one of the five the game keeps (the same
+  trainer's earlier record, an empty slot, or one of the lowest streaks at random,
+  <code>sub_8134AC0</code>). The game only puts that trainer in front of the player when <strong>their win streaks
+  match</strong> at the same level, and drops any record whose checksum is wrong
+  (<code>ValidateBattleTowerRecordChecksums</code>).</li>
+<li><strong>Day-care letters:</strong> Pokémon in the day care that hold no item can swap letters (one left there
+  holding Mail counts: the game takes the letter off it and keeps it beside the Pokémon). When the
+  player takes the Pokémon back, the swapped letter comes with it (<code>daycare.c</code>).</li>
+<li><strong>Gift item:</strong> Ruby and Sapphire accept <strong>any item</strong> from player 0, not only Key Items (Emerald
+  accepts only Key Items); a Key Item they already have is refused.</li>
+</ul>
+<p><code>records.py</code> (6 November) reads a Ruby or Sapphire save's own record exactly as the game would
+send it, splits and joins <code>.rm3</code> files, and checks each part. Still to do in step 1: the TV and
+news merging, the trends' merging and the old man's per-character resets in the game model, so
+the tool can say beforehand what the game will keep.</p>
+<h2 id="decisions-the-user-6-november">Decisions (the user, 6 November)</h2>
+<ol>
+<li><strong>Both:</strong> a whole-record file (<code>.rm3</code>) and a file per part.</li>
+<li><strong>Ruby first:</strong> the Ruby/Sapphire layout (which mixes with all three games); the Emerald-only
+   parts (lady, apprentices, Ranking Hall) once the DUO can mix as an Emerald.</li>
+<li><strong>The game's own lines, one for one,</strong> read from the user's own cartridge copy (as the pictures
+   are), never stored in the repository.</li>
+</ol></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-record-mixing.html">&larr; Record Mixing and Secret Bases</a><a class="next" href="lib-record-workshop.html">The Record Workshop – a plan &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

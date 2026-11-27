@@ -51,3 +51,9 @@ write the Bard's song, choose TV shows - and saves the files these options take.
 [base card](reference-formats.html) and run `duo_events.py base make CARD.txt`.
 
 Detail: {{gh:docs/RECORD_MIXING.md|docs/RECORD_MIXING.md}}, formats {{gh:docs/RECORD_FORMATS.md|docs/RECORD_FORMATS.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:ruby_record_mixing|Record Mixing in Ruby with the DUO as the other player: a Secret Base arrives.}}

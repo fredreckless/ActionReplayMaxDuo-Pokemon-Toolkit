@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings, addresses and methods · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Everything this project has worked out about the MAX DUO, the Gen 3 link protocols and the GameCube&#x27;s GBA programs – addresses, registers, rules and the methods used to find them.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details open><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html" aria-current="page">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Reference</p>
+    <div class="titlerow"><h1>Findings, addresses and methods</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#how-we-worked">How we worked</a></li>
+<li><a href="#the-board-ref1662">The board (REF1662)</a></li>
+<li><a href="#the-gbas-memory-map-of-the-duo">The GBA's memory map of the DUO</a></li>
+<li><a href="#rules-the-hardware-taught-us">Rules the hardware taught us</a></li>
+<li><a href="#the-usb-protocol">The USB protocol</a></li>
+<li><a href="#cartridge-baselines">Cartridge baselines</a></li>
+<li><a href="#being-a-wireless-adapter">Being a Wireless Adapter</a></li>
+<li><a href="#mystery-event-ruby-and-sapphire">Mystery Event (Ruby and Sapphire)</a></li>
+<li><a href="#the-real-time-clock">The real-time clock</a></li>
+<li><a href="#the-gamecubes-gba-programs-joy-bus">The GameCube's GBA programs (JOY Bus)</a></li>
+<li><a href="#open-questions">Open questions</a></li>
+</ul>
+</div>
+</div>
+    <article><p>This is the project's research in one place: what was measured on the real Action Replay MAX DUO, what was read out of the games and Datel's firmware, and how. Each section links to the full note in the <a href="lib-index.html">technical library</a> and the <a href="lab-index.html">lab session</a> where it was found. Addresses are as the GBA sees them unless stated. Nothing here contains Nintendo or Datel code; where a fact came from reading code offline, the note says so.</p>
+<h2 id="how-we-worked">How we worked</h2>
+<ul>
+<li><strong>Read-only first.</strong> Every early hardware experiment was a read-only lab script (<code>maxduo_saves.py --lab</code>) run on one real DUO, with its whole output kept in <a href="lab-index.html">lab/</a>. New behaviour was only ever tried after the simulator agreed.</li>
+<li><strong>An allow-list, not a blocklist.</strong> The PC tool only sends commands whose effect is known. Datel's DeleteFile (0x1C), its receive-file commands (0x0A, 0x0B, 0x25) and DS-card save commands (0x27) are refused outright. See <a href="lib-protocol.html#datels-commands-firmware-106">Datel's commands</a>.</li>
+<li><strong>Simulators built from the decompilations.</strong> The games' link code (pret's pokeruby, pokeemerald, pokefirered) was ported into Python models – the cable link layer, librfu and link_rfu_2 for wireless, the Mystery Gift client and server, the e-Reader protocol – so a program could be proven against the game before it met the game. See <a href="how-testing.html">How testing works</a>.</li>
+<li><strong>A hardware simulator.</strong> <code>tests/hwsim.py</code> and later the C core in <code>virtual/core</code> model the DUO's chips at bus level, cross-checked against each other with random bus programs.</li>
+<li><strong>The Virtual DUO.</strong> Real games in mGBA wired to the emulated DUO running the real Reckless firmware image. Every feature is rehearsed there and recorded – see <a href="virtual-duo.html">Virtual DUO rehearsals</a>.</li>
+<li><strong>Offline disassembly</strong> of Datel's 2005 PC program and firmware (for the USB protocol) and of the GameCube discs' embedded GBA programs (for the JOY Bus side), always on the user's own copies and never published.</li>
+</ul>
+<h2 id="the-board-ref1662">The board (REF1662)</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>What it does on the DUO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SST 39VF400A-70-4C-EK</td>
+<td>512 KB NOR flash, x16, 4 KB sectors, ID BF/2780</td>
+<td>Datel's program, the code database and stored saves</td>
+</tr>
+<tr>
+<td>Actel eX256-F TQ100 "NDS_eX_01"</td>
+<td>Antifuse FPGA, 12k gates</td>
+<td>Swaps the DUO's program and the game cartridge in and out of the GBA's address space; overlays the header</td>
+</tr>
+<tr>
+<td>Cypress CY7C63743-QXC</td>
+<td>enCoRe low-speed USB, 8 KB OTP, 256 B RAM, 8-byte endpoints</td>
+<td>The USB end; powered from USB, so it holds a packet with the console off</td>
+</tr>
+</tbody>
+</table>
+<p>Teardown photos are on <a href="hardware.html">Hardware</a>; the full note is <a href="lib-hardware.html">MAX DUO hardware</a>.</p>
+<h2 id="the-gbas-memory-map-of-the-duo">The GBA's memory map of the DUO</h2>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What's there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x08000000–0x0807FFFF</td>
+<td>DUO flash (512 KB), mirrored once more up to 1 MB; open bus above</td>
+</tr>
+<tr>
+<td>0x08030000–0x0803BFFF</td>
+<td>Datel's storage ("DATEL NDS1 V1.0") and directory records</td>
+</tr>
+<tr>
+<td>0x08040000–0x0807FFFF</td>
+<td>Action Replay code database (256 KB)</td>
+</tr>
+<tr>
+<td>0x08000020–0x0800009F</td>
+<td><strong>Overlaid by the Actel in every mode and width:</strong> reads as zeros, except the mapping register</td>
+</tr>
+<tr>
+<td>0x0800009C</td>
+<td>Mapping register (reads F0 0F at rest): 0x0120 = DUO program; 0x0101, 0x0007, 0x0001 = game</td>
+</tr>
+<tr>
+<td>0x09FE0000–0x09FFFFFF</td>
+<td>DUO control area, including the byte-wide link to the USB chip</td>
+</tr>
+<tr>
+<td>0x0E000000</td>
+<td>The game's save chip, when the game is mapped (8-bit bus)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inside Datel's firmware 1.06:</strong> boot routine 0x080073F4; screen table 0x0802AD80 (12-byte entries: enter, update, leave); go-to-screen 0x08000E30; USB server entry 0x08007648. Holding <strong>L</strong> at switch-on selects screen 7 (USB SERVER MODE). All Reckless code lives in empty padding inside Datel's image.</p>
+<h2 id="rules-the-hardware-taught-us">Rules the hardware taught us</h2>
+<ol>
+<li><strong>USB strictly takes turns.</strong> One PC packet, then one GBA packet, then one PC packet. A second PC packet in a row is never delivered; a second GBA packet in a row hangs the GBA. Firmware v3 broke this and stalled; v3.1 fixed it (<a href="lib-history.html">History</a>).</li>
+<li><strong>The save chip sleeps after every swap-in</strong> and answers only after any game-ROM read – one read anywhere wakes it (the <em>wake read</em>).</li>
+<li><strong>The save bus is 8 bits wide.</strong> 16- and 32-bit reads return the byte repeated, so checksums must read byte by byte.</li>
+<li><strong>The DUO has no Nintendo logo.</strong> It borrows the game's at power-on; a BIOS hard reset with no logo freezes, so restarts use the soft reset.</li>
+<li><strong>Datel's start-up checks once for a waiting hello</strong> and goes straight to USB server mode. Reckless v4.1 waits for the PC's hello before restarting: 13 of 13 restarts landed in server mode.</li>
+<li><strong>Game-ROM timing matters.</strong> Two-cycle first access corrupted reads on Ruby but not LeafGreen, so the tool uses each game's own wait states.</li>
+</ol>
+<p><strong>Speed:</strong> about 2.6 s fixed plus about 18 ms per 8-byte packet pair (≈9 ms each way). Run-length compression makes a near-empty bank take about 10 s and a 9-hour Pokémon save about 24 s per 64 KB bank. 21 consecutive backups of one cartridge were byte-identical.</p>
+<h2 id="the-usb-protocol">The USB protocol</h2>
+<ul>
+<li>USB ID <strong>05FD:DAAE</strong> (InterAct), low-speed; interrupt OUT <strong>0x02</strong>, IN <strong>0x81</strong>.</li>
+<li>Every message is <strong>8 bytes</strong>: PC→DUO <code>"CBW"</code> + command + 32-bit LE argument; DUO→PC <code>"SBW"</code> + code + 32-bit value.</li>
+<li>Datel's stored saves export as a 0xA8-byte header then chunks of [BE size, BE compressed size, escape byte, data], where <code>escape, n, v</code> means v repeated n+1 times.</li>
+</ul>
+<p>Commands added by this project (in slots Datel answers "unknown"):</p>
+<table>
+<thead>
+<tr>
+<th>Cmd</th>
+<th>Since</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x03</td>
+<td>v1</td>
+<td>Read the GBA save directly (with the wake read)</td>
+</tr>
+<tr>
+<td>0x1E</td>
+<td>v3</td>
+<td>Upload n bytes to staging; each packet answered 0x1F, the last with the CRC-32</td>
+</tr>
+<tr>
+<td>0x07</td>
+<td>v3</td>
+<td>Run the staged program and stream its output</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>v3</td>
+<td>Version: <code>RK31</code>, <code>RK40</code> or <code>RK42</code></td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>v4</td>
+<td>Restart (reply, wait for hello, soft reset)</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td>v4.2</td>
+<td>Run a program from RAM</td>
+</tr>
+</tbody>
+</table>
+<p>Full detail, including the stream and staging formats: <a href="lib-protocol.html">The MAX DUO's USB protocol</a>.</p>
+<h2 id="cartridge-baselines">Cartridge baselines</h2>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Code</th>
+<th>Rev</th>
+<th>Save-library tag at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruby</td>
+<td>AXVE</td>
+<td>2</td>
+<td>0x086B07AC</td>
+</tr>
+<tr>
+<td>Sapphire</td>
+<td>AXPE</td>
+<td>1</td>
+<td>0x086B080C</td>
+</tr>
+<tr>
+<td>FireRed</td>
+<td>BPRE</td>
+<td>1</td>
+<td>0x086FBF74</td>
+</tr>
+<tr>
+<td>LeafGreen</td>
+<td>BPGE</td>
+<td>1</td>
+<td>0x086FB860</td>
+</tr>
+</tbody>
+</table>
+<p>All four use 16 MB ROM chips with data below 8 MB and open bus from 16 MB. Searching for the tag runs at about 1 s per MB; known games skip it.</p>
+<h2 id="being-a-wireless-adapter">Being a Wireless Adapter</h2>
+<p>Rather than needing a real adapter, the toolkit can make the DUO's GBA <strong>pretend to be the adapter</strong> to the game on the other end of a link cable. What it took (<a href="lib-wireless.html">full note</a>):</p>
+<ul>
+<li><strong>The ID exchange</strong> (librfu's SIO32 ID) runs at 256 kHz and worked on real hardware from the start (session 11).</li>
+<li><strong>Commands run at 2 MHz</strong>, and at that speed the game reads the <strong>first bit</strong> of each DUO answer from SO's resting level; the other 31 arrive intact (found with the <code>probe</code> command, lab session 12). The fix: load every answer with SO already at the word's top bit, and ignore the first bit of the game's own acknowledgement.</li>
+<li><strong>The ready flick.</strong> After a handshake the DUO must show "ready" (SO low) yet deliver a top bit of 1 when the clock starts. A ~0.25 µs flick was too narrow to cross the cable reliably, so the adapter program <strong>tunes the flick width itself</strong> and remembers the last width that worked (sessions 13–14).</li>
+<li><strong>Distributor serials.</strong> Japanese Emerald insists on <strong>0x7F7F</strong> (found with <code>--sweep-serial</code>, session 19); English LeafGreen and the English decomps use <strong>0x7F7D</strong> (<code>RFU_SERIAL_WONDER_DISTRIBUTOR</code>, session 23). librfu drops broadcast entries whose checksum (the complement of the sum) doesn't match.</li>
+<li><strong>After joining:</strong> the child's name over librfu's NI channel in 14-byte sub-frames, <code>RFU_STATUS_JOIN_GROUP_OK</code> (5), then link_rfu_2's UNI command table every frame with block commands 0x8800/0x8900.</li>
+<li><strong>Real adapters (late November):</strong> <code>air_host</code> drives a real adapter as the host (10,316 bytes, using 0x26 then 0x24 each frame); <code>air_join</code> joins a game as a child. Still open: the friend gift over the air – the game sends READY_CLOSE and the DUO never answers it.</li>
+</ul>
+<h2 id="mystery-event-ruby-and-sapphire">Mystery Event (Ruby and Sapphire)</h2>
+<p>The e-Reader route (<a href="lib-ereader.html">full note</a>):</p>
+<ul>
+<li><strong>The game must be the cable master;</strong> the e-Reader (the DUO) is the slave. If the DUO comes up as player 0, the tool asks you to swap the cable ends.</li>
+<li>Every link player must carry link type <strong>0x5501</strong>, and the two languages must match.</li>
+<li><strong>Only a block over 256 bytes</strong> lands in the shared buffer (<code>gSharedMem</code>, 0x7D4 bytes); smaller ones go to <code>gBlockRecvBuffer</code>, so a short script is silently never run. Found on hardware in session 29 (a 212-byte trainer card left Mossdeep's door locked). <strong>The DUO now always sends the whole 2,004-byte buffer.</strong></li>
+<li>Proven on hardware: the Eon Ticket (session 26) and an Enigma Berry, the PUMKIN BERRY (session 27).</li>
+</ul>
+<h2 id="the-real-time-clock">The real-time clock</h2>
+<p>Ruby, Sapphire and Emerald carry an RTC reached through the cartridge's GPIO pins at <strong>0x080000C4 / C6 / C8</strong> (data, direction, enable). A chip that has lost power answers with nonsense – one cartridge read back <strong>2065-65-65 45:65:65</strong>. The <a href="save-explorer.html">clock setter</a> now checks every field is valid BCD and in range, says <em>"not answering (battery flat?)"</em> instead of showing garbage, and reads the time back after setting it.</p>
+<h2 id="the-gamecubes-gba-programs-joy-bus">The GameCube's GBA programs (JOY Bus)</h2>
+<p>Colosseum and XD send small GBA programs over the GameCube–GBA cable. Read from their unpacked code and then driven in an emulator with a Python-scripted GameCube (<a href="lib-gamecube-multiboot.html">full note</a>, <a href="lib-colosseum-bonus-disc.html">Colosseum bonus disc</a>). Each command is a session keyed "TEST".</p>
+<p><strong>Pokémon Box's save protocol</strong> (reproduced end to end; Box reloads the new save):</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Command</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>status</td>
+<td>0xAA, then reads</td>
+<td>0xAA while loading, then the save counter (top half, e.g. 0x0A32 = save #2610) and the load result (0 fine, 1 half damaged, 2–4 other)</td>
+</tr>
+<tr>
+<td>read</td>
+<td>keep reading</td>
+<td>The loaded save as big-endian words: SaveBlock2 (0x890) | SaveBlock1 (0x3AC0) | PC boxes (0x83D0), 0xC720 bytes</td>
+</tr>
+<tr>
+<td>write</td>
+<td>0xCC, (start &lt;&lt; 16 | end), words</td>
+<td>Stored straight into the loaded save</td>
+</tr>
+<tr>
+<td>save</td>
+<td>0xEE, then reads</td>
+<td>Writes 14 sectors into the other flash half, all but one byte: 0x22 busy, 0x11 written, 0xFF failed</td>
+</tr>
+<tr>
+<td>commit</td>
+<td><strong>0x99</strong></td>
+<td>Writes the last signature byte; only now does the new save count (0x44 abandons it)</td>
+</tr>
+</tbody>
+</table>
+<p>That <strong>two-phase commit</strong> is the game's link save; leaving it out gives a save both the game and Box treat as damaged.</p>
+<p><strong>XD's battle program <code>maxbtl</code>:</strong> JOY handler 0x0200F928, state block J = <strong>0x0202BB90</strong>, S2 = <strong>0x0202B2D0</strong>; trainer snapshot 632 bytes from 0x0202A8C0 (0x99); rules word (0x77) at S2+0x888 (1 single, 2 double) and S2+0x889 (how many to choose); 1920-byte team block (0x88) into 0x0202AB40; the player's chosen order at <strong>0x0202BB80</strong>.</p>
+<p><strong>Colosseum's battle program <code>colbtl</code></strong> (the older build of maxbtl): JOY handler 0x0200D2B8, state block <strong>0x02025090</strong>, S2 = <strong>0x02024800</strong>. 0x77 rules at S2+0x858/0x859; 0x88 1920 bytes into 0x02024070, which opens "Please select 3 POKéMON"; chosen order left at <strong>0x02025080</strong> as nibbles; 0x55 the opponent's team as 100-byte GBA party records into 0x02022D94; 0x33/0x22 the GBA's 50-byte records from a header at 0x02025068. Its watchdog returns to the cartridge after 256 quiet frames.</p>
+<p><strong>XD trades</strong> were reproduced outside a GameCube too: a Jirachi traded into a save, counter 2610 → 2611, all 14 sections valid. A save without the National Pokédex is refused (status 0xFFFFFFFF; the check calls 0x02008C34 and tests flag 0x801).</p>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Why the friend Mystery Gift over the air never closes (READY_CLOSE unanswered).</li>
+<li>The Battle Tower's failures in the European Emerald builds (<a href="virtual-duo.html#the-cross-language-matrix">matrix</a>).</li>
+<li>Whether the ~9 ms per USB transfer is the Cypress chip or Windows' polling.</li>
+<li>What maxbtl's 0x88/0x77 parameter-block reads are for, and which Box modes handle the Hall of Fame.</li>
+</ul>
+<p>The working lists are in <a href="lib-hardware-queue.html">Hardware queue</a> and <a href="lib-roadmap.html">Roadmap</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="reference-formats.html">&larr; File formats</a><a class="next" href="gallery.html">Gallery &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

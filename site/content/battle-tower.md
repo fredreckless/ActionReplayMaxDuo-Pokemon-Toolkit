@@ -25,3 +25,9 @@ Celebi, the weather trio, Jirachi or Deoxys; no shared items; level 50 rules).
 game gives player 0's Pokémon the battle master's slots, so you commanded the DUO's team and it yours.
 That is the game's own rule (battle_main.c), so the tool now checks which end of the cable it's on before
 the game is even switched on. A retest with the game's GBA on the purple end is queued.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:emerald_battle_tower|Emerald's Battle Tower multi battle with the DUO as the partner.}}

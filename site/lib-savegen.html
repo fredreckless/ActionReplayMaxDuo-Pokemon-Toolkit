@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The save generator · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="savegen.py makes a save, and the rehearsals&#x27; save states, from a ROM alone – no hand-made save, no hand-made states, and the game&#x27;s own code does all the writing.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html" aria-current="page">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The save generator</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#how">How</a></li>
+<li><a href="#profiles">Profiles</a></li>
+<li><a href="#proven-13-november-2026">Proven (13 November 2026)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/virtual/savegen/README.md">virtual/savegen/README.md</a> in the repository.</p>
+
+<p><code>savegen.py</code> makes a save, and the rehearsals' save states, from a ROM alone: no hand-made save,
+no hand-made states, and the game's own code does all the writing.</p>
+<pre><code>python3 virtual/savegen/savegen.py --rom ruby.gba --out DIR [--pk3s DIR/pk3] [--name TESTER]
+</code></pre>
+<p>It writes <code>DIR/ruby.sav</code>, the five states the rehearsals take (<code>at_trade_question</code>,
+<code>at_colosseum_question</code>, <code>at_record_question</code>, <code>at_blender_question</code>, <code>at_link_standby</code>, each
+<code>.state</code> with a <code>.png</code> of the screen beside it), and with <code>--pk3s</code> three made-up Pokemon for the
+DUO's side (<code>offer.pk3</code>, <code>team1.pk3</code>, <code>team2.pk3</code>). English Ruby takes about ten seconds.</p>
+<h2 id="how">How</h2>
+<ol>
+<li><strong>The opening, by button presses.</strong> The ROM boots with no save; A through the intro, the title
+   screen, NEW GAME and the professor's talk (a boy; the naming screen gets START then A); then
+   START until it opens a menu, which the game allows only once the player has control.</li>
+<li><strong>What the Cable Club needs, in RAM</strong> (the profile's list, nothing else): the player's name,
+   fast text, six made-up Pokemon at level 50 with their level-up moves (the toolkit's own .pk3
+   code: <code>duo_battle.check_legal</code> passes each, and the trainer is the player, so they're the
+   player's own), a Pokeblock Case and ten each of twenty berries, and the flags (the Pokemon and
+   the Pokedex received, the cities visited, the clock set, Mystery Events on, the Pokeblock Case
+   received).</li>
+<li><strong>Where CONTINUE puts the player:</strong> the game's own special warp (<code>gSaveBlock2.specialSaveWarp</code>
+   and <code>gSaveBlock1.warp1</code>, used after a link save), pointed at Mossdeep's Pokemon Center upper floor.
+   So the game itself loads that map fresh, with its own people, when the save is continued.</li>
+<li><strong>START &gt; SAVE &gt; YES</strong>, and the game writes the save in its own layout with its own checksums.
+   <code>check_save</code> then reads it back (14 sectors, signatures and checksums).</li>
+<li><strong>The states.</strong> For each, a fresh boot from that save; on the title menu the special warp is
+   pointed at the attendant's counter (or the Contest Lobby's Berry Blender), then CONTINUE, a tap
+   to face the counter, and A until the game's YES/NO (or YES/NO/INFO) box is up. The Mystery
+   Events state is the title menu's third item, waiting at "Link standby". The save on disk is the
+   same for every state: only where the player stands differs, as if they'd walked there.</li>
+</ol>
+<h2 id="profiles">Profiles</h2>
+<p><code>profiles.py</code> holds what differs between games: RAM and code addresses (from pret's symbols),
+the save blocks' offsets (Ruby's are fixed; Emerald's and FireRed/LeafGreen's move, so they are
+read through <code>gSaveBlock1Ptr</code>/<code>gSaveBlock2Ptr</code>, and their bag quantities are XORed with the save's
+encryption key), the flags, item numbers, the maps and the attendants' spots. A ROM is matched by
+its header's game code and version byte.</p>
+<table>
+<thead>
+<tr>
+<th>ROM</th>
+<th>Save</th>
+<th>States</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English Ruby 1.1 (AXVE v1)</td>
+<td><code>ruby.sav</code></td>
+<td><code>at_trade_question</code>, <code>at_colosseum_question</code>, <code>at_record_question</code> (Mossdeep), <code>at_blender_question</code> (Lilycove's Contest Lobby), <code>at_link_standby</code> (MYSTERY EVENTS)</td>
+</tr>
+<tr>
+<td>English Emerald (BPEE v0)</td>
+<td><code>emerald.sav</code></td>
+<td><code>at_cable_club_menu</code> (Mossdeep's Direct Corner, which with no Wireless Adapter is the Cable Club: TRADE CENTER, COLOSSEUM, RECORD CORNER), <code>at_blender_question</code>, <code>at_contest_question</code> (the link contest's ENTER/INFO/EXIT), <code>at_title_mystery_gift</code></td>
+</tr>
+<tr>
+<td>English LeafGreen 1.1 (BPGE v1)</td>
+<td><code>leafgreen.sav</code></td>
+<td><code>at_cable_club_menu</code> (Viridian: TRADE CENTER, COLOSSEUM), <code>at_title_mystery_gift</code></td>
+</tr>
+</tbody>
+</table>
+<p>| Emerald and LeafGreen (Rev 0) in Japanese, French, German, Italian and Spanish (BPEJ/F/D/I/S, BPGJ/F/D/I/S) | <code>emerald_f.sav</code>, <code>leafgreen_j.sav</code>, ... | as the English game's |</p>
+<p>MYSTERY GIFT won't open without a Wireless Adapter (the DUO's part), so those states stop with it
+highlighted on the title menu, for a rehearsal to press A. FireRed/LeafGreen have no Pokeblock
+Case, Record Corner, Blender or contests.</p>
+<p><strong>The other languages</strong> (<code>findsyms.py</code>): pret has symbols for the English ROMs only, so each
+address is found in the other ROM from the English one. Code: the function's bytes with its
+address words and BL instructions masked out, the match nearest the English address (a tiny
+function that has twins elsewhere is found through a pointer to it, or by its neighbours' shift).
+RAM: the literal pools of the English functions that use the variable, found in the other ROM;
+every vote agreed. <code>findsyms.py table ...</code> prints profiles.py's <code>DERIVED</code> entries again. Save
+layouts, flags, items and maps are the same in every language; the Japanese games' names are 5
+characters (TESTE), and their naming screens differ (no address: mashing A gets through them).
+The party carries the game's own language.</p>
+<h2 id="proven-13-november-2026">Proven (13 November 2026)</h2>
+<p>From a generated English Ruby save and its states, all seven rehearsals pass (<code>rehearsals/all.sh</code>):
+trade, single and double battle, Record Mixing, Mystery Event, the Blender from either end. The
+states match Fred's hand-made ones screen for screen. One rehearsal fix came out of it: with a
+party the DUO can beat, the game's side faints a Pokemon, and pressing A in the party menu only
+says the fainted one can't battle; <code>ruby.battle_press</code> now moves to the next one and shifts.</p>
+<p>Emerald and LeafGreen (13 November, later): saves and states made and checked (14 of 14 sections,
+the party and the decrypted bag read back, every state's screen as intended). They have no
+rehearsals yet: <code>rehearsals/</code> is still English Ruby's.</p>
+<p>All ten other-language Emerald and LeafGreen ROMs (13 November, night): saves and states made;
+every state's screen checked by eye (each in its own language); saves read back (14 of 14);
+the Japanese and two European games' party, flags and decrypted bag read back from the states.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-virtual-duo.html">&larr; Virtual DUO</a><a class="next" href="lib-readme.html">ActionReplayMaxDuo-Pokemon-Toolkit &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

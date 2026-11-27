@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s waiting for real hardware · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Everything the simulator has passed but a real GBA hasn&#x27;t seen yet, in one list (11 November 2026). There&#x27;s also a page to tick them off at the console – the &quot;DUO Hardware Checklist…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html" aria-current="page">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>What&#x27;s waiting for real hardware</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#results-of-11-november-the-checklist-page-and-what-changed-for-them">Results of 11 November (the checklist page), and what changed for them</a></li>
+<li><a href="#results-of-18-november-evening-and-what-changed-for-them">Results of 18 November (evening), and what changed for them</a></li>
+<li><a href="#results-of-21-november-a-game-boy-color-link-cable-and-what-changed-for-them">Results of 21 November (a Game Boy Color link cable), and what changed for them</a></li>
+<li><a href="#with-the-link-cable-as-fitted">With the link cable as fitted</a></li>
+<li><a href="#the-four-player-experiment-the-duos-gba-on-the-cables-master-end-the-purple-plug">The four-player experiment (the DUO's GBA on the cable's master end, the purple plug)</a></li>
+<li><a href="#with-the-two-real-wireless-adapters-arrived-25-november">With the two real Wireless Adapters (arrived 25 November)</a></li>
+<li><a href="#with-the-mystery-gift-cable-once-the-link-cable-comes-out">With the Mystery Gift cable (once the link cable comes out)</a></li>
+<li><a href="#done">Done</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/HARDWARE_QUEUE.md">docs/HARDWARE_QUEUE.md</a> in the repository.</p>
+
+<p>Everything the simulator has passed but a real GBA hasn't seen yet, in one list (11 November 2026).
+There's also a page to tick them off at the console: the "DUO Hardware Checklist" artifact.
+It's ordered around the GBA link cable staying fitted (it's tight to remove), so the wireless tests
+come last. Each run writes <code>logs\latest.log</code>; battles also keep <code>battles\*.txt</code>, Record Mixing
+<code>records\*.rm3</code>. Keep the DUO's GBA switched on until the tool says it's safe to switch off.</p>
+<p>When a test has been done, move it to "Done" with the date and what was seen (or ask Claude to).</p>
+<h2 id="results-of-11-november-the-checklist-page-and-what-changed-for-them">Results of 11 November (the checklist page), and what changed for them</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Result</th>
+<th>What was seen</th>
+<th>Done about it (12 November)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>pass</td>
+<td>A single battle at medium, two DUO Pokémon, to the end</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>pass</td>
+<td>A single battle at impossible</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>fail</strong></td>
+<td>Double battle, the player on the DUO's usual spot: garbled "fainted" text with Japanese characters, then a black screen after the battle; 14 checksum mismatches</td>
+<td><strong>Fixed:</strong> the DUO sat on the other spot but still said its usual link-player id, so both said 1 and the battle found no trainer for battler 0 (names read past <code>gLinkPlayers</code>). Its id is now the spot it sat on (<code>SetLocalLinkPlayerId(VAR_0x8005)</code>). Retest as before</td>
+</tr>
+<tr>
+<td>3a</td>
+<td>partly</td>
+<td>Japanese Emerald fine; LeafGreen hung at the battle's start after the player blocked the DUO's way (the second try worked). Asked: show the PC's thinking</td>
+<td><strong>Added:</strong> each PC choice is printed ("PC (medium): FLYGON uses EARTHQUAKE on ... (about 45% of its HP, 10% to knock it out)"). The LeafGreen hang isn't explained yet: please retest, blocking the DUO once, and note whether you sat down before it did</td>
+</tr>
+<tr>
+<td>3c, 3c+</td>
+<td>pass</td>
+<td>The Berry Blender both ways round</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3d</td>
+<td>pass</td>
+<td>The E MODE contest with Japanese Emerald (then its battery died)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3d+</td>
+<td><strong>not a fault</strong></td>
+<td>Tried with Ruby: Ruby's link contest counter needs four players (link type 0x6601)</td>
+<td>The tool now says so. Retest 3d+ with Emerald</td>
+</tr>
+<tr>
+<td>3e</td>
+<td><strong>fail</strong></td>
+<td>Japanese Emerald mixed and saved but showed an error message; 700 and 1,230 checksum mismatches (the battery was low)</td>
+<td><strong>Diagnostics:</strong> the tool now says in which of the DUO's states the mismatches happened. <strong>Likely explained, 18 November:</strong> both runs had the DUO as player 0 (the master). The mismatches were the game's closed link read as 0xFFFF between links, and as master the DUO could go more than 10 frames without a transfer while planning its walk back to the door - a slave game's link error (link.c LinkVSync). Both fixed on 17 November (adapter programs and <code>room_walk.h</code>). Retest with fresh batteries, ideally once each way round</td>
+</tr>
+<tr>
+<td>12a, 12b</td>
+<td><strong>fail</strong></td>
+<td>The handshake never finished; the figures mixed in the half-minute before the game's GBA was on</td>
+<td><strong>Changed:</strong> the DUO answers as master after about 20 of the game's handshakes, not 20 in a row; the figures are given again from the game's first real word, with its first 32 words in the record and the line's idle level. Retest 12a first</td>
+</tr>
+<tr>
+<td>12a (15 Nov)</td>
+<td><strong>fail, explained</strong></td>
+<td><code>--players 1</code> and <code>--players 3</code> both finished the handshake, but only after 1020 and 1980 tries, then stayed on "Please wait". The record shows the DUO going back and forth: it took the game's handshake word in the transfer just after the link for "the game missed our 0x8FFF"</td>
+<td><strong>Fixed (simulator, 15 November):</strong> link.c's DoHandshake loads the game's next word with 0xB9A0 <em>before</em> it decides, so the transfer after the game says yes always carries the handshake once more. The DUO now waits one more transfer before deciding. The line-level model does the same now, and showed the old firmware's back-and-forth. Retest 12a, then 12b; the record should no longer fill with handshakes, so it shows what the game asks for after "link players asked for"</td>
+</tr>
+<tr>
+<td>12a (15 Nov, evening)</td>
+<td><strong>fail, narrowed</strong></td>
+<td>With the confirm fix, the record shows the truth: the game never took the DUO's 0x8FFF (374 tries with <code>--players 1</code>). The earlier "took on try 1020" and <code>--players 3</code>'s "try 494" were the DUO misreading the game's handshake. The "isn't the master" warning was false: the handshake count ran into the flag's bit after 128</td>
+<td><strong>Fixed (simulator):</strong> the not-master flag; "taken" decided over three transfers, allowing two bits misread; the DUO now steps through 13 sending timings (the lead from SC to its start bit, its bit time), three tries each, and reports the one the game took. Retest 12a: the report names the timing that worked, or says none did</td>
+</tr>
+<tr>
+<td>12a (15 Nov, late)</td>
+<td><strong>fail, narrowed further</strong></td>
+<td>The sweep's first settings missed (leads 64 and 16); with the third (a lead of 146 cycles) the game stopped answering altogether, and the DUO waited on it for good. Twice the same</td>
+<td>So the game times its slot from SC going low. <strong>Changed (simulator):</strong> short leads only, the first with SC and the start bit in one write (as a GBA master sends); a setting the game goes quiet with is left after 150 transfers. Retest 12a</td>
+</tr>
+<tr>
+<td>12a (16 Nov)</td>
+<td><strong>fail: every setting missed</strong></td>
+<td>All twelve of the DUO's sending timings missed (32 tries and on), the game answering throughout</td>
+<td><strong>New (simulator): <code>lab4p --scope</code>.</strong> The DUO's own link hardware is the master (as in a trade, which works on hardware) and the DUO watches SD as it runs: the real master's start bit, the game's answer after it, the end of the transfer, and whether the game took the hardware's 0x8FFF. Run it at the Trade Center; the timings it shows are what the hand-made transfers should copy</td>
+</tr>
+<tr>
+<td>12s (16 Nov)</td>
+<td><strong>pass: the control</strong></td>
+<td><code>lab4p --scope</code>: the game took the DUO's own link hardware's 0x8FFF on transfer 5 (the Cable Club then says there was a transmission error, as the scope sends nothing more: expected). RCNT shows the pins in the serial mode too. The hardware's slot 0 looks like lab4p's on the wire (start bit at once, 145 cycles a bit, SO low at its end, the game's start bit about 200 cycles after, SO high when the game's word ends, SC high some 500 cycles later) - yet the game takes one and not the other</td>
+<td><strong>New (simulator): <code>lab4p --hybrid</code>.</strong> The hardware sends slot 0; the DUO reads the game's word off RCNT, then takes the pins (SC still low) for slots 2 and 3. Run <code>--hybrid --players 1</code> (the control: should reach the trade screen), then <code>--hybrid --players 3</code></td>
+</tr>
+<tr>
+<td>12h (16 Nov)</td>
+<td><strong>big step: the game counted four players</strong></td>
+<td><code>--hybrid</code>: the handshake on the first try both times. <code>--players 3</code>: the game counted four players and asked for link players, then its checksums parted from the DUO's (by xor 0x0002, 0x22e9) and it stopped answering: transmission error. <code>--players 1</code>: the game's link player arrived, then transmission error too</td>
+<td>Two suspects: the DUO's own reading of the game's word (its stop bits went missing a third of the time before), which goes into the checksum the DUO sends; and the hand-sent bits' timing. <strong>Changed (simulator):</strong> the control takes the game's word from the link hardware (exact); with <code>--players 3</code> the hardware's reading is used whenever it's there by then; the DUO's bits are worked out ahead and sent from a tight loop, and their lateness is measured and reported</td>
+</tr>
+<tr>
+<td>12h (16 Nov, evening)</td>
+<td><strong>fail, both causes found</strong></td>
+<td><code>--hybrid --players 1</code>: a clean link (1916 checksums of 1916, the game's word from the link hardware every time), the game's link player came, then a link error; no room key ever. <code>--players 3</code>: four players counted, then one checksum off by a bit; the DUO's edges up to 226 cycles late</td>
+<td>Two causes, each reproduced in the simulator once it ran the DUO's code at the GBA's real speed (its samples came 62 cycles late on hardware, 39 in the simulator). <strong>Control:</strong> after the link players the Trade Center's leader asks for the trainer cards (0xCCCC 2) and everyone answers, then both send room keys every frame; lab4p never asked, so the game gave up. Now it does, as the trade program. <strong>Four players:</strong> slots 2 and 3 went over 500 cycles after the game's word (the DUO read the whole word first), past what a GBA's link hardware waits; slot 3's start was worked out late and its bits squeezed. Now the link hardware reads the game's word and the DUO times slots 2 and 3 from its start bit, as one schedule made ahead. Retest 12h</td>
+</tr>
+<tr>
+<td>12h (16 Nov, night)</td>
+<td><strong>control: pass. Four players: fail, cause found</strong></td>
+<td><code>--hybrid --players 1</code>: into the Trade Center room, keys sent - the link carried on as with a real partner. <code>--players 3</code>: "Please wait"; the DUO flapped between linked and handshake. Its reading of the game's word was the handshake 3476 times in a row, long after the game had linked</td>
+<td>Read from the link hardware after the DUO takes the pins, SIOMULTI1 is stale (the previous build read it before, just after the game's stop bit: right every time). So the DUO always thought the game never took its 0x8FFF and went back. <strong>Fixed (simulator, which now models the stale register):</strong> read just after the game's stop bit, before the pins. Retest <code>--players 3</code></td>
+</tr>
+<tr>
+<td>12h (16 Nov, late night)</td>
+<td><strong>fail - and an honest correction</strong></td>
+<td><code>--hybrid --players 3</code>: the game sent its handshake after every 0x8FFF (read fresh, before the pins: reliable). In DoHandshake a slot that is neither a handshake nor 0xFFFF counts no players at all; a missing one stops the count at the slots before. So: the game read the DUO's hand-sent slots as garbage. And the earlier "four players" (0daeb10) was the DUO's own count - its slots 2 and 3 came late, past the game's wait, so the game took them for empty and linked as two (hence the checksums one bit off). The game has never read a word the DUO sent by hand; the link hardware's it reads every time</td>
+<td><strong>New (simulator, which now counts as DoHandshake does):</strong> the hybrid steps through 12 ways of sending slots 2 and 3 - the gap after the game's word (1/4 to 3 bits), the bit time, and slot 2 alone - and reports for each what the game did: garbage, missed (linked as two), or read (linked as three or four). Longest gaps last (past the game's wait it links as two and stays). Retest <code>--hybrid --players 3</code>, about a minute</td>
+</tr>
+<tr>
+<td>12h (17 Nov)</td>
+<td><strong>fail on every setting: four players parked</strong></td>
+<td><code>--hybrid --players 3</code>, the sweep: 2353 tries over all 12 ways of sending slots 2 and 3 (the gap 1/4 to 3 bits after the game's word, the bit time -256 to +256/256 cycle, slot 2 alone or both). The game read the DUO's hand-sent words as garbage every time - not once as empty (linked as two), not once read (three or four). The game's own word from the link hardware: 14139 of 14139. The DUO's edges mostly on time (255 a third of a bit late or more, the latest 118 cycles)</td>
+<td>Not timing, then, or not timing we can reach: the game's link chip doesn't take a word the DUO drives by hand on SD, at any gap or speed tried, while it takes the DUO's link hardware every time. <strong>Parked</strong> (17 November): no more four-player runs unless a new idea changes how slots 2 and 3 go out (for example a second GBA's link hardware sending them)</td>
+</tr>
+<tr>
+<td>Trade (15 Nov)</td>
+<td><strong>noted, not yet looked at</strong></td>
+<td>A PKHeX-exported Tangela traded into English Ruby fine (695 mismatches, 666 of them before sitting down). Blocking the DUO on the way out after the trade: the DUO reached the door and asked to leave, the game faded to black and stayed there, the link still busy</td>
+<td><strong>Explained from the source, 17 November (not yet retested):</strong> that day the DUO was player 0 (the master). Once both have left, the game stops its keys, fades to black and closes (<code>field_fadetransition.c</code> <code>sub_8081050</code>), but it only sends its close (<code>0x5FFF</code>) when its receive queue was empty at SerialCB's sample (<code>link.c</code> <code>sub_8008350</code>, <code>gLastRecvQueueCount</code>). The DUO kept sending a room key every frame, so the queue could stay non-empty: a black screen with the link busy. A real partner stops its keys there too. <strong>Fixed</strong> in <code>trade</code>, <code>mix</code>, <code>colosseum</code>: no more room keys once both have left. The 666 mismatches "connected" were the game's closed link read as 0xFFFF, fixed the same day</td>
+</tr>
+<tr>
+<td>12a (14 Nov)</td>
+<td><strong>fail, explained</strong></td>
+<td>English Ruby in the Trade Center answered every transfer, its start bit steadily 44-256 cycles after its turn, but the DUO read its handshake 0xB9A0 as <strong>0xB8A0</strong> every time (bit 8 wrong, its neighbours right) and missed about one stop bit in eight. Two other runs stopped at once with nothing read</td>
+<td><strong>Fixed (simulator, 14 November):</strong> one sample taken late at the same point of every transfer: the transfers start on the same line each frame and a line is 1232 cycles (about 8.5 bits), so a stall once a line - an HBlank DMA left running on the DUO's GBA, the only thing that stops the CPU with interrupts off - lands on bit 8 and near the stop bit. The line-level model, given such a stall, reads 0xB8A1 and fails the same way. <code>lab4p</code> now pauses any running DMA for each transfer (about 1 ms), says which it found, and measures how late each sample came. The instant stops: the DUO wasn't seeing itself as master (its SI high: the purple plug not on its GBA, or not fully in), but the warning could never show (a flag of 4 shifted past bit 31); it shows now. It also listens for 10 minutes and prints a live line about the wire every 5 s. Retest 12a</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results-of-18-november-evening-and-what-changed-for-them">Results of 18 November (evening), and what changed for them</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>What was seen</th>
+<th>Done about it (19 November, night)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colosseum, Ruby double and LeafGreen single (the DUO as player 0)</td>
+<td>pass</td>
+<td>Both battles to the end, the DUO's choices sensible</td>
+<td>The records show the game commanding its own team and the DUO its Pikachus, as the source says (Colosseum battles have no level rules in Gen 3)</td>
+</tr>
+<tr>
+<td>Battle Tower link multi (Japanese Emerald, the DUO as player 0)</td>
+<td><strong>swapped, by the game's rules</strong></td>
+<td>You commanded the DUO's Pikachu and Celebi and it yours; its sprite a girl in the corridor, a boy in battle; a level 70 and a Celebi accepted</td>
+<td><strong>Explained from the source:</strong> as player 0 the DUO can't run the battles, so the game must, and Emerald gives the battle master's slots to player 0's Pokemon (battle_main.c 1196 and 1261, battle_controllers.c InitLinkBtlControllers). The sprite mix-up is the same swap. The tool now checks which end it's on before the game is even on and stops unless <code>--as-player0</code>; and it checks the DUO's team with the Battle Frontier's own rules (frontier_util.c AppendIfValid: no Mew, Mewtwo, Lugia, Ho-Oh, Celebi, Kyogre, Groudon, Rayquaza, Jirachi, Deoxys; no shared items; at most level 50 in the LEVEL 50 challenge, where it now leaves at the link-up). <strong>Retest</strong> with the game's GBA on the purple end and two eligible Pokemon</td>
+</tr>
+<tr>
+<td>Berry Blender, the DUO leading, two blends (Japanese Emerald)</td>
+<td><strong>fail</strong></td>
+<td>The second blend stuck at the berries: the berries crossed, then the game waited</td>
+<td><strong>Likely cause (simulator):</strong> a game with one more "ready" barrier round its save than English Emerald (the source we have) leaves the DUO asking for the berries before the game's blend has begun; the game then clears them and waits - the same record as yours, down to the game sending its previous berry. The DUO now asks again if no blend starts 15 s after the berries cross. <strong>Retest</strong> <code>blender --blends 2</code> with the DUO leading</td>
+</tr>
+<tr>
+<td>Record Mixing, Japanese Emerald</td>
+<td><strong>no base</strong></td>
+<td>Mixed and saved, no error; the base didn't appear</td>
+<td><strong>Explained:</strong> Japanese Emerald mixes with international Emerald but not international Ruby (Bulbapedia's table); to Emerald the DUO is a Ruby player with an English-layout record. <strong>Built, 19 November:</strong> <code>mix --base FILE.sb3 --layout emerald</code> makes the DUO an Emerald player sending Emerald's own record (simulator: 26 rounds, the base filed, the save in step). <strong>Retest</strong> with Japanese Emerald; the workshop's whole-record tab now has a Layout choice too</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New to try (19 November, night):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record Mixing, Japanese Emerald, in Emerald's own layout</td>
+<td><code>python duo_events.py mix --base FILE.sb3 --layout emerald</code></td>
+<td>The tool says "Emerald mixes in its own layout"; 26 rounds; the base appears in the game afterwards</td>
+</tr>
+<tr>
+<td>Multiboot: the Berry Fix to a GBA with no cartridge (the DUO's GBA on the purple plug; with an AGB-005 hub, up to three GBAs at once: the tool says how many answered)</td>
+<td><code>python duo_events.py multiboot --from-rom EMERALD.gba --send</code></td>
+<td>The other GBA shows the Nintendo logo, then the Berry Fix program's screens; the tool says "sent". It asks you to put a Ruby or Sapphire cartridge in - only do that with a backed-up save, as the program writes it. To send without letting it write anything, simply switch the other GBA off once the tool says "sent"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results-of-21-november-a-game-boy-color-link-cable-and-what-changed-for-them">Results of 21 November (a Game Boy Color link cable), and what changed for them</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>What was seen</th>
+<th>Done about it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13, Mystery Gift: the Mystic Ticket in English LeafGreen</td>
+<td><strong>pass</strong></td>
+<td>The card came through, the game saved it, and the delivery man handed over the Mystic Ticket</td>
+<td>-</td>
+</tr>
+<tr>
+<td>16, the Union Room: the DUO as a trainer</td>
+<td><strong>partly</strong></td>
+<td>Into the Union Room, and DUO was there; pressing A on DUO froze the game with a communication error</td>
+<td><strong>On hold</strong> at the user's choice. To look at from <code>logs\latest.log</code> when picked up again. One suspect to keep in mind: talking to a trainer is the first step with a sustained exchange at 2 MHz over the cable, which GBATEK warns is only reliable without one (Mystery Gift worked over the same cable, so it isn't the whole story)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="with-the-link-cable-as-fitted">With the link cable as fitted</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>A single battle, medium</strong> (Ruby with 2-3 Pokemon; the DUO with 1-2)</td>
+<td><code>python duo_events.py colosseum --pk3 A.pk3 B.pk3</code></td>
+<td>The DUO uses sensible moves; the battle reaches its end; the tool says "safe to switch off" and keeps <code>battles\*.txt</code>. In the record: the game's own answers (state 1 for battler 0) and a <code>SETMONDATA</code> after each hit</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>A single battle, impossible</strong></td>
+<td><code>... --level impossible</code></td>
+<td>A short pause after you choose each turn (it waits for your choice), then a strong answer; never anything the game wouldn't allow</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>A double battle</strong> (Ruby with 3-4 Pokemon; the DUO with 3-4)</td>
+<td><code>... --level medium</code>, choose DOUBLE BATTLE</td>
+<td>Both of the DUO's Pokemon act; each aims at a foe it can hurt; a fit replacement after a faint</td>
+</tr>
+<tr>
+<td>3a</td>
+<td><strong>A battle with Emerald, then LeafGreen</strong></td>
+<td>as 1</td>
+<td>The same as with Ruby. To Emerald the DUO is a Ruby player (its card and sprite); LeafGreen sees a LeafGreen player</td>
+</tr>
+<tr>
+<td>3b</td>
+<td><strong>Emerald's Battle Tower link multi battle</strong> (the Battle Frontier open; the game's GBA on the cable's master end)</td>
+<td><code>python duo_events.py tower --pk3 A.pk3 B.pk3</code></td>
+<td>The link-up at the counter, the trainers, the battles with the DUO as your partner, "carry on?" between them</td>
+</tr>
+<tr>
+<td>3b+</td>
+<td><strong>The Battle Tower, the DUO as player 0</strong> (as 3b, but the DUO's GBA on the master end)</td>
+<td><code>python duo_events.py tower --pk3 A.pk3 B.pk3 --retire-after 2</code></td>
+<td>The tool says the DUO is player 0; the trainer cards show; the DUO's Pokémon are on the left of your side; the Tower's trainers are ones your game would pick; after the second win the game says your partner has retired</td>
+</tr>
+<tr>
+<td>3c</td>
+<td><strong>The Berry Blender</strong> (Ruby or Emerald, Lilycove; the game's GBA on the master end; a berry and a Pokéblock Case)</td>
+<td><code>python duo_events.py blender --blends 2</code></td>
+<td>The DUO's arrow presses as it passes the top (mostly the best spot); the blend ends; "another berry?" once more, then the link closes. The tool's Pokéblock matches the one in your case</td>
+</tr>
+<tr>
+<td>3c+</td>
+<td><strong>The Berry Blender, the DUO leading</strong> (as 3c, but the DUO's GBA on the master end)</td>
+<td><code>python duo_events.py blender --blends 2</code></td>
+<td>The tool says the DUO leads; the game shows the trainer cards and the bag; the blend, the time and RPM on the results screen match the tool's; "another berry?" is decided as both answered</td>
+</tr>
+<tr>
+<td>3d</td>
+<td><strong>Emerald's link Contest, E MODE</strong> (Lilycove's Contest Lobby, the link counter; the game's GBA on the master end)</td>
+<td><code>python duo_events.py contest --pk3 X.pk3 --category cool</code></td>
+<td>The DUO's Pokémon appears with its name and trainer; from round 2 the tool names each round's move as it chooses it (never "too late"), and the game shows that move; when the meter is one short at the DUO's turn, a cool move gets the crowd going; the results match what the tool says</td>
+</tr>
+<tr>
+<td>3d+</td>
+<td><strong>The Contest, the DUO as player 0</strong> (the DUO's GBA on the master end)</td>
+<td><code>python duo_events.py contest --pk3 X.pk3 --category cool --rivals A.pk3 B.pk3</code></td>
+<td>The other two contestants are the --rivals; the contest runs to its results; nothing looks wrong on the results screen</td>
+</tr>
+<tr>
+<td>3e</td>
+<td><strong>Record Mixing with Emerald</strong> (the DUO a Ruby player)</td>
+<td><code>python duo_events.py mix --base X.sb3</code></td>
+<td>The 24 rounds go across, Emerald saves; the base appears on its route (with Secret Power)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Record Mixing, standing in the DUO's way</strong> on purpose on its way to the table</td>
+<td><code>python duo_events.py mix --base X.sb3</code></td>
+<td>The DUO waits a moment, then goes round the other side of the table to its seat: no pacing along a wall</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>A trade, standing in the way out</strong></td>
+<td><code>python duo_events.py trade --pk3 X.pk3</code></td>
+<td>The DUO goes round you to the door, and the received Pokemon is kept straight after the trade</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Record Mixing's results in the game</td>
+<td>(after a mix with a trend and news)</td>
+<td>Ask about the trend in Dewford; the news on the TV (Slateport's sale). The TV show and the Bard's song were seen on 7 November</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The Record Workshop's <strong>Put it in the record</strong></td>
+<td>the workshop, then <code>mix --record FILE.rm3</code></td>
+<td>A base designed and put straight into the record arrives in the game</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The trade's <strong>trainer card</strong> in Ruby, Emerald and LeafGreen</td>
+<td>a trade; look at the partner's card</td>
+<td>The event trainer's name, ID and gender; a realistic card</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong><code>duo_rom.py</code></strong> with the Ruby cartridge, then the workshop</td>
+<td><code>python duo_rom.py</code></td>
+<td>The file loads in the workshop ("Use my ROM's graphics…") and draws the rooms and words</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Japanese Emerald's <strong>Trainer Hill</strong> after its e-Card (session 30)</td>
+<td>—</td>
+<td>Visit the Trainer Hill: the card's trainers are there</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Japanese FireRed/LeafGreen's <strong>Trainer Tower</strong> e-Cards (needs a Japanese cartridge)</td>
+<td><code>python duo_events.py event --event "...Trainer Tower....raw"</code></td>
+<td>The floor is there in the Trainer Tower</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sapphire, and other languages of Ruby/Sapphire, for the e-Reader route</td>
+<td><code>python duo_events.py event --event ...</code></td>
+<td>As English Ruby (sessions 24-30)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-four-player-experiment-the-duos-gba-on-the-cables-master-end-the-purple-plug">The four-player experiment (the DUO's GBA on the cable's master end, the purple plug)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12a</td>
+<td><strong>The control</strong>: the bit-by-bit link as one player (Ruby, the Trade Center)</td>
+<td><code>python duo_events.py lab4p --players 1</code></td>
+<td>Push the purple plug fully into the DUO's GBA. The live line should go to "the game's link is open and it answers" once you're with the attendant and saved, and its handshake read many times; then the game links and the trade screen comes as usual (cancel it). At the end: which DMA was found and paused, the latest sample (well under 48 cycles late), and no missing stop bits</td>
+</tr>
+<tr>
+<td>12b</td>
+<td><strong>Three players</strong> (Ruby, the Trade Center)</td>
+<td><code>python duo_events.py lab4p --players 3</code></td>
+<td>The game says the number of participants is wrong (it counted four), and the tool says the game's checksums took in four slots. If the trade carries on as usual instead, try <code>--gap 2</code>, then <code>--gap 1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="with-the-two-real-wireless-adapters-arrived-25-november">With the two real Wireless Adapters (arrived 25 November)</h2>
+<p>No cable for these: the adapter plugs straight into a GBA's link port.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20a</td>
+<td><strong>Baseline: the adapters work</strong> (one adapter on Emerald, FireRed or LeafGreen)</td>
+<td>none</td>
+<td>MYSTERY GIFT &gt; WONDER CARDS &gt; WIRELESS COMMUNICATION searches, then says nobody was found</td>
+</tr>
+<tr>
+<td>20b</td>
+<td><strong>Baseline: game to game</strong> (both adapters, two of your games)</td>
+<td>none</td>
+<td>Both in the Union Room see each other, and pressing A on the other trainer works. That is the step that froze when the DUO played the adapter over the cable (test 16)</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>The adapter check</strong>: one adapter in the DUO's GBA, a game with the other adapter in the Union Room nearby</td>
+<td><code>python duo_events.py adapter-check</code></td>
+<td>"ID exchange: 0x8001", then a table of the adapter's answers next to the DUO's own. Every command should have an answer (no "NO ANSWER"). Lines marked DIFFERENT are what we wanted to learn: the real values. The search should hear your game, with its trainer ID and a good checksum. The log is saved in <code>logs\adapter_check_*.json</code>; send it over</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Over the air: does a real game join the DUO?</strong> One adapter in the DUO's GBA; the other in a GBA with English Emerald, FireRed or LeafGreen (Mystery Gift enabled)</td>
+<td><code>python duo_events.py adapter-check --host --seconds 30</code> then on the game: MYSTERY GIFT &gt; WONDER CARDS &gt; WIRELESS COMMUNICATION</td>
+<td>The game finds "DUO" and joins; the tool says "A game JOINED the DUO over the air". The game then shows a communication error: expected at this stage (the DUO doesn't send the card yet). For Japanese Emerald add <code>--serial 7F7F --lang 1</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>A Wonder Card over the air</strong> (after 22 joins). One adapter in the DUO's GBA, the other in the game's GBA; a save backup first. Use your own .wc3</td>
+<td><code>python duo_events.py gift --air --card "YOUR CARD.wc3" --seconds 120</code>, then on the game: MYSTERY GIFT &gt; WONDER CARDS &gt; WIRELESS COMMUNICATION</td>
+<td>"a game has joined", then "Wonder Card sent: the game saves it now." The game says it received the card and saves; check WONDER CARDS. The last line gives frames, retries and resends: send it over. The serial follows the card's language (7F7F Japanese, 7F7D otherwise); <code>--serial</code> overrides it. If the game joins but the card doesn't arrive, note the Mystery Gift step the tool prints</td>
+</tr>
+</tbody>
+</table>
+<h2 id="with-the-mystery-gift-cable-once-the-link-cable-comes-out">With the Mystery Gift cable (once the link cable comes out)</h2>
+<p>No Wireless Adapter needed: the DUO plays it. Use the MGB-010, or any Game Boy Color cable that fits
+the GBA (not the GBA link cable: docs/WIRELESS.md).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>Mystery Gift through the guided start-up</td>
+<td><code>python duo_events.py gift --card X.wc3</code></td>
+<td>Received first time; the start-up's order is right</td>
+</tr>
+<tr>
+<td>14</td>
+<td>English and European Emerald, FireRed, LeafGreen in other languages</td>
+<td><code>gift --card ...</code> (and <code>--sweep-serial</code> if a game never finds the distributor)</td>
+<td>The serial table gains a line per game</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Wonder News (needs a real news file)</td>
+<td><code>python duo_events.py news --news X</code></td>
+<td>"News received"; the delivery man's berries</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>The Union Room: the DUO as a trainer</strong> (Emerald, FireRed or LeafGreen; Pokemon Center 2F, the Union Room attendant)</td>
+<td><code>python duo_events.py union</code></td>
+<td>A trainer called DUO in the room; walk up, press A, GREETINGS: its card shows ("DUO"). The trace lists each step. Never tried on hardware</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>A Union Room trade from the trading board</strong></td>
+<td><code>python duo_events.py union --pk3 X.pk3 --want normal</code></td>
+<td>The board by the counter shows DUO's offer; pick it, choose one of yours of that type: the two cross, the game saves, the tool keeps yours in <code>received\</code> (the program before 18 November would have refused every trade: a wrong activity number, now fixed)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Mystery Gift with a friend, Send</strong> (Emerald with a Wonder Card it may share: the card's view offers SEND)</td>
+<td><code>python duo_events.py friend</code></td>
+<td>DUO appears in the game's list of people to send to; choose YES. The game says the card was sent; the tool keeps a <code>.wc3</code> in <code>received\</code> (the tool can hand it out again with <code>gift --card</code>, to a game without that card). Never tried on hardware</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Union Room chat</strong></td>
+<td><code>python duo_events.py union</code></td>
+<td>Walk up to DUO, press A, CHAT: the DUO says yes; in the chat it joins and says hello; type something (START sends it) and it says it back, and the PC prints what you typed; quit the chat and it ends. Never tried on hardware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="done">Done</h2>
+<ul>
+<li>7 November: the first link battle (the probe, a single battle against English Ruby, to the end and
+  out of the room); Record Mixing with a whole record (Arthur's Blue Cave); TV and the Bard's song.</li>
+<li>6 November: Record Mixing with English Ruby (both bases rounds; the DUO walked round a blocking player).</li>
+<li>Sessions 16-31 (lab notes, <code>lab/sessions/</code>): Mystery Gift (Japanese Emerald, English LeafGreen),
+  the e-Reader route (Eon Ticket, berries, Devin), trades into Ruby, Emerald and LeafGreen.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-connectivity-sources.html">&larr; Connectivity and the games&#x27; source</a><a class="next" href="lib-roadmap.html">Roadmap – the events tool (duo_events.py) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

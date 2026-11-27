@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAX DUO hardware · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="As far as we could find, this is the first published teardown of the Action Replay MAX DUO. The board is marked REF1662. The chip identities come from photos; the behaviour comes f…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html" aria-current="page">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>MAX DUO hardware</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-chips">The chips</a><ul>
+<li><a href="#sst-39vf400a-70-4c-ek-the-duos-flash-date-code-0439-late-september-2004">SST 39VF400A-70-4C-EK: the DUO's flash (date code 0439, late September 2004)</a></li>
+<li><a href="#actel-ex256-f-tq100-marked-nds_ex_01-the-switch-date-code-0513-late-march-2005">Actel eX256-F TQ100, marked "NDS_eX_01": the switch (date code 0513, late March 2005)</a></li>
+<li><a href="#cypress-cy7c63743-qxc-the-usb-controller-date-code-0510-march-2005">Cypress CY7C63743-QXC: the USB controller (date code 0510, March 2005)</a></li>
+<li><a href="#everything-else">Everything else</a></li>
+</ul>
+</li>
+<li><a href="#how-it-fits-together">How it fits together</a></li>
+<li><a href="#the-gbas-view-memory-map">The GBA's view (memory map)</a></li>
+<li><a href="#related-hardware">Related hardware</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/HARDWARE.md">docs/HARDWARE.md</a> in the repository.</p>
+
+<p>As far as we could find, this is the first published teardown of the Action Replay MAX DUO. The board is marked <strong>REF1662</strong>. The chip identities come from photos; the behaviour comes from read-only lab experiments on the same unit (<a href="lib-findings.html">FINDINGS.md</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Front</th>
+<th>Back</th>
+<th>Under the pass-through slot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Front of the board" src="media/board-front.jpg" /></td>
+<td><img alt="Back of the board" src="media/board-back.jpg" /></td>
+<td><img alt="The USB chip, seen through the clear slot" src="media/usb-chip-under-slot.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-chips">The chips</h2>
+<h3 id="sst-39vf400a-70-4c-ek-the-duos-flash-date-code-0439-late-september-2004">SST 39VF400A-70-4C-EK: the DUO's flash (date code 0439, late September 2004)</h3>
+<ul>
+<li>4 Mbit = <strong>512 KB</strong>, organised as 256K × 16-bit, with 128 sectors of 4 KB and eight 64 KB blocks. 70 ns access.</li>
+<li>Its part code decodes as: "4" = rated for at least 10,000 erase cycles per sector; "C" = commercial grade; "EK" = 48-pin package.</li>
+<li>Software ID: BF / 2780.</li>
+<li>It holds Datel's program (about 190 KB), the Action Replay code database and Datel's storage area for DS saves. The lab confirmed its size: the flash appears twice below 1 MB in the GBA's address space, with open bus above.</li>
+</ul>
+<h3 id="actel-ex256-f-tq100-marked-nds_ex_01-the-switch-date-code-0513-late-march-2005">Actel eX256-F TQ100, marked "NDS_eX_01": the switch (date code 0513, late March 2005)</h3>
+<ul>
+<li>An antifuse FPGA, programmed once at the factory and never again. It has 12,000 system gates (about 8,000 typical), 256 registers, 512 logic cells, and up to 81 user pins in the TQ100 package.</li>
+<li>It runs a 2.5 V core with 3.3 V I/O.</li>
+<li>It has <strong>FuseLock</strong> security, so its logic can't be read out. Behavioural experiments are the only way to learn what it does.</li>
+<li>"NDS_eX_01" suggests the design was made for the MAX Drive DS and reused. The date code is only days before the DUO's announcement on 31 March 2005.</li>
+<li>It implements:</li>
+<li>the mapping register (0x0800009C);</li>
+<li>the control area at 0x09FE0000–0x09FFFFFF;</li>
+<li>the swap between the DUO's flash and the game;</li>
+<li>the overlay on the cartridge header (0x20–0x9F);</li>
+<li>very likely the "wake" behaviour of the save chip.</li>
+</ul>
+<h3 id="cypress-cy7c63743-qxc-the-usb-controller-date-code-0510-march-2005">Cypress CY7C63743-QXC: the USB controller (date code 0510, March 2005)</h3>
+<ul>
+<li>Cypress "enCoRe" low-speed USB microcontroller: 8-bit CPU, <strong>8 KB one-time-programmable</strong> program memory and 256 bytes of RAM.</li>
+<li>Three USB endpoints, each with an <strong>8-byte buffer</strong>: control, IN 0x81 and OUT 0x02. That's why every DUO message is 8 bytes.</li>
+<li>It has a built-in 6 MHz oscillator, so there's no crystal on the board.</li>
+<li>It needs 4.0–5.5 V, so it runs on the <strong>USB cable's power</strong>. Two things follow from that:</li>
+<li>It keeps a waiting packet even while the GBA is switched off.</li>
+<li>Datel's start-up check can find a hello the PC sent before switch-on, and go straight to USB server mode. We use this on purpose (see FINDINGS.md).</li>
+<li>Its program is fixed, so the one-packet-at-a-time rule is permanent: the DUO can't be made to transfer faster, only to send less.</li>
+<li>It sits under the clear pass-through slot, and can only be seen from the side.</li>
+</ul>
+<h3 id="everything-else">Everything else</h3>
+<ul>
+<li><strong>Top edge:</strong> a tactile button, the mini-USB socket and the slide switch.</li>
+<li><strong>Clear block:</strong> the pass-through slot for the GBA game. Most of its lines run straight to the edge connector, with the Actel controlling the chip selects.</li>
+<li><strong>Back:</strong> a 17-contact DS card slot (the MAX Drive DS side), with hand-soldered contacts.</li>
+<li><strong>Small parts:</strong> passives, an inductor or ferrite (the striped part beside the Actel), and presumably the 2.5 V regulator for the Actel.</li>
+<li><strong>Care:</strong> there's some flux residue near the DS slot. A gentle clean with isopropyl alcohol is kind to a 20-year-old board.</li>
+</ul>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<pre><code>PC ══ low-speed USB ══ Cypress CY7C63743 (fixed program, 8-byte buffers)
+                              ║ 8-bit link + one handshake (strictly one packet each way in turn)
+GBA ══ cartridge bus ══ Actel eX256 &quot;NDS_eX_01&quot; (mapping, control registers, header overlay)
+                              ├── SST 39VF400A flash, 512 KB (Datel firmware, codes, stored saves)
+                              ├── pass-through slot → GBA game (ROM, save chip, RTC)
+                              └── DS card slot (MAX Drive DS saves)
+</code></pre>
+<p>The GBA does all the computing. At switch-on it runs Datel's program straight from the DUO's flash.</p>
+<h2 id="the-gbas-view-memory-map">The GBA's view (memory map)</h2>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What's there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x08000000–0x0807FFFF</td>
+<td>DUO flash (512 KB), mirrored once more up to 1 MB; open bus above</td>
+</tr>
+<tr>
+<td>0x08030000–0x0803BFFF</td>
+<td>Datel's storage ("DATEL NDS1 V1.0") and directory records</td>
+</tr>
+<tr>
+<td>0x08040000–0x0807FFFF</td>
+<td>Action Replay code database (256 KB)</td>
+</tr>
+<tr>
+<td>0x08000020–0x0800009F</td>
+<td><strong>Overlaid by the Actel in every mode:</strong> reads as zeros, except the mapping register</td>
+</tr>
+<tr>
+<td>0x0800009C</td>
+<td>Mapping register: 0x0120 = DUO program; 0x0101, 0x0007, 0x0001 = game (these are the values Datel uses)</td>
+</tr>
+<tr>
+<td>0x09FE0000–0x09FFFFFF</td>
+<td>DUO control area, including the byte-wide link to the USB chip</td>
+</tr>
+<tr>
+<td>0x0E000000</td>
+<td>The game's save chip, when the game is mapped (8-bit bus)</td>
+</tr>
+</tbody>
+</table>
+<p>In Datel's firmware: the boot routine is at 0x080073F4; the screen table is at 0x0802AD80 (12-byte entries: enter, update, leave); the go-to-screen routine is at 0x08000E30; and the USB server entry is at 0x08007648. Holding <strong>L</strong> at switch-on selects screen 7 (USB SERVER MODE) in Datel's boot table.</p>
+<h2 id="related-hardware">Related hardware</h2>
+<ul>
+<li>The USB ID <strong>05FD:DAAE</strong> is registered to InterAct, which sold Datel's devices as GameShark. The standalone GBA Action Replay / GameShark uses the same ID, the same endpoints and 8-byte packets, so the DUO's USB side was carried over from it.</li>
+<li>The Action Replay DSi is a later design, with SST flash and an FPGA again, but much faster USB.</li>
+<li>Sources: Cypress CY7C637xx datasheet, Microchip/Actel eX family datasheet, and SST 39VF400A datasheet.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-how-it-works.html">&larr; How it works</a><a class="next" href="lib-protocol.html">The MAX DUO&#x27;s USB protocol &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

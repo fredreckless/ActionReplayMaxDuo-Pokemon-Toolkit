@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery Event over the link cable (the e-Reader route) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Roadmap Stage 3. This describes, in our own words, how Ruby and Sapphire (and Japanese Emerald) receive a Mystery Event, as read from pret/pokeruby (src/link.c, src/mysteryeventmen…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html" aria-current="page">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Mystery Event over the link cable (the e-Reader route)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-link-the-gbas-four-player-mode">The link: the GBA's four-player mode</a></li>
+<li><a href="#the-games-link-layer-linkc">The game's link layer (link.c)</a><ul>
+<li><a href="#framing-exactly">Framing, exactly</a></li>
+<li><a href="#starting-and-closing">Starting and closing</a></li>
+</ul>
+</li>
+<li><a href="#what-the-mystery-event-menu-does-ruby">What the Mystery Event menu does (Ruby)</a></li>
+<li><a href="#the-mystery-event-script">The Mystery Event script</a></li>
+<li><a href="#community-files-me3-is-the-saved-form-lab-session-25">Community files: .me3 is the saved form (lab session 25)</a></li>
+<li><a href="#community-files-ecb-is-the-saved-enigma-berry-30-october">Community files: .ecb is the saved Enigma Berry (30 October)</a></li>
+<li><a href="#e-card-scans-raw-the-cards-themselves-stage-6-3031-october">e-Card scans (.raw): the cards themselves (Stage 6, 30–31 October)</a></li>
+<li><a href="#japanese-ruby-and-sapphire-stage-7">Japanese Ruby and Sapphire (Stage 7)</a></li>
+<li><a href="#what-the-duo-does">What the DUO does</a></li>
+<li><a href="#on-hardware-so-far">On hardware so far</a></li>
+<li><a href="#open-questions">Open questions</a></li>
+<li><a href="#japanese-emeralds-trainer-hill-e-cards-stage-8-part-1-simulator-done-1-november-2026">Japanese Emerald's Trainer Hill e-Cards (Stage 8, part 1; simulator done, 1 November 2026)</a></li>
+<li><a href="#japanese-fireredleafgreens-trainer-tower-e-cards-stage-8-part-2-simulator-done-1-november-2026">Japanese FireRed/LeafGreen's Trainer Tower e-Cards (Stage 8, part 2; simulator done, 1 November 2026)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/EREADER.md">docs/EREADER.md</a> in the repository.</p>
+
+<p>Roadmap Stage 3. This describes, in our own words, how Ruby and Sapphire (and Japanese Emerald)
+receive a Mystery Event, as read from pret/pokeruby (<code>src/link.c</code>, <code>src/mystery_event_menu.c</code>,
+<code>src/mystery_event_script.c</code>). The DUO's GBA will stand in for the Card e-Reader+ on that link.</p>
+<h2 id="the-link-the-gbas-four-player-mode">The link: the GBA's four-player mode</h2>
+<ul>
+<li><strong>Mode.</strong> SIOCNT in multi-player mode at 115,200 bit/s. Each transfer moves one 16-bit word
+  from every console at once: each loads <code>SIOMLT_SEND</code>, the master starts the transfer, and
+  afterwards every console sees all the words in <code>SIOMULTI0..3</code> (player 0 = the master).</li>
+<li><strong>Who is master.</strong> That's decided by the cable. The console on the end whose SI is grounded is
+  player 0. On a Nintendo AGB-005 cable, that's the purple plug. Game Boy and Game Boy Color
+  cables won't do, because multi-player mode needs the SD line.</li>
+<li><strong>Pacing</strong> (corrected after lab session 24). A slave only reacts, but it needs the master to
+  pace exactly like this:</li>
+<li><strong>One command a frame.</strong> During the handshake, the master starts one transfer per frame
+    (VBlank). Once connected, it runs one cycle of nine transfers per frame: a checksum slot,
+    then eight words.<ul>
+<li>The game sends at most one command per frame, and takes in one received command per frame
+  (<code>LinkMain1</code> → <code>DequeueRecvCmds</code>), with room for 50 waiting.</li>
+</ul>
+</li>
+<li><strong>Within a cycle, 0.75 ms between transfers.</strong> Each next transfer starts 0.75 ms after the
+    previous one <strong>finished</strong>: timer 3, 197 ticks of 64 cycles, started at the end of the
+    master's serial interrupt. That gives the slave's interrupt time to load its next word.</li>
+<li><strong>What went wrong in session 24.</strong> The DUO was master, starting transfers 12 scanlines after
+    the previous <em>start</em>: only ~0.44 ms after the end, with cycles back to back. 45% of commands
+    had checksum mismatches.</li>
+<li><strong>The fix.</strong> <code>ereader.c</code> now waits 13 scanlines (~0.83 ms) after each transfer ends, and
+    starts one cycle per frame.</li>
+<li><strong>The simulator</strong> now gives the slave game a 0.6 ms reaction time and a five-scanline
+    transfer, and checks the one-cycle-per-frame rule.</li>
+</ul>
+<h2 id="the-games-link-layer-linkc">The game's link layer (link.c)</h2>
+<ul>
+<li><strong>The handshake.</strong></li>
+<li>Everyone sends a handshake word: the master 0x8FFF, slaves 0xB9A0 (plus a small id).</li>
+<li>The link counts as up once player 0 says 0x8FFF and the number of players agrees twice in a
+    row.</li>
+<li><strong>Commands.</strong></li>
+<li>After the handshake, data moves in commands of 8 words (<code>CMD_LENGTH</code>), one word per
+    transfer, then a ninth transfer carrying a checksum: the sum of the words received.</li>
+<li>A command whose words are all zero means "nothing".</li>
+<li><strong>The commands that matter here:</strong></li>
+<li><code>0x2222, link type</code>: "send me your link player". Each side answers by sending its link-player
+    block.</li>
+<li><code>0xBBBB, size, sender + 128</code>: a block is about to follow.</li>
+<li><code>0x8888, 7 words</code>: 14 bytes of the current block. Repeated until <code>size</code> bytes have arrived.
+    Blocks over 256 bytes go into a larger shared buffer.</li>
+<li><strong>The link-player block</strong> is the same 60-byte form we already send over the wireless link:</li>
+<li>"GameFreak inc." (14 bytes), then 2 bytes of padding;</li>
+<li>
+<p>a 28-byte <code>struct LinkPlayer</code>, laid out in Ruby as:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>version + 0x4000 (u16)</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>(u16)</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>trainer ID (u32)</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>name (11 bytes)</td>
+</tr>
+<tr>
+<td>0x13</td>
+<td>gender</td>
+</tr>
+<tr>
+<td>0x14</td>
+<td>link type (u32)</td>
+</tr>
+<tr>
+<td>0x18</td>
+<td>id (u16)</td>
+</tr>
+<tr>
+<td>0x1A</td>
+<td>language (u16)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>"GameFreak inc." again.</p>
+</li>
+</ul>
+<h3 id="framing-exactly">Framing, exactly</h3>
+<ul>
+<li><strong>The cycle.</strong> Every console keeps a send index and a receive index, both 0 when the link comes
+  up. A command takes nine transfers, in a repeating cycle:</li>
+<li><strong>The checksum slot.</strong> What arrives is everyone's checksum for the previous command; each
+     console compares it with its own.</li>
+<li><strong>Then words 0 to 7.</strong> Each received word is stored, and added to a running checksum: the sum
+     of every player's words in that command, modulo 0x10000.</li>
+<li><strong>What gets loaded when.</strong> After word 7 arrives, the console loads its checksum for the next
+  transfer, and both indexes return to 0.</li>
+<li><strong>The first command.</strong> The first transfer after a successful handshake is a checksum slot, and
+  isn't checked.</li>
+<li><strong>Empty commands.</strong> A command whose words are all zero is "nothing" and isn't queued.</li>
+</ul>
+<h3 id="starting-and-closing">Starting and closing</h3>
+<ul>
+<li><strong>Starting, when the game is master.</strong></li>
+<li>Until the player presses A, the master sends the <em>slave</em> handshake word too. Its player count
+    still works, so the menu can say whether two players are connected.</li>
+<li>Pressing A makes it send 0x8FFF once, which brings the link up.</li>
+<li>Then it sends <code>0x2222</code> to start the link-player exchange.</li>
+<li><strong>Starting, when the game is a slave.</strong> Pressing A does nothing. The master (the DUO) would
+  have to send 0x8FFF and <code>0x2222</code> itself. <strong>But Ruby's Mystery Event menu never gets that far
+  as a slave:</strong> see below.</li>
+<li><strong>Closing.</strong> Each side sends <code>0x5FFF</code>. A console closes the link once it has seen <code>0x5FFF</code>
+  from every player. So the DUO must answer the game's <code>0x5FFF</code> with its own.</li>
+</ul>
+<h2 id="what-the-mystery-event-menu-does-ruby">What the Mystery Event menu does (Ruby)</h2>
+<ol>
+<li>Sets the link type to 0x5501, opens the link, and shows "link standby".</li>
+<li>Waits until it is <strong>the link's master</strong> with at least two players: <code>gLinkStatus &amp; 0x20</code>
+   (<code>LINK_STAT_MASTER</code>) and a player count of two or more. Only then does it say "press A".</li>
+<li>And every frame: once connected (<code>gLinkStatus &amp; 0x40</code>), <strong>if it isn't master, it closes the
+     link and shows an error.</strong></li>
+<li>So <strong>the game must be on the cable's master end</strong>, and the e-Reader is the slave. That is
+     why session 24's runs with the DUO as master never got further. If the DUO comes up as
+     player 0, the tool now says to swap the cable's ends.</li>
+<li>When the player presses A, the master sends <code>0x2222</code>. Each side then sends its link-player
+   block.</li>
+<li><strong>Checks.</strong></li>
+<li>Every link player must carry the same link type (0x5501), or the exchange counts as failed.</li>
+<li>The two players' <strong>languages must match</strong>.</li>
+<li>Waits for one more block from the other side: <strong>the Mystery Event script itself</strong>, received
+   into the shared buffer (<code>gSharedMem</code>, 0x7D4 bytes). <strong>Only a block over 256 bytes goes
+   there</strong> (<code>link.c</code>: smaller blocks land in <code>gBlockRecvBuffer</code>), so a short script is never run:
+   the menu runs the cleared buffer, says the event loaded and saves, with nothing stored. Found
+   on hardware in lab session 29: Devin's trainer card (212 bytes) left Mossdeep's door locked,
+   and the save backup showed the e-Reader trainer slot empty. <strong>The DUO now always sends the
+   whole 2,004-byte buffer</strong>, the script followed by zeros (a planted bug checks it).</li>
+<li>Closes the link and runs the script from the start of that buffer
+   (<code>RunMysteryEventScript(gSharedMem)</code>). Then it clears the buffer.</li>
+<li><strong>Saves unless the status says otherwise:</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Message</th>
+<th>Save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, "loaded OK" (the starting status)</td>
+<td>the game's own success message</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1, load error (a failed checksum or CRC command)</td>
+<td>"loading error"</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2, success (set by gift commands, or <code>setstatus</code>)</td>
+<td>the script's own message</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3, failure (<code>checkcompat</code> failed, a full party)</td>
+<td>"can't be used"</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Shows the message, waits for A, and resets the game.</li>
+</ol>
+<h2 id="the-mystery-event-script">The Mystery Event script</h2>
+<p>From pokeruby's <code>mystery_event_script.c</code> and <code>script.c</code>.</p>
+<ul>
+<li><strong>The engine.</strong> It runs commands until one <em>yields</em>, then carries on only while the script is
+  marked valid. A byte that isn't a command (17 of them, 0–16) stops it at once.</li>
+<li><strong>The commands used here.</strong> Arguments are little-endian and read byte by byte, so no alignment
+  is needed.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Command</th>
+<th>Arguments</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>checkcompat</code></td>
+<td>base (u32), languages (u16), languages (u32), flags (u16), versions (u32)</td>
+<td>Sets the script's base address for pointers. Valid only if the 16-bit field has the game's region bit (Japanese 1, English 2, any other European language 4) and the 32-bit field its language's bit (Japanese 1&lt;&lt;0, English 1&lt;&lt;1, German 1&lt;&lt;2, French 1&lt;&lt;3, Italian 1&lt;&lt;4, Spanish 1&lt;&lt;5), flags has 0x4, and versions has Ruby 1&lt;&lt;7 or Sapphire 1&lt;&lt;8. Otherwise status 3. Yields</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>end</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>setmsg</code></td>
+<td>status (u8), text (pointer)</td>
+<td>Shows the text if the status matches (0xFF: any)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>setstatus</code></td>
+<td>status (u8)</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>initramscript</code></td>
+<td>map group, map number, person (u8 each), start, end (pointers)</td>
+<td><code>InitRamScript</code>: stores the script for that person, with magic 0x33 and a byte-sum checksum</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>setrecordmixinggift</code></td>
+<td>count, chance (u8 each), item (u16)</td>
+<td>The item spreads by Record Mixing; zero fields clear it</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>checksum</code></td>
+<td>sum (u32), start, end</td>
+<td>Byte sum. On mismatch: invalid, status 1. Yields</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>crc</code></td>
+<td>CRC-16 (u32), start, end</td>
+<td>The game's CRC-16. On mismatch: invalid, status 1. Yields</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Pointers</strong> are <code>word - base + (where the buffer is)</code>, with base from <code>checkcompat</code>.</li>
+</ul>
+<h2 id="community-files-me3-is-the-saved-form-lab-session-25">Community files: <code>.me3</code> is the <em>saved</em> form (lab session 25)</h2>
+<ul>
+<li><strong>What a <code>.me3</code> holds</strong> (1,012 bytes; checked against the Eon Ticket file and Ruby's code):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4</td>
+<td>the RAM script's checksum: the byte sum of the next 1,000 bytes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>magic 0x33</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>map group, map number, person (the Eon Ticket: 8, 1, 1 = Norman in Petalburg City Gym)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>996</td>
+<td>the RAM script (a field script), zero-padded</td>
+</tr>
+<tr>
+<td>1004</td>
+<td>4</td>
+<td>the Record Mixing gift's checksum: the byte sum of its data</td>
+</tr>
+<tr>
+<td>1008</td>
+<td>4</td>
+<td>count, chance, item (u16) (the Eon Ticket: 1, 151, 275 = <code>ITEM_EON_TICKET</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>That's the game's <code>RamScript</code> and the start of its <code>RecordMixingGift</code>, exactly as saved.
+- <strong>Sent as it is</strong>, the game reads 0xF0 as its first command, which isn't one. It stops at
+  once with status 0, shows its success message and <strong>saves, having stored nothing.</strong> That's
+  what sessions 24 and 25 did: the link worked, but the game can't have received the ticket.
+- <strong>So the tool wraps a <code>.me3</code></strong> in the script that stores exactly its contents:</p>
+<p><code>checkcompat  base 0x02000000, English (or German) in both fields, flags 0x4, Ruby | Sapphire
+  checksum     byte sum of the RAM script, over the RAM script     (damage -&gt; "loading error", no save)
+  initramscript  map group, map number, person, the RAM script
+  setrecordmixinggift  count, chance, item                        (if the file has a gift)
+  end
+  &lt;the RAM script&gt;</code></p>
+<ul>
+<li>The status stays 0, so the game shows its own success message and saves.</li>
+<li>The language comes from the file's name ("(ENG)", "(GER)"). Japanese files are refused: the
+    Japanese masks aren't known.</li>
+<li>A model of Ruby's engine (<code>tests/mevent_model.py</code>, written from the decomp) checks that the
+    game would then store the file's own bytes, RAM script and gift alike. Locally, it does so
+    for the real Eon Ticket file too, which isn't in the repository.</li>
+<li><strong>A file that already starts with <code>checkcompat</code></strong> is sent as it is, after reading its
+  compatibility fields.</li>
+</ul>
+<h2 id="community-files-ecb-is-the-saved-enigma-berry-30-october">Community files: <code>.ecb</code> is the saved Enigma Berry (30 October)</h2>
+<ul>
+<li><strong>What a <code>.ecb</code> holds</strong> (1,328 bytes; checked against the six English e-Card berries and
+  pokeruby's <code>global.berry.h</code> and <code>berry.c</code>): Ruby's whole <code>EnigmaBerry</code> record, exactly as the
+  game keeps it in its save.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x000</td>
+<td>name (7 bytes), firmness, size, largest and smallest yield</td>
+</tr>
+<tr>
+<td>0x00C</td>
+<td>two description pointers: the <em>saving game's</em> addresses, meaningless elsewhere</td>
+</tr>
+<tr>
+<td>0x014</td>
+<td>growth time, five flavours (spicy, dry, sweet, bitter, sour), smoothness</td>
+</tr>
+<tr>
+<td>0x01B</td>
+<td>picture (6×6 tiles, 4 bits per pixel), then the 16-colour palette at 0x49C</td>
+</tr>
+<tr>
+<td>0x4BC</td>
+<td>two descriptions, 45 bytes each</td>
+</tr>
+<tr>
+<td>0x516</td>
+<td>item effect (18 bytes), hold effect, its parameter</td>
+</tr>
+<tr>
+<td>0x52C</td>
+<td>checksum: the byte sum of everything before it, <strong>taken with the two pointers as 0</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>How the game takes a berry.</strong> <code>setenigmaberry</code> (command 7) copies 0x530 bytes from the
+  received buffer into the save and points the two description pointers at the descriptions.
+  It then checks the berry (<code>IsEnigmaBerryValid</code>: a growth time, a largest yield and the
+  checksum). If it's good, the status is 2 ("success") and <code>VAR_ENIGMA_BERRY_AVAILABLE</code> is set;
+  if not, "loading error". The message depends on what the save held: a first berry, a different
+  one (it replaces the old), or the same one again.</li>
+<li><strong>So the tool wraps a <code>.ecb</code></strong> like this, with the pointers cleared:</li>
+</ul>
+<p><code>checkcompat     as for a .me3
+  checksum        byte sum of the berry record, over the berry record
+  setenigmaberry  the berry record
+  end
+  &lt;the berry record&gt;                                          (1,364 bytes in all)</code></p>
+<ul>
+<li><strong>In the game.</strong> The berry isn't in the bag yet. <strong>Norman gives it in Petalburg City Gym</strong>, after
+  his battle, unless the bag or PC already holds an e-Reader berry. It appears under its own name
+  (for example PUMKIN BERRY), and grows like any other berry.</li>
+<li><strong>Checked locally</strong> with the six English e-Card berries (not in the repository): for each, in
+  Ruby and Sapphire, the model stores every byte except the two pointers and counts the berry as
+  valid. Japanese berries are refused for now, like Japanese <code>.me3</code> files.</li>
+</ul>
+<h2 id="e-card-scans-raw-the-cards-themselves-stage-6-3031-october">e-Card scans (<code>.raw</code>): the cards themselves (Stage 6, 30–31 October)</h2>
+<p>A <code>.raw</code> is one dot-code strip as the e-Reader reads it. Read back to front:</p>
+<ol>
+<li><strong>Blocks.</strong> A long strip is 2,912 bytes: 28 blocks of 104 bytes (a short one, 1,872: 18
+   blocks). Each block is a 2-byte block header, then 102 bytes of one stream.</li>
+<li><strong>Codewords.</strong> The stream interleaves Reed-Solomon codewords, 44 on a long strip (28 on a
+   short): byte 0 of every codeword, then byte 1, and so on. Each codeword is 48 data bytes and
+   16 parity bytes (GF(256), polynomial 0x187, the parity as mGBA's <code>_eReaderReedSolomon</code> writes
+   it). The tool <strong>checks</strong> every codeword's parity and refuses a damaged strip; it doesn't try
+   to correct one.</li>
+<li><strong>The strip.</strong> The codewords' data, in order: a 48-byte strip header (with <code>NINTENDO</code>), a
+   33-byte title, then the strip's share of the card.</li>
+<li><strong>The card.</strong> The strips' shares joined in order ("(Strip 1)", "(Strip 2)": each strip has
+   its own header and title, which are skipped): a 2-byte length, then a <strong>vpk0</strong>-compressed
+   e-Reader program (HAL's LZ: literal bytes and copies, whose distances and lengths have their
+   bit widths in two small Huffman trees; methods 0 and 1 differ in how distances are coded).</li>
+<li><strong>The Mystery Event.</strong> For Ruby and Sapphire cards, the program carries the Mystery Event
+   script the e-Reader sends, word for word: it starts with <code>checkcompat</code> and the base
+   0x02000000. The tool finds it, walks its commands to see how far its pointers reach, and
+   sends exactly that. No wrapping: <strong>the card's own script, as the e-Reader sent it.</strong></li>
+</ol>
+<p><strong>What the gallery's Ruby/Sapphire cards hold</strong> (all decoded locally; none is in the repository):</p>
+<table>
+<thead>
+<tr>
+<th>Cards</th>
+<th>Script</th>
+<th>In the game</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 English and 12 Japanese berries</td>
+<td><code>checkcompat setenigmaberry end</code></td>
+<td>Norman gives the berry</td>
+</tr>
+<tr>
+<td>54 English and 112 Japanese trainers</td>
+<td><code>checkcompat addtrainer end</code> (Japanese: <code>initramscript</code> first)</td>
+<td>the old man's house in Mossdeep City (pret: <code>MossdeepCity_GameCorner</code>): "A TRAINER named … is visiting my home"</td>
+</tr>
+<tr>
+<td>the US Eon Ticket</td>
+<td><code>checkcompat crc initramscript setrecordmixinggift runscript end</code></td>
+<td>Norman; it stores exactly what the US e-Card <code>.me3</code> holds</td>
+</tr>
+<tr>
+<td>the Japanese Decoration Present (2 strips)</td>
+<td><code>checkcompat crc runscript end</code></td>
+<td>its script runs at once</td>
+</tr>
+<tr>
+<td>the Berry Glitch Fixing Program (2 cards)</td>
+<td>none: an e-Reader program of its own</td>
+<td><strong>refused</strong>: it writes the save itself</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Checked with the model</strong> (<code>tests/mevent_model.py</code>, which now also carries out <code>addtrainer</code>
+  and records <code>runscript</code>): every card, in Ruby and Sapphire, is accepted in its own language
+  and refused in the other; every trainer passes the game's own checksum; the berries match the
+  <code>.ecb</code> files, and the US Eon Ticket card matches the US e-Card <code>.me3</code> byte for byte.</li>
+<li><strong>Refused on purpose:</strong> a card that would turn on the clock reset (<code>enableresetrtc</code>), since
+  this tool leaves clocks alone; none of the gallery's Ruby/Sapphire cards does.</li>
+<li><strong>Sources:</strong> the strip layout and parity from mGBA (<code>src/gba/cart/ereader.c</code>); vpk0 from the
+  <code>vpk0</code> crate (tehzz/vpk0); both re-implemented here.</li>
+</ul>
+<h2 id="japanese-ruby-and-sapphire-stage-7">Japanese Ruby and Sapphire (Stage 7)</h2>
+<ul>
+<li><strong>The language masks, from the cards.</strong> <code>checkcompat</code>'s two language fields are <strong>0x0001</strong> on
+  every Japanese card and <strong>0x0002</strong> on every English one (German, 0x0004, is from pokeruby). So
+  Japanese <code>.me3</code> and <code>.ecb</code> files are now wrapped with 0x0001, and Japanese cards go as they are.</li>
+<li><strong>French, Italian and Spanish (15 November).</strong> Read from every European Ruby and Sapphire's
+  <code>CheckCompatibility</code>: the 16-bit field must have 4 (as German's), the 32-bit field the language's
+  own bit: French 8, Italian 0x10, Spanish 0x20 (German's two are both 4). With these the gallery's
+  French, Italian and Spanish Eon Tickets were stored byte for byte by the real games in the
+  emulator (all six ROMs), and a French one sent with English's 16-bit mask was refused.</li>
+<li><strong>The tool warns at link-up</strong> when an event's language isn't the game's, since the game would
+  only say it can't be used.</li>
+<li><strong>Menus.</strong> The Japanese title menu says ふしぎな できごと (fushigi na dekigoto). It's unlocked the
+  same way as in English, with a Japanese phrase whose words this project hasn't confirmed.</li>
+<li><strong>Not yet on hardware</strong>: there's no Japanese Ruby or Sapphire here.</li>
+</ul>
+<h2 id="what-the-duo-does">What the DUO does</h2>
+<ul>
+<li><strong>Role.</strong> The second player. It follows the cable, master or slave, but only the slave role
+  can work with Ruby's menu (above). It knows its role from the player number the GBA writes into
+  SIOCNT (bits 4-5) after each transfer; before the first, from SI staying low. (One look at SI
+  isn't enough: the other GBA drives it during transfers, which gave session 27's false "player 0".) As master, it paces exactly like Ruby's own master, which
+  is kept for other uses and tests.</li>
+<li><strong>Handshake.</strong> Answer it.</li>
+<li><strong>On <code>0x2222</code>.</strong> Send its link-player block, with link type 0x5501 and the game's language
+  (read from the game's own block). Then send the event script, loaded from the PC, as one block.</li>
+<li><strong>Plain mode.</strong> With no event loaded, send a link-player block only. The game then times out
+  harmlessly: a safe dry run.</li>
+</ul>
+<h2 id="on-hardware-so-far">On hardware so far</h2>
+<ul>
+<li>
+<p><strong>Session 27.</strong> The PUMKIN BERRY (a wrapped <code>.ecb</code>) went across with 0 mismatches, and Norman
+  gave it. The trace's "player 0" was wrong (see <em>Role</em> above; fixed since).</p>
+</li>
+<li>
+<p><strong>Session 26.</strong> The wrapped Eon Ticket went across with 0 mismatches, Ruby saved it, and Norman
+  gave the ticket. The e-Reader route works end to end.</p>
+</li>
+<li>
+<p><strong>Session 24.</strong> With the DUO as master, the link came up but nothing more happened. That's
+  explained by the menu's master rule. There were also checksum mismatches, partly from our
+  pacing, which was too fast and is now fixed, and possibly from a start race, now fixed with an
+  in-flight flag.</p>
+</li>
+<li><strong>Session 25.</strong> With the ends swapped, the game was master.</li>
+<li>The link players were exchanged with 0 mismatches.</li>
+<li>The event block went across, twice, and the game closed the link. But the block was the raw
+    <code>.me3</code>, so the game stored nothing (above).</li>
+<li>A few mismatches were counted after the close. They were very likely the game opening the
+    link again, whose handshake words were counted as data. The program now follows the game
+    starting over, and doesn't count those.</li>
+<li><strong>Diagnostics now reported at the end of a run:</strong></li>
+<li>where any mismatches happened, by stage;</li>
+<li>the first four mismatches, with their words;</li>
+<li>the longest time the DUO looked away from the link.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>~~Ruby's success message and the Eon Ticket itself.~~ Done: the wrapped Eon Ticket arrived and
+  Norman gave it (lab session 26).</li>
+<li>~~The Enigma Berry on hardware.~~ Done (lab session 27).</li>
+<li>~~The Japanese language masks.~~ 0x0001, read from the Japanese cards (above).</li>
+<li>An e-Card trainer on hardware: send one, then visit Mossdeep.</li>
+<li>Japanese Emerald's ふしぎな できごと and Trainer Hill (<code>ereader_screen.c</code>): another protocol
+  (Stage 8).</li>
+<li>The Japanese unlock phrase for Ruby and Sapphire.</li>
+</ul>
+<h2 id="japanese-emeralds-trainer-hill-e-cards-stage-8-part-1-simulator-done-1-november-2026">Japanese Emerald's Trainer Hill e-Cards (Stage 8, part 1; simulator done, 1 November 2026)</h2>
+<p>Read from pokeemerald (<code>ereader_screen.c</code>, <code>ereader_helpers.c</code>, <code>main_menu.c</code>).</p>
+<p><strong>Where.</strong> With no Wireless Adapter attached, Japanese Emerald's title-menu Mystery Gift entry
+(ふしぎなおくりもの, once unlocked) opens the e-Reader screen (<code>CB2_InitEReader</code>), not Mystery Gift.
+(Its MYSTERY EVENTS entry, ふしぎなできごと, is the Ruby/Sapphire-style menu above.)</p>
+<p><strong>How the real e-Reader did it.</strong> The screen opens an ordinary link, type <strong>0x5503</strong>, as master,
+and gives a partner <strong>10 frames</strong> to answer. If none does, it asks the player to choose "connect"
+on the e-Reader, then <em>sends the e-Reader a program of its own</em> (32-bit serial at a timer's pace)
+and waits; that program scans the cards. Then a fresh link: link players (no language check),
+then <strong>one block, the Trainer Hill set</strong>, which the game checks (<code>ValidateTrainerHillData</code>),
+closes the link, and writes to its Trainer Hill save sector itself.</p>
+<p><strong>What the DUO does.</strong> It answers within the 10 frames, as an e-Reader already running Emerald's
+program would, so the game goes straight to receiving. The rest is the Mystery Event link exactly
+(<code>ereader.c</code>, unchanged apart from a 3,840-byte buffer), so the cable goes the same way round:
+the game on the master end.</p>
+<p><strong>The cards.</strong> Each of the 66 Emerald cards in Project Pokémon's gallery (64 trainers and two
+promos, Japanese) holds an e-Reader program (Z80) with <strong>one trainer record</strong> at offset 256: card
+number, three zero bytes, the trainer (Japanese layout: a 6-byte name, so the record is <strong>0x270</strong>
+bytes, 4 fewer than pokeemerald's English struct), the floor map, and a byte-sum checksum. The
+tool finds the record by its checksum and builds the set:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>number of trainers (1–4: Japanese Trainer Hill has two floors of two)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>id (0; asserted)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>dummy (0; asserted)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>byte sum of the trainers</td>
+</tr>
+<tr>
+<td>8</td>
+<td>6 trainer records of 0x270 bytes (the unused ones zero), then 40 zero bytes: 3,792 bytes in all</td>
+</tr>
+</tbody>
+</table>
+<p><code>event --event</code> takes up to four Emerald cards at once, as one set. All 66 cards decode to one
+valid record each, and every set built from them passes the game's checks in the model; the
+Ruby/Sapphire cards are unaffected.</p>
+<p><strong>Still to do:</strong> a hardware run (the user has Japanese Emerald).</p>
+<h2 id="japanese-fireredleafgreens-trainer-tower-e-cards-stage-8-part-2-simulator-done-1-november-2026">Japanese FireRed/LeafGreen's Trainer Tower e-Cards (Stage 8, part 2; simulator done, 1 November 2026)</h2>
+<p>Read from pokefirered (<code>ereader_screen.c</code>, <code>cereader_tool.c</code>, <code>trainer_tower.c</code>). The e-Reader
+screen is Emerald's, line for line, with link type <strong>0x5502</strong>; the set it receives is the Trainer
+Tower's. pokefirered (the English game) never calls <code>CB2_InitEReader</code>: the English release dropped
+the e-Reader, so these cards are for Japanese cartridges, whose menu path isn't confirmed here.</p>
+<p><strong>The cards.</strong> Each of the 37 FireRed/LeafGreen cards in the gallery (Japanese) holds one floor
+record at offset 256, <code>struct TrainerTowerFloor</code> in the Japanese layout, <strong>0x3D4</strong> bytes (12 fewer
+than pokefirered's English struct: three 6-byte names): id (the card number), the floor count of
+its series (8 on every card), the challenge type (0–3), the prize, three trainers, and a byte-sum
+checksum.</p>
+<p><strong>The set</strong> (<code>struct EReaderTrainerTowerSet</code>): the number of floors (1–8), id 0, dummy 0, the byte
+sum of the floors, then the floors. The game clears its 8 KB receive buffer before linking, so
+only the floors present need sending: the DUO sends up to four (3,928 bytes; its buffer is now
+4,096). With fewer floors than the series' 8, the tower says how many it has. All 37 cards decode
+and pass the game's checks in the model; Emerald's cards and other games' (Colosseum, Pinball,
+the Channel) are told apart or refused.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-distributor.html">&larr; Plan – a Mystery Gift distributor on the DUO</a><a class="next" href="lib-blender.html">The Berry Blender partner (8 November 2026) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

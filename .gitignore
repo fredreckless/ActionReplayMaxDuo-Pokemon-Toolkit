@@ -43,3 +43,5 @@ bios/
 
 # The Record Workshop copied into the website at build time (site/build.py); the original is secret_base_workshop.html
 site/workshop.html
+site/content/lib-*.md
+site/content/lab-*.md

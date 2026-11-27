@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual DUO · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="An emulated Action Replay MAX DUO, so the toolkit (fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit) can be rehearsed against a real Pokémon game running in mGBA instead of hand-wri…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html" aria-current="page">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Virtual DUO</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#whats-here-build-steps-1-to-5">What's here (build steps 1 to 5)</a></li>
+<li><a href="#where-the-line-is-drawn">Where the line is drawn</a></li>
+<li><a href="#the-proof-12-november-2026">The proof (12 November 2026)</a><ul>
+<li><a href="#a-unicorn-fault-the-comparison-found">A Unicorn fault the comparison found</a></li>
+</ul>
+</li>
+<li><a href="#steps-3-to-5-datels-own-code-mgba-and-a-real-game-12-november-2026">Steps 3 to 5: Datel's own code, mGBA, and a real game (12 November 2026)</a></li>
+<li><a href="#more-rehearsals-double-battle-record-mixing-mystery-event-berry-blender-12-november-2026">More rehearsals: double battle, Record Mixing, Mystery Event, Berry Blender (12 November 2026)</a><ul>
+<li><a href="#the-link-correction">The link correction</a></li>
+<li><a href="#the-comparison-harness-brought-up-to-date">The comparison harness, brought up to date</a></li>
+</ul>
+</li>
+<li><a href="#using-it">Using it</a></li>
+<li><a href="#licence">Licence</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/virtual/README.md">virtual/README.md</a> in the repository.</p>
+
+<p>An emulated Action Replay MAX DUO, so the toolkit
+(<code>fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit</code>) can be rehearsed against a real Pokémon game
+running in mGBA instead of hand-written game models. The plan, the standing rules and the build
+order are in the handover doc ("Virtual DUO - handover", 11 November 2026).</p>
+<p>It lives in the toolkit's repository as <code>virtual/</code> (moved in, with its history, on 12 November
+2026). Since 13 November the toolkit's own <code>tests/hwsim.py</code> is built on this folder's core, so the
+toolkit's tests and the emulator share one model of the DUO; the old pure-Python one is kept,
+frozen, as <code>tests/hwsim_python.py</code> for <code>check.py</code>'s comparison. The tests and the emulator need
+Linux and a C compiler: on Windows, WSL2. The tool itself, talking to a real DUO, doesn't.</p>
+<h2 id="whats-here-build-steps-1-to-5">What's here (build steps 1 to 5)</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/duocore.h</code>, <code>core/duocore.c</code></td>
+<td>The shared C core: the DUO's chips as one behavioural model, answering cartridge-bus reads and writes. No knowledge of any emulator.</td>
+</tr>
+<tr>
+<td><code>core/duocore.py</code></td>
+<td>The core from Python through <code>ctypes</code>; builds the library on first use.</td>
+</tr>
+<tr>
+<td><code>tests/hwsim_python.py</code></td>
+<td>The toolkit's old, pure-Python <code>hwsim.py</code>, frozen as it was when the core went behind it, for the comparison.</td>
+</tr>
+<tr>
+<td><code>tests/diff_hwsim.py</code></td>
+<td>The original <code>hwsim.py</code> against the new one, with random bus programs; needs no firmware.</td>
+</tr>
+<tr>
+<td><code>tests/fuzz_core.c</code></td>
+<td>The core on its own under AddressSanitizer and UBSan, with invariants and link traffic.</td>
+</tr>
+<tr>
+<td><code>tests/test_link.py</code>, <code>tests/test_flash.py</code></td>
+<td>The USB link at register level (with Datel's own send and receive routines transcribed), the Action Replay switch, and the SST flash's command set.</td>
+</tr>
+<tr>
+<td><code>mgba/cart-bus.patch</code>, <code>mgba/apply_cart_bus.py</code></td>
+<td>A small hook in mGBA 0.10.5's cartridge bus (63 lines) so a device can answer it.</td>
+</tr>
+<tr>
+<td><code>mgba/lockstep.patch</code>, <code>mgba/apply_lockstep.py</code></td>
+<td>One correction to mGBA's link cable: a master's START while the others aren't ready still transfers, as on hardware (see below).</td>
+</tr>
+<tr>
+<td><code>runner/build.sh</code>, <code>runner/vduo.c</code>, <code>runner/vduo.py</code></td>
+<td><code>vduo</code>: two GBAs in one process on a link cable, one with the DUO in its slot; the DUO's USB on a TCP port; a text control channel driven from Python.</td>
+</tr>
+<tr>
+<td><code>rehearsals/</code></td>
+<td>Rehearsals against a real game: <code>trade.py</code>, <code>colosseum.py</code> (single or double), <code>mix.py</code>, <code>event.py</code>, <code>blender.py</code>, <code>contest.py</code>, <code>tower.py</code> and <code>gift.py</code> (Mystery Gift: the DUO as the Wireless Adapter, 21 November 2026, on <code>vduo.c</code>'s own normal-mode wire, as mGBA's carries normal mode one way only), with <code>ruby.py</code>'s helpers (any ROM savegen knows: Ruby, and Emerald and LeafGreen in every language, from the Cable Club menu); <code>all.sh</code> runs English Ruby's seven, <code>all_games.sh</code> Emerald's ten or LeafGreen's three.</td>
+</tr>
+<tr>
+<td><code>video/</code></td>
+<td>The how-to videos: <code>make_videos.py</code> makes every one from the ROMs (savegen, the rehearsals and <code>unlock.py</code>'s Mystery Event and Mystery Gift unlocks, recorded), with pixel-art parts (<code>parts.py</code>), animated setup scenes (<code>setups.py</code>, <code>scene.py</code>) and the 1080x1080 layout (<code>compose.py</code>). Fonts under the OFL in <code>video/fonts</code>.</td>
+</tr>
+<tr>
+<td><code>savegen/</code></td>
+<td>The save generator: a save and the rehearsals' states from a ROM alone, written by the game's own code (<code>savegen/README.md</code>).</td>
+</tr>
+<tr>
+<td><code>check.py</code></td>
+<td>This folder's own check (<code>--toolkit</code> adds the toolkit's <code>check.py full</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing of Nintendo's or Datel's is here: the firmware, the game, its save, the DUO's flash image
+and any save states are always passed in by path from outside the folder.</p>
+<h2 id="where-the-line-is-drawn">Where the line is drawn</h2>
+<p>The <strong>core</strong> decides everything the DUO's hardware decides:</p>
+<ul>
+<li>the Actel: the mapping register at 0x0800009C (0x0120 the DUO; 0x0101, 0x0007, 0x0001 the
+  game), the header overlay 0x08000020-0x0800009F (zeros, F0 0F at 0x9C, every mode and width),
+  the control area 0x09FE0000-0x09FFFFFF (read while the game is mapped: a failure);</li>
+<li>the SST flash: 512 KB, twice below 1 MB, open bus above, its software-ID mode;</li>
+<li>the game in the slot: its ROM chip, open bus above it, and 2-cycle first-access timing
+  corrupting its reads;</li>
+<li>the save chips (Sanyo and Macronix 128 KB Flash, 64 KB Flash, 32 KB SRAM, EEPROM, none): their
+  command decoders, sleep after every swap-in, wake on any game ROM read, the 8-bit bus, and every
+  write that could change a save, reported as a violation;</li>
+<li>the USB chip at register level: LINK_IN 0x09FE01C0 and LINK_OUT 0x09FE01E0 (low byte data, bit 8
+  each side's strobe; the GBA acts when the strobes differ, the chip when they agree), eight bytes
+  a packet in four rounds, strict alternation, PC packet then GBA packet; so Datel's own routines
+  run unaltered;</li>
+<li>the Action Replay switch (LINK_IN bits 13 and 14; 0x09FE0160 reads 0, 0x09FFE140 reads 0xF0A0);</li>
+<li>the SST flash's command set (word program, 4 KB sector, 64 KB block and chip erase), reported
+  as <code>FLASH_CHANGED</code> so <code>hwsim.py</code> can still treat any write to the DUO's own flash as a failure.</li>
+</ul>
+<p>The <strong>host</strong> (<code>hwsim.py</code>) keeps the CPU (Unicorn), the checks only a simulator can make (which code
+wrote the mapping register; IME and WAITCNT at a save read), fault injection (with its own Python
+random streams, so a corrupted packet is corrupted identically), the USB queues and their threads,
+the BIOS, and the link cable. It keeps Unicorn's copy of the cartridge up to date whenever the core
+reports that it reads differently.</p>
+<p>Two small differences, neither visible to a passing test: a 16- or 32-bit save read returns the
+byte repeated from <code>duo_read</code> (as the real chip does), where Unicorn's memory shows the plain bytes;
+either way it's recorded as a failure, as before. And <code>duo_result.cycles</code> is always 0: the core
+doesn't model bus timing yet (build step 6).</p>
+<h2 id="the-proof-12-november-2026">The proof (12 November 2026)</h2>
+<p>With Datel's 1.06 update built (v4.1 CRC A5303402, v4.2 DD59ED8A, both matching the releases) and
+the core in place of the Python models, the toolkit's <code>python3 tests/check.py full</code> gave
+<strong>202 of 202 tests passed, 146 of 146 planted bugs caught, ALL GOOD</strong>, with no simulator crashes,
+both before and after the open-bus cache described below (the second run is the final code).
+This folder's own <code>python3 check.py</code> passes on the final code as well.</p>
+<p>Besides that:</p>
+<ul>
+<li><code>tests/diff_hwsim.py</code> drove the original and new <code>hwsim.py</code> through about 1,600 random bus
+  programs (some 190,000 operations: mapping swaps, every Flash command sequence and broken ones,
+  save and ROM reads at every width, WAITCNT changes, flash ID mode, USB packets from both ends).
+  Every byte of the cartridge as the CPU sees it, every value read, every violation, failure and
+  its wording, and the USB link's state matched.</li>
+<li><code>tests/fuzz_core.c</code> ran 1.2 million operations through the core under AddressSanitizer and UBSan:
+  clean, with its invariants holding.</li>
+</ul>
+<h3 id="a-unicorn-fault-the-comparison-found">A Unicorn fault the comparison found</h3>
+<p>Long comparison runs crashed now and then inside Unicorn's own memory code (<code>load_helper</code> in
+<code>libunicorn.so</code>, a load from JIT-compiled code, with no core frame on the stack), or a CPU load
+returned a wrong value while the memory itself was right. What we learned:</p>
+<ul>
+<li><strong>It's in Unicorn, and the original has it too.</strong> Some bus programs make the untouched original
+  <code>hwsim.py</code> crash, or disagree with itself about a value read, with one simulated DUO and no core
+  loaded (seed 6, program 2 does it every time). Shrinking the program found no single DUO operation
+  responsible: it depends on how much code has run, the mark of a fault in Unicorn's JIT and TLB
+  bookkeeping. The toolkit's note that Unicorn crashes after very many DUOs in one process is
+  probably the same fault.</li>
+<li><strong>The first version of the new glue made it much more likely.</strong> It rendered two fresh 31 MB
+  buffers for the open-bus space above the cartridge for every simulated DUO; the original built
+  that image once and reused it. On one stretch of programs: the original against itself, no
+  failures in 8 runs; the new glue, 11 in 28; the new glue rendering the space once per process and
+  reusing it (what <code>hwsim.py</code> now does), none in 20. The space is identical for every DUO with the
+  same span, and the core still renders it, so nothing a test can see changed.</li>
+<li><strong>The harness had two slips of its own</strong>, both fixed: it built DUOs for programs it then skipped
+  (leaving dead Unicorn instances for the collector to free at any moment, even mid-emulation), and
+  <code>DIFF_DUMP</code> saved the previous program. A Unicorn instance is freed only by Python's cyclic
+  collector (checked), so the comparison now collects between programs.</li>
+<li><code>diff_hwsim.py --batch N</code> runs the programs in fresh processes and, when one crashes or the CPU
+  misreads, runs the original against itself over the same programs: if the original misbehaves
+  too, the program is counted as Unicorn's and skipped; if not, the comparison fails.</li>
+</ul>
+<p>Worth remembering for step 2: the hooks that rewrite Unicorn's memory from inside other hooks are
+where Unicorn is fragile, and they become thin glue there.</p>
+<h2 id="steps-3-to-5-datels-own-code-mgba-and-a-real-game-12-november-2026">Steps 3 to 5: Datel's own code, mGBA, and a real game (12 November 2026)</h2>
+<ul>
+<li><strong>Step 3.</strong> With the USB link modelled at register level, <code>hwsim.py</code> stopped replacing Datel's
+  USB routines; the full tier again gave <strong>202 of 202, 146 of 146, ALL GOOD</strong>, and gave it
+  again after the switch, flash and mirror changes of step 4.</li>
+<li><strong>Step 4.</strong> <code>vduo</code> runs the firmware in mGBA. Datel's start-up formats its codes database in
+  flash when it is blank, and while it is blank it skips the USB boot check; so the first run is
+  kept with <code>save_flash</code> and that image is passed as <code>--duo-fw</code> from then on (it is Datel's
+  firmware plus a formatted database: never commit it). <code>duo_events.py --virtual</code> then connects
+  ("Datel protocol 1.04, Reckless v4.2"), uploads a program and polls it, and the DUO's screen
+  shows USB SERVER MODE.</li>
+<li><strong>Step 5, the trade.</strong> Against Fred's own Ruby, the DUO linked, both sat down, and the
+  game traded its WISHMKR Jirachi for a synthetic test Pokémon and saved (in memory only). The
+  .pk3 the toolkit kept is <strong>byte for byte the one the real DUO received on 1 November</strong>
+  (PID 7A0DF4BC), and identical in game form to the gallery's WISHMKR file. 49,754 transfers, no
+  checksum mismatches. <code>rehearsals/trade.py</code> repeats it and passes.</li>
+<li><strong>Step 5, the Colosseum.</strong> A single battle against the same Ruby, the DUO with the MEW and
+  JIRACHI of the 7 November hardware run, playing simply. The battle was played to the end (won
+  by the game's side) and the record copied: 177 to 181 commands from the game, 8 choices by the
+  DUO, no checksum mismatches. <code>rehearsals/colosseum.py</code> repeats it and passes.</li>
+</ul>
+<p>Comparing with the hardware's records:</p>
+<ul>
+<li>The 7 November hardware run ended with a USB timeout while copying the record; the toolkit of
+  11 November copies records reliably on hardware, and so does the virtual run. Nothing to fix.</li>
+<li>Against the hardware's single battle with Ruby of 11 November (its record of 22:58), the
+  virtual record has <strong>the same first 41 entries</strong> in the same order: link player, link type
+  0x2233, the 100-byte exchange, the "ready" barrier, the DUO sitting down, link closing 0x5FFF,
+  link type 0x2211, both battle headers, three party blocks, GETMONDATA, INTROSLIDE,
+  DRAWTRAINERPIC, the party summaries, and so on to the first CHOOSEACTION. From there the order
+  depends on who answers first, which a person's thinking time decides; the length depends on
+  the moves chosen. Every kind of battle command the virtual battle saw, the hardware saw, and
+  the hardware's only extras (STATUSANIMATION, STATUSICONUPDATE) came from a status condition.</li>
+<li>The tool's progress lines skip some phases ("on a spot", "the battle's link is opening",
+  "back in the Colosseum"), because the emulator runs several times faster than real time and
+  a phase can begin and end between two of the tool's polls; the record shows they happened.</li>
+<li>In the trade, once the DUO has left, the game ends the session itself and puts the player back
+  in front of the attendant: there is nothing to walk out of.</li>
+</ul>
+<h2 id="more-rehearsals-double-battle-record-mixing-mystery-event-berry-blender-12-november-2026">More rehearsals: double battle, Record Mixing, Mystery Event, Berry Blender (12 November 2026)</h2>
+<p>Contest and the Battle Tower need Emerald, which isn't here yet; everything Ruby can do is.</p>
+<ul>
+<li><strong>Double battle.</strong> Played to the end, record copied, no checksum mismatches. Against the
+  hardware's double battle with Ruby (11 November, the run of 23:02) the first <strong>74 entries</strong> match; from
+  the first choice they part, because there the PC chose for the DUO and here it played simply.
+  The same kinds of battle command on both.</li>
+<li><strong>Record Mixing</strong>, with the inputs of the 7 November hardware run (WILLOW's base, the Bard's
+  song, the AWESOME BATTLE trend). The game mixed and saved, as on hardware, with no checksum
+  mismatches; and since the emulator's save is ours to read, the save afterwards was checked:
+  the toolkit's <code>bases</code> finds WILLOW's base in it, and the old man's song and the trend are in
+  it <strong>byte for byte</strong>.</li>
+<li><strong>Mystery Event</strong> (the UK Eon Ticket) from the title menu. The game took it, closed the link,
+  ran it and saved; the whole .me3 is in the save byte for byte (a saved event is the game's own
+  stored form). On hardware the same event reached Ruby in lab session 26.</li>
+<li><strong>Berry Blender</strong>, both ways round. The game's player presses A as its own arrow passes the top
+  (read from the blender's state in RAM, a frame ahead), so it scores mostly "best" hits like a
+  practised player instead of mashing (14 November). It also found two toolkit bugs that <strong>the hardware logs
+  show too</strong> (11 November, 23:26 and 23:30), so the emulator copies them faithfully:</li>
+<li>with the DUO on the child's end, the live line says "Blend 3 done" after one blend: the
+    program counts a blend for every copy of the leader's verdict, and the game sends three
+    (<code>blender.c</code>, <code>blends++</code> on each LEADER_STOP/LEADER_GO);</li>
+<li>with the DUO leading, the summary's "Best speed 498.53 RPM in 893801:51" (here, 524.15 RPM in
+    907546:12) is the game's berry block read as the leader's block, since the leader's block is
+    then the DUO's own and never arrives (<code>blender_blends</code>): bytes 0-3 and 4-5 of
+    <code>87 00 ca bf bd c2</code> are exactly those numbers. The Pokeblock it predicts is wrong with them;
+    what the game made is not affected.</li>
+<li>(Small: the live hit counts are 8 bits, so a player who presses A hundreds of times sees
+    them wrap; the summary afterwards is right.)</li>
+</ul>
+<h3 id="the-link-correction">The link correction</h3>
+<p>The DUO on the master's end didn't link at first: mGBA 0.10.5 ignores a multiplayer master's
+START while SD ("all GBAs ready") is low but leaves the bit set, so the master looks busy for ever.
+The DUO's programs start a transfer every frame until the game answers, and on the real DUO they
+link from either end (the hardware blender run of 23:30 had the DUO as player 0). Real hardware
+runs the transfer anyway, with FFFFh from every GBA not taking part (GBATEK). <code>apply_lockstep.py</code>
+makes mGBA do that; Pokemon games check SD before starting, which is why mGBA's own links never
+met the case.</p>
+<h3 id="the-comparison-harness-brought-up-to-date">The comparison harness, brought up to date</h3>
+<p>This folder's <code>check.py</code> had stopped passing since steps 3 and 4, and nobody had noticed because
+the toolkit's full tier was the check being run. The core was fine: the harness was out of date
+in three places, all now fixed, and <code>check.py</code> again gives <strong>IDENTICAL: 200 programs, ALL GOOD</strong>.</p>
+<ul>
+<li>Its random firmware had nothing at Datel's SEND8 (0x0800C29C), which the new <code>hwsim.py</code> now
+  runs instead of replacing it with Python: it carries a Thumb SEND8 now, as <code>test_link.py</code>
+  transcribes it, reading a waiting PC packet first as Datel does.</li>
+<li>It wrote loose flash-ID commands (a lone 0x9090 to 0x5554) that only the original accepted;
+  it now sends the SST chip's real AA/55/90 and F0, and as its deliberate mistakes, writes both
+  reject.</li>
+<li>It read the control area for its own snapshot after taking the failures and the save chip's
+  state: with the control area MMIO, that read reached the core like a CPU read. The state is
+  taken first now.</li>
+</ul>
+<h2 id="using-it">Using it</h2>
+<p>From the repository's top folder:</p>
+<pre><code>python3 virtual/check.py              # build, fuzz, compare (no firmware needed)
+python3 virtual/check.py --toolkit    # and the full tier with the core behind hwsim.py (needs the firmware built)
+virtual/runner/build.sh               # fetch mGBA 0.10.5, patch it, build it and vduo
+python3 virtual/runner/prepare_flash.py   # once, after the firmware build: the DUO's formatted flash
+</code></pre>
+<p><code>prepare_flash.py</code> boots the freshly built v4.2 once, lets Datel's start-up format its codes
+database, and keeps the result as <code>firmware/build/duo_flash.bin</code> (git-ignored: it is Datel's
+firmware). That image is what <code>--duo-fw</code> and the rehearsals' <code>--duo-flash</code> take.</p>
+<p>A rehearsal needs a save state of the game standing at the attendant's question (made once with
+<code>vduo.py</code>'s <code>state_save</code>), the game and its save, and the formatted flash image:</p>
+<pre><code>python3 virtual/rehearsals/colosseum.py --rom RUBY.gba --sav RUBY.sav --duo-flash duo_flash.bin \
+    --state at_colosseum_question.state --pk3 A.pk3 B.pk3 --out /tmp/colo
+</code></pre>
+<p>With the patch applied, <code>hwsim.py</code> finds the core in <code>virtual/core</code>, or wherever
+<code>VIRTUAL_DUO_CORE</code> points. On Windows the core needs a C compiler once (MSYS2's gcc, or clang), or
+<code>DUOCORE_LIB</code> pointing at a built <code>duocore.dll</code>.</p>
+<h2 id="licence">Licence</h2>
+<p>The toolkit's MIT licence, except <code>mgba/</code>: those patches change mGBA's own files, so they (and the
+scripts that make them) are under mGBA's licence, the Mozilla Public License 2.0. mGBA itself is
+fetched by <code>runner/build.sh</code>, never copied in.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-index.html">&larr; Technical library</a><a class="next" href="lib-savegen.html">The save generator &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

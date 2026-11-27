@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen 3 connectivity – the scoreboard · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Status words –">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html" aria-current="page">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Gen 3 connectivity – the scoreboard</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/COMPATIBILITY.md">docs/COMPATIBILITY.md</a> in the repository.</p>
+
+<p><strong>The goal (Fred, 25 November):</strong> full connectivity compatibility across the Gen 3 GBA games, and
+the GameCube's side recreated too. The feature-by-feature detail is in
+<a href="lib-roadmap.html#stage-12-every-link-and-wireless-feature-even-the-obscure-ones-asked-for-on-7-november-2026">ROADMAP.md</a>. This page is the short scoreboard, with a
+log of each working evening.</p>
+<p>Status words:</p>
+<ul>
+<li><strong>hardware</strong>: done on a real GBA.</li>
+<li><strong>simulator</strong>: ported from the source and tested in hwsim or the emulator, not yet on hardware.</li>
+<li><strong>started</strong>: under way.</li>
+<li><strong>open</strong>: nothing done yet.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cable</td>
+<td>Trade Center trades (all five games)</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Colosseum single/double battles</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Record Mixing (bases, TV, the whole record; Emerald layout)</td>
+<td>hardware (Ruby); Emerald layout simulator</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Battle Tower link multi (Emerald)</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Berry Blender, 2 players</td>
+<td>simulator (second blend stuck on Japanese Emerald; fix in simulator)</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Link Contests (Emerald E mode)</td>
+<td>simulator</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>3-4 player features (multi battle, Blender/Mixing/Contests with more players)</td>
+<td>parked (the cable's physics)</td>
+</tr>
+<tr>
+<td>e-Reader</td>
+<td>Mystery Event, Enigma Berry, Battle e-Card trainers (R/S)</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>e-Reader</td>
+<td>Trainer Hill/Tower cards (Japanese E, FR/LG)</td>
+<td>simulator</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Mystery Gift Wonder Card</td>
+<td>hardware (Japanese Emerald, English LeafGreen)</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Wonder News</td>
+<td>simulator</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Union Room: greetings, card, chat, trading-board trade</td>
+<td>simulator; the hardware froze on A over the cable</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Mystery Gift with a friend (Send), the game as host</td>
+<td>simulator</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Direct Corner, step 1</td>
+<td>simulator</td>
+</tr>
+<tr>
+<td>Wireless (the DUO plays the adapter over a cable)</td>
+<td>Union Room battles, wireless minigames (Berry Crush, Pokémon Jump, Dodrio Berry Picking)</td>
+<td>open</td>
+</tr>
+<tr>
+<td>Wireless (real adapters, from 25 Nov)</td>
+<td><code>adapter-check</code>: the DUO as the game, asking a real adapter</td>
+<td>simulator; hardware test 21</td>
+</tr>
+<tr>
+<td>Wireless (real adapters, from 25 Nov)</td>
+<td>over-the-air distributor (the DUO hosts through a real adapter)</td>
+<td>started: <code>adapter-check --host</code> broadcasts the distributor and accepts a game, including a game on the simulator's air model (simulator; hardware test 22). <strong>simulator: done</strong> - <code>gift --air</code> sends a Wonder Card through a real adapter (end to end in the simulator); hardware tests 22 and 23</td>
+</tr>
+<tr>
+<td>Multiboot</td>
+<td>Berry Fix (to a GBA with no cartridge, or with a game)</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>Multiboot</td>
+<td>Bonus Disc Jirachi, Channel Jirachi</td>
+<td>hardware</td>
+</tr>
+<tr>
+<td>Multiboot</td>
+<td>Save explorer and clock setter (in the Berry Fix carrier)</td>
+<td>simulator, with real ROMs and saves</td>
+</tr>
+<tr>
+<td>GameCube's side</td>
+<td>XD's trade program (maxcng): the GameCube's half</td>
+<td><strong>emulator</strong>: <code>tools/gcdisc/virtual_gamecube.py</code> reads the party and trades a Pokémon in, saved by the game's own code (25 Nov)</td>
+</tr>
+<tr>
+<td>GameCube's side</td>
+<td>XD's battle program (maxbtl)</td>
+<td>emulator: 0x99 reads the trainer and party. Read from its code and driven (26 Nov): 0x77 the rules (single/double, how many to choose), 0x88 1920 bytes that open the party selection, 0x66 a three-part message (36-byte header, 340- and 24-byte records); the chosen order sits at 0x0202BB80; their meaning is open</td>
+</tr>
+<tr>
+<td>GameCube's side</td>
+<td>Colosseum's battle program (colbtl)</td>
+<td>started: command map (the trainer read; 1920-byte and 36-byte buffers in, 50-byte answers out); the battle exchange itself is open</td>
+</tr>
+<tr>
+<td>GameCube's side</td>
+<td>Pokémon Box R&amp;S</td>
+<td><strong>working in the emulator</strong>: <code>tools/gcdisc/virtual_box.py</code> reads all 14 boxes through Box's own GBA program and deposits a Pokémon, saved and committed by that program (<code>tests/test_virtual_box.py</code>)</td>
+</tr>
+<tr>
+<td>GameCube's side</td>
+<td>coupon.bin (Colosseum)</td>
+<td>command map started (23 Nov)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evening-of-25-november-hourly-until-2200">Evening of 25 November (hourly, until 22:00)</h2>
+<p>The plan, in order:</p>
+<ol>
+<li><strong>The virtual GameCube.</strong> Find the command sets of Colosseum/XD's GBA programs by driving them in
+   the emulator, using <code>tools/gcdisc/joy_master.py</code>, your real ROMs and a copy of a save. Then make
+   a virtual GameCube read a GBA game's Pokémon through the program the real GameCube would send.</li>
+<li><strong>Over the air.</strong> Grow <code>rfu_check</code> into a host (a distributor) through a real adapter, in the
+   simulator first.</li>
+<li>Whatever the goal check says next.</li>
+</ol>
+<p>Log:</p>
+<ul>
+<li>17:45: <code>adapter-check</code> committed (6fc1b83); the save explorer installed (5cbac98). Scoreboard written.</li>
+<li>18:25: <strong>the virtual GameCube works.</strong> XD's own GBA trade program, driven in the emulator by <code>virtual_gamecube.py</code>, reads the champion save's party and trades Channel's Jirachi into slot 4. The game's own save code writes it (counter 2610 to 2611, 14/14 sections valid). Arthur's save is refused, probably because XD trades need the National Pokédex. Protocol in GAMECUBE_MULTIBOOT.md.</li>
+<li>18:35: maxbtl (XD's battle program) answers the same sessions, and its 0x99 gives the same trainer and party snapshot. Its 0x88 stream didn't start from a fresh session; to look at next.</li>
+<li>18:55: colbtl mapped by driving it. It reads the trainer and party the same way, and has buffers for a move-by-move link battle (GAMECUBE_MULTIBOOT.md). adapter-check no longer writes logs during the tests: the 17:12-17:29 logs were from my test runs, not hardware, and are moved to logs/_from_tests. Next: an over-the-air host through a real adapter.</li>
+<li>19:20: over the air, stage 1. <code>adapter-check --host</code> makes the DUO a distributor through a real adapter: it broadcasts, a game joins, and its first frames are kept. Simulator tests pass. This is hardware test 22.</li>
+<li>20:20: <code>tests/test_virtual_gamecube.py</code>: a regression test that XD reads the party and a trade is saved (skipped without the owner's files). Pokémon Box's program looked at: it resets within about 13 frames unless the GameCube talks from boot; to finish later.</li>
+<li>20:25: Box with interrupts enabled from the start: its JOY handler answers (S+1 counts the GameCube's resets), but a second plain reset sends it back to the cartridge at frame 6. Its reset reply and key exchange must come first; for the next session.</li>
+<li>21:05: Pokémon Box's opening found and working in the emulator (<code>tools/gcdisc/box_probe.py</code>). maxbtl's other commands read from its code (0x88 the GameCube writes 240 bytes; 0x77 three settings bytes; 0x66 36 bytes).</li>
+</ul>
+<h2 id="overnight-25-26-november-plan-overnight_planmd">Overnight, 25-26 November (plan: OVERNIGHT_PLAN.md)</h2>
+<ul>
+<li>21:55: Box's ready flag traced. A mode dispatcher picks mode 1, which loads the save including the Hall of Fame and sets the flag, but the main loop stops reaching the dispatcher once the GameCube is talking. The 21:52 check-in had been booked as the evening wrap-up; I followed Fred's extension instead (no wrap-up, no notification).</li>
+<li>23:35: the virtual Pokémon Box works. With idle frames between exchanges the save loads. Box's program streams the whole save (it matches the file byte for byte) and writes a deposit with 0xCC. It saves with 0xEE, and <strong>0x99 commits</strong> the last signature byte. Without that byte the first deposit looked damaged. A copy of save #2610 went from 43 to 44 Pokémon, with valid checksums and counter 2611. New: <code>tools/gcdisc/virtual_box.py</code>, <code>tests/test_virtual_box.py</code>.</li>
+<li>00:00: over the air, stage 2. The simulator now has an air model (<code>tests/rfu_air.py</code>, with a pure-Python link cable in <code>tests/rfu_wire.py</code>): each game talks to its own adapter model, and the adapters relay broadcasts, joins and data. In pure Python, one game hosts and another finds it, joins and swaps three packets each way. A Python game also joins the DUO's <code>adapter-check --host</code> over the air, and its frame reaches the DUO. All adapter-check tests still pass.</li>
+<li>01:00: <code>air_host</code>: the distributor drives a real adapter as the host. It is adapter.c with <code>-DAIR_HOST</code>, using rfu_check's master command code, with 0x26 then 0x24 once a frame. It is 10,316 bytes and fits; the other adapter builds are unchanged byte for byte. In the simulator, a game over the air finds it, joins, sends its name and is told it may join. Next: the Wonder Card end to end.</li>
+<li>02:00: <strong>the Wonder Card over the air, end to end in the simulator.</strong> The game's Mystery Gift (search, connect, name, link players, receive_gift) runs against <code>air_host</code> on the DUO through two adapter models, and the game saves the card and its script byte for byte. The air model's swap timeout now follows the game's 0x17 config (32 frames for Emerald); two frames was too short. One 4-frame pause in the DUO's loop is noted to check on hardware.</li>
+<li>03:00: over the air, stage 2 finished in the simulator. <code>gift --air --card FILE.wc3</code> is the command: it loads the card, picks the serial from its language (selector 39, new in <code>air_host</code>), and stops once the game has the card. There are new tests (the command with an English card, no card, nobody joining) and five planted bugs, all caught. Hardware test 23 is in HARDWARE_QUEUE.md.</li>
+<li>04:00: XD's battle program, read and driven. 0x77 is the rules word (single or double battle, how many to choose). With the rules set, 0x88 (1920 bytes, not 240) opens the GBA's "Please select a POKéMON" screen with the cartridge's party. Choosing three leaves the order at 0x0202BB80 as six nibbles, the same form as 0x66's first word. 0x66 is a three-part message: a 36-byte header, then 340-byte and 24-byte records. New: <code>tools/gcdisc/maxbtl_probe.py</code>. Still open: how the GameCube collects the order.</li>
+<li>05:00: Colosseum's battle program, driven. 0x77's rules (single or double battle, how many to choose), then 0x88, open "Please select 3 POKéMON" with the cartridge's party. Choosing three leaves the order at 0x02025080, and the GBA fills in its battle structures. 0x55 is the opponent's team in 100-byte party-Pokémon parts (XD uses 340-byte records instead), and 0x44 is continue. New: <code>tools/gcdisc/colbtl_probe.py</code>. Next: a real team through 0x55.</li>
+<li>06:40: <code>air_join</code>: the DUO joins a game as a child through a real adapter (adapter.c with GAME_HOSTS and UNION_ROOM, librfu's child commands). In the simulator it finds the game, connects, sends its name and is told it may join. The friend Mystery Gift over the air gets the card to the DUO but doesn't close yet; that test is kept and skipped. The air model now carries one packet each way per frame, as real adapters do.</li>
+<li>07:20: the friend gift over the air, narrowed down. The game sends READY_CLOSE and waits; the DUO never answers it, and its join_linked reads 0 at the end. Still open (skipped test); Berry Crush planning moves to a later slot.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-unlocking.html">&larr; Unlocking Mystery Gift and Mystery Event, in every language</a><a class="next" href="lib-connectivity-sources.html">Connectivity and the games&#x27; source &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

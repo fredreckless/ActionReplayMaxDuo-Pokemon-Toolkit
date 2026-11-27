@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen 3 Pokémon in Project Pokémon&#x27;s gallery, and how each was given out · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Stage 9&#x27;s first step (31 October 2026). The goal (docs/ROADMAP.md) asks for each file to go by the route it originally came by, wherever that route leaves the game to save it itsel…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html" aria-current="page">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Gen 3 Pokémon in Project Pokémon&#x27;s gallery, and how each was given out</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-answer-in-one-table">The answer in one table</a></li>
+<li><a href="#in-the-tool-1-november">In the tool (1 November)</a></li>
+<li><a href="#decided-31-october-the-trade-route-for-all">Decided (31 October): the trade route for all</a></li>
+<li><a href="#what-that-meant-for-the-goal-the-choice-as-it-was-put">What that meant for the goal (the choice as it was put)</a></li>
+<li><a href="#every-event">Every event</a></li>
+<li><a href="#still-to-find-out">Still to find out</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/PK3_EVENTS.md">docs/PK3_EVENTS.md</a> in the repository.</p>
+
+<p>Stage 9's first step (31 October 2026). The goal (docs/ROADMAP.md) asks for each file to go by
+the route it originally came by, wherever that route leaves the game to save it itself. This page
+catalogues the gallery's Gen 3 <code>.pk3</code> files by event and records, with sources, how each event
+reached the games. The files themselves stay on the user's PC.</p>
+<p><strong>How it was made.</strong> <code>duo_events.py pk3-info</code> reads each file (all 3,344 are stored in PKHeX's
+decrypted form, and every checksum is good). The gallery's folders name the events; the trainer
+names, IDs, origin games and met data below come from the files. The methods come from the
+sources at the end; "likely" means no source says so outright.</p>
+<h2 id="the-answer-in-one-table">The answer in one table</h2>
+<table>
+<thead>
+<tr>
+<th>Original route</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trade</strong></td>
+<td>435</td>
+</tr>
+<tr>
+<td><strong>Multiboot program</strong> (writes the save)</td>
+<td>505</td>
+</tr>
+<tr>
+<td><strong>Event machine</strong> (writes the save)</td>
+<td>2192</td>
+</tr>
+<tr>
+<td><strong>GameCube software</strong> (writes the save)</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Never distributed</td>
+<td>167</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>one event, the Mystery Mew, was a trade</strong>: about 430 files. Nearly everything else that was
+released reached the games by a route that <strong>wrote the save directly</strong> - a multiboot program
+(the player's GBA boots holding Start and Select, and the Pokémon lands in the party), an event
+machine that "injected" it, or GameCube software over the GameCube-GBA cable. About 150 files
+were never distributed at all.</p>
+<h2 id="in-the-tool-1-november">In the tool (1 November)</h2>
+<p><code>trade --pk3</code> and <code>pk3-info</code> say, for each file, which event it belongs to and how that event was
+given out, from this catalogue (<code>PK3_EVENTS</code> in <code>duo_events.py</code>): by the gallery folder, or the
+trainer name if the file has been moved. Every one of the 3,344 files is recognised, in the
+proportions above.</p>
+<h2 id="decided-31-october-the-trade-route-for-all">Decided (31 October): the trade route for all</h2>
+<p>The user chose <strong>a trade for every event</strong>: authentic for the Mystery Mew, and for the rest the
+nearest route that leaves the game in charge of its own save, labelled as such whenever one is
+sent. The never-distributed Pokémon are offered the same way, marked as never distributed. The
+multiboot route (our code writing the save) is not being built.</p>
+<h2 id="what-that-meant-for-the-goal-the-choice-as-it-was-put">What that meant for the goal (the choice as it was put)</h2>
+<ul>
+<li><strong>The Mystery Mew:</strong> a trade distributor is its authentic route. The DUO plays the other player
+  in the Cable Club and the game saves the Mew itself.</li>
+<li><strong>Everything that wrote the save:</strong> the authentic route conflicts with the rule that our code
+  never writes cartridge saves. Two ways forward:</li>
+<li><strong>The nearest route that leaves the game in charge: a trade</strong>, labelled as such. One trade
+     distributor then covers every released event.</li>
+<li><strong>The original route</strong>: a multiboot program sent from the DUO's GBA that writes the
+     Pokémon into the save, as the distribution cartridges did. Authentic, but it means our code
+     writing saves, with the risks that brings.</li>
+<li><strong>Never distributed:</strong> no original route exists. Leave them out, or offer the trade route for
+  them too, clearly marked as never distributed.</li>
+<li><strong>Unknown:</strong> a few events need more research (below).</li>
+</ul>
+<h2 id="every-event">Every event</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Files</th>
+<th>Pokémon (most common)</th>
+<th>Trainer names</th>
+<th>Original route</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCNY campaigns (Gen 3), New York</td>
+<td>818</td>
+<td>SEVIPER ×48, GLOOM ×44, SHIFTRY ×43 …</td>
+<td>PCNYd ×456, PCNYc ×307, PCNYb ×55</td>
+<td><strong>Event machine</strong> (writes the save) (source)</td>
+<td>made by an event machine and injected into the save [pp-pcny]</td>
+</tr>
+<tr>
+<td>Mystery Mew (MYSTRY), Toys "R" Us, US 2006; also 9 others from the same distribution cartridge</td>
+<td>435</td>
+<td>MEW ×426, GENGAR, MACHAMP …</td>
+<td>MYSTRY ×426, JEREMY ×9</td>
+<td><strong>Trade</strong> (source)</td>
+<td>link trade from a FireRed distribution cartridge [bp-device]; the gallery holds that cartridge's save</td>
+</tr>
+<tr>
+<td>PokéPark 2005 (ポケパーク), Japan</td>
+<td>409</td>
+<td>PICHU ×48, MINUN ×38, WHISMUR ×33 …</td>
+<td>ポケパーク ×397, ???? ×12</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Golden Week (ＧＷ), Japan</td>
+<td>318</td>
+<td>PIKACHU</td>
+<td>??</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Pokémon Center Yokohama (ヨコハマ), Japan</td>
+<td>264</td>
+<td>PIKACHU</td>
+<td>ヨコハマ</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Shiny Zigzagoon (RUBY / SAPHIRE), with the Berry Fix, US/Europe 2004-2007</td>
+<td>186</td>
+<td>ZIGZAGOON</td>
+<td>RUBY ×96, SAPHIRE ×90</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>given with the save-repair program [serebii-263]</td>
+</tr>
+<tr>
+<td>10th Anniversary (10 ANIV), US 2006</td>
+<td>153</td>
+<td>DEOXYS ×31, CELEBI ×18, ARTICUNO ×7 …</td>
+<td>10 ANIV ×112, SPACE C ×31, 10ANNIV ×10</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>distribution cartridge of the Aura Mew family [digiex-10aniv]</td>
+</tr>
+<tr>
+<td>Pokémon Battle Tour 2004 eggs, Japan</td>
+<td>118</td>
+<td>ODDISH ×33, MEOWTH ×32, POLIWAG ×29 …</td>
+<td>あひる</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (Japanese)</td>
+<td>115</td>
+<td>DODRIO ×2, JIGGLYPUFF ×2, POLIWAG ×2 …</td>
+<td>デバッグポケ1 ×92, フクシ?? ×6, えつこ ×6 …</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>5th Anniversary eggs, Japan</td>
+<td>89</td>
+<td>PICHU ×28, BAGON ×28, ABSOL ×22 …</td>
+<td>オヤ????</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Wishing Star Jirachi (ネガイボシ), Japan 2003</td>
+<td>78</td>
+<td>JIRACHI</td>
+<td>ネガイボシ</td>
+<td><strong>Event machine</strong> (writes the save) (source)</td>
+<td>the Pokémon Distribution Machine, updated for Gen 3 [bp-device]; how it reached the game isn't stated</td>
+</tr>
+<tr>
+<td>Aura Mew (ハドウ), Japan</td>
+<td>71</td>
+<td>MEW ×69, REGISTEEL, REGICE</td>
+<td>ハドウ</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>as the western Aura Mew</td>
+</tr>
+<tr>
+<td>Forest Celebi (ミツリン), Japan</td>
+<td>43</td>
+<td>CELEBI</td>
+<td>ミツリン</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Aura Mew, Germany</td>
+<td>25</td>
+<td>MEW</td>
+<td>Aura</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>multiboot: the player's GBA boots holding Start and Select; the Mew lands in the party [digiex-aura]</td>
+</tr>
+<tr>
+<td>Shiny Zigzagoon (ルビー / サファイア), with the Repair Program, Japan 2003-2006</td>
+<td>24</td>
+<td>ZIGZAGOON</td>
+<td>サファイア ×15, ルビー ×9</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>given with the save-repair program [serebii-263]</td>
+</tr>
+<tr>
+<td>ANA (airline) campaign, Japan</td>
+<td>23</td>
+<td>PIKACHU</td>
+<td>???</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>"Gather More Pokémon!" campaign (unreleased), Japan</td>
+<td>14</td>
+<td>SNUBBULL, MAREEP, SUNKERN …</td>
+<td>サッポロ</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Wishmaker Jirachi (WISHMKR), US bonus disc</td>
+<td>13</td>
+<td>JIRACHI</td>
+<td>WISHMKR</td>
+<td><strong>GameCube software</strong> (writes the save) (source)</td>
+<td>Colosseum bonus disc over the GameCube-GBA cable [bp-game][pm-update]</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (English)</td>
+<td>13</td>
+<td>RAICHU, GARDEVOIR, PIKACHU …</td>
+<td>??????1 ×3, HaxAras ×3, AO ×2 …</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Pokémon Festa 2005 (フェスタ), Japan</td>
+<td>11</td>
+<td>METANG</td>
+<td>フェスタ</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Top 10 (10ANIV), Spain 2006</td>
+<td>10</td>
+<td>PIKACHU, RAIKOU, SUICUNE …</td>
+<td>10ANIV</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>the Top 10 distribution system [bp-device]; the Aura Mew family</td>
+</tr>
+<tr>
+<td>Top 10 (10JAHRE), Germany 2006</td>
+<td>10</td>
+<td>SUICUNE, LUGIA, PIKACHU …</td>
+<td>10JAHRE</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>Top 10 (10ANNI), Italy 2006</td>
+<td>10</td>
+<td>LATIAS, LUGIA, CHARIZARD …</td>
+<td>10ANNI</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>Top 10 (10ANNIV), France 2006</td>
+<td>10</td>
+<td>RAIKOU, PIKACHU, LUGIA …</td>
+<td>10ANNIV</td>
+<td><strong>Multiboot program</strong> (writes the save) (likely)</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>Tanabata Jirachi 2006, Japan</td>
+<td>8</td>
+<td>JIRACHI</td>
+<td>タナバタ</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (Spanish)</td>
+<td>8</td>
+<td>LUGIA, DEOXYS, MILOTIC …</td>
+<td>KAORI ×5, Debug-S ×2, Valeron</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (Italian)</td>
+<td>8</td>
+<td>CELEBI, PIKACHU, MEWTWO …</td>
+<td>Debug-I ×2, KITAMUu ×2, SOFO …</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Shōnen Sunday Wobbuffet (サンデー), Japan</td>
+<td>6</td>
+<td>WOBBUFFET</td>
+<td>サンデー</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Pokémon Rocks America (ROCKS), US 2005</td>
+<td>6</td>
+<td>METANG</td>
+<td>ROCKS</td>
+<td>Unknown (unknown)</td>
+<td>not found</td>
+</tr>
+<tr>
+<td>DOEL Deoxys</td>
+<td>5</td>
+<td>DEOXYS</td>
+<td>DOEL</td>
+<td>Unknown (unknown)</td>
+<td>not found</td>
+</tr>
+<tr>
+<td>Tanabata Jirachi 2005, Japan</td>
+<td>4</td>
+<td>JIRACHI</td>
+<td>タナバタ</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Pokémon Box bonus eggs</td>
+<td>4</td>
+<td>SWABLU, SKITTY, ZIGZAGOON …</td>
+<td>?????</td>
+<td><strong>GameCube software</strong> (writes the save) (source)</td>
+<td>Pokémon Box Ruby &amp; Sapphire over the GameCube-GBA cable [bp-game]</td>
+</tr>
+<tr>
+<td>Wish eggs, PCNY</td>
+<td>4</td>
+<td>FARFETCH'D, KANGASKHAN, DROWZEE …</td>
+<td>??? ×3, ?????</td>
+<td>Unknown (unknown)</td>
+<td>Bulbapedia: the PCNY "Gotta Catch 'Em All Station", "wireless Mystery Gift" [bp-device]; Gen 3 Mystery Gift can't carry a Pokémon, so this needs checking</td>
+</tr>
+<tr>
+<td>Mystery Mew (unreleased variants)</td>
+<td>4</td>
+<td>MEW</td>
+<td>MYSTRY</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Colosseum Pokémon (e-Reader), Japan</td>
+<td>3</td>
+<td>SCIZOR, MAREEP, TOGEPI</td>
+<td>????</td>
+<td><strong>GameCube software</strong> (writes the save) (likely)</td>
+<td>their origin is Colosseum/XD</td>
+</tr>
+<tr>
+<td>Tanabata Jirachi 2004, Japan</td>
+<td>3</td>
+<td>JIRACHI</td>
+<td>タナバタ</td>
+<td><strong>Event machine</strong> (writes the save) (likely)</td>
+<td>Japanese event distribution machine</td>
+</tr>
+<tr>
+<td>Aura Mew, US/UK</td>
+<td>3</td>
+<td>MEW</td>
+<td>Aura</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>multiboot [digiex-aura]</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (German)</td>
+<td>3</td>
+<td>MILOTIC, EEVEE, GROUDON</td>
+<td>???????, Debug-G, CRYST?L</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Pokémon Channel Jirachi, Spain</td>
+<td>2</td>
+<td>JIRACHI</td>
+<td>CHANNEL</td>
+<td><strong>GameCube software</strong> (writes the save) (source)</td>
+<td>Pokémon Channel (GameCube) [bp-game]</td>
+</tr>
+<tr>
+<td>Colosseum Pikachu (コロシアム) and Battle Mountain (バトルやま), Japan</td>
+<td>2</td>
+<td>PIKACHU, HO-OH</td>
+<td>コロシアム, バトルやま</td>
+<td><strong>GameCube software</strong> (writes the save) (likely)</td>
+<td>Colosseum bonus disc for Pikachu [bp-game]; Battle Mountain unknown</td>
+</tr>
+<tr>
+<td>Ageto Celebi (アゲト), Japanese bonus disc</td>
+<td>2</td>
+<td>CELEBI</td>
+<td>アゲト</td>
+<td><strong>GameCube software</strong> (writes the save) (source)</td>
+<td>Colosseum bonus disc [bp-game]</td>
+</tr>
+<tr>
+<td>Pokémon Channel Jirachi, Europe/Australia</td>
+<td>2</td>
+<td>JIRACHI</td>
+<td>CHANNEL</td>
+<td><strong>GameCube software</strong> (writes the save) (source)</td>
+<td>Pokémon Channel (GameCube) [bp-game]</td>
+</tr>
+<tr>
+<td>Unreleased and debug Pokémon (French)</td>
+<td>2</td>
+<td>ELECTRIKE, GROUDON</td>
+<td>Debug-F, CHAR!</td>
+<td>Never distributed (source)</td>
+<td>never distributed</td>
+</tr>
+<tr>
+<td>Aura Mew, Spain</td>
+<td>1</td>
+<td>MEW</td>
+<td>Aura</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>multiboot [digiex-aura]</td>
+</tr>
+<tr>
+<td>MONTE L, Italy</td>
+<td>1</td>
+<td>HO-OH</td>
+<td>MONTE L</td>
+<td>Unknown (unknown)</td>
+<td>not found</td>
+</tr>
+<tr>
+<td>Aura Mew, Italy</td>
+<td>1</td>
+<td>MEW</td>
+<td>Aura</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>multiboot [digiex-aura]</td>
+</tr>
+<tr>
+<td>Aura Mew, France</td>
+<td>1</td>
+<td>MEW</td>
+<td>Aura</td>
+<td><strong>Multiboot program</strong> (writes the save) (source)</td>
+<td>multiboot [digiex-aura]</td>
+</tr>
+<tr>
+<td>MATTLE, English</td>
+<td>1</td>
+<td>HO-OH</td>
+<td>MATTLE</td>
+<td>Unknown (unknown)</td>
+<td>not found</td>
+</tr>
+</tbody>
+</table>
+<h2 id="still-to-find-out">Still to find out</h2>
+<ul>
+<li><strong>Wish eggs:</strong> Bulbapedia says PCNY's later station gave them by "wireless Mystery Gift", but
+  Gen 3 Mystery Gift can't carry a Pokémon. Probably the station's own wireless multiboot; needs
+  a source.</li>
+<li><strong>The Japanese event machines:</strong> that Japan used a distribution machine is sourced; how it
+  reached the game (injection, as PCNY's) is assumed.</li>
+<li><strong>10 ANIV and the Top 10:</strong> taken to be the Aura Mew family of multiboot cartridges, since the
+  community's distribution ROMs come from that family; worth confirming.</li>
+<li><strong>ROCKS, DOEL, MONTE L, MATTLE, Battle Mountain:</strong> not yet found.</li>
+<li><strong>The 9 non-Mew Pokémon in the Toys "R" Us folder</strong> (trainer JEREMY): probably the
+  distribution cartridge's own party, not an event.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>[bp-device] Bulbapedia, <a href="https://bulbapedia.bulbagarden.net/wiki/Distribution_device">Distribution device</a>: the Gen 3 update of the Pokémon Distribution Machine (Wishing Star Jirachi); "Mystery Mew link trade distribution"; the Top 10 distribution system; the PCNY "Gotta Catch 'Em All Station".</li>
+<li>[bp-game] Bulbapedia, <a href="https://bulbapedia.bulbagarden.net/wiki/List_of_game-based_Pok%C3%A9mon_distributions_in_Generation_III">List of game-based Pokémon distributions in Generation III</a>: Channel Jirachi, Wishmaker Jirachi, Ageto Celebi, Colosseum Pikachu, Pokémon Box eggs.</li>
+<li>[pp-pcny] Project Pokémon, <a href="https://projectpokemon.org/home/forums/topic/55380-pcny-gotta-catch-em-all-station/page/2">PCNY Gotta Catch 'Em All Station</a>: "Gen1-3 events were created by an external process (event machine/device) then injected to the recipient's savegame"; and <a href="https://projectpokemon.org/home/files/file/4073-pcny-distribution-machine-savefiles/">PCNY distribution machine savefiles</a>.</li>
+<li>[digiex-aura] Digiex, <a href="https://digiex.net/threads/pokemon-aura-mew-distribution-cartridge-cartridge-gba-download-eng-fre-ger-ita-spa.15296/">Aura Mew distribution cartridge</a>: multiboot, Start and Select at power-on, the Mew lands in the party.</li>
+<li>[digiex-10aniv] Digiex, <a href="https://digiex.net/threads/pokemon-10anniv-distribution-cartridge-gba-download-eng-fre-ger-ita-spa.14897/">10ANNIV distribution cartridge</a>, and <a href="https://digiex.net/threads/dreams-come-true-all-gen-3-pokemon-gba-distributions-recreated.16511/">all Gen 3 distributions recreated</a> (built from the Aura Mew ROM).</li>
+<li>[serebii-263] Serebii, <a href="https://www.serebii.net/events/dex/263.shtml">Zigzagoon events</a>: "Berry Fix" (US/Europe, from 17 March 2004) and "Repair Program" (Japan, from 7 November 2003).</li>
+<li>[pm-update] PocketMonsters.net, <a href="https://www.pocketmonsters.net/index.php/content/Ruby_Sapphire_Update">Ruby/Sapphire update</a>: the bonus disc, Colosseum and Pokémon Box over the GameCube-GBA cable, and the multiboot from FireRed/LeafGreen/Emerald.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-sb3-format.html">&larr; The .sb3 file – one Secret Base</a><a class="next" href="lib-gifts.html">The GameCube discs&#x27; Jirachi (and the Berry Fix) without a GameCube &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

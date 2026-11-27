@@ -50,3 +50,9 @@ Every language of Ruby and Sapphire takes them.
   game's full 2,004-byte buffer - which is why Devin then arrived.
 
 Detail: {{gh:docs/EREADER.md|docs/EREADER.md}}.
+
+## Watch it in the Virtual DUO
+
+The same feature rehearsed end to end in the [Virtual DUO](virtual-duo.html): the real game in an emulator, wired to an emulated DUO running the Reckless firmware and the toolkit's own program.
+
+{{video:ruby_eon_ticket|Ruby receives the Eon Ticket from the DUO by Mystery Event.}}

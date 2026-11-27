@@ -21,7 +21,7 @@ GH = "https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/ma
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, "content")
 SECTIONS = ["Home", "Getting started", "Features", "Tutorials", "Workshop", "How it works", "Reference",
-            "Gallery", "Evidence", "Help"]
+            "Gallery", "Evidence", "Library", "Lab notebook", "Help"]
 STATUS = {"proven": ("Proven on hardware", "s-proven"), "simulator": ("Simulator", "s-sim"),
           "progress": ("In progress", "s-progress"), "planned": ("Planned", "s-planned")}
 
@@ -56,6 +56,10 @@ def expand(body, pages):
     body = re.sub(r"\{\{gh:([^|}]+)\|([^}]+)\}\}", lambda m: f'<a href="{GH}{m.group(1)}">{html.escape(m.group(2))}</a>', body)
     body = re.sub(r"\{\{photo-wanted:([^}]*)\}\}",
                   lambda m: f'<div class="wanted"><strong>Photo wanted:</strong> {html.escape(m.group(1))}</div>', body)
+    body = re.sub(r"\{\{video:([\w-]+)\|([^}]*)\}\}", lambda m: (
+        f'<figure class="vid"><video controls preload="none" playsinline poster="media/virtual/{m.group(1)}.jpg">'
+        f'<source src="media/virtual/{m.group(1)}.mp4" type="video/mp4"></video>'
+        f'<figcaption>{html.escape(m.group(2))} <span class="muted">(Virtual DUO recording, emulated; game audio removed)</span></figcaption></figure>'), body)
     if "{{catalogue}}" in body:
         cards = []
         for p in sorted((p for p in pages if p["section"] == "Features"), key=lambda p: (p["order"], p["title"])):
@@ -106,6 +110,8 @@ def nav(pages, current):
 
 
 def build():
+    import gen_library
+    gen_library.main()
     srcs = sorted(f for f in os.listdir(CONTENT) if f.endswith(".md"))
     pages, bodies = [], {}
     for f in srcs:

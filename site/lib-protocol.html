@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MAX DUO&#x27;s USB protocol · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="This was worked out from Datel&#x27;s 2005 PC program (NintendoDSMaxDrive.exe) and from Datel&#x27;s firmware, read offline. Nothing was learned by sending unknown commands to the device.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html" aria-current="page">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>The MAX DUO&#x27;s USB protocol</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#packets">Packets</a></li>
+<li><a href="#datels-commands-firmware-106">Datel's commands (firmware 1.06)</a></li>
+<li><a href="#commands-added-by-this-project">Commands added by this project</a><ul>
+<li><a href="#staged-programs">Staged programs</a></li>
+<li><a href="#programs-v42">Programs (v4.2)</a></li>
+<li><a href="#streams">Streams</a></li>
+</ul>
+</li>
+<li><a href="#a-warning-about-other-tools">A warning about other tools</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/PROTOCOL.md">docs/PROTOCOL.md</a> in the repository.</p>
+
+<p>This was worked out from Datel's 2005 PC program (NintendoDSMaxDrive.exe) and from Datel's firmware, read offline. Nothing was learned by sending unknown commands to the device.</p>
+<h2 id="packets">Packets</h2>
+<ul>
+<li>USB ID <strong>05FD:DAAE</strong>, low-speed. Interrupt OUT endpoint <strong>0x02</strong> and IN endpoint <strong>0x81</strong>.</li>
+<li><strong>Every message is exactly 8 bytes.</strong></li>
+<li>PC to DUO: <code>"CBW"</code>, a command byte, then a 32-bit little-endian argument.</li>
+<li>DUO to PC: <code>"SBW"</code>, a code byte, then a 32-bit value.</li>
+<li><strong>The two sides strictly take turns:</strong> one PC packet, then one GBA packet, then one PC packet. Datel's own transfers all work this way, and the USB chip has room for only one 8-byte packet each way. A second PC packet in a row is never delivered (the PC's write times out), and a second GBA packet in a row hangs the GBA. Version 3 of this project broke the rule and stalled (<a href="lib-history.html">HISTORY.md</a>).</li>
+<li>A packet sent while the GBA is off waits in the USB chip. Datel's start-up code checks for a waiting hello and goes straight to USB SERVER MODE.</li>
+</ul>
+<h2 id="datels-commands-firmware-106">Datel's commands (firmware 1.06)</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Our tool (allow-list)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x02</td>
+<td>Hello; replies 0x03 and the version (0x104)</td>
+<td>used</td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>Send the directory of stored files</td>
+<td>used</td>
+</tr>
+<tr>
+<td>0x13</td>
+<td>Send stored file N</td>
+<td>used</td>
+</tr>
+<tr>
+<td>0x26</td>
+<td>Send stored-file information</td>
+<td>not used</td>
+</tr>
+<tr>
+<td>0x16 / 0x18 / 0x19 / 0x1F</td>
+<td>Checksum, start sending, acknowledge, CRC wrong</td>
+<td>used</td>
+</tr>
+<tr>
+<td>0x1A / 0x12 / 0x24</td>
+<td>DS card: save size, read, page</td>
+<td>allowed (these are for <strong>DS</strong> cards, not GBA)</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>Replies with a fixed value (0x40000)</td>
+<td>asked once, by <code>lab_runner.py</code></td>
+</tr>
+<tr>
+<td>0x0C / 0x0F / 0x20</td>
+<td>Firmware update: receive, checksum, "is the file good"</td>
+<td><code>--update</code> only, after you type UPDATE</td>
+</tr>
+<tr>
+<td><strong>0x1C</strong></td>
+<td><strong>DeleteFile: deletes stored file N</strong></td>
+<td><strong>refused</strong></td>
+</tr>
+<tr>
+<td>0x0A / 0x0B / 0x25</td>
+<td>Receive a file: writes to the DUO's memory or a DS card</td>
+<td><strong>refused</strong></td>
+</tr>
+<tr>
+<td>0x27</td>
+<td>DS card status: sends commands to a DS card's save chip</td>
+<td><strong>refused</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Saves exported from the DUO's own storage arrive compressed:</p>
+<ul>
+<li>a 0xA8-byte header;</li>
+<li>then chunks of [big-endian size, big-endian compressed size, escape byte, data];</li>
+<li>where <code>escape, n, v</code> means "byte v repeated n+1 times".</li>
+</ul>
+<h2 id="commands-added-by-this-project">Commands added by this project</h2>
+<p>All new code lives in empty padding inside Datel's image. These commands occupy slots that Datel's firmware answers with "unknown command".</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Added in</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x03</td>
+<td>v1</td>
+<td>Read the GBA save directly (legacy path, later fixed with the wake read)</td>
+</tr>
+<tr>
+<td>0x04 / 0x05 / 0x06</td>
+<td>lab edition</td>
+<td>Set the upload address, write a word, and run a staged program, sending its output with Datel's send routine (slow)</td>
+</tr>
+<tr>
+<td>0x1E</td>
+<td>v3</td>
+<td>Upload n bytes to the staging area. Each packet is answered with 0x1F; the last is answered with the CRC-32 of everything received</td>
+</tr>
+<tr>
+<td>0x07</td>
+<td>v3</td>
+<td>Run the staged program (log the PC's messages, run, stream the output; see below)</td>
+</tr>
+<tr>
+<td>0x08 / 0x1D</td>
+<td>v3</td>
+<td>Stream support: resend and pacing (in the firmware; the current tool doesn't need them)</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>v3</td>
+<td>Version: replies <code>RK31</code> (v3.1), <code>RK40</code> (v4/v4.1) or <code>RK42</code> (v4.2)</td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>v4</td>
+<td>Restart: reply first, then a BIOS soft reset; in v4.1 it first waits for the PC's hello to arrive</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td>v4.2</td>
+<td>Run a program from RAM (see below)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="staged-programs">Staged programs</h3>
+<p>A staged program is made up of:</p>
+<ol>
+<li>the <code>RKL1</code> magic;</li>
+<li>its length;</li>
+<li>the CRC-32 of the code;</li>
+<li>Thumb code.</li>
+</ol>
+<p>The firmware refuses to run it unless all three checks match. The code is always the project's own small <strong>interpreter</strong>, followed by a list of operations:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r8</code>, <code>r16</code>, <code>r32</code></td>
+<td>Read memory</td>
+</tr>
+<tr>
+<td><code>w16</code></td>
+<td>Only the mapping register 0x0800009C and WAITCNT 0x04000204</td>
+</tr>
+<tr>
+<td><code>w8</code></td>
+<td>Only the save-chip command addresses 0x0E005555 / 0x0E002AAA / 0x0E000000, and <strong>never the values 0x80 or 0xA0</strong>, which begin an erase or a program</td>
+</tr>
+<tr>
+<td><code>delay</code>, <code>wait16</code></td>
+<td>Timing</td>
+</tr>
+<tr>
+<td><code>sample16</code>, <code>sample8</code></td>
+<td>Watch an address over time</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>Find up to four 32-bit patterns</td>
+</tr>
+<tr>
+<td><code>crc</code></td>
+<td>Byte-wise CRC-32</td>
+</tr>
+<tr>
+<td><code>crct</code></td>
+<td>Table CRC-32, 32-bit reads: for ROM only. The save bus is 8-bit, so the tool refuses <code>crct</code> there</td>
+</tr>
+</tbody>
+</table>
+<p>Any other write stops the script with <code>ERR!</code>. The PC tool checks the same rules before uploading anything. After a run, the firmware always switches the DUO's program back into view and checks it's there. If it isn't, it waits safely in RAM rather than running whatever is mapped.</p>
+<p>In v4 the interpreter stays in the GBA's RAM between runs, so the PC only re-sends the header and the operations. The firmware's CRC check then rejects the run if the resident copy has gone, and the tool sends it again in full.</p>
+<h3 id="programs-v42">Programs (v4.2)</h3>
+<p>The PC uploads an image to the staging area with 0x04 and 0x1E. The image is made up of:</p>
+<ol>
+<li>the <code>RKR1</code> magic;</li>
+<li>the code length;</li>
+<li>the CRC-32 of the code;</li>
+<li>the entry offset (bit 0 = Thumb);</li>
+<li>the code, linked at 0x02038010.</li>
+</ol>
+<p>Command 0x23 checks all of it, replies <code>0x23 'RUN!'</code> (or 0x3F if anything is wrong), and calls the code. In
+r0 it passes a table of Datel's routines: USB send, receive and available; idle; screen log; packet reply;
+CRC. While a program runs, it answers PC packets one at a time:</p>
+<ul>
+<li><code>0x2A</code> poll gets an answer <code>0x2A value</code>;</li>
+<li><code>0x2B</code> stop gets an answer <code>0x2B value</code>, and then the program returns.</li>
+</ul>
+<p>The DUO then shows "Program finished" and is back in USB server mode. The tool only runs the programs
+built from <code>firmware/programs.py</code>; the tests check that its embedded copies match a fresh build.</p>
+<h3 id="streams">Streams</h3>
+<p>The output is cut into 4 KB blocks. Each block is run-length compressed (escape byte 0xE7, then <code>E7 n v</code> = v repeated n+1 times), or sent raw if that is smaller. The exchange goes:</p>
+<pre><code>GBA: 0x30 START, total length                     PC: CONT
+GBA: block header (index, length|raw flag, CRC-32) PC: CONT
+GBA: data packet                                   PC: CONT   (repeated)
+...                                                PC: ACK block  (or NAK = send it again)
+GBA: next block header ...
+GBA: 0x32 END, CRC-32 of everything                (the PC compares it with what it received)
+</code></pre>
+<p>Every block is checked on arrival, and a bad one is sent again. The tests corrupt one packet at every possible position in a stream, and the data always recovers. Each packet exchange costs about 18 ms, so speed depends on how well the data compresses (<a href="lib-findings.html#speed">FINDINGS.md</a>).</p>
+<h2 id="a-warning-about-other-tools">A warning about other tools</h2>
+<p><a href="https://github.com/kirschju/gameshark-gba-tooling">kirschju/gameshark-gba-tooling</a> is an open-source tool for the <strong>standalone</strong> GBA Action Replay / GameShark. Its device shares the DUO's USB ID, endpoints, 8-byte packets, <code>CBW</code> prefix and turn-taking, and even uses the same "world" value 0x101 to show the game. <strong>But its command numbers mean different things on a DUO.</strong> Its first command at start-up is 0x1C with argument 0. On a GameShark that means "get version"; on a MAX DUO it means <strong>"delete stored file 0"</strong>. Don't point it at a MAX DUO. This project's tool refuses 0x1C outright, and a test checks that a full run never sends it.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-hardware.html">&larr; MAX DUO hardware</a><a class="next" href="lib-findings.html">What we learned about the MAX DUO &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

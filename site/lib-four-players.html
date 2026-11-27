@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four players – a wide look at the ways in, and which to take (19 November) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Fred asked for a wide look. Here are the approaches, each judged on what it needs, what we know, and how likely it is to work.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html" aria-current="page">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Four players – a wide look at the ways in, and which to take (19 November)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-approaches">The approaches</a></li>
+<li><a href="#what-id-do-in-order">What I'd do, in order</a></li>
+<li><a href="#the-helper-program-as-designed-19-november-check-in-2">The helper program, as designed (19 November, check-in 2)</a></li>
+<li><a href="#what-a-four-player-link-asks-of-each-gba-19-november-check-in-4-notes-for-the-game-model">What a four-player link asks of each GBA (19 November, check-in 4: notes for the game model)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/FOUR_PLAYERS.md">docs/FOUR_PLAYERS.md</a> in the repository.</p>
+
+<p><strong>Where we are.</strong> On the GBA link cable each unit's serial hardware sends exactly one 16-bit slot per
+transfer. With the game and the DUO alone, slots 2 and 3 are empty, so the game counts two players.
+The lab program tried to fill them by driving the data line (SD) by hand, bit by bit in
+general-purpose mode: over 2,353 tries and twelve timings (17 November) the game's link chip read
+every hand-sent word as <strong>garbage</strong> - never as empty, never as read - while reading the DUO's own
+link hardware every time. Earlier, as player 0, the hand-sent handshake was never taken either
+(docs/HARDWARE_QUEUE.md, 12a-12h). So hand-sent words fail in general, not only in slots 2 and 3.</p>
+<p>Fred asked for a wide look. Here are the approaches, each judged on what it needs, what we know, and
+how likely it is to work.</p>
+<h2 id="the-approaches">The approaches</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Needs</th>
+<th>What we know</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Virtual players over wireless.</strong> In Emerald and FireRed/LeafGreen the groups are wireless: the DUO already <em>is</em> the Wireless Adapter, so it can be the adapter <em>and</em> every other player in software. No physical slots: the game's adapter talks to "children" that exist only in the DUO's program</td>
+<td>Nothing new: the MGB-010 cable and the work already done (hosting, link_rfu_2's command table for up to 5 players, blocks, the Union Room and Direct Corner plumbing)</td>
+<td>The groups' capacities (pret:pokeemerald/src/data/union_room.h:640 sLinkGroupToActivityAndCapacity): the multi battle 4, Record Corner 2-4, Berry Blender 2-4, the four Contest groups 2-4 (Emerald), Berry Crush and Pokemon Jump 2-5, Dodrio Berry Picking 3-5. link_rfu_2's table has a row per player; the DUO fills the extra rows</td>
+<td><strong>The most promising, by far</strong> - for Emerald and FireRed/LeafGreen. It sidesteps the cable's physics altogether</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Helper GBAs, multibooted from the DUO.</strong> Every slot sent by real link hardware: a third and fourth GBA, with no cartridge, boot a small program from the DUO over the cable (Nintendo's multiboot, docs/MULTIBOOT.md path A) and each plays one more player - our own partner program, running from RAM as the DUO's do</td>
+<td>Two more GBAs and a four-player cable chain (AGB-005 cables plug into each other's hub socket)</td>
+<td>All the game ever accepted was link hardware; each helper's word would be. The helper follows the link like any player (it hears every slot); its role and team go in its program before sending</td>
+<td><strong>Very likely to work</strong> - the route for <strong>Ruby/Sapphire</strong>, which have no wireless (their link Contest needs four)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>A checksum oracle: what does the game actually read?</strong> In link.c each player's checksum covers every slot it received. Sending known test words by hand (0x0000, 0xFFFF, 0x5555, 0x0001, ...) and reading the game's checksum back tells exactly what its chip decoded - a shifted bit, an inverted one, a lost stop bit</td>
+<td>One GBA and the cable as fitted; a lab program</td>
+<td>The 16 November hybrid already saw checksums part by xor 0x0002 and 0x22E9; a designed set of words would turn "garbage" into a rule</td>
+<td><strong>Cheap, and the right next experiment</strong> for the cable: it says whether hand-sent words can ever be fixed</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Re-arm the DUO's own link hardware for slots 2 and 3.</strong> As player 0, after the game's slot, restart the DUO's multi-player transfer with the next word, so its hardware - not the CPU - drives the start bit and data</td>
+<td>The cable as fitted</td>
+<td>Unknown whether re-arming lifts SC (ending the transfer for the game) - GBATEK says the master holds SC low during a transfer</td>
+<td><strong>Worth one lab run</strong> after 3: the waveform would be the hardware's own</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>A small external microcontroller</strong> (e.g. an RP2040's programmable I/O) on the cable as players 2 and 3, the PC telling it what to send</td>
+<td>About £5 of hardware and a cable breakout</td>
+<td>Its timing is exact to the cycle and it can copy the real hardware's waveform measured first</td>
+<td><strong>Would work</strong>, but it isn't the DUO alone</td>
+</tr>
+<tr>
+<td>6</td>
+<td>UART mode to make the frames</td>
+<td>-</td>
+<td>A UART frame is start + 7 or 8 bits + stop; a multi-player word is start + 16 + stop. Two UART bytes put a stop and start bit in the middle</td>
+<td>Ruled out</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Normal (SPI) mode</td>
+<td>-</td>
+<td>Its data leaves on SO, not SD, the multi-player data line</td>
+<td>Ruled out with a standard cable</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The DUO on the slave end</td>
+<td>-</td>
+<td>Its hardware sends slot 1; slots 2 and 3 would still be by hand</td>
+<td>No better than today</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fewer than four where the game allows</td>
+<td>-</td>
+<td>Record Mixing and the Blender already work with two; Ruby/Sapphire's link Contest needs exactly four (link type 0x6601)</td>
+<td>Not a solution for four-only features</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-id-do-in-order">What I'd do, in order</h2>
+<ol>
+<li><strong>Wireless virtual players (1)</strong> as part of the Direct Corner work: once the Trade Center works with
+   the DUO as leader, a group of three or four with the extra players virtual - starting with the
+   Record Corner (records from the PC for each virtual player), then Emerald's four-player Contest and
+   Blender, the multi battle, Berry Crush and the minigames. In the simulator first, from the source.</li>
+<li><strong>The checksum oracle (3)</strong> on the cable, one short lab run: a definite answer on hand-sent words.</li>
+<li><strong>Helper GBAs (2)</strong> for Ruby/Sapphire's four-player link Contest, once multiboot (docs/MULTIBOOT.md
+   path A) works - if Fred has two spare GBAs and cables. <strong>Step one done (19 November, simulator):</strong>
+   the DUO now sends a multiboot program exactly as Emerald's Berry Fix screen does, and Nintendo's
+   library sends to up to three GBAs at once (<code>client_bit</code> bits 1-3) - shown in the simulator too
+   (check-in 2: three receiving GBAs behind the DUO, each booted from one transfer; the tool says how
+   many answered). Next: test that on hardware, then write the helper itself (a partner program built for 0x02000000, which joins the link
+   as player 2 or 3 and takes its team and role from its own data) and model three GBAs in hwsim.</li>
+<li>(4) and (5) only if 2 and 3 leave a gap.</li>
+</ol>
+<h2 id="the-helper-program-as-designed-19-november-check-in-2">The helper program, as designed (19 November, check-in 2)</h2>
+<p>What a helper GBA would run, so the work can be judged before it's started:</p>
+<ul>
+<li><strong>Built like the DUO's programs, linked for 0x02000000</strong> with a multiboot header of our own (our own
+  title and game code, no Nintendo bytes in the repository: the logo is copied from the sending
+  file's header at send time, which comes from the user's ROM). Entry at 0x020000C0.</li>
+<li><strong>No PC behind it:</strong> its part (link player, team, record, choices) travels in the program image,
+  filled in by the PC just before sending, so each of the three helpers can carry a different player.</li>
+<li><strong>The link layer from <code>link_core.h</code>/<code>link_tail.h</code></strong> (the same code the DUO's routines use, checked
+  against pret's link.c), as a child: its own link hardware sends its slot, so the game sees a real
+  GBA in slots 2 and 3 - the one thing the hand-sent words never achieved.</li>
+<li><strong>First routine: the Record Corner with four players</strong>, because mixing is passive (records in,
+  records out) and the DUO already plays it; then Ruby/Sapphire's four-player link Contest.</li>
+<li><strong>Simulator first:</strong> hwsim now carries three children behind the DUO, so a game model with four
+  players (pret's link.c already counts them in DoHandshake) can test the helpers before any hardware.</li>
+</ul>
+<h2 id="what-a-four-player-link-asks-of-each-gba-19-november-check-in-4-notes-for-the-game-model">What a four-player link asks of each GBA (19 November, check-in 4: notes for the game model)</h2>
+<p>From <code>pret:pokeemerald/src/link.c:2181 DoHandshake</code>, the rule a four-player model has to follow:</p>
+<ul>
+<li>Every handshake frame the game reads all four slots. Counting from slot 0, each slot must hold
+  MASTER_HANDSHAKE (slot 0) or SLAVE_HANDSHAKE (0xB9A0, low two bits free); the first 0xFFFF ends the
+  count, and <strong>anything else sets the count to 0</strong> - which is exactly what hand-sent words did on
+  hardware. The link opens only when the master is in slot 0 and the count is the same as the frame
+  before (<code>sHandshakePlayerCount</code>). So each helper must be a real link chip answering 0xB9A0 in its
+  own slot from the very first handshake: a multibooted GBA running link_core.h's slave code.</li>
+<li>After that the game exchanges its normal command/data words in every slot each frame; a helper
+  that falls silent for a frame shows up as 0xFFFF and the game drops the link (<code>CheckErrorStatus</code>).</li>
+<li>The model's plan: first Python stand-ins for the helpers in hwsim's three child slots (cheap,
+  tests the DUO side and a four-player game model built from link.c); only then a real helper image
+  run in a second emulated CPU.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-multi.html">&larr; Multi battles – a design (8 November 2026)</a><a class="next" href="lib-union-room.html">The Union Room (Emerald, FireRed/LeafGreen) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
