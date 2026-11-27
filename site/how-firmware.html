@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The DUO and its firmware · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The GBA runs the DUO&#x27;s program; a switch swaps your game in; a USB chip passes 8-byte messages, taking turns.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details open><summary>How it works</summary><ul><li><a href="how-firmware.html" aria-current="page">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / How it works</p>
+    <div class="titlerow"><h1>The DUO and its firmware</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p>The DUO isn't a computer of its own. When you switch the GBA on, <strong>the GBA itself</strong> runs Datel's program
+from the DUO's flash as if it were a game. The DUO adds three things:</p>
+<ul>
+<li><strong>A switch</strong> (an Actel logic chip): whether the GBA sees the DUO's program or the game in the DUO's slot.</li>
+<li><strong>A USB chip</strong> (a Cypress microcontroller): passes 8-byte messages between the PC and the GBA, one at a time.</li>
+<li><strong>Its own flash</strong> (512 KB): Datel's program, the code database, the DS saves.</li>
+</ul>
+<pre><code>PC ══ USB ══ Cypress USB chip ══ one-byte link, taking turns ══╗
+                                                               ║
+GBA ══ cartridge bus ══ Actel switch ══ DUO flash (Datel's program, codes, DS saves)
+                              └── your GBA game (ROM + save chip)
+</code></pre>
+<h2 id="reading-a-save">Reading a save</h2>
+<ol class="steps">
+<li>The PC uploads a tiny CRC-checked program into the GBA's RAM (the DUO's program must switch itself out of view).</li>
+<li>It flips the switch so the GBA sees the game.</li>
+<li><strong>It reads one byte of the game's ROM</strong> - the wake read. The save chip ignores everything until the ROM has been touched after a switch; finding this took several failed versions.</li>
+<li>It reads the save one byte at a time (the save bus is 8 bits wide) and computes a CRC-32.</li>
+<li>It switches back and checks the DUO's program is visible again.</li>
+<li>The data goes to the PC in compressed 4 KB blocks, each with a CRC; the PC compares the whole bank with the GBA's CRC, reads again on any disagreement, and refuses after two.</li>
+</ol>
+
+<p><strong>Why about 50 seconds:</strong> the USB chip holds one 8-byte message, and the two sides take turns - about 9 ms
+a turn, so 18 ms per 8 bytes. Compression helps: a nearly empty save copies in about 25 s.</p>
+<h2 id="programs-from-ram-v42">Programs from RAM (v4.2)</h2>
+<p>Every link feature is a small C program (ARM7 Thumb, built with clang) that the PC uploads into the GBA's
+RAM and the firmware runs: the Wireless Adapter and distributor (<code>adapter.c</code>), the e-Reader (<code>ereader.c</code>),
+the trade partner (<code>trade.c</code>), Record Mixing (<code>mix.c</code>), the Colosseum (<code>colosseum.c</code>), the Tower, Blender,
+Contest, multiboot sender, the adapter check and the over-the-air builds. They must fit below 0x0203AE00;
+<code>duo_events.py</code> carries copies, and a test checks each against a fresh build.</p>
+<p>The firmware's own code lives in an unused padding area of Datel's image; everything Datel wrote stays where
+it was. Next: <a href="how-usb.html">the USB protocol</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="workshop-guide.html">&larr; The Record Workshop</a><a class="next" href="how-usb.html">The USB protocol &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

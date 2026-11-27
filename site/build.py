@@ -17,6 +17,7 @@ Each page starts with a small front matter:
 import html, json, os, re, sys
 import markdown
 
+GH = "https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, "content")
 SECTIONS = ["Home", "Getting started", "Features", "Tutorials", "Workshop", "How it works", "Reference",
@@ -52,6 +53,7 @@ def badge(status):
 def expand(body, pages):
     """Site shortcodes: {{badge:proven}}, {{catalogue}}, {{matrix}}, {{photo-wanted:what}}."""
     body = re.sub(r"\{\{badge:(\w+)\}\}", lambda m: badge(m.group(1)), body)
+    body = re.sub(r"\{\{gh:([^|}]+)\|([^}]+)\}\}", lambda m: f'<a href="{GH}{m.group(1)}">{html.escape(m.group(2))}</a>', body)
     body = re.sub(r"\{\{photo-wanted:([^}]*)\}\}",
                   lambda m: f'<div class="wanted"><strong>Photo wanted:</strong> {html.escape(m.group(1))}</div>', body)
     if "{{catalogue}}" in body:
@@ -132,7 +134,23 @@ def build():
                           x=re.sub(r"\s+", " ", html.unescape(text))[:4000]))
     with open(os.path.join(HERE, "assets", "search.js"), "w", encoding="utf-8") as f:
         f.write("window.SITE_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n")
+    workshop()
     print(f"built {len(order)} pages")
+
+
+def workshop():
+    """The Record Workshop, live in the site: the repository's own secret_base_workshop.html, copied (with a
+    small link back to the wiki) to site/workshop.html. The copy is made at build time and git-ignored, so
+    there is only one workshop to keep up to date."""
+    src = os.path.join(os.path.dirname(HERE), "secret_base_workshop.html")
+    if not os.path.exists(src):
+        return
+    page = open(src, encoding="utf-8").read()
+    link = ('<a href="index.html" style="position:fixed;right:10px;bottom:10px;z-index:9999;padding:6px 12px;'
+            'border-radius:999px;background:#1f2328;color:#fff;font:13px system-ui,sans-serif;text-decoration:none;'
+            'opacity:.85">&larr; Toolkit wiki</a>')
+    page = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + link, page, count=1)
+    open(os.path.join(HERE, "workshop.html"), "w", encoding="utf-8").write(page)
 
 
 if __name__ == "__main__":

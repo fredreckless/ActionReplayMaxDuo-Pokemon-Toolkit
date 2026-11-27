@@ -1,0 +1,28 @@
+{
+  "games": ["Ruby", "Sapphire", "Emerald", "FireRed", "LeafGreen"],
+  "symbols": {"proven": "●", "sim": "◐", "progress": "◔", "planned": "○", "na": "–"},
+  "legend": {"proven": "proven on a real GBA", "sim": "tested in the simulator or emulator", "progress": "in progress",
+             "planned": "planned", "na": "not in this game"},
+  "features": [
+    {"name": "Save backup", "page": "save-backup", "games": {"Ruby": "proven", "Sapphire": "proven", "Emerald": "sim", "FireRed": "proven", "LeafGreen": "proven"}},
+    {"name": "Mystery Gift: Wonder Cards (cable route)", "page": "mystery-gift", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "proven", "FireRed": "sim", "LeafGreen": "proven"}},
+    {"name": "Mystery Gift: Wonder News", "page": "mystery-gift", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Mystery Gift over the air (real adapters)", "page": "wireless-adapter", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Mystery Event (e-Reader)", "page": "mystery-event", "games": {"Ruby": "proven", "Sapphire": "sim", "Emerald": "proven", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Trade Center trades (.pk3)", "page": "trade", "games": {"Ruby": "proven", "Sapphire": "sim", "Emerald": "proven", "FireRed": "sim", "LeafGreen": "proven"}},
+    {"name": "Record Mixing", "page": "record-mixing", "games": {"Ruby": "proven", "Sapphire": "sim", "Emerald": "sim", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Colosseum link battles", "page": "battles", "games": {"Ruby": "proven", "Sapphire": "sim", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Battle Tower link multi", "page": "battle-tower", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "sim", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Berry Blender", "page": "berry-blender", "games": {"Ruby": "sim", "Sapphire": "sim", "Emerald": "sim", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Link Contests", "page": "contest", "games": {"Ruby": "planned", "Sapphire": "planned", "Emerald": "sim", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Union Room (card, chat, trade)", "page": "union-room", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Mystery Gift with a friend", "page": "friend-gift", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Wireless minigames", "page": "roadmap", "games": {"Ruby": "na", "Sapphire": "na", "Emerald": "planned", "FireRed": "planned", "LeafGreen": "planned"}},
+    {"name": "GameCube gifts (Jirachi, Berry Fix)", "page": "gamecube-gifts", "games": {"Ruby": "proven", "Sapphire": "sim", "Emerald": "na", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Save explorer", "page": "save-explorer", "games": {"Ruby": "sim", "Sapphire": "sim", "Emerald": "sim", "FireRed": "sim", "LeafGreen": "sim"}},
+    {"name": "Clock setter", "page": "save-explorer", "games": {"Ruby": "progress", "Sapphire": "progress", "Emerald": "progress", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "Pokémon Box (GameCube side)", "page": "gamecube-side", "games": {"Ruby": "sim", "Sapphire": "sim", "Emerald": "na", "FireRed": "na", "LeafGreen": "na"}},
+    {"name": "XD trade (GameCube side)", "page": "gamecube-side", "games": {"Ruby": "sim", "Sapphire": "planned", "Emerald": "planned", "FireRed": "planned", "LeafGreen": "planned"}},
+    {"name": "Colosseum/XD battles (GameCube side)", "page": "gamecube-side", "games": {"Ruby": "progress", "Sapphire": "progress", "Emerald": "progress", "FireRed": "progress", "LeafGreen": "progress"}}
+  ]
+}

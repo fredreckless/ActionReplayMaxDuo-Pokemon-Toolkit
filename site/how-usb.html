@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The USB protocol · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="8-byte CBW/SBW messages, strict turn-taking, Datel&#x27;s commands, and the commands this project added.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details open><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html" aria-current="page">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / How it works</p>
+    <div class="titlerow"><h1>The USB protocol</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p>Worked out from Datel's 2005 PC program and its firmware, read offline - nothing was learned by sending
+unknown commands to the device.</p>
+<ul>
+<li>USB ID <strong>05FD:DAAE</strong>, low-speed; interrupt OUT endpoint 0x02, IN 0x81.</li>
+<li><strong>Every message is 8 bytes.</strong> PC to DUO: <code>CBW</code>, a command byte, a 32-bit argument. DUO to PC: <code>SBW</code>, a code, a 32-bit value.</li>
+<li><strong>Strict turns:</strong> one PC packet, one GBA packet. A second packet in a row is never delivered - the rule
+  v3 broke and the simulator now enforces.</li>
+<li>A packet sent while the GBA is off waits in the USB chip; the firmware sees the waiting hello at start-up
+  and goes straight to USB SERVER MODE.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Datel command</th>
+<th>What it does</th>
+<th>The toolkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x02</td>
+<td>hello (replies with the version)</td>
+<td>used</td>
+</tr>
+<tr>
+<td>0x11, 0x13</td>
+<td>the stored-file directory; send file N</td>
+<td>used (<code>--list</code>)</td>
+</tr>
+<tr>
+<td>0x0C, 0x0F, 0x20</td>
+<td>firmware update</td>
+<td><code>--update</code> only, after you type UPDATE</td>
+</tr>
+<tr>
+<td><strong>0x1C</strong></td>
+<td><strong>DeleteFile</strong></td>
+<td><strong>refused</strong></td>
+</tr>
+<tr>
+<td>0x0A, 0x0B, 0x25, 0x27</td>
+<td>writes to the DUO's memory or a DS card</td>
+<td><strong>refused</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The commands this project added sit in slots Datel's firmware answers with "unknown command": the GBA save
+read, the lab, restart, the cartridge report, and on v4.2 <em>run a program</em> with POLL, PUT and STOP to talk
+to it. Full table: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/PROTOCOL.md">docs/PROTOCOL.md</a>.</p>
+<div class="warn">Another GBA Action Replay tool sends DeleteFile at start-up. On a MAX DUO that deletes a
+stored file. This toolkit never sends it.</div></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="how-firmware.html">&larr; The DUO and its firmware</a><a class="next" href="how-link.html">The link port and the games&#x27; link layers &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

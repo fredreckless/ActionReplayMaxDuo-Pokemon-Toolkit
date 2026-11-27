@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Room · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The DUO stands in the Union Room as a trainer called DUO - greetings and its trainer card, chat, a trading-board trade, the Direct Corner.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details open><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html" aria-current="page">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Features</p>
+    <div class="titlerow"><h1>Union Room</h1><span class="badge s-sim">Simulator</span></div>
+    <div class="toc-wrap"></div>
+    <article><p>In Emerald, FireRed and LeafGreen the <strong>Union Room</strong> (Pokémon Center 2F, the Union Room attendant) is
+the wireless lobby. The DUO plays the Wireless Adapter over a cable and appears in the room as a trainer
+called <strong>DUO</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>You can</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Greetings</strong></td>
+<td>walk up, press A: the DUO's trainer card shows ("DUO")</td>
+</tr>
+<tr>
+<td><strong>Chat</strong></td>
+<td>the DUO joins, says hello, and says back what you type (the PC prints it)</td>
+</tr>
+<tr>
+<td><strong>Trade from the trading board</strong></td>
+<td>the board shows the DUO's offer (a <code>.pk3</code>, species, type, level); choose one of yours of the wanted type; the two cross, the game saves, yours is kept in <code>received\</code></td>
+</tr>
+<tr>
+<td><strong>Direct Corner</strong></td>
+<td>step 1: the DUO leads a group (<code>--corner</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code>python duo_events.py union
+python duo_events.py union --pk3 &quot;mine\PIKACHU.pk3&quot; --want normal
+</code></pre>
+<div class="warn"><strong>Status:</strong> all of this works in the simulator against a port of the game's
+Union Room code, including a chat with every seventh packet lost. On real hardware over the cable the room
+froze when A was pressed on the DUO (hardware test 16). With two real Wireless Adapters the DUO can now
+<a href="wireless-adapter.html">join a game over the air</a> in the simulator.</div>
+
+<p>Detail: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/UNION_ROOM.md">docs/UNION_ROOM.md</a>, <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/DIRECT_CORNER.md">docs/DIRECT_CORNER.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="contest.html">&larr; Link Contests (Emerald)</a><a class="next" href="friend-gift.html">Mystery Gift with a friend &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

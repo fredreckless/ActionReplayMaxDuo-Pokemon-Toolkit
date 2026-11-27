@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What you need · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The DUO, two GBAs, the right cable for each feature, a Windows PC and your own files.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details open><summary>Getting started</summary><ul><li><a href="getting-started.html" aria-current="page">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Getting started</p>
+    <div class="titlerow"><h1>What you need</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-short-list">The short list</a></li>
+<li><a href="#which-cable-for-which-feature">Which cable for which feature</a></li>
+<li><a href="#next">Next</a></li>
+</ul>
+</div>
+</div>
+    <article><h2 id="the-short-list">The short list</h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>For</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Action Replay MAX DUO</strong></td>
+<td>everything</td>
+<td>the silver GBA/DS model, USB ID <code>05FD:DAAE</code>, with its USB cable</td>
+</tr>
+<tr>
+<td><strong>A Game Boy Advance</strong> for the DUO</td>
+<td>everything</td>
+<td>the DUO sits in its cartridge slot; this GBA runs the toolkit's firmware</td>
+</tr>
+<tr>
+<td><strong>A second GBA</strong> with your game</td>
+<td>every link feature</td>
+<td>the game runs here, exactly as it would with a friend</td>
+</tr>
+<tr>
+<td><strong>A Windows 10 or 11 PC</strong></td>
+<td>everything</td>
+<td>with <a href="https://www.python.org/downloads/">Python 3.10 or newer</a> ("Add Python to PATH")</td>
+</tr>
+<tr>
+<td><strong>Datel's 1.06 firmware update file</strong></td>
+<td>installing the firmware</td>
+<td>from Datel's support page; never included here (CRC-32 <code>1767E827</code>)</td>
+</tr>
+<tr>
+<td><strong>Your own event files</strong></td>
+<td>gifts and events</td>
+<td><code>.wc3</code>, <code>.me3</code>, <code>.pk3</code>... e.g. <a href="https://github.com/projectpokemon/EventsGallery">Project Pokémon's EventsGallery</a></td>
+</tr>
+</tbody>
+</table>
+<p>Save backups need only the DUO and one GBA. Everything else uses a second GBA and a cable.</p>
+<h2 id="which-cable-for-which-feature">Which cable for which feature</h2>
+<p>The cable matters: the features use different link modes.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Cable</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="mystery-gift.html">Mystery Gift (cable route)</a>, <a href="union-room.html">Union Room</a>, <a href="friend-gift.html">friend gift</a></td>
+<td>a <strong>Game Boy / Game Boy Color</strong> cable that fits the GBA, e.g. Nintendo <strong>MGB-010</strong></td>
+<td>the DUO plays the Wireless Adapter, which needs a cross-wired cable; GBA cables aren't</td>
+</tr>
+<tr>
+<td><a href="mystery-event.html">Mystery Event</a>, <a href="trade.html">trades</a>, <a href="record-mixing.html">Record Mixing</a>, <a href="battles.html">battles</a>, <a href="berry-blender.html">Blender</a>, <a href="contest.html">Contest</a>, <a href="gamecube-gifts.html">multiboot gifts</a></td>
+<td>a <strong>GBA link cable</strong></td>
+<td>these need the SD line, which Game Boy cables lack</td>
+</tr>
+<tr>
+<td><a href="wireless-adapter.html">Over the air</a></td>
+<td><strong>two GBA Wireless Adapters</strong>, no cable</td>
+<td>one adapter goes in the DUO's GBA link port; that needs a GBA SP or a Game Boy Player, because on an original GBA the DUO and the adapter collide</td>
+</tr>
+</tbody>
+</table>
+<p>On Nintendo's GBA cable the small purple plug makes its GBA the link's master. Each page says which
+end goes where when it matters, and the tool tells you if the ends are the wrong way round.</p>
+<h2 id="next">Next</h2>
+<ol>
+<li><a href="install.html">Install the tools</a></li>
+<li><a href="firmware.html">Install the firmware</a></li>
+<li><a href="save-backup.html">Back up a save</a> - the first thing to do, and before every event</li>
+</ol></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="index.html">&larr; MAX DUO Pokémon Toolkit</a><a class="next" href="install.html">Installing the tools &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

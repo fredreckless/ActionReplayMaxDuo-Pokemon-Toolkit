@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Record Workshop · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="A browser workshop for everything a Record Mixing partner can hand over - Secret Bases, TV, the old man, trends, mail, the Tower, whole records.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details open><summary>Workshop</summary><ul><li><a href="workshop-guide.html" aria-current="page">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Workshop</p>
+    <div class="titlerow"><h1>The Record Workshop</h1></div>
+    <div class="toc-wrap"></div>
+    <article><p><a class="card" href="workshop.html" style="display:inline-flex;max-width:420px"><span class="card-title">Open the Record Workshop →</span><span class="card-sum">One page, works offline; nothing is uploaded anywhere.</span></a></p>
+
+<p>The workshop grew out of the Secret Base Workshop. Each tab makes one part of a Ruby or Sapphire record,
+checks it the way the game will, shows what the game will do with it, and saves the file
+<a href="record-mixing.html">Record Mixing</a> sends.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>You make</th>
+<th>It shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Secret Bases</strong></td>
+<td>a room, tile by tile, or <strong>Generate</strong> for a themed base that follows the game's rules (a clear way from the door to the owner and the PC); owner, team</td>
+<td>the room; where it is in Hoenn, with directions</td>
+</tr>
+<tr>
+<td><strong>Old man</strong></td>
+<td>the Bard's six-word song, the Hipster's word, the Trader's decorations, the Storyteller's tales, Giddy's words</td>
+<td>Mauville's old man and his speech</td>
+</tr>
+<tr>
+<td><strong>Trends</strong></td>
+<td>up to five two-word phrases and their trendiness</td>
+<td>Dewford's townsfolk; the top five after mixing</td>
+</tr>
+<tr>
+<td><strong>TV</strong></td>
+<td>a show and its fields</td>
+<td>the TV screen with the show's lines, played as the game plays it ("Another take" for its random choices)</td>
+</tr>
+<tr>
+<td><strong>PokéNews</strong></td>
+<td>the sixteen items</td>
+<td>which events will be on, where</td>
+</tr>
+<tr>
+<td><strong>Mail</strong></td>
+<td>a day-care letter</td>
+<td>the letter on its stationery</td>
+</tr>
+<tr>
+<td><strong>Battle Tower</strong></td>
+<td>a trainer, a greeting, a team</td>
+<td>the trainer card the Tower shows</td>
+</tr>
+<tr>
+<td><strong>Record</strong></td>
+<td>load a <code>.rm3</code> or a save backup; choose the parts; Ruby or Emerald layout; a gift item</td>
+<td>the record part by part, and what the game will keep</td>
+</tr>
+</tbody>
+</table>
+<h2 id="your-own-roms-words-and-pictures">Your own ROM's words and pictures</h2>
+<p>Load your own Ruby, Sapphire or Emerald (<code>duo_rom.py</code> copies just the parts needed from a cartridge in the
+DUO) and the workshop shows the game's own text - each TV show, the Bard's song, Dewford's talk - and draws
+rooms with the game's own graphics. Nothing of the ROM leaves your browser.</p>
+<div class="wanted"><strong>Photo wanted:</strong> screenshots of each workshop tab (made automatically for this site - see the gallery)</div>
+
+<p>The workshop's own guide is at the top of the page ("How to use the workshop"). Its plan and status:
+<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/RECORD_WORKSHOP.md">docs/RECORD_WORKSHOP.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="unlocking.html">&larr; Unlocking Mystery Gift and Mystery Event</a><a class="next" href="how-firmware.html">The DUO and its firmware &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

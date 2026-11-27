@@ -40,3 +40,6 @@ virtual/pk3/
 extracted/
 # The DUO's own GBA BIOS, read by duo_events.py bios (Nintendo's code, never commit)
 bios/
+
+# The Record Workshop copied into the website at build time (site/build.py); the original is secret_base_workshop.html
+site/workshop.html

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery Gift (Wonder Cards and News) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The DUO plays a Wireless Adapter with a distributor in range; the game receives a Wonder Card through its own menus and saves it.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details open><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html" aria-current="page">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Features</p>
+    <div class="titlerow"><h1>Mystery Gift (Wonder Cards and News)</h1><span class="badge s-proven">Proven on hardware</span></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#proven-on-hardware">Proven on hardware</a></li>
+<li><a href="#tutorial-receive-a-wonder-card">Tutorial: receive a Wonder Card</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#how-it-was-done">How it was done</a></li>
+</ul>
+</div>
+</div>
+    <article><p>Emerald, FireRed and LeafGreen received Wonder Cards through the <strong>Wireless Adapter</strong>, from a
+distributor at an event. The DUO's GBA plays the adapter - and the distributor "in range" - over a
+link cable, so the game on the second GBA goes through Nintendo's real Mystery Gift exchange and saves the
+card itself.</p>
+<h2 id="proven-on-hardware">Proven on hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Distributor serial</th>
+<th>Result</th>
+<th>Session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japanese Emerald</td>
+<td>0x7F7F (found by <code>--sweep-serial</code>)</td>
+<td><strong>Old Sea Map</strong> received, item collected; MysticTicket</td>
+<td>20, 21</td>
+</tr>
+<tr>
+<td>English LeafGreen</td>
+<td>0x7F7D</td>
+<td><strong>Aurora Ticket</strong> (full 332-byte card), first time</td>
+<td>23</td>
+</tr>
+<tr>
+<td>European LeafGreen</td>
+<td>0x7F7D</td>
+<td>US and Japanese MysticTicket cards</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<p>The tool reads the game's language and version from its first broadcast and picks the serial itself.</p>
+<figure><video controls preload="none" poster="media/mystic-ticket-explainer-poster.jpg" width="540"><source src="media/mystic-ticket-explainer.mp4" type="video/mp4"></video>
+<figcaption>Explainer: handing out the Mystic Ticket to LeafGreen, from the PC through the DUO over a link cable (4 min).</figcaption></figure>
+
+<h2 id="tutorial-receive-a-wonder-card">Tutorial: receive a Wonder Card</h2>
+<p><strong>You need:</strong> the DUO and a second GBA; a Game Boy/Game Boy Color cable that fits the GBA (Nintendo
+MGB-010) - not a GBA cable; your own <code>.wc3</code> for your game and language; Mystery Gift unlocked
+(<a href="unlocking.html">the phrase in every language</a>).</p>
+<ol class="steps">
+<li><strong>Back up your save.</strong> The game keeps one Wonder Card and one script: a new card replaces both, so collect the old card's item first.</li>
+<li><strong>Both GBAs off.</strong> Game in the second GBA, cable connected.</li>
+<li>Run <code>python duo_events.py gift --card "YOUR CARD.wc3"</code> and switch on the DUO's GBA when asked. Leave the game off.</li>
+<li><strong>Wait for "Ready".</strong> Progress bars show the program and the card loading; the card's checksums are checked as the game would.</li>
+<li><strong>Switch on the game</strong>: MYSTERY GIFT → WONDER CARDS → WIRELESS COMMUNICATION (Japanese Emerald: ふしぎな おくりもの → ふしぎな カード → じゅしん スポット → よみこむ).</li>
+<li>The tool stops by itself once the game has the card. Collect the item as the card says (in Emerald, upstairs in any Pokémon Center).</li>
+</ol>
+
+<h2 id="commands">Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gift --card FILE.wc3</code></td>
+<td>offer a Wonder Card; every adapter command the game sends is listed</td>
+</tr>
+<tr>
+<td><code>news --news FILE</code></td>
+<td>offer Wonder News (Mystery Gift → Wonder News → Wireless) <span class="badge s-sim">Simulator</span></td>
+</tr>
+<tr>
+<td><code>gift --sweep-serial</code></td>
+<td>try every distributor serial until the game connects (about 6 minutes)</td>
+</tr>
+<tr>
+<td><code>gift --serial 7F7D --card ...</code></td>
+<td>force a serial</td>
+</tr>
+<tr>
+<td><code>gift --check-search</code></td>
+<td>link check: the game restarts its search only if our answers arrive intact</td>
+</tr>
+<tr>
+<td><code>find-serial [--deep]</code></td>
+<td>read-only search of the cartridge in the DUO for the distributor serial</td>
+</tr>
+<tr>
+<td><code>adapter-test</code></td>
+<td>answer a game's Wireless Adapter detection only</td>
+</tr>
+<tr>
+<td><code>gift --air --card FILE.wc3</code></td>
+<td>the same with <strong>two real Wireless Adapters</strong>: <a href="wireless-adapter.html">over the air</a> <span class="badge s-sim">Simulator</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-was-done">How it was done</h2>
+<p>The DUO answers librfu's Sio32ID exchange as adapter 0x8001, then every adapter command at 2 MHz. On real
+hardware only the <strong>first bit</strong> of each answer arrived late (session 12); holding the SO line at the top
+bit fixed it, and a brief "disarming flick" signals ready (sessions 13-17). From session 19 every Mystery
+Gift step ran on hardware. Stage by stage: <a href="how-wireless.html">how the wireless link works</a>,
+<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/DISTRIBUTOR.md">docs/DISTRIBUTOR.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="save-backup.html">&larr; Save backup</a><a class="next" href="mystery-event.html">Mystery Event (e-Reader) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

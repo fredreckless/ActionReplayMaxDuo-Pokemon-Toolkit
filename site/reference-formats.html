@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File formats · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The files the tools read and write - .sav, .wc3, .me3, .pk3, .sb3, .rm3 and the record parts, .mb.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details open><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html" aria-current="page">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Reference</p>
+    <div class="titlerow"><h1>File formats</h1></div>
+    <div class="toc-wrap"></div>
+    <article><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What it holds</th>
+<th>Made by</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.sav</code></td>
+<td>a whole save (Flash 64/128 KB, SRAM or EEPROM), byte for byte</td>
+<td><code>maxduo_saves.py --gba-save</code></td>
+<td>emulators, PKHeX, the tools</td>
+</tr>
+<tr>
+<td><code>.wc3</code></td>
+<td>a Wonder Card (its CRC, the card, then the 1000-byte RAM script)</td>
+<td>EventsGallery; <code>friend</code> keeps the game's</td>
+<td><code>gift --card</code>, <code>gift --air</code></td>
+</tr>
+<tr>
+<td>Wonder News</td>
+<td>the bare news, or the save's form with its CRC in front</td>
+<td>your own file; <code>friend --news</code></td>
+<td><code>news --news</code></td>
+</tr>
+<tr>
+<td><code>.me3</code></td>
+<td>a saved Mystery Event (what the game stores)</td>
+<td>EventsGallery</td>
+<td><code>event</code> (wrapped in the script that stores it)</td>
+</tr>
+<tr>
+<td><code>.raw</code></td>
+<td>an e-Card scan (dot code)</td>
+<td>EventsGallery</td>
+<td><code>event</code> (read, error-corrected, unpacked, sent as the e-Reader did)</td>
+</tr>
+<tr>
+<td><code>.ecb</code>, <code>.ect</code></td>
+<td>a saved Enigma Berry; a saved e-Reader trainer</td>
+<td>EventsGallery</td>
+<td><code>event</code></td>
+</tr>
+<tr>
+<td><code>.pk3</code></td>
+<td>one Pokémon (80-byte box form or 100-byte party form)</td>
+<td>EventsGallery; <code>received\</code></td>
+<td><code>trade</code>, <code>colosseum</code>, <code>tower</code>, <code>contest</code>, <code>union</code>, <code>pk3-info</code></td>
+</tr>
+<tr>
+<td><code>.sb3</code></td>
+<td>one Secret Base: exactly the 160 bytes the game keeps</td>
+<td>the workshop; <code>base make</code>; <code>bases</code>; Record Mixing's <code>bases\</code></td>
+<td><code>mix --base</code>, the workshop</td>
+</tr>
+<tr>
+<td><code>.rm3</code></td>
+<td>a whole record (Ruby/Sapphire 0x...; Emerald layout 0x1444 bytes)</td>
+<td>the workshop; Record Mixing's <code>records\</code></td>
+<td><code>mix --record</code>, <code>records.py</code></td>
+</tr>
+<tr>
+<td><code>.om3</code>, <code>.dt3</code>, TV, news, mail, tower</td>
+<td>one part of a record (the old man, a trend, ...)</td>
+<td>the workshop, <code>records.py</code></td>
+<td><code>mix --old-man</code>, <code>--trend</code>, <code>--tv</code>, <code>--news</code>, <code>--mail</code>, <code>--tower</code></td>
+</tr>
+<tr>
+<td><code>.mb</code></td>
+<td>a multiboot program</td>
+<td><code>gifts</code>, <code>inspect</code>, <code>clock</code>, your own</td>
+<td><code>multiboot --send</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-base-card">A base card</h2>
+<p><code>base make CARD.txt</code> turns a short text file into an <code>.sb3</code>; <code>base show FILE.sb3</code> turns one back.</p>
+<pre><code>owner      = WILLOW
+gender     = girl
+language   = English
+id         = 01234
+location   = Tree, room 1, Route 121          (or its ID: 162)
+decoration = Heavy Desk at 3, 5               (up to 16; X, Y is the bottom-left tile)
+decoration = Pikachu Doll at 4, 4             (dolls and cushions sit on a desk or a mat)
+pokemon    = Swampert Lv 45 @ Leftovers : Surf, Earthquake, Protect, Rest  EV 85  nature Brave  male
+</code></pre>
+<p>The tool checks everything the game needs and warns about anything a real player couldn't have made (a
+doll on the bare floor, a poster off the back wall, overlapping furniture, a move the Pokémon can't learn);
+<code>--strict</code> refuses those.</p>
+<p>Formats in full: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/SB3_FORMAT.md">docs/SB3_FORMAT.md</a>, <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/RECORD_FORMATS.md">docs/RECORD_FORMATS.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="reference-commands.html">&larr; Command reference</a><a class="next" href="evidence.html">Evidence and history &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

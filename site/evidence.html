@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and history · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Every hardware session in order - what was tried on a real DUO and GBA, and what it proved.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details open><summary>Evidence</summary><ul><li><a href="evidence.html" aria-current="page">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Evidence</p>
+    <div class="titlerow"><h1>Evidence and history</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#save-backups-22-25-october">Save backups (22-25 October)</a></li>
+<li><a href="#mystery-gift-the-cable-route-27-31-october">Mystery Gift, the cable route (27-31 October)</a></li>
+<li><a href="#mystery-event-the-e-reader-route-29-october-1-november">Mystery Event, the e-Reader route (29 October - 1 November)</a></li>
+<li><a href="#trades-mixing-and-battles-31-october-12-november">Trades, mixing and battles (31 October - 12 November)</a></li>
+<li><a href="#multiboot-and-the-gamecube-gifts-november">Multiboot and the GameCube gifts (November)</a></li>
+<li><a href="#in-the-simulator-and-emulator-waiting-for-hardware">In the simulator and emulator, waiting for hardware</a></li>
+</ul>
+</div>
+</div>
+    <article><p>Every claim of <strong>proven on hardware</strong> on this site traces back to a session here. Each session's scripts,
+complete output log and conclusions are in the repository's <code>lab/</code> folder.</p>
+<h2 id="save-backups-22-25-october">Save backups (22-25 October)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Session</th>
+<th>Proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22 Oct</td>
+<td>early probes</td>
+<td><strong>the wake read</strong>: the save chip answers only after the game's ROM has been read once after each swap; the first complete save</td>
+</tr>
+<tr>
+<td>24 Oct</td>
+<td>1-4</td>
+<td>where the time goes (33 s save-tag search, 10.3 s a bank); the DUO's 512 KB flash mapped; memory timing; baselines for Sapphire, FireRed, LeafGreen</td>
+</tr>
+<tr>
+<td>24 Oct</td>
+<td>5</td>
+<td>v4's fast save met the <strong>8-bit save bus</strong> - refused safely; led to v4.1</td>
+</tr>
+<tr>
+<td>25 Oct</td>
+<td>6-9</td>
+<td>v4.1: 13/13 restarts, <strong>21 identical saves</strong>, LeafGreen's ROM matching No-Intro</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mystery-gift-the-cable-route-27-31-october">Mystery Gift, the cable route (27-31 October)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Session</th>
+<th>Proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27 Oct</td>
+<td>10</td>
+<td>a real Japanese Emerald accepts the DUO as Wireless Adapter 0x8001</td>
+</tr>
+<tr>
+<td>27 Oct</td>
+<td>11-13</td>
+<td>the 2 MHz first-bit problem found and fixed</td>
+</tr>
+<tr>
+<td>28 Oct</td>
+<td>15-18</td>
+<td>the ready flick; 4,171 search answers intact; the serial sweep built</td>
+</tr>
+<tr>
+<td>28 Oct</td>
+<td>19</td>
+<td>Japanese Emerald's serial is <strong>0x7F7F</strong>; every Mystery Gift step runs</td>
+</tr>
+<tr>
+<td>28 Oct</td>
+<td><strong>20</strong></td>
+<td><strong>the Old Sea Map received</strong> - a Wonder Card over the whole link, saved by the game</td>
+</tr>
+<tr>
+<td>29 Oct</td>
+<td>21-22</td>
+<td>Old Sea Map then MysticTicket; runs back to back</td>
+</tr>
+<tr>
+<td>29 Oct</td>
+<td><strong>23</strong></td>
+<td><strong>English LeafGreen: the Aurora Ticket</strong>, first time</td>
+</tr>
+<tr>
+<td>31 Oct</td>
+<td>28</td>
+<td>US and Japanese MysticTicket cards on European LeafGreen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mystery-event-the-e-reader-route-29-october-1-november">Mystery Event, the e-Reader route (29 October - 1 November)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Session</th>
+<th>Proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29 Oct</td>
+<td>24-25</td>
+<td>the handshake; link players with 0 mismatches; Ruby's menu must be master</td>
+</tr>
+<tr>
+<td>30 Oct</td>
+<td><strong>26</strong></td>
+<td><strong>the Eon Ticket from Norman</strong> - end to end</td>
+</tr>
+<tr>
+<td>30 Oct</td>
+<td>27</td>
+<td>the PUMKIN BERRY, an Enigma Berry</td>
+</tr>
+<tr>
+<td>31 Oct</td>
+<td>28</td>
+<td>the DRASH BERRY from an e-Card scan</td>
+</tr>
+<tr>
+<td>1 Nov</td>
+<td>30</td>
+<td>Cool Trainer Devin in Mossdeep; a Trainer Hill card into Japanese Emerald</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trades-mixing-and-battles-31-october-12-november">Trades, mixing and battles (31 October - 12 November)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Session</th>
+<th>Proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 Oct</td>
+<td>29</td>
+<td><strong>the first trade: WISHMKR Jirachi into Ruby</strong></td>
+</tr>
+<tr>
+<td>1 Nov</td>
+<td>30</td>
+<td>a trade through to leaving the room</td>
+</tr>
+<tr>
+<td>5 Nov</td>
+<td>31</td>
+<td>trades into Japanese Emerald and LeafGreen; four at a sitting</td>
+</tr>
+<tr>
+<td>6 Nov</td>
+<td>-</td>
+<td><strong>Record Mixing with Ruby</strong>, both bases rounds</td>
+</tr>
+<tr>
+<td>7 Nov</td>
+<td>-</td>
+<td>a <strong>whole record</strong>, TV and the Bard's song; <strong>the first link battle</strong></td>
+</tr>
+<tr>
+<td>12 Nov</td>
+<td>-</td>
+<td>the battle checklist: double battles; the Battle Tower with the roles swapped</td>
+</tr>
+</tbody>
+</table>
+<h2 id="multiboot-and-the-gamecube-gifts-november">Multiboot and the GameCube gifts (November)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>November</td>
+<td>the Berry Fix sent by the DUO's multiboot sender</td>
+</tr>
+<tr>
+<td>23 Nov</td>
+<td>the Bonus Disc and Channel Jirachi on hardware; one "Jirachi received" flag per cartridge</td>
+</tr>
+<tr>
+<td>26 Nov</td>
+<td><strong>the save explorer</strong> on a real GBA; the clock setter met a cartridge with a flat clock battery</td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-the-simulator-and-emulator-waiting-for-hardware">In the simulator and emulator, waiting for hardware</h2>
+<p>Over the air with real adapters (tests 21-23), Wonder News, the Union Room, Mystery Gift with a friend, the
+Berry Blender, Contests, the Battle Tower retest, Pokémon Box and XD's trade on the GameCube side: see
+<a href="roadmap.html">what's next</a>.</p>
+<p>Sessions in full: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/lab/README.md">lab/README.md</a>; the story of the first five days: <a href="history.html">history</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="reference-formats.html">&larr; File formats</a><a class="next" href="history.html">How it got here &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

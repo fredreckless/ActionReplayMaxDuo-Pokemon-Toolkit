@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save explorer and clock setter · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Two GBA programs sent by the DUO: a read-only explorer of everything in a save, and a clock setter for Ruby, Sapphire and Emerald.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details open><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html" aria-current="page">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Features</p>
+    <div class="titlerow"><h1>Save explorer and clock setter</h1><span class="badge s-proven">Proven on hardware</span></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-save-explorer-reads-only">The save explorer (reads only)</a></li>
+<li><a href="#the-clock-setter-ruby-sapphire-emerald">The clock setter (Ruby, Sapphire, Emerald)</a></li>
+<li><a href="#every-page">Every page</a></li>
+</ul>
+</div>
+</div>
+    <article><p>Two small GBA programs for an English or European Ruby, Sapphire, Emerald, FireRed or LeafGreen. The DUO
+sends them over the link cable inside <strong>your own Berry Fix</strong>: its loader answers the cable's handshake,
+then unpacks our program in place of the original. They use the games' own font and names, taken from your
+ROMs when the program is built.</p>
+<h2 id="the-save-explorer-reads-only">The save explorer (reads only)</h2>
+<pre><code>python duo_events.py inspect --send
+</code></pre>
+<p>Then switch the cartridge's GBA on holding START+SELECT. L/R turn the pages; A opens details.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trainer</strong></td>
+<td>name, gender, IDs, game, play time, money and coins, Pokédex, badges, Champion</td>
+</tr>
+<tr>
+<td><strong>Party</strong></td>
+<td>each Pokémon: level, nature, ability, HP, moves with PP, IVs, EVs, OT, where met; then held item, friendship, experience, ball, ribbons, language, Pokérus, PID</td>
+</tr>
+<tr>
+<td><strong>Pokédex</strong></td>
+<td>every National number, seen/owned</td>
+</tr>
+<tr>
+<td><strong>Bag</strong></td>
+<td>every pocket, and the PC's items</td>
+</tr>
+<tr>
+<td><strong>Clock</strong> (R/S/E)</td>
+<td>the cartridge clock and its chip state, the game's own time, berry growth, the Berry glitch, the Shoal Cave tide</td>
+</tr>
+<tr>
+<td><strong>Records</strong></td>
+<td>steps, battles, catches, eggs, trades, Hall of Fame entries, link battles</td>
+</tr>
+<tr>
+<td><strong>PC boxes</strong></td>
+<td>totals, shinies, eggs; open any box and any Pokémon</td>
+</tr>
+<tr>
+<td><strong>Day Care &amp; world</strong></td>
+<td>the Day Care and its egg, the roaming legendary, mass outbreaks, Mirage Island today</td>
+</tr>
+<tr>
+<td><strong>Feebas</strong> (R/S/E)</td>
+<td>the six Route 119 spots for the current Dewford trend, on a map of the route</td>
+</tr>
+<tr>
+<td><strong>Berry trees</strong>, <strong>Pokéblocks</strong>, <strong>Secret Bases</strong> (R/S/E)</td>
+<td>what's planted and when it's ripe; the case; your base and your friends'</td>
+</tr>
+<tr>
+<td><strong>Hall of Fame</strong>, <strong>Battle Frontier</strong> (E)</td>
+<td>every team; Battle Points, streaks, symbols</td>
+</tr>
+<tr>
+<td><strong>Events</strong></td>
+<td>Champion, National Pokédex, the GameCube Jirachi, tickets, Sevii Islands, the save number and checksums</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proven on hardware, 26 November.</strong> <div class="wanted"><strong>Photo wanted:</strong> a photo of the save explorer on a real GBA</div></p>
+<h2 id="the-clock-setter-ruby-sapphire-emerald">The clock setter (Ruby, Sapphire, Emerald)</h2>
+<pre><code>python duo_events.py clock --send                         (offers this PC's time)
+python duo_events.py clock --set &quot;2026-12-25 09:00&quot; --send
+</code></pre>
+<p>It shows the clock as it is and the new time ticking. Up/down moves a minute, left/right an hour. <strong>A
+writes the clock chip</strong> (24-hour mode, power-loss flag cleared) and reads it back; B leaves it alone. The
+save is never touched. The game's time is the clock minus an offset kept in the save, so moving the clock
+moves the game's day - useful after a dead battery has been replaced.</p>
+<div class="note"><strong>On hardware (26 November)</strong> the setter ran, but the cartridge's clock chip
+didn't answer at all - every byte read back as 0x65, the read command itself - because its battery was
+flat. The chip on these cartridges stops when the CR1616 cell dies, even with the GBA on. The setter now
+says "not answering: battery flat?" and checks the write. A new battery (the save is in flash and survives)
+fixes it.</div>
+
+<h2 id="every-page">Every page</h2>
+<p>Screenshots from the emulator (the toolkit's GBA test harness), on a <strong>synthetic</strong> Emerald save made for the
+tests - no real trainer's data. The built-in font is used here; with your ROMs the explorer uses the games'
+own font.</p>
+<div class="shots"><figure><img src="media/explorer/trainer.png" alt="The save explorer's Trainer page" loading="lazy" width="480" height="320"><figcaption>Trainer</figcaption></figure><figure><img src="media/explorer/party.png" alt="The save explorer's Party page" loading="lazy" width="480" height="320"><figcaption>Party</figcaption></figure><figure><img src="media/explorer/summary.png" alt="The save explorer's A Pokémon's summary page" loading="lazy" width="480" height="320"><figcaption>A Pokémon's summary</figcaption></figure><figure><img src="media/explorer/summary2.png" alt="The save explorer's ...and its details page" loading="lazy" width="480" height="320"><figcaption>...and its details</figcaption></figure><figure><img src="media/explorer/pokedex.png" alt="The save explorer's Pokédex page" loading="lazy" width="480" height="320"><figcaption>Pokédex</figcaption></figure><figure><img src="media/explorer/bag.png" alt="The save explorer's Bag page" loading="lazy" width="480" height="320"><figcaption>Bag</figcaption></figure><figure><img src="media/explorer/clock.png" alt="The save explorer's Clock page" loading="lazy" width="480" height="320"><figcaption>Clock</figcaption></figure><figure><img src="media/explorer/records.png" alt="The save explorer's Records page" loading="lazy" width="480" height="320"><figcaption>Records</figcaption></figure><figure><img src="media/explorer/boxes.png" alt="The save explorer's PC boxes page" loading="lazy" width="480" height="320"><figcaption>PC boxes</figcaption></figure><figure><img src="media/explorer/daycare.png" alt="The save explorer's Day Care & world page" loading="lazy" width="480" height="320"><figcaption>Day Care & world</figcaption></figure><figure><img src="media/explorer/feebas.png" alt="The save explorer's Feebas tiles page" loading="lazy" width="480" height="320"><figcaption>Feebas tiles</figcaption></figure><figure><img src="media/explorer/berries.png" alt="The save explorer's Berry trees page" loading="lazy" width="480" height="320"><figcaption>Berry trees</figcaption></figure><figure><img src="media/explorer/pokeblocks.png" alt="The save explorer's Pokéblocks page" loading="lazy" width="480" height="320"><figcaption>Pokéblocks</figcaption></figure><figure><img src="media/explorer/bases.png" alt="The save explorer's Secret Bases page" loading="lazy" width="480" height="320"><figcaption>Secret Bases</figcaption></figure><figure><img src="media/explorer/hof.png" alt="The save explorer's Hall of Fame page" loading="lazy" width="480" height="320"><figcaption>Hall of Fame</figcaption></figure><figure><img src="media/explorer/frontier.png" alt="The save explorer's Battle Frontier page" loading="lazy" width="480" height="320"><figcaption>Battle Frontier</figcaption></figure><figure><img src="media/explorer/events.png" alt="The save explorer's Events page" loading="lazy" width="480" height="320"><figcaption>Events</figcaption></figure><figure><img src="media/explorer/ruby-trainer.png" alt="The save explorer's Ruby's colours page" loading="lazy" width="480" height="320"><figcaption>Ruby's colours</figcaption></figure><figure><img src="media/explorer/firered-trainer.png" alt="The save explorer's FireRed's colours page" loading="lazy" width="480" height="320"><figcaption>FireRed's colours</figcaption></figure></div>
+
+<div class="shots"><figure><img src="media/explorer/clock-setter.png" alt="The clock setter after setting the clock" loading="lazy" width="480" height="320"><figcaption>The clock setter: set</figcaption></figure><figure><img src="media/explorer/clock-setter-flat-battery.png" alt="The clock setter reporting a clock chip that isn't answering" loading="lazy" width="480" height="320"><figcaption>...and with a flat clock battery, as met on hardware</figcaption></figure></div>
+
+<p>How it's built: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/tools/berrytools/README.md">tools/berrytools/README.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="multiboot.html">&larr; Multiboot sender</a><a class="next" href="wireless-adapter.html">Wireless Adapter (over the air) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

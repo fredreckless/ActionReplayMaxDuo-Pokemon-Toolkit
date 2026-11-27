@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The firmware · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Reckless v4.2 - built on your PC from Datel&#x27;s own 1.06 update, installed with Datel&#x27;s own update process.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details open><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html" aria-current="page">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Getting started</p>
+    <div class="titlerow"><h1>The firmware</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#build-it">Build it</a></li>
+<li><a href="#install-it">Install it</a></li>
+<li><a href="#whats-in-it">What's in it</a></li>
+</ul>
+</div>
+</div>
+    <article><p>The DUO needs a firmware update before the tools can use it. It is <strong>built on your PC from Datel's own
+update file</strong>, so nothing of Datel's is ever in this repository, and it is installed through Datel's own
+update process, so you can go back to the official firmware the same way.</p>
+<h2 id="build-it">Build it</h2>
+<pre><code>python firmware/build_firmware.py PATH\TO\DATELS_1.06_UPDATE_FILE
+</code></pre>
+<p>It checks the input (CRC-32 <code>1767E827</code>), says <code>matches the released v4.1</code>, and also builds
+<strong><code>duo_1.06_reckless_v4.2.bin</code></strong> (update CRC <code>DD59ED8A</code>). The build is reproducible: the same input always
+gives the same bytes.</p>
+<h2 id="install-it">Install it</h2>
+<p>Put the DUO in <strong>USB SERVER MODE</strong> from its menu, then:</p>
+<pre><code>python maxduo_saves.py --update firmware/build/duo_1.06_reckless_v4.2.bin
+</code></pre>
+<p>Type <code>UPDATE</code> when asked and wait about 30 seconds. <strong>Don't unplug anything while it writes.</strong> Then switch
+the GBA off and on. The USB screen now says <strong>RECKLESS V4 - READY</strong>, and System Test shows <strong>V1.06 RM4</strong>.</p>
+<h2 id="whats-in-it">What's in it</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1-v2</td>
+<td>a GBA save read command (it read nothing: see the <a href="history.html">wake read</a>)</td>
+</tr>
+<tr>
+<td>v3, v3.1</td>
+<td>fast, compressed, checksummed backups; strict turn-taking on the DUO's internal link</td>
+</tr>
+<tr>
+<td>v4, v4.1</td>
+<td>restart from the PC, Datel's original look, a known-games list, the cartridge report, byte-wide save checksums</td>
+</tr>
+<tr>
+<td><strong>v4.2</strong></td>
+<td>runs this project's programs from the GBA's RAM (CRC-checked; the PC only runs programs built from this repository) - every link feature is one of these programs</td>
+</tr>
+</tbody>
+</table>
+<p>The GBA code is ARM7 Thumb, written into an unused padding area of Datel's image. How the DUO works inside:
+<a href="how-firmware.html">the DUO and its firmware</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="install.html">&larr; Installing the tools</a><a class="next" href="hardware.html">The MAX DUO &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

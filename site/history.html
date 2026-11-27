@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it got here · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The story, including what went wrong - a driver that wouldn&#x27;t install, a save that read FF, a firmware that stalled.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details open><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html" aria-current="page">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Evidence</p>
+    <div class="titlerow"><h1>How it got here</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#21-october-a-driver-that-wouldnt-install">21 October: a driver that wouldn't install</a></li>
+<li><a href="#reading-datels-firmware">Reading Datel's firmware</a></li>
+<li><a href="#v1-and-v2-reading-nothing">v1 and v2: reading nothing</a></li>
+<li><a href="#the-lab-and-the-wake-read-22-october">The lab, and the wake read (22 October)</a></li>
+<li><a href="#v3-fast-and-stalled">v3: fast, and stalled</a></li>
+<li><a href="#v4-and-v41">v4 and v4.1</a></li>
+<li><a href="#v42-and-everything-after">v4.2 and everything after</a></li>
+<li><a href="#lessons-worth-passing-on">Lessons worth passing on</a></li>
+</ul>
+</div>
+</div>
+    <article><h2 id="21-october-a-driver-that-wouldnt-install">21 October: a driver that wouldn't install</h2>
+<p>The MAX DUO's Datel drivers are 32-bit and unsigned, so Windows 11 won't load them. Rather than write a
+kernel driver, the DUO was attached to Windows' generic WinUSB driver with Zadig and spoken to from Python,
+using Datel's protocol worked out from their 2005 PC program.</p>
+<h2 id="reading-datels-firmware">Reading Datel's firmware</h2>
+<p>Datel's firmware had <strong>no way to read a GBA save at all</strong> - its cartridge commands are for DS cards. Read
+offline (Ghidra, Capstone), it showed the command table, the send and receive routines, the mapping register
+that swaps the game in, and a large empty padding area. That padding is where all this project's code lives.</p>
+<h2 id="v1-and-v2-reading-nothing">v1 and v2: reading nothing</h2>
+<p>v1 swapped the game in, read 0x0E000000, and returned nothing but FF. v2 let the PC choose the mapping value
+and added a guard so a failed swap waits safely in RAM. Still nothing useful.</p>
+<h2 id="the-lab-and-the-wake-read-22-october">The lab, and the wake read (22 October)</h2>
+<p>The next firmware added a <strong>lab</strong>: CRC-checked, read-only experiments run from the GBA's RAM. Within an hour:
+reading the save straight after a swap gave FF every time; reading <strong>the game's header first</strong> gave the real
+save. That morning the first complete save came off the cartridge.</p>
+<h2 id="v3-fast-and-stalled">v3: fast, and stalled</h2>
+<p>Compressed, checksummed, fast - and on the real DUO it stopped with "upload timed out". The link between the
+GBA and the USB chip strictly takes turns; v3 sent packets back to back. The rule went into the simulator,
+which reproduced the stall, and only then was it fixed. v3.1 read a 128 KB Ruby save in 58 seconds.</p>
+<h2 id="v4-and-v41">v4 and v4.1</h2>
+<p>A restart command, Datel's original look, a known-games list, the cartridge report. The simulator caught a
+restart race; real hardware caught the <strong>8-bit save bus</strong> (32-bit checksums never matched - the tool refused,
+as designed). v4.1 was confirmed: 21 identical saves.</p>
+<h2 id="v42-and-everything-after">v4.2 and everything after</h2>
+<p>v4.2 runs programs from the GBA's RAM, and every link feature became one: the Wireless Adapter and its
+distributor (the Old Sea Map, 28 October), the e-Reader (the Eon Ticket, 30 October), the trade partner (the
+WISHMKR Jirachi, 31 October), Record Mixing (6 November), the Colosseum (7 November), the GameCube discs' gifts,
+the save explorer, and the over-the-air work with real Wireless Adapters. The <a href="evidence.html">evidence page</a>
+lists every session.</p>
+<h2 id="lessons-worth-passing-on">Lessons worth passing on</h2>
+<ul>
+<li><strong>Measure, model, test, correct the model.</strong> When the hardware disagrees, reproduce it in the simulator first.</li>
+<li><strong>Test the tests.</strong> Every bug ever met is planted again and must be caught.</li>
+<li><strong>Make failure safe.</strong> Every real-hardware failure ended in a refusal or a timeout, never a damaged save.</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="evidence.html">&larr; Evidence and history</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

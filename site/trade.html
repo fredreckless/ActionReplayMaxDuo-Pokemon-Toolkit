@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trades (the Cable Club) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The DUO sits across the Trade Center table and trades your .pk3 Pokémon into the game, up to six in one sitting.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details open><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html" aria-current="page">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Features</p>
+    <div class="titlerow"><h1>Trades (the Cable Club)</h1><span class="badge s-proven">Proven on hardware</span></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#proven-on-hardware">Proven on hardware</a></li>
+<li><a href="#tutorial-trade-a-pokemon-in">Tutorial: trade a Pokémon in</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul>
+</div>
+</div>
+    <article><p>Every Gen 3 Pokémon file (<code>.pk3</code>) can go to the game by trade, the way two players swap. The DUO's GBA
+sits at the other side of a Pokémon Center's Trade Center and offers the Pokémon; the game checks it, asks
+you, trades and saves by itself.</p>
+<h2 id="proven-on-hardware">Proven on hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Trade</th>
+<th>Game</th>
+<th>Session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WISHMKR Jirachi</strong>, start to finish, leaving the room</td>
+<td>English Ruby</td>
+<td>29, 30</td>
+</tr>
+<tr>
+<td>a Jirachi</td>
+<td>Japanese Emerald</td>
+<td>31</td>
+</tr>
+<tr>
+<td>the <strong>Aura Mew</strong>, and two of four in one sitting</td>
+<td>LeafGreen</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tutorial-trade-a-pokemon-in">Tutorial: trade a Pokémon in</h2>
+<ol class="steps">
+<li><strong>Back up your save.</strong> A GBA link cable, either way round; both GBAs off.</li>
+<li>Run <code>python duo_events.py trade --pk3 "YOUR POKEMON.pk3"</code> (up to six files), switch on the DUO's GBA when asked, then the game at "Ready".</li>
+<li>Pokémon Center 2F: choose <strong>TRADE CENTER</strong> with the Cable Club attendant and let the game save.</li>
+<li>Sit at the table: the DUO walks to the other seat. Choose a Pokémon you can spare, then YES.</li>
+<li>With several files the trade screen comes back with the next one on offer. Choose CANCEL when you're done: the DUO walks to the door and the game follows it out.</li>
+</ol>
+
+<p><strong>Whatever you give is kept</strong> as a <code>.pk3</code> in <code>received\</code>, named with the date, the Pokémon and what it was
+traded for. The DUO's trainer card shows the event's own trainer (e.g. WISHMKR), as a distribution would.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>The tool says how each event was <strong>originally</strong> given out (by trade, multiboot, event machine or disc),
+  from the project's catalogue of the gallery (<a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/PK3_EVENTS.md">docs/PK3_EVENTS.md</a>); <code>pk3-info</code> says the same without a DUO.</li>
+<li>Emerald and FireRed/LeafGreen turn down a Mew or Deoxys without its event mark; Emerald turns down
+  Pokémon outside the Hoenn Pokédex until it has the National Pokédex. The tool warns before a trade the
+  game will refuse.</li>
+<li>The DUO's own screen shows short lines ("Offering JIRACHI", "Traded and saved") between the link's
+  stages, never during one.</li>
+</ul>
+<p>Detail: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/TRADE.md">docs/TRADE.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="mystery-event.html">&larr; Mystery Event (e-Reader)</a><a class="next" href="record-mixing.html">Record Mixing &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link battles and the battle partner · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The DUO is your Colosseum opponent with a team of your .pk3s; the PC chooses its moves at five levels, up to &quot;impossible&quot;.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark" onclick="toggleTheme()">&#9680;</button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">MAX DUO Pokémon Toolkit</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details open><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html" aria-current="page">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Features</p>
+    <div class="titlerow"><h1>Link battles and the battle partner</h1><span class="badge s-proven">Proven on hardware</span></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#proven-on-hardware">Proven on hardware</a></li>
+<li><a href="#tutorial-a-battle">Tutorial: a battle</a></li>
+<li><a href="#the-levels">The levels</a></li>
+</ul>
+</div>
+</div>
+    <article><p>The DUO sits in the Cable Club Colosseum as your link-battle opponent. Its team is a set of your <code>.pk3</code>
+files and the PC chooses its moves. Single and double battles, with Ruby, Sapphire, Emerald, FireRed or
+LeafGreen.</p>
+<h2 id="proven-on-hardware">Proven on hardware</h2>
+<ul>
+<li><strong>7 November:</strong> the first link battle - a single battle against English Ruby, to the end and out of the room.</li>
+<li><strong>12 November:</strong> the first checklist results, including double battles (a garbling of the double battle
+  traced to the link-player id being the spot sat on, and fixed).</li>
+</ul>
+<h2 id="tutorial-a-battle">Tutorial: a battle</h2>
+<ol class="steps">
+<li>A GBA link cable; both GBAs off. Run <code>python duo_events.py colosseum --pk3 "mine\SWAMPERT.pk3" "mine\MANECTRIC.pk3"</code>.</li>
+<li>Switch on the DUO's GBA, then the game at "Ready". Talk to the Cable Club attendant for the COLOSSEUM, choose SINGLE or DOUBLE BATTLE.</li>
+<li>Stand on a spot by the table. The DUO takes the other. Battle.</li>
+<li>Keep the DUO's GBA on until the tool says it's safe. The whole battle is kept in <code>battles\</code> (a readable <code>.txt</code> and a <code>.bin</code>).</li>
+</ol>
+
+<h2 id="the-levels">The levels</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>How it plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>easy</strong></td>
+<td>a sensible young trainer: never a move that can't work, not stupidly easy</td>
+</tr>
+<tr>
+<td><strong>medium</strong> (default)</td>
+<td>a good player: expected damage, knock-outs, switching out of a bad match-up</td>
+</tr>
+<tr>
+<td><strong>elite</strong></td>
+<td>plays each choice out in imagined copies of the battle, guessing what it can't see</td>
+</tr>
+<tr>
+<td><strong>impossible</strong></td>
+<td>sees your whole team (the game sends both parties at the start) and waits for your choice each turn, which also reaches the DUO, before making its own - but only ever does what the game allows</td>
+</tr>
+<tr>
+<td><strong>simple</strong></td>
+<td>the first move with PP (the original probe)</td>
+</tr>
+</tbody>
+</table>
+<p>Every <code>.pk3</code> is checked against the game's rules first (effort values, PP, stats for its species, level
+and nature, real items and moves), so even "impossible" plays fair; <code>--allow-unchecked</code> overrides. If the
+PC goes quiet, the DUO chooses by itself after 15 seconds.</p>
+<p>The thinking half runs on its own too: <code>python duo_battle.py --demo</code>, or <code>--tournament 40 --level medium --opponent easy</code>.</p>
+<p>Detail: <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/BATTLE.md">docs/BATTLE.md</a>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="record-mixing.html">&larr; Record Mixing</a><a class="next" href="battle-tower.html">Battle Tower multi (Emerald) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
