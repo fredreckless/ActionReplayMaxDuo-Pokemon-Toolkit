@@ -11,7 +11,7 @@ console: during its ~20 s, flip the AR switch OFF and back ON, press the AR butt
 one) push in and pull out a DS card.
 
 **Run** (only after Fred's yes): see [tools/probes/README.md](../../../tools/probes/README.md). In short:
-`python lab_runner.py` runs the 16 queued jobs (core probes, a restart then the garble hunt, five timed
+`python lab_runner.py` runs the 17 queued jobs (core probes, a restart then the garble hunt, five timed
 speed reads, the save-chip ID probe and the cartridge report; about five minutes), then the console
 probe `p_switch`, the USB check, and `duo_probes.py report`, which writes `summary.md` here.
 
@@ -24,6 +24,7 @@ probe `p_switch`, the USB check, and `duo_probes.py report`, which writes `summa
 | p_busmap | Is anything else mapped in the cartridge space, DUO and game mapped? |
 | p_waitcnt | Which ROM wait states can the DUO's flash and the game keep up with? |
 | p_mirror | Where do the flash and the game mirror; does the header overlay repeat in the mirror? |
+| p_idexit | How does the Sanyo save chip leave ID mode? (October's probe contradicts the simulator) |
 | p_garble | Straight after a restart, are the first bytes ever garbled? |
 | speed_* (5) | How long do 1, 16 and 64 KB take, compressible and not? (refits the speed model) |
 | p_switch | Which LINK_IN bits follow the switch, the button and a DS card? (at the console) |

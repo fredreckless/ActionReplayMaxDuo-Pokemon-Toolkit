@@ -58,8 +58,22 @@ def trace_selftest():
     return 0 if ok else 1
 
 
+def signature_selftest():
+    """sim_vs_hw's content-independent signatures."""
+    import sim_vs_hw as S
+    cases = [(S.signature("r8", 0x0E000000, 16, b"\xff" * 16), "ff"),
+             (S.signature("r16", 0x09000000, 16, S.open_bus(0x09000000, 16)), "openbus"),
+             (S.signature("r8", 0x0E000000, 65536, None, 0xDEAB7E4E), "ff"),
+             (S.signature("r16", 0x09FE0160, 2, b"\0\0"), "exact:0000"),
+             (S.signature("r8", 0x08000100, 16, bytes(range(16))), "data"),
+             (S.signature("crc", 0x08000000, 4, b"abcd", None, [("crc", b"abcd".hex())]), "same-as:#0")]
+    bad = [(got, want) for got, want in cases if got != want]
+    print(f"{'PASS' if not bad else 'FAIL'} sim_vs_hw signatures ({len(cases)} cases){'' if not bad else ': ' + str(bad)}")
+    return len(bad) > 0
+
+
 def main():
-    fails = offline() + trace_selftest()
+    fails = offline() + trace_selftest() + signature_selftest()
     fw = paths.read_build("fw_v42.bin")
     hw = hwsim.Hw(fw, hwsim.make_game_rom(), "sanyo", fixtures.make_gen3_save("May", 12345, save_no=337)).start()
     try:

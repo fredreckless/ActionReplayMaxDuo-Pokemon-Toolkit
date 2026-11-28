@@ -58,6 +58,14 @@
    ]
   },
   {
+   "id": "session32 p_idexit: How does the Sanyo save chip leave ID mode: AA-55-F0 after how long, or a single F0?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_idexit.json"
+   ]
+  },
+  {
    "id": "session32 restart before p_garble",
    "args": [
     "--restart"

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurate is the simulated DUO? · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="The simulator (virtual/core/duocore.c, driven by tests/hwsim.py and the Virtual DUO) is only as good as the hardware facts behind it. This page keeps score – every behaviour, where …">
+<link rel="canonical" href="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/lib-simulator-accuracy.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAX DUO Pokémon Toolkit">
+<meta property="og:title" content="How accurate is the simulated DUO?">
+<meta property="og:description" content="The simulator (virtual/core/duocore.c, driven by tests/hwsim.py and the Virtual DUO) is only as good as the hardware facts behind it. This page keeps score – every behaviour, where …">
+<meta property="og:url" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/lib-simulator-accuracy.html">
+<meta property="og:image" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-probes.html">Probes and analysers</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-firmware-builds.html">Firmware builds</a></li><li><a href="lib-re-helpers.html">Reverse-engineering helpers</a></li><li><a href="lib-tests.html">Test suite</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-registers.html">Registers</a></li><li><a href="lib-simulator-accuracy.html" aria-current="page">Simulator Accuracy</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-results.html">v4.1 results</a></li><li><a href="lab-log.html">Raw lab log</a></li><li><a href="lab-handover.html">Hand-over history</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li><li><a href="lab-session32.html">Session 32</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>How accurate is the simulated DUO?</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#replaying-the-real-lab-results">Replaying the real lab results</a></li>
+<li><a href="#mismatches">Mismatches</a></li>
+<li><a href="#what-the-hardware-runs-will-change">What the hardware runs will change</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/SIMULATOR_ACCURACY.md">docs/SIMULATOR_ACCURACY.md</a> in the repository.</p>
+
+<p>The simulator (<code>virtual/core/duocore.c</code>, driven by <code>tests/hwsim.py</code> and the Virtual DUO) is only as good as
+the hardware facts behind it. This page keeps score: every behaviour, where the knowledge comes from, and
+whether the model has been compared with the real DUO. Made by <code>tools/probes/behaviours.py --write</code>.</p>
+<p><strong>32 behaviours: 10 checked against hardware, 10 modelled but not yet checked, 11 missing, 1 where hardware disagrees with the model.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Behaviour</th>
+<th>Source</th>
+<th>Status</th>
+<th>Settled by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sanyo leaves ID mode on a single F0; AA-55-F0 did not within a 0x400 wait</td>
+<td>measured (lab probe, test 1)</td>
+<td><strong>disagrees</strong></td>
+<td>p_idexit</td>
+</tr>
+<tr>
+<td>AR button on LINK_IN bit 10 (clear = pressed)</td>
+<td>datel-code</td>
+<td><strong>missing</strong></td>
+<td>p_switch</td>
+</tr>
+<tr>
+<td>Which address bits the Actel decodes in 0x09FE0000-0x09FFFFFF</td>
+<td>unknown</td>
+<td><strong>missing</strong></td>
+<td>p_decode</td>
+</tr>
+<tr>
+<td>The other 20 control registers: read-back values</td>
+<td>unknown</td>
+<td><strong>missing</strong></td>
+<td>p_regs</td>
+</tr>
+<tr>
+<td>EEPROM saves</td>
+<td>-</td>
+<td><strong>missing</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF contents</td>
+<td>unknown</td>
+<td><strong>missing</strong></td>
+<td>p_flash</td>
+</tr>
+<tr>
+<td>First bytes after a start-up occasionally garbled (2 of 30+)</td>
+<td>measured (sessions 6-7)</td>
+<td><strong>missing</strong></td>
+<td>p_garble</td>
+</tr>
+<tr>
+<td>Mapping 0x0067 opens a code window at 0x09FE0400</td>
+<td>datel-code</td>
+<td><strong>missing</strong></td>
+<td>p_window (read side)</td>
+</tr>
+<tr>
+<td>Four address/value slots (ROM patch hardware?)</td>
+<td>datel-code (interpretation)</td>
+<td><strong>missing</strong></td>
+<td>p_regs (read side only)</td>
+</tr>
+<tr>
+<td>DS card save chip over SPI on LINK_OUT 10-12 / LINK_IN 12</td>
+<td>datel-code</td>
+<td><strong>missing</strong></td>
+<td>p_switch (DS card in/out)</td>
+</tr>
+<tr>
+<td>~9 ms per packet; 2.6 s fixed per run</td>
+<td>measured (session 9)</td>
+<td><strong>missing</strong></td>
+<td>usb, speed_*</td>
+</tr>
+<tr>
+<td>Which wait states the DUO's own flash tolerates</td>
+<td>unknown</td>
+<td><strong>missing</strong></td>
+<td>p_waitcnt</td>
+</tr>
+<tr>
+<td>AR switch on LINK_IN bits 13-14 (variant 0)</td>
+<td>datel-code + seen on hardware</td>
+<td><strong>modelled</strong></td>
+<td>p_switch</td>
+</tr>
+<tr>
+<td>Nothing else mapped in the cartridge space</td>
+<td>partly measured (session 3)</td>
+<td><strong>modelled</strong></td>
+<td>p_busmap</td>
+</tr>
+<tr>
+<td>SST command set (program, sector/block/chip erase, ID)</td>
+<td>datasheet</td>
+<td><strong>modelled</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>SST 39VF400A answers ID BF/2780 in software-ID mode</td>
+<td>measured</td>
+<td><strong>modelled</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>DUO flash is 512 KB, mirrored once below 1 MB, open bus above</td>
+<td>measured (session 1)</td>
+<td><strong>modelled</strong></td>
+<td>p_mirror</td>
+</tr>
+<tr>
+<td>Does the overlay repeat in the flash's mirror at 0x08080000?</td>
+<td>guess (model says no)</td>
+<td><strong>modelled</strong></td>
+<td>p_mirror</td>
+</tr>
+<tr>
+<td>Save area is an 8-bit bus: wide reads repeat the byte</td>
+<td>measured (session 5)</td>
+<td><strong>modelled</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>128 KB Flash banks switched with AA-55-B0 then the bank number</td>
+<td>datasheet + games</td>
+<td><strong>modelled</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>The USB chip holds one packet with the GBA off</td>
+<td>measured (session 2b)</td>
+<td><strong>modelled</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>2-cycle first access corrupts game ROM reads (Ruby)</td>
+<td>measured (session 3)</td>
+<td><strong>modelled</strong></td>
+<td>p_waitcnt</td>
+</tr>
+<tr>
+<td>0x09FFE140 reads 0xF0A0; Datel writes 0x0FF0</td>
+<td>measured + datel-code</td>
+<td><strong>checked</strong></td>
+<td>p_regs</td>
+</tr>
+<tr>
+<td>LINK_IN/OUT: byte in bits 0-7, strobe bit 8, strict turn-taking</td>
+<td>measured + datel-code</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>0x0800009C reads F0 0F</td>
+<td>measured</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Mapping 0x0120 = DUO; 0x0101/0x0007/0x0001 = game</td>
+<td>measured</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Above the cartridge the GBA reads the address bits (open bus)</td>
+<td>measured (session 3)</td>
+<td><strong>checked</strong></td>
+<td>p_busmap</td>
+</tr>
+<tr>
+<td>Header 0x08000020-0x9F reads zero in every mapping and width</td>
+<td>measured (sessions 3, 3b)</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Game ROM: data, FF padding to 16 MB, open bus from 16 MB</td>
+<td>measured (sessions 3, 4)</td>
+<td><strong>checked</strong></td>
+<td>p_mirror</td>
+</tr>
+<tr>
+<td>Sanyo 62/13, Macronix C2/09, SST BF/D4 IDs in ID mode</td>
+<td>measured (Sanyo)</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>Save chip sleeps after every swap-in; any ROM read wakes it</td>
+<td>measured (early, session 1)</td>
+<td><strong>checked</strong></td>
+<td>-</td>
+</tr>
+<tr>
+<td>0x09FE0160 reads 0 on this DUO</td>
+<td>measured</td>
+<td><strong>checked</strong></td>
+<td>p_regs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="replaying-the-real-lab-results">Replaying the real lab results</h2>
+<p>Made by <code>tools/probes/sim_vs_hw.py</code>: every recorded lab result replayed through the simulated DUO and compared
+by content-independent signature (see the tool's notes).</p>
+<ul>
+<li>recorded script runs: 64; replayed: 64; skipped: 0; lab probe runs: 1</li>
+<li>results compared: 347; <strong>match: 342</strong>; <strong>mismatch: 5</strong></li>
+<li>set aside as contents, not behaviour: 228 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Match</th>
+<th>Mismatch</th>
+<th>Contents (not compared)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>header overlay</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>control area</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>save chip</td>
+<td>70</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>cartridge space</td>
+<td>268</td>
+<td>0</td>
+<td>226</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mismatches">Mismatches</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Result</th>
+<th>Read</th>
+<th>Hardware</th>
+<th>Simulator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lab probe</td>
+<td>map 0x0101 after leaving ID mode</td>
+<td>-</td>
+<td>62 13 00 00</td>
+<td>00 00 00 00</td>
+</tr>
+<tr>
+<td>lab probe</td>
+<td>map 0x0007 save area</td>
+<td>-</td>
+<td>62 13 00 00 62 13 00 00 62 13 00 00 62 13 00 00</td>
+<td>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-hardware-runs-will-change">What the hardware runs will change</h2>
+<p>Session 32 (<code>tools/probes/README.md</code>) is aimed at every <em>missing</em>, <em>modelled</em> and <em>disagrees</em> line with a probe
+named above. Once it has run, <code>sim_vs_hw.py</code> replays its results too, the model is corrected where they
+differ, and the corrected lines move to <em>checked</em>.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-registers.html">&larr; Inside the DUO – registers and Datel&#x27;s firmware map</a><a class="next" href="lib-protocol.html">The MAX DUO&#x27;s USB protocol &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

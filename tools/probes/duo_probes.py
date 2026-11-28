@@ -140,6 +140,23 @@ def p_garble():
     return [("r8", 0x08000000, 32) for _ in range(16)]
 
 
+def p_idexit():
+    """J. The simulator disagrees with the October lab probe here: on the Sanyo chip, AA-55-F0 did
+    not leave ID mode within a 0x400-loop wait, while a single F0 write did. For each wait, enter ID
+    mode, send AA-55-F0, wait, read; then the same with a single F0. ID-mode commands don't change the
+    save (they are the lab's own permitted chip commands)."""
+    ops = [("w16", MAP, GAME_MAP), ("delay", 0, 0x1000), ("r16", 0x08000000, 2)]      # map and wake
+    enter = [("w8", 0x0E005555, 0xAA), ("w8", 0x0E002AAA, 0x55), ("w8", 0x0E005555, 0x90), ("delay", 0, 0x400)]
+    for wait in (0, 0x100, 0x400, 0x1000, 0x4000, 0x10000, 0x40000):
+        ops += enter + [("r8", 0x0E000000, 2)]
+        ops += [("w8", 0x0E005555, 0xAA), ("w8", 0x0E002AAA, 0x55), ("w8", 0x0E005555, 0xF0), ("delay", 0, wait),
+                ("r8", 0x0E000000, 4)]
+    for wait in (0, 0x400):
+        ops += enter + [("w8", 0x0E000000, 0xF0), ("delay", 0, wait), ("r8", 0x0E000000, 4)]
+    ops += [("w8", 0x0E000000, 0xF0), ("delay", 0, 0x1000), ("r8", 0x0E000000, 4)]   # leave it clean
+    return ops + _restore()
+
+
 def _speed(base, n):
     return lambda: [("r16", base, n)]
 
@@ -157,6 +174,7 @@ PROBES = {
     "p_busmap": (p_busmap, "Is anything else mapped in the cartridge space?", "core"),
     "p_waitcnt": (p_waitcnt, "Which ROM wait states can the DUO's flash, and the game, keep up with?", "core"),
     "p_mirror": (p_mirror, "Where do the DUO's flash and the game's ROM mirror, and where is open bus?", "core"),
+    "p_idexit": (p_idexit, "How does the Sanyo save chip leave ID mode: AA-55-F0 after how long, or a single F0?", "core"),
     "p_garble": (p_garble, "Straight after a restart, are the first bytes read ever garbled?", "restart"),
     "speed_ff_1k": (_speed(0x0802F000, 0x400), "Speed: 1 KB that compresses well (blank flash)", "speed"),
     "speed_ff_64k": (_speed(0x08040000 - 0x10000, 0x10000), "Speed: 64 KB of Datel's storage area (mostly blank on most DUOs)", "speed"),
@@ -302,6 +320,16 @@ def summarise(name, rec):
                    f"+16M {'same' if c[3] == c[0] else c[3]}")
         out.append(f"game: +0 {c[4]}, +8M {'same' if c[5] == c[4] else c[5]}, +16M {'same' if c[6] == c[4] else c[6]}, "
                    f"+31M {'same' if c[7] == c[4] else c[7]}")
+    elif name == "p_idexit":
+        r = [d for o, d in res if o[0] == "r8"]
+        waits = (0, 0x100, 0x400, 0x1000, 0x4000, 0x10000, 0x40000)
+        for k, w in enumerate(waits):
+            ident, after = r[2 * k], r[2 * k + 1]
+            out.append(f"- AA-55-F0, wait {w:#x}: ID {ident.hex(' ')} -> after {after.hex(' ')}"
+                       + ("  (still in ID mode)" if after[:2] == ident[:2] and ident[:2] != b'\xff\xff' else ""))
+        base = 2 * len(waits)
+        for k, w in enumerate((0, 0x400)):
+            out.append(f"- single F0, wait {w:#x}: after {r[base + k].hex(' ')}")
     elif name == "p_garble":
         reads = [d for o, d in res if o[0] == "r8"]
         ref = max(set(reads), key=reads.count) if reads else b""

@@ -141,6 +141,10 @@ That **two-phase commit** is the game's link save; leaving it out gives a save b
 
 **XD trades** were reproduced outside a GameCube too: a Jirachi traded into a save, counter 2610 → 2611, all 14 sections valid. A save without the National Pokédex is refused (status 0xFFFFFFFF; the check calls 0x02008C34 and tests flag 0x801).
 
+## How faithful the simulator is
+
+Every recorded lab result has been replayed through the simulated DUO ([Simulator accuracy](lib-simulator-accuracy.html)). Of 347 behaviour comparisons, 342 agree; the five that don't all come from one finding: on the Sanyo save chip, the three-write exit from ID mode didn't take effect within a short wait, where the model exits at once. Session 32's `p_idexit` will pin it down before the model is changed.
+
 ## Open questions
 
 - Why the friend Mystery Gift over the air never closes (READY_CLOSE unanswered).
