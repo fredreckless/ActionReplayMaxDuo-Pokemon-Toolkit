@@ -23,3 +23,14 @@ With Fred's yes.
 Still open: what stopped the first try. Candidates are a reply left over from `peek` that blocked the
 chip, or the engine's state after a PC read timed out. Next time, run a long linktest while doing things
 in the game (battle, menus, saving).
+
+## While Fred played (20:10-20:23)
+
+- **Link test:** about 8 minutes at one read every 0.2 s, with no failures.
+- **Battle read:** `duo_live.py battle` in a trainer battle showed the opponent's Zigzagoon: Lv 4, Lax,
+  IVs all 0 (right for early trainers). This confirms Ruby's gEnemyParty at 0x030045C0.
+- **Soak:** 5 minutes of party reads every 3 s.
+  - **71 reads out of 71**, 5,491 requests, no failures. Median read time 1.29 s, the longest 1.67 s.
+  - It logged HP changes, Jirachi reaching Lv 8, a newly caught Zigzagoon, and Treecko being revived.
+  - At 20:21:01 one read showed a Lv 7 Zigzagoon in slot 1, and the next read had Jirachi back. This
+    could be a read torn across frames during a battle, or the game reusing the slot. Worth checking.
