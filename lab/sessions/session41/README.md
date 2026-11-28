@@ -32,5 +32,6 @@ in the game (battle, menus, saving).
 - **Soak:** 5 minutes of party reads every 3 s.
   - **71 reads out of 71**, 5,491 requests, no failures. Median read time 1.29 s, the longest 1.67 s.
   - It logged HP changes, Jirachi reaching Lv 8, a newly caught Zigzagoon, and Treecko being revived.
-  - At 20:21:01 one read showed a Lv 7 Zigzagoon in slot 1, and the next read had Jirachi back. This
-    could be a read torn across frames during a battle, or the game reusing the slot. Worth checking.
+  - At 20:21:01 one read showed a Lv 7 Zigzagoon in slot 1, and the next read had Jirachi back. Fred
+    says this was the Wally battle. In that tutorial the game lends the player Wally's Zigzagoon (Lv 7)
+    by putting it in the party for the fight. So the read was correct.
