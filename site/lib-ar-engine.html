@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Action Replay runs codes inside a game (reconstructed, 28 November 2026) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Worked out offline from Datel&#x27;s firmware 1.06 (your own copy; addresses only, no code reproduced) with tools/probes/fwregscan.py, fwmap.py and disassembly, and checked against what…">
+<link rel="canonical" href="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/lib-ar-engine.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAX DUO Pokémon Toolkit">
+<meta property="og:title" content="How the Action Replay runs codes inside a game (reconstructed, 28 November 2026)">
+<meta property="og:description" content="Worked out offline from Datel&#x27;s firmware 1.06 (your own copy; addresses only, no code reproduced) with tools/probes/fwregscan.py, fwmap.py and disassembly, and checked against what…">
+<meta property="og:url" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/lib-ar-engine.html">
+<meta property="og:image" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-probes.html">Probes and analysers</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-firmware-builds.html">Firmware builds</a></li><li><a href="lib-re-helpers.html">Reverse-engineering helpers</a></li><li><a href="lib-tests.html">Test suite</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-registers.html">Registers</a></li><li><a href="lib-ar-engine.html" aria-current="page">Ar Engine</a></li><li><a href="lib-live-view-plan.html">Live View Plan</a></li><li><a href="lib-simulator-accuracy.html">Simulator Accuracy</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-results.html">v4.1 results</a></li><li><a href="lab-log.html">Raw lab log</a></li><li><a href="lab-handover.html">Hand-over history</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li><li><a href="lab-session32.html">Session 32</a></li><li><a href="lab-session33.html">Session 33</a></li><li><a href="lab-session34.html">Session 34</a></li><li><a href="lab-session35.html">Session 35</a></li><li><a href="lab-session36.html">Session 36</a></li><li><a href="lab-session37.html">Session 37</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>How the Action Replay runs codes inside a game (reconstructed, 28 November 2026)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-pieces">The pieces</a></li>
+<li><a href="#starting-a-game-with-codes-0x0800c5f8">Starting a game with codes (0x0800C5F8)</a></li>
+<li><a href="#while-the-game-runs">While the game runs</a></li>
+<li><a href="#why-this-matters-for-a-live-view">Why this matters for a live view</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/AR_ENGINE.md">docs/AR_ENGINE.md</a> in the repository.</p>
+
+<p>Worked out offline from Datel's firmware 1.06 (your own copy; addresses only, no code reproduced) with
+<code>tools/probes/fw_regscan.py</code>, <code>fw_map.py</code> and disassembly, and checked against what sessions 32-37
+measured. <strong>Confidence: from the code</strong>, except where a session number says measured. Not yet seen
+running on hardware (see <a href="lib-live-view-plan.html">LIVE_VIEW_PLAN.md</a>, stage B).</p>
+<h2 id="the-pieces">The pieces</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The code list</td>
+<td>built by Datel's menu, passed to 0x0800C5F8</td>
+<td>Decrypted codes, 8 bytes each (address word, value word), up to 200 (0x640 bytes)</td>
+</tr>
+<tr>
+<td>The master code</td>
+<td>found in the list by 0x0800C548</td>
+<td>Gives the <strong>hook address</strong> in the game (saved at IWRAM 0x03002238) and the <strong>hook type</strong> (0x0300223C, 0-4)</td>
+</tr>
+<tr>
+<td>The engine</td>
+<td>0x5B4 bytes, stored in Datel's image at 0x0802E510 (copied to IWRAM 0x03002244 by the start-up code)</td>
+<td>Linked to run at <strong>0x09FE0400</strong>: a few NOPs, then the code interpreter at 0x09FE0408</td>
+</tr>
+<tr>
+<td>The trampolines</td>
+<td>Datel's image at 0x0800D168-0x0800D200</td>
+<td>"Write 0x0067 to the mapping register, call 0x09FE0401, write 0x0007, return", one per hook type</td>
+</tr>
+<tr>
+<td>The 8 KB block</td>
+<td><strong>DUO flash 0x08020000-0x08021FFF</strong></td>
+<td>Rebuilt and rewritten every time a game is started with codes: +0x020 the trampoline, +0x400 the engine, +0x9C0 the code list</td>
+</tr>
+<tr>
+<td>The ROM patch</td>
+<td>control registers 0x09FE0000/0x0020/0x0040 and 0x0080/0x00A0/0x00C0</td>
+<td>Two halfword patches at the hook address: a Thumb <strong>BL to 0x08000020</strong> (computed by 0x0800C4F0)</td>
+</tr>
+</tbody>
+</table>
+<p>The 8 KB block reads as zeros on this DUO today (session 34's flash map: pages 0x08020000-0x08021FFF
+are "0"), consistent with no game having been started with codes since it was last cleared.</p>
+<h2 id="starting-a-game-with-codes-0x0800c5f8">Starting a game with codes (0x0800C5F8)</h2>
+<ol>
+<li>Every patch-address register (0x09FE0000, 0x0020, 0x0080, 0x00A0, 0x0100, 0x0120, 0x0200, 0x0220,
+   0x0280, 0x02A0, 0x02C0, 0x02E0) is set to 0xFFFF (no patch) and 0x0180/0x01A0 to 0.</li>
+<li>0x0800C548 scans the code list for the master code: hook address, hook type.</li>
+<li>The 8 KB block is read from flash, the trampoline for the hook type copied to +0x020, the engine to
+   +0x400 and the code list to +0x9C0, and the block written back with Datel's sector erase-and-write
+   routine (0x0800B928).</li>
+<li>The hook is patched: slot one gets (hook address &gt;&gt; 1) and the BL's first half, slot two the next
+   halfword and the BL's second half.</li>
+<li>The game is started (0x0800CA7C, then the ARM start routine at 0x0800CFA4) with mapping <strong>0x0007</strong>.</li>
+</ol>
+<h2 id="while-the-game-runs">While the game runs</h2>
+<ul>
+<li>Mapping 0x0007 shows the game's ROM, except the header overlay 0x08000020-0x0800009F, which now shows
+  the block's +0x020: <strong>the trampoline</strong>. (Measured, sessions 33-34: the overlay reads zeros under
+  0x0007, as the block is zero today.)</li>
+<li>When the game reaches the hook address, the Actel substitutes the BL: the game calls 0x08000020.</li>
+<li>The trampoline writes 0x0067: the Actel now maps the block at <strong>0x09FE0000</strong>, so 0x09FE0400 is the
+  engine and 0x09FE09C0 the code list. It calls the engine (Thumb, 0x09FE0401) with the return address
+  inside the overlay (0x08000031/33/41/45 depending on the hook type).</li>
+<li>The engine walks the code list. It keeps its place and flags in the control registers 0x09FE0180
+  (index) and 0x09FE01A0 (flags; bit 7 and a count), which are therefore visible in mode 0x0067, and
+  dispatches on each code's type (bits 27-31 of the value word) through a 17-entry table at 0x09FE04C0;
+  a second table at 0x09FE07xx handles conditional types.</li>
+<li>It returns to the trampoline, which writes 0x0007 again and returns to the game.</li>
+</ul>
+<h2 id="why-this-matters-for-a-live-view">Why this matters for a live view</h2>
+<p>The engine runs <strong>inside the game, every time the hook is reached</strong> (once a frame for a typical master
+code), with the DUO's registers in reach. The control registers 0x0180/0x01A0 work in mode 0x0067, so
+very likely LINK_IN/LINK_OUT do too: a replacement engine could answer the PC over USB while the game
+plays - reading the party, the RNG state or the save buffer and sending it, a few bytes per frame.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-registers.html">&larr; Inside the DUO – registers and Datel&#x27;s firmware map</a><a class="next" href="lib-live-view-plan.html">Live view while you play – the plan (28 November 2026) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
