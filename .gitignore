@@ -45,3 +45,8 @@ bios/
 site/workshop.html
 site/content/lib-*.md
 site/content/lab-*.md
+
+# The Virtual DUO build (mGBA sources and binaries)
+virtual/third_party/
+virtual/mgba/build/
+virtual/runner/build/

@@ -533,6 +533,12 @@ static uint16_t wireWrite(struct GBASIODriver* driver, uint32_t address, uint16_
 	struct Player* p = w->p;
 	struct Player* o = otherOf(p);
 	struct GBA* gba = p->core->board;
+	if (!o->core) {                                     /* no other GBA on the cable (a game alone in the */
+		if (address == REG_SIOCNT) {                    /* DUO's slot): SI floats high, nothing answers */
+			value |= 0x0004;
+		}
+		return value;
+	}
 	static FILE* dbg;
 	if (getenv("VDUO_WIRE_LOG")) {
 		if (!dbg) dbg = fopen(getenv("VDUO_WIRE_LOG"), "a");

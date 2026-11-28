@@ -11,7 +11,7 @@ GH = "https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/ma
 FENCE = "`" * 3
 SKIP = {"HANDOVER.md", "OVERNIGHT_PLAN.md"}
 # Reading order for the library; anything not listed follows alphabetically.
-ORDER = ["README.md", "HOW_IT_WORKS.md", "HARDWARE.md", "REGISTERS.md", "AR_ENGINE.md", "CODES.md", "LIVE_VIEW_PLAN.md", "SIMULATOR_ACCURACY.md", "PROTOCOL.md", "FINDINGS.md", "DUO_RESOURCES.md",
+ORDER = ["README.md", "HOW_IT_WORKS.md", "HARDWARE.md", "REGISTERS.md", "AR_ENGINE.md", "CODES.md", "RUBY_CODES.md", "LIVE_VIEW_PLAN.md", "SIMULATOR_ACCURACY.md", "PROTOCOL.md", "FINDINGS.md", "DUO_RESOURCES.md",
          "MULTIBOOT.md", "MULTIBOOT_CATALOGUE.md", "WIRELESS.md", "WIRELESS_HOST.md", "GAMECUBE_MULTIBOOT.md",
          "CISO_MULTIBOOT_PROGRESS.md", "COLOSSEUM_BONUS_DISC.md", "TRADE.md", "BATTLE.md", "MULTI.md",
          "FOUR_PLAYERS.md", "UNION_ROOM.md", "RECORD_MIXING.md", "RECORD_FORMATS.md", "RECORD_WORKSHOP.md",

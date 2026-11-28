@@ -78,7 +78,7 @@ struct duo {
     /* the Action Replay's game-time hardware (docs/AR_ENGINE.md; modelled from Datel's code, run with
        Datel's real engine in tools/probes/ar_engine_sim.py; not yet seen on hardware) */
     uint16_t areg[0x100];       /* control registers 0x09FE0000-0x09FE01FF as last written, by halfword */
-    uint16_t preg[0x20];        /* the write-only slot registers 0x09FE0200-0x09FE02FF */
+    uint16_t preg[0x80];        /* the write-only slot registers 0x09FE0200-0x09FE02FF (one per halfword) */
 
     /* the SST flash's command decoder */
     int fcmd_n;
@@ -114,6 +114,19 @@ static const char *hx(char *buf, uint32_t v) {
     return buf;
 }
 
+/* Mode 0x0067's window at 0x09FE0000 (the AR block): a second range, so a frontend that keeps a rendered
+ * copy of the ROM space for instruction fetches (vduo) redraws it when the mapping or its registers change. */
+static void window_changed(duo_result *r) {
+    if (!r) return;
+    r->rom_lo2 = CTRL_LO - DUO_ROM_BASE;
+    r->rom_hi2 = r->rom_lo2 + 0x2000;
+    if (!(r->flags & DUO_F_ROM_CHANGED)) {      /* nothing else changed: the window is the first range too */
+        r->rom_lo = r->rom_lo2;
+        r->rom_hi = r->rom_hi2;
+    }
+    r->flags |= DUO_F_ROM_CHANGED;
+}
+
 static void rom_changed(duo_result *r, uint32_t lo, uint32_t hi) {
     if (!r) return;
     if (r->flags & DUO_F_ROM_CHANGED) {
@@ -134,7 +147,7 @@ static int ar_map(uint32_t v) { return v == 0x0007 || v == 0x0067; }          /*
    routine uses the first two for the hook's BL; its engine writes the others for ROM-patch codes. */
 static const uint16_t SLOTS[6][3] = {{0x000, 0x020, 0x040}, {0x080, 0x0A0, 0x0C0}, {0x100, 0x120, 0x060},
                                      {0x200, 0x220, 0x0E0}, {0x280, 0x2A0, 0x240}, {0x2C0, 0x2E0, 0x260}};
-static uint16_t creg(const duo_t *d, uint16_t off) { return off < 0x200 ? d->areg[off >> 1] : d->preg[((off - 0x200) >> 1) & 0x1F]; }
+static uint16_t creg(const duo_t *d, uint16_t off) { return off < 0x200 ? d->areg[off >> 1] : d->preg[((off - 0x200) >> 1) & 0x7F]; }
 static int patched(const duo_t *d, uint32_t off, uint16_t *val) {
     uint32_t ha = off >> 1;                   /* the slots hold halfword addresses within the ROM */
     for (int i = 0; i < 6; i++) {
@@ -409,12 +422,14 @@ static void rom_write(duo_t *d, uint32_t addr, int width, uint32_t value, duo_re
     if (ctl && addr >= CTRL_LO && addr < CTRL_LO + 0x300 && (addr & ~1u) != LINK_OUT) {
         uint32_t c = (addr - CTRL_LO) & ~1u;                /* the AR's registers: kept, by halfword */
         if (c < 0x200) d->areg[c >> 1] = (uint16_t)v; else d->preg[(c - 0x200) >> 1] = (uint16_t)v;
-        if (d->mapped) rom_changed(r, 0, duo_rom_span(d));   /* a patch may now read differently */
+        if (d->mapped && (c == 0x180 || c == 0x1A0)) window_changed(r);   /* the engine's own registers */
+        else if (d->mapped) { rom_changed(r, 0, duo_rom_span(d)); window_changed(r); }   /* a patch may now read differently */
         return;
     }
     if (addr == DUO_MAPREG) {
+        int keep = 0;
         if (is_game_map(v)) {
-            int keep = d->mapped && ar_map(d->mapped) && ar_map(v);   /* 0x0007 <-> 0x0067 every hook call: */
+            keep = d->mapped && ar_map(d->mapped) && ar_map(v);   /* 0x0007 <-> 0x0067 every hook call: */
             d->mapped = (uint16_t)v;            /* the game swaps in; its save chip sleeps */
             if (!keep) d->awake = 0;            /*   the game stays in, so the save chip stays awake */
         } else if (v == DUO_MAP_DUO) {
@@ -426,7 +441,8 @@ static void rom_write(duo_t *d, uint32_t addr, int width, uint32_t value, duo_re
             return;
         }
         d->flash_id = 0;                        /* a swap shows the flash's array again */
-        rom_changed(r, 0, duo_rom_span(d));
+        if (!keep) rom_changed(r, 0, duo_rom_span(d));   /* (0x0007 <-> 0x0067 changes only the window) */
+        window_changed(r);
         if (r) r->flags |= DUO_F_SAVE_CHANGED;
         return;
     }
