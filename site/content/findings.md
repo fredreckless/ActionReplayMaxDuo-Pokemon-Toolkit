@@ -40,6 +40,18 @@ Teardown photos are on [Hardware](hardware.html); the full note is [MAX DUO hard
 
 **Inside Datel's firmware 1.06:** boot routine 0x080073F4; screen table 0x0802AD80 (12-byte entries: enter, update, leave); go-to-screen 0x08000E30; USB server entry 0x08007648. Holding **L** at switch-on selects screen 7 (USB SERVER MODE). All Reckless code lives in empty padding inside Datel's image.
 
+## Inside the control area
+
+Read offline from how Datel's firmware uses it ([full note](lib-registers.html), with confidence for every line):
+
+- **24 registers** between 0x09FE0000 and 0x09FE02E0, plus 0x09FFE140 (written 0x0FF0 whenever Datel maps itself back).
+- **LINK_IN (0x09FE01C0):** bits 0–7 a byte from the USB chip, bit 8 its strobe, bit 10 the **AR button** (System Test's "AR Button : DOWN"), bit 12 serial data in, bits 13–14 the **AR switch** (bit 9 on the other board variant, chosen by 0x09FE0160).
+- **LINK_OUT (0x09FE01E0):** bits 0–7 a byte to the USB chip, bit 8 the GBA's strobe, and bits 10–12 a **bit-banged SPI port** (select, clock, data out) – almost certainly the DS card's save chip, behind the DS commands and System Test's "DS Capacity".
+- **Four write-only slots** (an address and a 16-bit value each, written by one routine) – our interpretation: the hardware behind Action Replay *ROM patch* codes.
+- **Mapping 0x0067** opens a code window at **0x09FE0400** that Datel's in-game routines jump into before settling on 0x0007 (the game with the Action Replay attached).
+
+None of this has been read on hardware yet beyond LINK_IN/OUT, 0x09FE0160 and 0x09FFE140. [Session 32](lab-session32.html) is a set of read-only probes, already tested in the simulator, that will check it.
+
 ## Rules the hardware taught us
 
 1. **USB strictly takes turns.** One PC packet, then one GBA packet, then one PC packet. A second PC packet in a row is never delivered; a second GBA packet in a row hangs the GBA. Firmware v3 broke this and stalled; v3.1 fixed it ([History](lib-history.html)).
@@ -131,7 +143,8 @@ That **two-phase commit** is the game's link save; leaving it out gives a save b
 
 - Why the friend Mystery Gift over the air never closes (READY_CLOSE unanswered).
 - The Battle Tower's failures in the European Emerald builds ([matrix](virtual-duo.html#the-cross-language-matrix)).
-- Whether the ~9 ms per USB transfer is the Cypress chip or Windows' polling.
+- Whether the ~9 ms per USB transfer is the Cypress chip or Windows' polling (session 32's `usb` probe reads the descriptors).
+- What the control registers hold at rest, how the Actel decodes its addresses, and whether the four slots are ROM-patch hardware (session 32).
 - What maxbtl's 0x88/0x77 parameter-block reads are for, and which Box modes handle the Hall of Fame.
 
 The working lists are in [Hardware queue](lib-hardware-queue.html) and [Roadmap](lib-roadmap.html).

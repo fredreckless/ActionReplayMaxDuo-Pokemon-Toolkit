@@ -8,15 +8,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CONTENT = os.path.join(HERE, "content")
 GH = "https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/"
+FENCE = "`" * 3
 SKIP = {"HANDOVER.md", "OVERNIGHT_PLAN.md"}
 # Reading order for the library; anything not listed follows alphabetically.
-ORDER = ["README.md", "HOW_IT_WORKS.md", "HARDWARE.md", "PROTOCOL.md", "FINDINGS.md", "DUO_RESOURCES.md",
+ORDER = ["README.md", "HOW_IT_WORKS.md", "HARDWARE.md", "REGISTERS.md", "PROTOCOL.md", "FINDINGS.md", "DUO_RESOURCES.md",
          "MULTIBOOT.md", "MULTIBOOT_CATALOGUE.md", "WIRELESS.md", "WIRELESS_HOST.md", "GAMECUBE_MULTIBOOT.md",
          "CISO_MULTIBOOT_PROGRESS.md", "COLOSSEUM_BONUS_DISC.md", "TRADE.md", "BATTLE.md", "MULTI.md",
          "FOUR_PLAYERS.md", "UNION_ROOM.md", "RECORD_MIXING.md", "RECORD_FORMATS.md", "RECORD_WORKSHOP.md",
          "SB3_FORMAT.md", "PK3_EVENTS.md", "GIFTS.md", "DISTRIBUTOR.md", "EREADER.md", "BLENDER.md", "CONTEST.md",
          "DIRECT_CORNER.md", "UNLOCKING.md", "COMPATIBILITY.md", "CONNECTIVITY_SOURCES.md", "HARDWARE_QUEUE.md",
          "ROADMAP.md", "HISTORY.md"]
+
+
+# Other notes worth having on the site: (repository path, slug, nav title, section, order, blurb)
+EXTRA = [
+    ("firmware/README.md", "lib-firmware-builds", "Firmware builds", "Library", 6,
+     "How the Reckless firmware is built from Datel's update, stage by stage, and what the tests check."),
+    ("tools/reverse-engineering/README.md", "lib-re-helpers", "Reverse-engineering helpers", "Library", 7,
+     "The offline disassembly helpers used on Datel's firmware and PC program."),
+    ("tests/README.md", "lib-tests", "Test suite", "Library", 8, "What the test suite covers and how to run it."),
+    ("lab/sessions/session32/README.md", "lab-session32", "Session 32 (planned)", "Lab notebook", 42, ""),
+    ("lab/RESULTS.txt", "lab-results", "v4.1 results", "Lab notebook", 2, ""),
+    ("lab/lab_runner_log.txt", "lab-log", "Raw lab log", "Lab notebook", 3, ""),
+    ("lab/handover_history_to_2026-11-07.md", "lab-handover", "Hand-over history", "Lab notebook", 4, ""),
+]
 
 
 def sanitise(text):
@@ -35,6 +50,9 @@ def page_slug(rel):
         return "lib-virtual-duo"
     if rel == "virtual/savegen/README.md":
         return "lib-savegen"
+    for path, slug, *_ in EXTRA:
+        if rel == path:
+            return slug
     if rel == "lab/README.md":
         return "lab-index"
     m = re.fullmatch(r"lab/sessions/([^/]+)/README\.md", rel)
@@ -86,7 +104,10 @@ def summary(body):
 
 
 def emit(src_rel, slug, section, order, fallback_title):
-    raw = sanitise(open(os.path.join(ROOT, src_rel), encoding="utf-8").read())
+    raw = sanitise(open(os.path.join(ROOT, src_rel), encoding="utf-8", errors="replace").read())
+    if src_rel.endswith(".txt"):
+        raw = ("# " + fallback_title + "\n\nThe file exactly as the tools wrote it.\n\n" + FENCE + "text\n"
+               + raw.replace(FENCE, "~~~") + "\n" + FENCE + "\n")
     m = re.match(r"\s*#\s+(.+)\n", raw)
     title = m.group(1).strip() if m else fallback_title
     body = raw[m.end():] if m else raw
@@ -113,6 +134,11 @@ def main():
     emit("virtual/savegen/README.md", "lib-savegen", "Library", 5, "Save generator")
     rows.insert(1, "| [Virtual DUO (design)](lib-virtual-duo.html) | The emulated DUO: its C core, the mGBA hooks and the rehearsals against real games. |")
     rows.insert(2, "| [Save generator](lib-savegen.html) | Making a fresh save and test states from a ROM alone, written by the game's own code. |")
+    for path, slug, nav, section, order, blurb in EXTRA:
+        if os.path.exists(os.path.join(ROOT, path)):
+            emit(path, slug, section, order, nav)
+            if section == "Library":
+                rows.insert(3, f"| [{nav}]({slug}.html) | {blurb} |")
     lib = ("---\ntitle: Technical library\nsection: Library\norder: 1\nnav: About the library\n"
            "summary: Every technical note in the repository, rendered in full – hardware, protocols, addresses, formats and methods.\n---\n"
            "The toolkit's working notes, exactly as they live in the repository's `docs/` folder, rendered here "

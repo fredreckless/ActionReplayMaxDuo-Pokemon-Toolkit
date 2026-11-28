@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the DUO – registers and Datel&#x27;s firmware map · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="What the MAX DUO&#x27;s control area holds, worked out offline from the way Datel&#x27;s own firmware 1.06 uses it, and where things live inside that firmware. It complements HARDWARE.md (th…">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details open><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-firmware-builds.html">Firmware builds</a></li><li><a href="lib-re-helpers.html">Reverse-engineering helpers</a></li><li><a href="lib-tests.html">Test suite</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-registers.html" aria-current="page">Registers</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-results.html">v4.1 results</a></li><li><a href="lab-log.html">Raw lab log</a></li><li><a href="lab-handover.html">Hand-over history</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li><li><a href="lab-session32.html">Session 32</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Library</p>
+    <div class="titlerow"><h1>Inside the DUO – registers and Datel&#x27;s firmware map</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#the-control-area-0x09fe0000-0x09ffffff">The control area, 0x09FE0000-0x09FFFFFF</a></li>
+<li><a href="#link_in-0x09fe01c0">LINK_IN (0x09FE01C0)</a></li>
+<li><a href="#link_out-0x09fe01e0">LINK_OUT (0x09FE01E0)</a></li>
+<li><a href="#the-mapping-register-0x0800009c-in-datels-code">The mapping register (0x0800009C) in Datel's code</a></li>
+<li><a href="#datels-firmware-106-a-map">Datel's firmware 1.06: a map</a></li>
+<li><a href="#session-32-the-probes-that-test-this">Session 32: the probes that test this</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/docs/REGISTERS.md">docs/REGISTERS.md</a> in the repository.</p>
+
+<p>What the MAX DUO's control area holds, worked out <strong>offline</strong> from the way Datel's own firmware 1.06
+uses it, and where things live inside that firmware. It complements <a href="lib-hardware.html">HARDWARE.md</a>
+(the chips) and <a href="lib-findings.html">FINDINGS.md</a> (what was measured). The method is
+<code>tools/probes/fw_regscan.py</code>, run on your own copy of Datel's update: it finds every literal pointing
+into the control area or the header overlay, every instruction that loads one, and what is read or
+written through it. Only addresses and the shape of each access are recorded here; no Datel code is
+reproduced.</p>
+<p>Each line says how sure we are. <strong>Measured</strong> means a lab session read it on the real DUO.
+<strong>From the code</strong> means Datel's firmware plainly does it. <strong>Interpretation</strong> is our reading of why,
+to be confirmed by the session 32 probes (<code>tools/probes/duo_probes.py</code>, below).</p>
+<h2 id="the-control-area-0x09fe0000-0x09ffffff">The control area, 0x09FE0000-0x09FFFFFF</h2>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Datel's access</th>
+<th>What it is</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x09FE0000 / 0x09FE0020</td>
+<td>write</td>
+<td>A 32-bit value split into halves (written as an address in halfwords)</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>0x09FE0040</td>
+<td>write</td>
+<td>A 16-bit value written with it</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>0x09FE0080 / 0x09FE00A0 / 0x09FE00C0</td>
+<td>write</td>
+<td>A second address and value, the same pattern</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>0x09FE0100 / 0x09FE0120 + 0x09FE0060</td>
+<td>write</td>
+<td><strong>Slot A</strong>: 32-bit address (low, high) and 16-bit value</td>
+<td>from the code; slots are an interpretation</td>
+</tr>
+<tr>
+<td>0x09FE0200 / 0x09FE0220 + 0x09FE00E0</td>
+<td>write</td>
+<td><strong>Slot B</strong></td>
+<td>as above</td>
+</tr>
+<tr>
+<td>0x09FE0280 / 0x09FE02A0 + 0x09FE0240</td>
+<td>write</td>
+<td><strong>Slot C</strong></td>
+<td>as above</td>
+</tr>
+<tr>
+<td>0x09FE02C0 / 0x09FE02E0 + 0x09FE0260</td>
+<td>write</td>
+<td><strong>Slot D</strong></td>
+<td>as above</td>
+</tr>
+<tr>
+<td>0x09FE0160</td>
+<td>read</td>
+<td><strong>Board variant.</strong> 0 on this DUO (lab, 22 October). Chooses how the AR switch is read</td>
+<td>measured + from the code</td>
+</tr>
+<tr>
+<td>0x09FE0180, 0x09FE01A0</td>
+<td>read, write</td>
+<td>Read, and written (0x0180 cleared to 0), by the same routines as the slots</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td><strong>0x09FE01C0</strong></td>
+<td>read</td>
+<td><strong>LINK_IN</strong> (bits below)</td>
+<td>measured + from the code</td>
+</tr>
+<tr>
+<td><strong>0x09FE01E0</strong></td>
+<td>write</td>
+<td><strong>LINK_OUT</strong> (bits below)</td>
+<td>measured + from the code</td>
+</tr>
+<tr>
+<td>0x09FFE140</td>
+<td>write</td>
+<td>Written 0x0FF0 every time Datel maps its own program back (routine 0x0800BA80, with mapping 0x0120). Reads 0xF0A0</td>
+<td>measured + from the code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The four slots.</strong> One routine (0x0802E700) takes a slot number 0-3, a 32-bit value and a 16-bit
+value, and writes them to the three registers of that slot. Datel's Action Replay code formats
+include <em>ROM patch</em> codes, up to four per game, which replace one 16-bit word of the game's ROM. Four
+address-and-value slots in the switch chip are the natural way to do that, so our interpretation is
+that the Actel compares every cartridge read against four addresses and substitutes the value.
+Unconfirmed, and deliberately not tested by writing (the lab allows no writes here).</p>
+<h2 id="link_in-0x09fe01c0">LINK_IN (0x09FE01C0)</h2>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Meaning</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-7</td>
+<td>A byte from the USB chip</td>
+<td>measured (every transfer)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The USB chip's strobe; differs from LINK_OUT bit 8 when a byte waits</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>9</td>
+<td>AR switch on variant-1 boards (ON when clear)</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>AR Button</strong>: System Test shows "AR Button : DOWN" when this bit is clear, otherwise UP</td>
+<td>from the code (routine 0x0800BB2C)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Serial data in (see LINK_OUT)</td>
+<td>from the code (0x0800BBFC)</td>
+</tr>
+<tr>
+<td>13, 14</td>
+<td>AR switch on variant-0 boards like this one: ON when both are set</td>
+<td>from the code; switch behaviour seen on hardware</td>
+</tr>
+<tr>
+<td>12-15</td>
+<td>Datel's game-start routine waits while all four read 1 before handing over to the game</td>
+<td>from the code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="link_out-0x09fe01e0">LINK_OUT (0x09FE01E0)</h2>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Meaning</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-7</td>
+<td>A byte to the USB chip</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The GBA's strobe</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Serial <strong>select</strong>, set and cleared around each exchange (0x0800BB54)</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Serial <strong>clock</strong> (0x0800BB8C)</td>
+<td>from the code</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Serial <strong>data out</strong> (0x0800BBC4)</td>
+<td>from the code</td>
+</tr>
+</tbody>
+</table>
+<p>Datel keeps a copy of LINK_OUT in IWRAM at 0x0300212C and changes one bit at a time. Its byte-out
+routine (0x0800BC0C) sends eight bits, most significant first: clock low, data, clock high. Its
+byte-in routine (0x0800BC3C) reads bit 12 after each clock. That is SPI, bit-banged. Nintendo DS
+game cards keep their saves on an SPI chip, and the DUO's DS commands (0x27, "send commands to a DS
+card's save chip"; 0x1A, the save size) and System Test's <strong>DS Capacity</strong> line use it, so these are
+almost certainly the DS card slot's save-chip lines. Interpretation, high confidence.</p>
+<h2 id="the-mapping-register-0x0800009c-in-datels-code">The mapping register (0x0800009C) in Datel's code</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Where Datel writes it</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0120</td>
+<td>everywhere it returns to its own program (0x0800BA80)</td>
+<td>the DUO's program (measured)</td>
+</tr>
+<tr>
+<td>0x0101</td>
+<td>its "read the game" helper (0x0800D10C): map the game, <strong>one read of 0x08000000 (a wake read)</strong>, copy, map 0x0120 again</td>
+<td>the game (measured)</td>
+</tr>
+<tr>
+<td>0x0007, 0x0067</td>
+<td>a family of small routines (0x0800D168, 0x0800D194, 0x0800D1CC): write 0x0067, jump to Thumb code at <strong>0x09FE0400</strong> with a return address inside the header overlay (0x08000031, 0x08000033, 0x08000040, 0x08000044), then write 0x0007</td>
+<td>the game running with the Action Replay attached: 0x0067 seems to open a code window at 0x09FE0400 for the cheat engine. Interpretation</td>
+</tr>
+</tbody>
+</table>
+<p>The lab only lets scripts write 0x0120, 0x0101, 0x0007 and 0x0001, so 0x0067 stays untested.
+Datel's game-start routine (ARM code at 0x0800CFA4) reads the variant register, waits on LINK_IN as
+above, pauses, writes the mapping value it was given, clears the GBA's I/O registers and stacks, and
+jumps to the game at 0x08000000.</p>
+<h2 id="datels-firmware-106-a-map">Datel's firmware 1.06: a map</h2>
+<p>The image is 191,172 bytes (0x08000000-0x0802EAC3).</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x080006A8</td>
+<td>idle wait</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x08000E30</td>
+<td>go to screen N</td>
+<td>firmware reading</td>
+</tr>
+<tr>
+<td>0x080065D0</td>
+<td>CRC-32</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x080066E0, 0x08006714</td>
+<td>log a message (several, one)</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x080068E4</td>
+<td>HELLO handler</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x080073F4</td>
+<td>boot</td>
+<td>firmware reading</td>
+</tr>
+<tr>
+<td>0x08007454</td>
+<td>USB server main loop</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x08007540</td>
+<td>command-table entry for HELLO</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x08007572</td>
+<td>command-table entry for "unknown command" (the free slots this project uses)</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x08007648</td>
+<td>USB server entry</td>
+<td>firmware reading</td>
+</tr>
+<tr>
+<td>0x0800B238</td>
+<td>System Test's pointer to "V 1.06"</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x0800BA80</td>
+<td>map the DUO back (0x0120, and 0x0FF0 to 0x09FFE140)</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800BAF0</td>
+<td>read the AR switch</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800BB2C</td>
+<td>read the AR button</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800BC0C, 0x0800BC3C</td>
+<td>SPI byte out, byte in</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800C1DC</td>
+<td>"is a packet waiting?" (LINK_IN bit 8)</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x0800C1FC, 0x0800C29C</td>
+<td>receive, send an 8-byte packet</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x0800CFA4</td>
+<td>start the game (ARM)</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800D10C</td>
+<td>read from the game (with the wake read)</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0800EADC</td>
+<td>colour schemes</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x0802AD80</td>
+<td>screen table (12-byte entries: enter, update, leave)</td>
+<td>firmware reading</td>
+</tr>
+<tr>
+<td>0x0802BB70, 0x0802BE94, 0x0802C0B8, 0x0802C2DC</td>
+<td>text tables: English, French, German, Italian</td>
+<td>build scripts</td>
+</tr>
+<tr>
+<td>0x0802E700</td>
+<td>write patch slot A-D</td>
+<td>fw_regscan</td>
+</tr>
+<tr>
+<td>0x0801E7C2-0x0801FD8F</td>
+<td><strong>empty padding</strong> (5,582 bytes of 0xFF): all of Reckless lives here</td>
+<td>build scripts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where Reckless puts things.</strong> In the padding: cosmetic strings at 0x0801EC00; the v3/v4 routines
+from 0x0801F000 (send_sbw, wait_pkt, rle, send_block, stream, log_msgs, then the command handlers
+s_hello, s_exec, s_info, s_upload, s_restart up to 0x0801F5FF); v4.2's run-from-RAM at 0x0801F640;
+strings at 0x0801F800 and 0x0801FB00; the API table handed to programs at 0x0801FC00. In RAM: Datel's
+transfer buffer at 0x02010030, the lab's staging area at 0x02038000, a 4 KB compression buffer at
+0x02039000, the PC's log messages at 0x0203AE00 and the stream state at 0x0203AF00. What Datel itself
+writes in RAM, measured in the simulator, is in <code>extracted/duo_memory_map.txt</code> (made by
+<code>tools/duo_memory_map.py</code>): 134 KB of EWRAM and 3 KB of IWRAM over boot, a save backup and a
+multiboot send.</p>
+<h2 id="session-32-the-probes-that-test-this">Session 32: the probes that test this</h2>
+<p>All read-only, all ordinary lab scripts, written by <code>python tools/probes/duo_probes.py write</code>
+(the plan: <code>... plan</code>; the analysis: <code>... report</code>). Run only with Fred's go-ahead.</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p_regs</td>
+<td>Do the write-only registers read back? What do all 24 hold at rest?</td>
+</tr>
+<tr>
+<td>p_decode</td>
+<td>Which address bits does the Actel decode in the control area? Anything Datel never uses?</td>
+</tr>
+<tr>
+<td>p_window</td>
+<td>What reads at 0x09FE0400 (the code window) with the DUO's own mapping?</td>
+</tr>
+<tr>
+<td>p_flash</td>
+<td>Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?</td>
+</tr>
+<tr>
+<td>p_busmap</td>
+<td>Is anything else mapped anywhere in the 32 MB cartridge space?</td>
+</tr>
+<tr>
+<td>p_switch</td>
+<td>Which LINK_IN bits follow the AR switch, the AR button and a DS card? (needs you at the console)</td>
+</tr>
+<tr>
+<td>usb</td>
+<td>The USB descriptors (bInterval settles the "~9 ms: chip or Windows?" question) and 200 timed HELLOs</td>
+</tr>
+</tbody>
+</table>
+<p>The worst a read can do is upset the link, and a power cycle cures that: none of these can write
+the flash (that needs command writes on the flash's own bus) or the cartridge.</p></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-hardware.html">&larr; MAX DUO hardware</a><a class="next" href="lib-protocol.html">The MAX DUO&#x27;s USB protocol &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

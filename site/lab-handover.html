@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-over history, 29 October - 7 November 2026 (moved here from docs/HANDOVER.md on 8 November; kept as it was) · MAX DUO Pokémon Toolkit</title>
+<meta name="description" content="Written overnight on 29–30 October 2026, after lab sessions 21–25 and the work that followed them. Last commit – see git log -1 on main (v42-local is kept identical).">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">&#9776;</button>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#9670;</span> MAX DUO Pokémon Toolkit</a>
+  <div class="search"><input id="q" type="search" placeholder="Search the wiki" aria-label="Search" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <button class="theme" aria-label="Light or dark theme" title="Light or dark" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  <a class="gh" href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit">GitHub</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Wiki"><details open><summary>Home</summary><ul><li><a href="index.html">Home</a></li></ul></details><details><summary>Getting started</summary><ul><li><a href="getting-started.html">What you need</a></li><li><a href="install.html">Installing the tools</a></li><li><a href="firmware.html">The firmware</a></li><li><a href="hardware.html">The MAX DUO</a></li><li><a href="safety.html">Is it safe?</a></li></ul></details><details><summary>Features</summary><ul><li><a href="features.html">All features</a></li><li><a href="compatibility.html">Compatibility</a></li><li><a href="save-backup.html">Save backup</a></li><li><a href="mystery-gift.html">Mystery Gift (Wonder Cards and News)</a></li><li><a href="mystery-event.html">Mystery Event (e-Reader)</a></li><li><a href="trade.html">Trades (the Cable Club)</a></li><li><a href="record-mixing.html">Record Mixing</a></li><li><a href="battles.html">Link battles and the battle partner</a></li><li><a href="battle-tower.html">Battle Tower multi (Emerald)</a></li><li><a href="berry-blender.html">Berry Blender</a></li><li><a href="contest.html">Link Contests (Emerald)</a></li><li><a href="union-room.html">Union Room</a></li><li><a href="friend-gift.html">Mystery Gift with a friend</a></li><li><a href="gamecube-gifts.html">GameCube gifts without a GameCube</a></li><li><a href="multiboot.html">Multiboot sender</a></li><li><a href="save-explorer.html">Save explorer and clock setter</a></li><li><a href="wireless-adapter.html">Wireless Adapter (over the air)</a></li><li><a href="gamecube-side.html">The GameCube side, recreated</a></li><li><a href="roadmap.html">What&#x27;s next</a></li></ul></details><details><summary>Tutorials</summary><ul><li><a href="tutorials.html">Tutorials</a></li><li><a href="tut-first-evening.html">&quot;Your first evening: a backup, then a Wonder Card&quot;</a></li><li><a href="tut-secret-base.html">Design a Secret Base and send it</a></li><li><a href="tut-save-explorer.html">Look inside a save</a></li><li><a href="unlocking.html">Unlocking Mystery Gift and Mystery Event</a></li></ul></details><details><summary>Workshop</summary><ul><li><a href="workshop-guide.html">The Record Workshop</a></li></ul></details><details><summary>How it works</summary><ul><li><a href="how-firmware.html">The DUO and its firmware</a></li><li><a href="how-usb.html">The USB protocol</a></li><li><a href="how-link.html">The link port and the games&#x27; link layers</a></li><li><a href="how-wireless.html">How the wireless link works</a></li><li><a href="how-testing.html">How it&#x27;s tested</a></li></ul></details><details><summary>Reference</summary><ul><li><a href="reference-commands.html">Command reference</a></li><li><a href="reference-formats.html">File formats</a></li><li><a href="findings.html">Findings &amp; addresses</a></li></ul></details><details><summary>Gallery</summary><ul><li><a href="gallery.html">Gallery</a></li></ul></details><details><summary>Evidence</summary><ul><li><a href="evidence.html">Evidence and history</a></li><li><a href="history.html">How it got here</a></li><li><a href="virtual-duo.html">Virtual DUO</a></li></ul></details><details><summary>Library</summary><ul><li><a href="lib-index.html">About the library</a></li><li><a href="lib-virtual-duo.html">Virtual DUO (design)</a></li><li><a href="lib-savegen.html">Save generator</a></li><li><a href="lib-firmware-builds.html">Firmware builds</a></li><li><a href="lib-re-helpers.html">Reverse-engineering helpers</a></li><li><a href="lib-tests.html">Test suite</a></li><li><a href="lib-readme.html">Repository README</a></li><li><a href="lib-how-it-works.html">How It Works</a></li><li><a href="lib-hardware.html">Hardware</a></li><li><a href="lib-registers.html">Registers</a></li><li><a href="lib-protocol.html">Protocol</a></li><li><a href="lib-findings.html">Findings</a></li><li><a href="lib-duo-resources.html">DUO Resources</a></li><li><a href="lib-multiboot.html">Multiboot</a></li><li><a href="lib-multiboot-catalogue.html">Multiboot Catalogue</a></li><li><a href="lib-wireless.html">Wireless</a></li><li><a href="lib-wireless-host.html">Wireless Host</a></li><li><a href="lib-gamecube-multiboot.html">Gamecube Multiboot</a></li><li><a href="lib-ciso-multiboot-progress.html">CISO Multiboot Progress</a></li><li><a href="lib-colosseum-bonus-disc.html">Colosseum Bonus Disc</a></li><li><a href="lib-trade.html">Trade</a></li><li><a href="lib-battle.html">Battle</a></li><li><a href="lib-multi.html">Multi</a></li><li><a href="lib-four-players.html">Four Players</a></li><li><a href="lib-union-room.html">Union Room</a></li><li><a href="lib-record-mixing.html">Record Mixing</a></li><li><a href="lib-record-formats.html">Record Formats</a></li><li><a href="lib-record-workshop.html">Record Workshop</a></li><li><a href="lib-sb3-format.html">SB3 Format</a></li><li><a href="lib-pk3-events.html">PK3 Events</a></li><li><a href="lib-gifts.html">Gifts</a></li><li><a href="lib-distributor.html">Distributor</a></li><li><a href="lib-ereader.html">e-Reader</a></li><li><a href="lib-blender.html">Blender</a></li><li><a href="lib-contest.html">Contest</a></li><li><a href="lib-direct-corner.html">Direct Corner</a></li><li><a href="lib-unlocking.html">Unlocking</a></li><li><a href="lib-compatibility.html">Compatibility</a></li><li><a href="lib-connectivity-sources.html">Connectivity Sources</a></li><li><a href="lib-hardware-queue.html">Hardware Queue</a></li><li><a href="lib-roadmap.html">Roadmap</a></li><li><a href="lib-history.html">History</a></li></ul></details><details open><summary>Lab notebook</summary><ul><li><a href="lab-index.html">About the lab</a></li><li><a href="lab-results.html">v4.1 results</a></li><li><a href="lab-log.html">Raw lab log</a></li><li><a href="lab-handover.html" aria-current="page">Hand-over history</a></li><li><a href="lab-session10.html">Session 10</a></li><li><a href="lab-session11.html">Session 11</a></li><li><a href="lab-session12.html">Session 12</a></li><li><a href="lab-session13.html">Session 13</a></li><li><a href="lab-session15.html">Session 15</a></li><li><a href="lab-session16.html">Session 16</a></li><li><a href="lab-session17.html">Session 17</a></li><li><a href="lab-session18.html">Session 18</a></li><li><a href="lab-session19.html">Session 19</a></li><li><a href="lab-session20.html">Session 20</a></li><li><a href="lab-session21.html">Session 21</a></li><li><a href="lab-session22.html">Session 22</a></li><li><a href="lab-session23.html">Session 23</a></li><li><a href="lab-session24.html">Session 24</a></li><li><a href="lab-session25.html">Session 25</a></li><li><a href="lab-session26.html">Session 26</a></li><li><a href="lab-session27.html">Session 27</a></li><li><a href="lab-session28.html">Session 28</a></li><li><a href="lab-session29.html">Session 29</a></li><li><a href="lab-session30.html">Session 30</a></li><li><a href="lab-session31.html">Session 31</a></li><li><a href="lab-session32.html">Session 32</a></li></ul></details><details><summary>Help</summary><ul><li><a href="faq.html">FAQ</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="glossary.html">Glossary</a></li></ul></details></nav>
+  <main id="main">
+    <p class="crumbs"><a href="index.html">Home</a> / Lab notebook</p>
+    <div class="titlerow"><h1>Hand-over history, 29 October - 7 November 2026 (moved here from docs/HANDOVER.md on 8 November; kept as it was)</h1></div>
+    <div class="toc-wrap"><div class="toc">
+<ul>
+<li><a href="#in-one-paragraph">In one paragraph</a></li>
+<li><a href="#ground-rules-from-the-user-keep-them">Ground rules (from the user; keep them)</a></li>
+<li><a href="#what-works-and-where">What works, and where</a></li>
+<li><a href="#what-to-do-next">What to do next</a></li>
+<li><a href="#the-me3-discovery-session-25-details-in-docsereadermd">The .me3 discovery (session 25; details in docs/EREADER.md)</a></li>
+<li><a href="#what-changed-overnight-all-pushed-if-the-session-finished">What changed overnight (all pushed, if the session finished)</a></li>
+<li><a href="#still-on-the-to-do-list">Still on the to-do list</a></li>
+<li><a href="#code-facts">Code facts</a></li>
+<li><a href="#references-not-in-the-repo">References (not in the repo)</a></li>
+</ul>
+</div>
+</div>
+    <article><p class="libsrc">Rendered from <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/lab/handover_history_to_2026-11-07.md">lab/handover_history_to_2026-11-07.md</a> in the repository.</p>
+
+<blockquote>
+<p><strong>Correction (8 November, from the user):</strong> in the 7 November 22:00 entry, the SNEASEL battle in
+the photo was a Secret Base battle (a base that came by Record Mixing), not the Colosseum. The
+Colosseum battle against MEW and JIRACHI worked on its own.</p>
+</blockquote>
+<p>Written overnight on 29–30 October 2026, after lab sessions 21–25 and the work that followed
+them. Last commit: see <code>git log -1</code> on <code>main</code> (<code>v42-local</code> is kept identical).</p>
+<h2 id="in-one-paragraph">In one paragraph</h2>
+<p>The project gives a Datel Action Replay MAX DUO (a GBA cartridge with USB) a second life. One
+custom firmware, <strong>Reckless v4.2</strong>, serves two Python tools:</p>
+<ul>
+<li><strong><code>maxduo_saves.py</code></strong> backs up GBA saves. It's finished; leave it alone.</li>
+<li><strong><code>duo_events.py</code></strong> (renamed from <code>duo_wireless.py</code> overnight) runs small GBA programs on the
+  DUO's GBA so that it plays the hardware a distribution used. A Pokémon game on a second GBA
+  then receives the event through its own menus and saves it itself.</li>
+</ul>
+<p>Mystery Gift works on real hardware for <strong>Japanese Emerald</strong> and <strong>English LeafGreen</strong>. The
+<strong>e-Reader route</strong> (Mystery Event, Ruby/Sapphire) works end to end on hardware: English Ruby
+received the wrapped Eon Ticket and Norman gave it (lab session 26, 30 October).</p>
+<p><strong>The project's goal</strong> (agreed 30 October; see docs/ROADMAP.md): support every Gen 3 Project
+Pokémon file meant for a GBA Pokémon game, by its authentic route, wherever that leaves the game
+to save the event itself. Routes that write the save directly are the user's decision.</p>
+<h2 id="ground-rules-from-the-user-keep-them">Ground rules (from the user; keep them)</h2>
+<ul>
+<li><strong>Pushing:</strong> standing permission to push. Keep <code>main</code> and <code>v42-local</code> identical, and push both
+  together. Any <em>other</em> GitHub change (settings, releases, issues) needs asking first. That
+  includes the release on the to-do list.</li>
+<li><strong>Tiered testing, kept short</strong> (agreed 30 October; <strong>revised 5 November</strong> because long runs were
+  holding development back; <code>python tests/check.py</code>):</li>
+<li><code>quick</code> (about 50 s) after each small change while working;</li>
+<li><strong><code>changed</code> before every push</strong> (the tests and planted bugs for the files changed since
+    <code>origin/main</code>: usually a few minutes). This is the only test step a push waits for;</li>
+<li><code>full --all-bugs</code> (about 30 minutes) only <strong>before a GitHub release, or once at the end of a
+    long session</strong>, or when the shared machinery changes (<code>tests/hwsim.py</code>, <code>tests/mutate4.py</code>, the
+    firmware builds). Start it in the background and <strong>keep working; never sit waiting for it</strong>.
+    If it finds something, fix it in the next push;</li>
+<li>adding or changing a test doesn't need every planted bug (more tests can only catch more);</li>
+<li>nothing for documentation-only changes (<code>*.md</code>, <code>lab/</code>, <code>docs/</code>);</li>
+<li>never restart a run that is already going: let it finish (and <code>pkill -f</code> matches your own
+    shell: stop a run by its task, not by pattern).</li>
+<li><strong>No Mystery Gift hardware runs for now:</strong> the user's GBA link cable is fitted for the e-Reader
+  route and is very tight to remove. Plan hardware tests around the e-Reader cable.</li>
+<li><strong>Never write cartridge saves</strong> from our code. Leave the DUO's button, the AT switch and the
+  clock alone. Never send flash erase/program commands (0x80/0xA0).</li>
+<li><strong>The user installs firmware themselves</strong> (typing UPDATE). Nothing tonight needs new firmware.</li>
+<li><strong>Never commit</strong> Datel firmware, Nintendo data (<code>.wc3</code>, <code>.me3</code>, ROM contents) or personal data.
+  That includes the player's trainer ID and name from traces; leave those out of lab notes.</li>
+<li><strong>Tone:</strong> warm, natural British English; concise. Ask for just the end of each trace.</li>
+<li><strong>The user's PC:</strong> Windows; Python 3.10 (Thonny); an <code>ActionReplay</code> folder in their user folder.</li>
+<li>Files reach it through the desktop bridge when the chat is linked.</li>
+<li><strong>After copying a file there, read it back and compare SHA-1s</strong>: a copy once silently reused
+    an earlier upload. Use a fresh staged file name each time.</li>
+</ul>
+<h2 id="what-works-and-where">What works, and where</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Status</th>
+<th>Lab notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mystery Gift, Japanese Emerald</td>
+<td>Old Sea Map and MysticTicket received; serial 0x7F7F chosen automatically</td>
+<td>sessions 16–22</td>
+</tr>
+<tr>
+<td>Mystery Gift, English LeafGreen</td>
+<td>Aurora Ticket (full-size card) received first time; serial 0x7F7D</td>
+<td>session 23</td>
+</tr>
+<tr>
+<td>Wonder News</td>
+<td>simulator only (needs a real news file)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>e-Reader → Ruby</td>
+<td>Eon Ticket (wrapped <code>.me3</code>) and the PUMKIN BERRY (wrapped <code>.ecb</code>) received, 0 mismatches, both collected from Norman</td>
+<td>sessions 24–27</td>
+</tr>
+</tbody>
+</table>
+<p>Lab notes: <code>lab/sessions/sessionNN/README.md</code>; index in <code>lab/README.md</code>.</p>
+<h2 id="what-to-do-next">What to do next</h2>
+<ul>
+<li><strong>7 November, 22:00: the first link battle on hardware worked; one problem to fix first.</strong></li>
+<li><strong>Battle (log <code>2026-11-07 215639 duo_events colosseum.log</code>):</strong> the probe with the user's
+    MEW and JIRACHI against their Ruby (single battle, the DUO player 1). It walked to its spot,
+    the battle's link opened, the teams swapped (JIRACHI Lv 5, 26/26 HP, showed correctly against
+    the user's SNEASEL: photo), it played to the end (84 commands, 4 choices; Ruby's side won),
+    went back to the Colosseum and walked out. The research and the model held. <strong>Step 2 is done
+    on hardware apart from the record itself.</strong></li>
+<li><strong>The problem: the DUO stops answering the PC straight after "done".</strong> Here and in the
+    21:26 whole-record mix, the first poll after the session (<code>program_poll(duo, 3)</code> in the
+    <code>finally</code>) timed out (USBTimeoutError 10060), then every stop; the next runs had to be Ctrl+C'd
+    and the GBA restarted. So the battle's record (and that mix's game record) were lost, and the
+    PC wrongly said "The battle did not finish" (it reads the state from the failed stop: use the
+    last state seen instead). The 21:12 and 21:34 mixes, by contrast, copied fine (1164 polls). It is
+    the same hang as 6 November, now narrowed: it happens <strong>at the first poll after DONE</strong>, not in
+    the middle of a copy. Suspects: the DONE screen line (<code>api-&gt;log</code>, over a frame) racing the PC's
+    packet; the program still servicing the link after DONE; the PC's 1 s sleep. Reproduce in
+    hwsim with a PC packet arriving during the log call, and consider copying the log/record
+    before the session ends (or during it), so a late hang loses nothing.</li>
+<li><strong>Update from the user (22:03): the "hang" was them switching the DUO's GBA off too early</strong>,
+    straight after the game's side finished and before the PC had copied the record ("sorry I keep
+    shutting off the GBA before it has saved"). That explains both lost records tonight, and very
+    likely the 6 November "hangs" too, so it is probably not a firmware fault: check that first
+    before hunting a bug. What to change: the tool should say clearly, at "done", "Keep the DUO's
+    GBA switched on until this says 'Kept on this PC'" (and show the copy's progress at once);
+    better still, copy the record/log during the session (or right after the battle's/mixing's
+    end, before the walk out), so switching off at the end loses nothing; and on a timeout after
+    DONE, say "the DUO's GBA was probably switched off before the copy finished" instead of
+    reporting the state as unfinished.</li>
+<li><strong>Whole record (<code>mix --record</code>) worked on hardware</strong> (Arthur's Blue Cave on Route 116 made in
+    the workshop appeared exactly as designed; the user's photo and the 21:34 log). The user
+    considers Secret Bases and Record Mixing done for now.</li>
+<li><strong>On the PC (22:00):</strong> <code>duo_events.py</code> with the probe (copied 21:38, SHA-1 checked; the old
+    one in <code>old\duo_events_before_colosseum_20261107.py</code>), and the docs and tests brought up to
+    date with this commit.</li>
+<li><strong>7 November, 21:20: tonight's hardware, and a request.</strong></li>
+<li><strong>Record Mixing test 2 worked</strong> (log <code>2026-11-07 211202</code>): bases, old man, trend, TV and news
+    went across in one sitting, the game saved, the DUO walked out, and the game's whole record was
+    kept (1164 polls in 19 s: last night's hang is gone). Still to hear: what the Bard, Dewford, the
+    TV and the news show in the game.</li>
+<li><strong>One stall first</strong> (log <code>2026-11-07 210900</code>): the DUO sat at "walking to the table" for 90 s
+    with the link busy (1 barrier answered), until Ctrl+C; the run straight after worked. Look at
+    it: the room walk never reached the seat. <strong>The user explains:</strong> they blocked the DUO's
+    character on purpose, and it then walked up and down the left wall instead of going round
+    them or waiting. Fix in the next revision of <code>room_walk.h</code> (shared by trade, mix and
+    colosseum): the route around a blocking player oscillates; reproduce it in the model
+    (CornerRoom with the player parked in the DUO's path to the table), then make the walk wait or
+    take the other way round the table. The Ctrl+C and the next run behaved (test 3 passed).</li>
+<li><strong>Seen in the game by the user:</strong> ZIGGY's Pokémon Today on the TV and WILLOW's Bard song.</li>
+<li><strong>The user's request:</strong> the Record Workshop should export a whole <code>.rm3</code> from the current
+    settings of all its tabs in one go, with part files still an option (RECORD_WORKSHOP.md).</li>
+<li><strong>7 November, evening: the battle partner's DUO side, step 2 (the user chose it while testing
+  Record Mixing).</strong> <code>firmware/programs/colosseum.c</code> (9.5 KB, 2.3 KB spare): the DUO walks to a
+  Colosseum spot, battles once with the PC's <code>.pk3</code> team, playing simply (fight, first move with
+  PP, next Pokémon after a faint), and logs every block both ways into the save-transfer buffer;
+  <code>duo_events.py colosseum --pk3 ...</code> keeps it in <code>battles\</code> as <code>.bin</code> and a decoded <code>.txt</code>. The
+  research is in docs/BATTLE.md ("What the game sends, in detail"): the key finds are that the DUO
+  can always leave the battle to the game (signature 0x0001 as player 0), that GETMONDATA needs no
+  answer from the partner (the game's own copy answers it), and that singles and doubles share one
+  room. Tests "battle probe" (five, with <code>tests/battle_game_model.py</code>) and planted bugs of the new
+  kind <code>colosseum</code>. <strong>Next on hardware:</strong> a single battle with the probe; read the newest
+  <code>battles\*.txt</code> and <code>logs\latest.log</code> through the bridge. Then step 3: the PC choosing (the
+  <code>duo_battle.py</code> levels) instead of the probe's simple play.</li>
+<li><strong>Status at the end of the session (7 November, 20:20):</strong> pushed (<code>main</code> = <code>v42-local</code> =
+    <code>6d8c3f4</code>). Changed tier before the push: 161 tests passed; all 137 planted bugs caught (one
+    PC bug's anchor had been doubled by the probe's log copier: reworded, re-run, caught).</li>
+<li><strong>Not done yet, on purpose:</strong> the new files are <strong>not on the user's PC</strong>
+    (<code>C:\Users\&lt;you&gt;\ActionReplay</code>); the user was testing Record Mixing tonight with the old
+    tools and the <code>tonight</code> folder (TONIGHT.md: bases with Alicia, a whole sitting with WILLOW's
+    base, old man, trend, TV and news; Ctrl+C recovery; the workshop). Copy <code>duo_events.py</code> (and
+    nothing else changed for the PC) with fresh staged names and SHA-1 checks <strong>after</strong> reading
+    those results.</li>
+<li><strong>First thing next session:</strong> read tonight's logs through the bridge
+    (<code>C:\Users\&lt;you&gt;\ActionReplay\logs</code>, newest first; <code>records\</code> for the game's <code>.rm3</code>), check
+    each TONIGHT.md test against what the model predicted, and fix what they show. Then copy the
+    probe across and give the user a short single-battle test: Ruby with two or three Pokémon, the
+    DUO with one or two <code>.pk3</code> files; afterwards read the newest <code>battles\*.txt</code> and
+    <code>logs\latest.log</code>.</li>
+<li><strong>Things the probe's hardware run should settle:</strong> that Ruby accepts the 31-byte header and
+    our party blocks (the DUO's Pokémon shown with the right name, level and HP); that the
+    0x0001 signature hands the battle to Ruby when the DUO is player 0 (untested anywhere but the
+    model); that instant "done" replies don't upset the game; the walk out after the battle. The
+    model is this session's reading of pokeruby, not observed behaviour.</li>
+<li><strong>7 November: the Record Workshop complete for Ruby and Sapphire (the user asked for it "fully
+  complete").</strong> New tabs: TV shows (12 kinds, <code>TV_SPEC</code>), PokéNews, day-care letters, the Battle
+  Tower trainer (the class follows the trainer ID; Ruby's banned species; checksum). The game's own
+  lines come from the ROM by pret's addresses (<code>ROM_TEXT_AT</code> in the page, <code>text=</code> in
+  duo_rom.WORKSHOP_PARTS): <code>playShow</code> is a port of pokeruby's twelve <code>DoTVShow*</code>. Tests: "Record
+  Workshop: the TV..." and the ROM copy test (made-up lines in the test ROM). Emerald is next once
+  the DUO can mix as one.</li>
+<li><strong>6 November, late: hardware results and the record work (the user's three steps).</strong></li>
+<li><strong>Hardware (lab, the user's cmd output):</strong> Record Mixing with English Ruby <strong>works</strong>: the room
+    fades in, both bases rounds go across, WILLOW's base was kept, and the DUO walks round a
+    blocking player. Two runs hung after "done" while copying the game's bases (800 polls); Ctrl+C
+    then left the mix program running, and the next run failed its hello. Fixed: the copy shows
+    progress and logs its timings, Ctrl+C always ends cleanly (and stops a running program), and
+    <code>connect</code> ends a left-over program. The hang's cause isn't known yet: the next log will say
+    how long each poll took.</li>
+<li><strong>Logs:</strong> every tool run now writes <code>logs\YYYY-MM-DD HHMMSS tool command.log</code> beside the tools
+    (<code>runlog.py</code>; <code>logs\latest.log</code> the newest). Read them through the device bridge
+    (<code>C:\Users\&lt;you&gt;\ActionReplay\logs</code>) instead of asking for pasted output.</li>
+<li><strong>Done:</strong> Ruby's merges in the model and <code>records.py predict</code>; the DUO sends whole records
+    (<code>mix --record/--tv/--news/--old-man/--trend/--mail/--tower</code>) and brings the game's whole
+    record back; the Record Workshop's old man, trends and whole-record tabs. All in
+    RECORD_WORKSHOP.md's status.</li>
+<li><strong>Next on hardware:</strong> a sitting with an old man (a Bard's song) and a trend, then listen to the
+    Bard in Mauville and ask in Dewford; and the game's <code>records\*.rm3</code> checked with
+    <code>records.py show</code>.</li>
+<li><strong>6 November, evening: every part of a record (asked for by the user).</strong> The Secret Base
+  Workshop is to grow into a Record Workshop with a tool for each part of a Record Mixing record.
+  Formats: docs/RECORD_FORMATS.md (draft 1: <code>.rm3</code> whole records and a file per part, <code>.tv3</code>,
+  <code>.om3</code>, <code>.dt3</code>, <code>.bt3</code>...); plan: docs/RECORD_WORKSHOP.md. The user agreed (end of RECORD_FORMATS.md): <code>.rm3</code> and part files;
+  Ruby first; the game's own lines one for one, read from their ROM. Step 1 begun: <code>records.py</code>
+  (a save's own record, split/join/show, checks; test "Record files") and Ruby's rules in
+  RECORD_FORMATS.md; next the game model for TV, news, trends and the old man.</li>
+<li><strong>6 November: the battle partner's thinking side, on the PC (the user can't test Record Mixing
+  for now and asked for something else).</strong></li>
+<li><code>duo_battle.py</code> (new, beside the tools; the release must include it and <code>battle_data.py</code>): a
+    Gen 3 singles battle with pokeemerald's damage step by step, and easy, medium and elite
+    players; <code>.pk3</code> files become its Pokémon (<code>mon_from_pk3</code>). <code>battle_data.py</code> is generated by
+    <code>tools/make_battle_data.py</code> from pret's sources (don't edit it). Strength and design:
+    docs/BATTLE.md, "Progress". Tests: "battle:" in test_v4.py (about 25 s).</li>
+<li>Elite is rollout improvement over medium (playing each choice on to the end in imagined
+    copies) and only leaves medium's choice on a clear margin; a two-turn expectimax was worse
+    than medium and was dropped. Its weakness is guessing the other side's moves: knowing them is
+    worth about 7 points against medium.</li>
+<li>Not yet: doubles; hiding the other side's unseen party members; the DUO's <code>battle.c</code> and the
+    Colosseum walk (docs/BATTLE.md steps 1-3).</li>
+<li><strong>5 November, late (after lab session 31): the plan agreed and most of it done; hardware next.</strong></li>
+<li><strong>The user's choices:</strong> the trainer card as realistic to the event as possible; the battle
+    partner's team is a set of <code>.pk3</code> files, with easy, medium and elite levels (elite highly
+    intelligent and strategic; easy not stupidly easy); the ROM reader targets the parts of the
+    game the workshop needs; the workshop gets a Generate button, more help, one placement per pick,
+    and a "save first?" question that clears the room when changing spot.</li>
+<li><strong>Done (simulator; all pushed):</strong> the Record Corner's black screen (the fade-in's "ready"
+    barrier, 0x2FFE, unanswered: docs/RECORD_MIXING.md); walking round the player to the seat and
+    the door (<code>firmware/programs/room_walk.h</code>, docs/TRADE.md); the trainer card (<code>trade_card</code>);
+    a line when nothing changes for 30 s, a line when the player blocks the DUO, and Ctrl+C now
+    stops a session cleanly and still keeps what was traded; <code>duo_rom.py</code> reads only the
+    workshop's parts by pret's addresses (English Ruby revs 0-2, Sapphire rev 0, Emerald) in about
+    two minutes, refuses games without Secret Bases unless <code>--whole</code>, and caps Pokémon cartridges at
+    16 MB; the workshop's Generate (six themes, every spot tested), help, mover buttons and spot
+    dialog. The battle partner's design: docs/BATTLE.md (nothing built yet).</li>
+<li><strong>Next on hardware:</strong> Record Mixing with English Ruby again (the room should fade in now), then
+    the Eon Ticket gift as player 0; a trade where the player stands in the way out; the trainer
+    card in Ruby, Emerald and LeafGreen; <code>python duo_rom.py</code> with the Ruby cartridge, then the
+    workshop with the file it makes.</li>
+<li><strong>Not yet:</strong> Emerald Record Mixing (the DUO saying "Ruby"); the targeted ROM reader for
+    Japanese and European cartridges (no pret addresses: a GBA-side search would do it, so the
+    user's Japanese Emerald needs <code>--whole</code> for now); the battle partner (docs/BATTLE.md, step 1).</li>
+<li><strong>Space:</strong> <code>mix</code> had 0 bytes spare after the room walk (since 6 November its record lives at 0x02010030: 3 KB spare); <code>trade</code>
+    has about 500 bytes. Before adding to <code>mix</code>, find room (its screen lines, or share more buffers).</li>
+<li>The user's Aura Mew trade on LeafGreen (session 31) wasn't kept in <code>received\</code>: Ctrl+C skipped
+    the saving then (fixed since).</li>
+<li><strong>Record Mixing and Secret Bases (4 November): steps 1 and 2 done; hardware next.</strong></li>
+<li>The user's choices: a proper <code>.sb3</code> format in the spirit of <code>.pk3</code>/<code>.wc3</code> (one base per file,
+    the game's own 160 bytes; <code>docs/SB3_FORMAT.md</code>), several per sitting, bases read from games in
+    the first version, mostly hand-made bases.</li>
+<li><code>secret_bases.py</code> (new, beside the tools; the release must include it): <code>.sb3</code> checks
+    (structural: refuse; fair play: warn, <code>--strict</code> refuses), base cards (<code>make</code>/<code>show</code>), bases from
+    save backups (slot 0's team from the party, as the game does), and <code>predict_mix</code>, the game's
+    filing on the PC. The data tables at its end come from pokeemerald (generator kept in the
+    scratch folder only, <code>gen_tables.py</code>).</li>
+<li><code>firmware/programs/mix.c</code> + <code>duo_events.py mix [--base ...] [--gift ITEM]</code>, <code>bases SAVE</code>,
+    <code>base make|show</code>. Docs: <code>docs/RECORD_MIXING.md</code> (protocol, what the DUO sends and why), README.</li>
+<li>Tests: <code>tests/mix_game_model.py</code> (Ruby's Record Corner and its own port of the filing), six
+    tests ("Record Mixing", "Secret Base"), 12 <code>mix</code> and 7 <code>pc</code> planted bugs.</li>
+<li><code>secret_base_workshop.html</code> (5 November): a browser page that designs a base and saves the
+    <code>.sb3</code>; same tables as <code>secret_bases.py</code> (a test checks), byte-for-byte the same output. Also
+    published as a private claude.ai artifact (the user shares it). No game graphics in it: the
+    user asked; declined to copy Nintendo's art; offered reading it from their own ROM at run time.</li>
+<li>Next: hardware with English Ruby (both cable ways; then <code>--gift "Eon Ticket"</code> as player 0),
+    then Emerald (the DUO to say "Ruby" so Emerald uses Ruby's layout).</li>
+<li><strong>The user chooses what to work on next.</strong> Don't start new features unasked; the ideas
+  discussed on 30 October (Enigma Berries from <code>.ecb</code>, ribbons, e-Card trainers, a trade
+  distributor) are in the roadmap's goal table.</li>
+<li><strong>Enigma Berries work on hardware</strong> (session 27: the PUMKIN BERRY from Norman). The user's
+  berry files are in <code>EventsGallery\Released\Gen 3\ENG\e-Card Berries</code>.</li>
+<li><strong>Fixed overnight (30–31 October):</strong> the false "the DUO is player 0" (session 27). <code>ereader.c</code>
+  now takes its role from SIOCNT's player ID after each transfer.</li>
+<li><strong>Stages 6 and 7 done in the simulator (overnight):</strong> e-Card <code>.raw</code> scans and Japanese
+  Ruby/Sapphire. <strong>Next hardware test:</strong> a trainer card, e.g.
+  <code>python duo_events.py event --event "EventsGallery\Released\Gen 3\ENG\e-Card .raws\Ruby &amp; Sapphire\Trainers\08-A001 RS - Cool Trainer Devin (USA).raw"</code>,
+  then the old man's house in Mossdeep City. Any e-Reader trainer already in the save is replaced.</li>
+<li><strong>Copy to the PC:</strong> the PC was asleep at the end of the overnight session, so its
+  <code>duo_events.py</code> and <code>HANDOVER.md</code> are older than <code>main</code>. Copy them across (and check SHA-1s)
+  before the next hardware test.</li>
+<li><strong>31 October:</strong> a planted bug that matches its code more than once, or no longer at all, now
+  reports BROKEN instead of stopping the run. The bad-program test gained a case with intact code
+  and a wrong stored CRC, so "run skips the program's CRC check" is caught every time (damaged
+  code could crash the emulator first).</li>
+<li><strong>Also overnight:</strong> the <code>finishing</code> test's <code>--keep-going</code> check now runs 45 s (12 s let a
+  planted bug through once under load).</li>
+<li><strong>Stage 9, step 1 done (31 October):</strong> <code>pk3-info</code>, <code>.ect</code> trainers, and docs/PK3_EVENTS.md.
+  Only the Mystery Mew was a trade; nearly every other released event wrote the save directly.
+  <strong>Decided (31 October): the trade route for all</strong> (labelled as the nearest where it isn't the
+  original). No multiboot save writer.</li>
+<li><strong>1 November, evening (the user's go-ahead for all but Pinball):</strong> <code>trade --pk3</code> names each
+  event's original route (all 3,344 gallery files recognised; a trade is "the nearest route" except
+  for the Mystery Mew), takes <strong>up to six Pokémon in one sitting</strong>, and the DUO's <strong>trainer card and
+  link player carry the event trainer</strong> (name, ID, gender). The GitHub release was approved too.</li>
+<li><strong>1 November, afternoon:</strong> the Mystery Gift program writes lines on the DUO's screen too, but
+  <strong>only where the wireless link can't be affected</strong> (the user's priority): at start, when the
+  card is loaded if the game hasn't sent a word yet, and after the PC has stopped the program.
+  The simulator now stalls the GBA on log lines for the wireless game as well, and a test checks
+  no line falls while the game is on the link. Normal build only; the lab build is unchanged.</li>
+<li><strong>Session 30 (1 November):</strong> on hardware, the Devin e-Card now works (Ruby stored exactly the
+  card's trainer; save backups compared), a trade ran cleanly through to leaving the room, and a
+  Trainer Hill e-Card went into Japanese Emerald (link type 0x5503, closed after its check; the
+  Trainer Hill itself not yet visited). The PC's copies match <code>main</code> as of commit afe48e4.</li>
+<li><strong>Overnight 31 October–1 November:</strong> trades into <strong>Emerald and FireRed/LeafGreen</strong> (same
+  protocol; the DUO now sends the progress flags they check; the tool names the game and warns
+  before a refusal: Mew/Deoxys without the fateful mark, Emerald's Hoenn-only rule) and <strong>Japanese
+  Emerald's Trainer Hill e-Cards</strong> and <strong>Japanese FireRed/LeafGreen's Trainer Tower e-Cards</strong>
+  (<code>event --event</code> with up to four cards; docs/EREADER.md), all in the simulator. (Copied to the PC on 1 November.)</li>
+<li><strong>Session 29 (31 October, late):</strong> <strong>the trade works on hardware</strong> (WISHMKR Jirachi into English
+  Ruby, twice). Fixed since: leaving the room (Ruby reopens the link as 0x1111 and the DUO must
+  walk out; the game froze), and short Mystery Events (Ruby only runs blocks over 256 bytes, so
+  Devin's 212-byte card stored nothing: every event now goes as the full 2,004-byte buffer).
+  Received Pokémon now go to <code>received\</code> beside the tools. The trade and e-Reader programs write
+  short lines on the DUO's screen, only between link sessions. <strong>To check on hardware:</strong> the Devin
+  card again (then Mossdeep), and a trade through to leaving the room.</li>
+<li><strong>Session 28 (31 October, evening):</strong> the Drash Berry e-Card and both MysticTickets worked; the
+  trade reached the Trade Center but the DUO stood at the door. <strong>Fixed:</strong> the Cable Club's link
+  type is 0x1133, not 0x1111. <strong>Unexplained:</strong> the Devin trainer card (USA) left Mossdeep's door
+  locked although the card's record is intact; next, a read-only save backup to look at the
+  stored trainer. <code>gift</code> now turns away a <code>.me3</code> (and every command a file meant for another).</li>
+<li><strong>The trade distributor works in the simulator (31 October):</strong> <code>trade --pk3 FILE</code>, program
+  <code>trade.c</code>, model <code>tests/trade_game_model.py</code>, docs/TRADE.md. <strong>Next: a hardware run</strong> with English
+  Ruby on the GBA cable as fitted: back up the save, go to a Pokémon Center's Cable Club (2nd floor),
+  TRADE CENTER, sit at the table, offer a spare Pokémon. Whatever Ruby gives is kept in
+  <code>received\</code> beside the event file.</li>
+<li><strong>For the user to decide:</strong> the Berry Glitch Fixing Program cards are refused (an e-Reader
+  program that writes the save itself), and so would be any card that turns on the clock reset
+  (<code>enableresetrtc</code>; none of the gallery's does).</li>
+<li>Not yet checked on hardware: the Eon Ticket's Record Mixing gift; Mystery Gift through the new
+  guided start-up (waiting: the cable stays fitted for the e-Reader route).</li>
+<li><strong>The user's folder:</strong> <code>tidy_folder.bat</code> (30 October) moves the older files into <code>old\</code> when run;
+  it leaves <code>EventsGallery</code>, <code>EventsGallery-master</code>, <code>Datel</code>, <code>saves</code> and the tools alone.</li>
+<li>The PC's copies of <code>duo_events.py</code>, <code>duo_wireless.py</code>, <code>maxduo_saves.py</code> and this file matched
+  <code>main</code> (SHA-1) on 30 October; this file has changed since, so copy it across again.</li>
+</ul>
+<h2 id="the-me3-discovery-session-25-details-in-docsereadermd">The <code>.me3</code> discovery (session 25; details in docs/EREADER.md)</h2>
+<ul>
+<li><strong>What a <code>.me3</code> is.</strong> A community <code>.me3</code> holds what Ruby <strong>stores</strong> after an event: the RAM
+  script block (byte-sum checksum, magic 0x33, map group, map number, person, script) and the
+  Record Mixing gift. It is <strong>not</strong> the Mystery Event script the e-Reader sent.</li>
+<li><strong>Why the raw file fails.</strong> Ruby runs the received buffer as a script. 0xF0 isn't a command,
+  so the engine stops with status 0, "loaded OK". The menu shows its success message and saves,
+  having stored nothing.</li>
+<li><strong>What the tool does now.</strong> It wraps a <code>.me3</code> in <code>checkcompat</code> (English/German from the file
+  name; Ruby and Sapphire), <code>checksum</code>, <code>initramscript</code>, <code>setrecordmixinggift</code> and <code>end</code>.</li>
+<li><code>tests/mevent_model.py</code> is a model of Ruby's engine, written from pokeruby. It confirms
+    that the game then stores exactly the file's bytes.</li>
+<li>It did so locally for the real Eon Ticket file too: 1,012 of 1,012 bytes. That file isn't
+    in the repository.</li>
+<li><strong>Ruby's MYSTERY EVENT menu only carries on as the link master</strong> (<code>gLinkStatus &amp; 0x20</code>; it
+  closes the link if connected and not master). If the DUO comes up as player 0, the tool says
+  to swap the cable's ends.</li>
+</ul>
+<h2 id="what-changed-overnight-all-pushed-if-the-session-finished">What changed overnight (all pushed, if the session finished)</h2>
+<ul>
+<li><strong><code>duo_events.py</code></strong> replaces <code>duo_wireless.py</code>:</li>
+<li><strong>Commands:</strong> <code>gift --card</code>, <code>news --news</code>, <code>event --event</code>, plus <code>adapter-test</code>, <code>probe</code>
+    and <code>find-serial</code>. Options include <code>--seconds</code>, <code>--keep-going</code>, <code>--serial</code>,
+    <code>--sweep-serial</code>, <code>--check-search</code> and <code>--lab</code>, with the global <code>--wait</code>.</li>
+<li><strong><code>duo_wireless.py</code> is now a stub.</strong> Old flags are translated (<code>translate_legacy</code>), with a
+    note giving the new command.</li>
+<li><strong>The guided start-up</strong> (the user's design):</li>
+<li>Both GBAs off, and the cable for that command.</li>
+<li>The DUO's GBA on, the game's off.</li>
+<li><strong>Progress bars</strong> while the program uploads ("Setting up the DUO's GBA") and the file loads.</li>
+<li>"Ready. Now switch on the game's GBA, then:" followed by each game's menu path.<ul>
+<li>Japanese Emerald's path comes with romaji, and the おくりもの/もらいもの sign: もらいもの
+  means it was switched on too early.</li>
+<li>The unlock phrases and places are given too.</li>
+</ul>
+</li>
+<li><code>uprint</code> never fails on a console that can't show kana.</li>
+<li><strong>It finishes by itself:</strong></li>
+<li>Mystery Gift: after a disconnect (0x30) with server step 6.</li>
+<li>e-Reader: when the game closes the link after the event; it then says where to go in the
+    game.</li>
+<li><code>--keep-going</code> turns this off.</li>
+<li><strong>The card/game check.</strong> It warns if a card's file name (Project Pokémon's "E - ", "FL - ",
+  "RS - ") names another game than the one the trace detects. The cards themselves don't show
+  their game reliably: only the RAM scripts' <code>setvaddress</code> bases differed in the three files
+  looked at (Emerald 0x0200025x, FRLG 0x020131xx). That's not used.</li>
+<li><strong><code>ereader.c</code>:</strong></li>
+<li><strong>In-flight flag.</strong> It fixes a race: as master, a transfer could start before the previous
+    one had been handled, if it finished between the IF and SIOCNT reads.</li>
+<li><strong>Restarts.</strong> It follows the game starting over after a close (three handshake words in a
+    row), so two events can go in one session.</li>
+<li><strong>Diagnostics for the PC:</strong> mismatch stage counts, the first four mismatches, the longest
+    gap, and events sent.</li>
+<li><strong>Master pacing</strong> (from session 24): one handshake transfer per frame, a two-frame pause at
+    link up, one command cycle per frame, and 13 scanlines from each transfer's end. Only the
+    slave role matters for Ruby, but this is kept and tested.</li>
+<li><strong>The simulator is stricter:</strong></li>
+<li>five-scanline transfers;</li>
+<li>a slave game that needs 0.6 ms to load its next word (it misses transfers started sooner);</li>
+<li>the game takes in one command per frame, with room for 50;</li>
+<li>Ruby's master-only menu rule (<code>menu_rules</code>).</li>
+<li><strong>Tests:</strong></li>
+<li>missing Datel builds (<code>paths.MissingBuild</code>), or an <code>fw.bin</code> that isn't Datel's untouched
+    firmware, now <strong>skip</strong> instead of failing;</li>
+<li>new tests: <code>.me3</code> files, the master advice, two events per session, connect retry, upload
+    retry;</li>
+<li><strong>Final run:</strong> 106 tests, 97 passed and 6 skipped (no Datel builds). Three timed out in the
+    simulator under heavy load, and passed when re-run alone. 79 planted bugs: the 72 that can
+    run here (<code>prog</code>, <code>ereader</code>, <code>pc</code>) were all caught.</li>
+<li><strong>Docs:</strong> README (new commands, per-game menus, unlock phrases, cable notes), docs/EREADER.md
+  (menu statuses, script commands, the <code>.me3</code> layout and wrapping), ROADMAP, and lab notes for
+  sessions 21–25.</li>
+</ul>
+<h2 id="still-on-the-to-do-list">Still on the to-do list</h2>
+<ul>
+<li><strong>A GitHub release</strong> (a zip of the scripts plus short instructions): <strong>ask the user first.</strong></li>
+<li><strong>The lab build (<code>adapter_lab</code>) has about 20 bytes spare.</strong> <code>-Oz</code> isn't an option, because it
+  pulls in <code>__aeabi_uidiv</code>, which we can't link. Before the next lab feature, trim <code>SCOPE_N</code>,
+  <code>CAP_CMDS</code>/<code>CAP_WORDS</code> or <code>W_MAX</code> in <code>adapter.c</code>.</li>
+<li><strong>Wonder News on hardware</strong> needs a real news file. Japanese news is assumed to be 202 bytes.</li>
+<li><strong>More games on hardware:</strong> English/European Emerald, FireRed, other languages. Use
+  <code>gift --sweep-serial</code> if a game never finds the distributor.</li>
+<li><strong>Japanese Emerald's Mystery Event (ふしぎな できごと):</strong></li>
+<li><strong>Unlocked on hardware (session 28):</strong> the phrase ふしぎ できごと ワクワク ドキドキ at a Poké
+    Mart questionnaire; both ふしぎなおくりもの and ふしぎなできごと then appear.</li>
+<li>Japanese <code>checkcompat</code> uses language mask 1 (Stage 7).</li>
+<li>Its もらいもの entry is something else: the Trainer Hill e-Reader (<code>ereader_screen.c</code>), a
+    different protocol.</li>
+<li><strong>Unexplained:</strong> straight after a successful run, a program upload sometimes stalled (sessions
+  16, 21). The retry handles it, and handing the link port back (RCNT/SIOCNT) may have cured it.
+  Session 22 was clean.</li>
+</ul>
+<h2 id="code-facts">Code facts</h2>
+<ul>
+<li><strong>Repository:</strong> <code>fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit</code>. The working clone was at
+  <code>/home/claude/v42-wt</code> (branch <code>v42-local</code>). Push with
+  <code>git push origin v42-local &amp;&amp; git push origin v42-local:main</code>.</li>
+<li><strong>Programs</strong> (<code>firmware/programs/*.c</code>, clang 18 + lld; <code>firmware/programs.py</code>):</li>
+<li><code>adapter</code> (everyday Mystery Gift), <code>adapter_lab</code> (<code>-DLAB</code>), <code>adapter_probe</code> (<code>-DPROBE</code>),
+    <code>ereader</code>, <code>trade</code>, <code>mix</code> (Record Corner; 8.6 KB since its record moved to 0x02010030).</li>
+<li>Everything, variables included, must end below <code>0x0203AE00</code> (<code>programs.py</code> asserts it). Above
+    that are the firmware's messages, and from <code>0x0203AF00</code> its transfer state.</li>
+<li>There's no hardware divide: no <code>/</code> or <code>%</code> on variables.</li>
+<li><strong>After any change to a program, run <code>python firmware/embed_programs.py</code>.</strong> That refreshes
+    the copies embedded in <code>duo_events.py</code>, and a test checks them against a fresh build.</li>
+<li><strong>Sizes:</strong> <code>adapter</code> 11,264 bytes, <code>adapter_lab</code> 11,740, <code>ereader</code> about 5.2 KB.</li>
+<li><strong>Program protocol</strong> (v4.2 firmware):</li>
+<li><code>0x23</code> RUN runs the staged image (<code>RKR1</code> header, CRC-checked);</li>
+<li><code>0x2A</code> POLL with an argument (low byte selects; <code>idx &lt;&lt; 8</code>);</li>
+<li><code>0x2B</code> STOP;</li>
+<li><code>0x2C</code> PUT loads a file a word at a time (poll 20 starts the load, poll 21 checks its CRC).</li>
+<li>The link to the PC strictly alternates: one PC packet, then one GBA packet.</li>
+<li><strong>Mystery Gift facts:</strong></li>
+<li>the serial is chosen from the game's 0x16 broadcast: Japanese Emerald 0x7F7F, others 0x7F7D;</li>
+<li>card checks use the game's CRC-16 (init 0x1121, reflected polynomial 0x8408, inverted);</li>
+<li>a JP card is 0xA4 bytes, EN 0x14C;</li>
+<li>news is 202 bytes (JP, assumed) or 444 (EN);</li>
+<li>polls 20/21 load, 22 the link state (<code>mg_step</code> in bits 4–7), 26 check/sweep, 27 serial,
+    28 the news result.</li>
+<li><strong>e-Reader facts:</strong></li>
+<li>SIO multi-player mode, 115,200 bit/s;</li>
+<li>handshake 0x8FFF (master) / 0xB9A0 (slave);</li>
+<li>commands of 8 words plus a checksum slot (nine transfers per cycle);</li>
+<li><code>0x2222</code> link players, <code>0xBBBB</code> + size + id block header, <code>0x8888</code> + 7 words per chunk,
+    <code>0x5FFF</code> close;</li>
+<li>link type 0x5501;</li>
+<li>polls: 0 = state | master&lt;&lt;4 | sessions&lt;&lt;5 | transfers&lt;&lt;8; 1 = bad checksums; 2 = the game's
+    link type and language; 3 = the game's player bytes; 4–6 = the mismatch log; 7 = mismatches
+    by state; 8 = longest gap | events sent&lt;&lt;16.</li>
+<li><strong>Tests:</strong></li>
+<li><code>python tests/check.py quick|changed|full|what</code>: the tiers (see the ground rules). The
+    workspace has 2 cores; the runners default to one job per core (3 made tests time out).</li>
+<li><code>python tests/run_each.py [FILTER]</code>: every test (or those matching) in its own process, about
+    6.5 minutes for all 106 here.</li>
+<li><code>python tests/mutate4.py [KIND ...]</code>: planted bugs, all or by kind (<code>fw</code>, <code>fw42</code>, <code>prog</code>,
+    <code>ereader</code>, <code>pc</code>). The <code>fw</code>/<code>fw42</code> kinds need Datel's untouched firmware (<code>fw.bin</code>).</li>
+<li>Without the firmware built, tests that need it are reported as skipped, and the rest run.</li>
+<li>The models live in <code>tests/</code>: <code>hwsim.py</code> (the DUO; the multi-player link model with timing),
+    <code>rfu_game_model.py</code> (Mystery Gift client), <code>link_game_model.py</code> (Ruby's link layer and
+    Mystery Event menu), <code>mevent_model.py</code> (Ruby's Mystery Event script engine).</li>
+<li><strong>Firmware builds:</strong> reproducible from Datel's 1.06 update file
+  (<code>firmware/build_firmware.py FILE --all</code>): v4.1 has update CRC <code>A5303402</code>, v4.2 <code>DD59ED8A</code>.
+  <strong>Each new chat's workspace starts without them:</strong> stage Datel's update file from the user's
+  PC (<code>ActionReplay\Datel\us_update_v1_06\us_update_v1_06\us_update_v1_06.bin</code>) and build
+  first. With it, all 106 tests pass and none skip (30 October).</li>
+</ul>
+<h2 id="references-not-in-the-repo">References (not in the repo)</h2>
+<ul>
+<li><code>github.com/pret/pokeruby</code>: <code>mystery_event_menu.c</code>, <code>mystery_event_script.c</code>, <code>script.c</code>
+  (<code>RunScriptCommand</code>, <code>InitRamScript</code>), <code>link.c</code>, <code>data/script_cmd_table.inc</code>,
+  <code>include/macros/event.inc</code>, <code>include/constants/flags.h</code>. Raw files can be fetched with curl
+  from raw.githubusercontent.com; the GitHub API is blocked here.</li>
+<li><code>pret/pokeemerald</code>, <code>pret/pokefirered</code>: librfu, link_rfu, <code>mystery_gift_*</code>, <code>main_menu.c</code>,
+  <code>ereader_screen.c</code>.</li>
+<li>GBATEK (SIO modes); suloku's tools (the <code>.wc3</code> layout); Project Pokémon's event gallery (the
+  user's files).</li>
+</ul></article>
+    <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lab-log.html">&larr; Raw lab log</a><a class="next" href="lab-session10.html">Session 10 – first real Wireless Adapter detection (27 October 2026) &rarr;</a></nav>
+    <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
+  </main>
+</div>
+<script src="assets/search.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

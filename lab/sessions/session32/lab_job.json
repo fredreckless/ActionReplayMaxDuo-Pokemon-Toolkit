@@ -1,0 +1,53 @@
+{
+ "id": "session32 read-only hardware probes",
+ "jobs": [
+  {
+   "id": "p_regs: Can Datel's write-only registers be read back? What do they hold at rest?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_regs.json"
+   ]
+  },
+  {
+   "id": "p_decode: Which address bits does the Actel decode? Are there registers Datel never touches?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_decode.json"
+   ]
+  },
+  {
+   "id": "p_window: Is anything visible at 0x09FE0400, the code window, under the DUO's mapping?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_window.json"
+   ]
+  },
+  {
+   "id": "p_flash: Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_flash.json"
+   ]
+  },
+  {
+   "id": "p_busmap: Is anything else mapped in the cartridge space?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_busmap.json"
+   ]
+  },
+  {
+   "id": "p_switch: Which LINK_IN bits follow the AT switch and a DS card? (needs you at the console)",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_switch.json"
+   ]
+  }
+ ]
+}
