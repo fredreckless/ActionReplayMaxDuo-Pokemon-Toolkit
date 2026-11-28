@@ -38,7 +38,8 @@ saves. Built on Datel's own in-game code engine ([AR_ENGINE.md](AR_ENGINE.md)).
 - **Master codes**, as Datel reads them (0x0800C548): address word 0xC4000000 | hook address; value word
   low byte = hook type (1-4 install a hook, 0 none), bits 8-14 = codes per call. Ruby's real master code
   (hook address and type) comes from stage B.
-- **Next:** stage B on hardware (Ruby's master code from the block), then stage D with Fred's yes.
+- **Session 40 (28 November):** Datel's start-with-codes routine, called from the PC (`duo_codes.py`), started Ruby USA rev 2 with codes on hardware (hook 0x08000430, read from the cartridge in session 39). That covers most of stage B. `duo_live.py launch` now sends the live engine the same way.
+- **Next:** read the block back (stage B, read-only), then stage D with Fred's yes.
 
 ## The questions each stage answers
 

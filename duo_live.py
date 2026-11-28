@@ -4,9 +4,13 @@
     python duo_live.py party            # the party, decoded: species, level, nature, IVs, EVs, moves
     python duo_live.py watch [SECONDS]  # the party again every few seconds
     python duo_live.py peek ADDR [N]    # N bytes of the game's memory (hex)
+    python duo_live.py launch --game AXVE --rev 2 [--write-block]   # start the game with the live engine
 
 Needs the Reckless live engine running at the game's Action Replay hook (docs/LIVE_VIEW_PLAN.md,
-stage D - not yet available on hardware). The engine answers one 8-byte request per frame:
+stage D). "launch" puts it there: from USB SERVER MODE it hands Datel's own start-with-codes routine the
+live engine and the game's master code (tools/probes/live_launch.py). That writes the DUO's 8 KB code
+block at 0x08020000, the block Datel's menu rewrites for every start with codes. It's a dry run unless
+you add --write-block, and then it asks for YES. The engine answers one 8-byte request per frame:
 "CBW" 0x4C + address -> the 8 bytes there. This tool only reads; it never changes the game.
 """
 import os, struct, sys, time
@@ -82,8 +86,41 @@ def party(link):
     return decode_party(link.read(count_at, 1), link.read(party_at, 600))
 
 
+def launch(argv, transport=None):
+    import argparse, zlib
+    sys.path.insert(0, os.path.join(HERE, "tools", "probes"))
+    import duo_codes as C, live_launch as L
+    ap = argparse.ArgumentParser(prog="duo_live.py launch")
+    ap.add_argument("--game", default="AXVE"); ap.add_argument("--rev", type=int)
+    ap.add_argument("--hook", type=lambda x: int(x, 0))
+    ap.add_argument("--write-block", action="store_true"); ap.add_argument("--yes", action="store_true")
+    o = ap.parse_args(argv)
+    hook = o.hook or C.known_hook(o.game, o.rev)
+    if hook is None:
+        raise SystemExit(f"No known hook for {o.game} rev {o.rev}; give --hook (see duo_codes.py hook).")
+    a, v = 0xC4000000 | (hook & 0x01FFFFFF), C.MASTER_VALUE     # the same master code that worked in session 40
+    img = L.image(a, v)
+    print(f"{o.game}: hook {hook:#010x}, master code {a:08X} {v:08X}; launch program {len(img)} bytes, "
+          f"CRC {zlib.crc32(img):08X}")
+    if not o.write_block:
+        print("Dry run: nothing sent. Add --write-block to start the game with the live engine.")
+        return img
+    if not o.yes and input("This writes the DUO's 8 KB code block, then starts the game. Type YES: ").strip() != "YES":
+        print("Nothing sent."); return None
+    import maxduo_saves as Msav, duo_events as W
+    duo = Msav.MaxDuo(transport or Msav.UsbTransport()); duo.hello()
+    W.upload(duo, Msav.LAB_STAGE, img, None)
+    reply = duo.ask(W.CMD_RUN)
+    if reply != (W.CMD_RUN, W.RUN_ACK):
+        raise SystemExit(f"The DUO didn't start the program ({reply}).")
+    print("Sent. Once the game is running, try: python duo_live.py party")
+    return img
+
+
 def main(argv=None, transport=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "launch":
+        return launch(argv[1:], transport)
     if transport is None:
         import maxduo_saves as M
         transport = M.UsbTransport()
