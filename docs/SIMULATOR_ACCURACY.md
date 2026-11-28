@@ -14,8 +14,8 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 | Mapping 0x0067 opens a code window at 0x09FE0400 (with the DUO mapped it reads as open bus) | datel-code + measured (session 32) | **missing** | needs a write the lab forbids |
 | Four address/value slots (ROM patch hardware?) - write-only | datel-code (interpretation) | **missing** | needs writes |
 | DS card save chip over SPI on LINK_OUT 10-12 / LINK_IN 12 | datel-code | **missing** | a DS card |
-| USB 1.1 'Datel' / 'GBA Link', 100 mA, IN interval 10 ms, OUT 1 ms | measured (session 32) | **missing** | usb |
-| ~16 ms per 8-byte packet in a stream; HELLO round trip median 48 ms; ~3 s fixed per lab run | measured (session 32) | **missing** | usb, speed_* |
+| USB 1.1 'Datel' / 'GBA Link', bus-powered 100 mA, IN 10 ms / OUT 1 ms; string requests beyond the two it has can knock it off the bus | measured (sessions 32, 36) | **missing** | usb, usb_deep |
+| ~8 ms per packet each way (~16 ms round trip, Reckless); Datel's HELLO answered in ~40 ms (its main loop); ~3 s fixed per lab run | measured (sessions 32, 36) | **missing** | usb_deep, speed_* |
 | AR button on LINK_IN bit 10 (clear = pressed) | datel-code; idle state measured | **modelled** | p_switch (needs a hand) |
 | AR switch on LINK_IN bits 13-14 (variant 0); OFF state | datel-code | **modelled** | p_switch (needs a hand) |
 | SST command set (program, sector/block/chip erase, ID) | datasheet | **modelled** | - |

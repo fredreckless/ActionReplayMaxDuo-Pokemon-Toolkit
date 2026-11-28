@@ -1,0 +1,22 @@
+1. Descriptors
+  device: bcdUSB 0x0110, class 0/0/0, ep0 8, 05FD:DAAE, bcdDevice 0x0001, configs 1
+  configuration descriptor (32 bytes): 09 02 20 00 01 01 00 80 32 09 04 00 00 02 00 00 00 00 07 05 81 03 08 00 0a 07 05 02 03 08 00 01
+  string 0 (languages): 
+  string 1: none (ValueError: The device has no langid (permission issue, no string descriptors supported or device error))
+
+2. Status
+  device: 00 00
+  interface 0: 00 00
+  endpoint 0x81: 00 00
+  endpoint 0x02: 00 00
+  configuration: 01
+
+3. Timing (100 each)
+ HELLO 0x02 (Datel's main loop)
+  write: min 3.76  median 7.98  90% 8.20  max 9.94 ms
+  answer: min 17.26  median 40.04  90% 48.02  max 48.28 ms
+  round trip: min 21.01  median 48.01  90% 56.03  max 56.39 ms
+ version 0x09 (Reckless)
+  write: min 3.25  median 7.94  90% 8.07  max 9.96 ms
+  answer: min 6.04  median 8.09  90% 15.95  max 39.98 ms
+  round trip: min 13.95  median 16.02  90% 23.40  max 43.24 ms
