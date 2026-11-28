@@ -26,6 +26,8 @@ EXTRA = [
      "How the Reckless firmware is built from Datel's update, stage by stage, and what the tests check."),
     ("tools/reverse-engineering/README.md", "lib-re-helpers", "Reverse-engineering helpers", "Library", 7,
      "The offline disassembly helpers used on Datel's firmware and PC program."),
+    ("tools/probes/README.md", "lib-probes", "Probes and analysers", "Library", 5,
+     "The tools for studying the DUO itself: register and firmware scanners, a USB capture decoder, and session 32's probes."),
     ("tests/README.md", "lib-tests", "Test suite", "Library", 8, "What the test suite covers and how to run it."),
     ("lab/sessions/session32/README.md", "lab-session32", "Session 32 (planned)", "Lab notebook", 42, ""),
     ("lab/RESULTS.txt", "lab-results", "v4.1 results", "Lab notebook", 2, ""),

@@ -111,13 +111,59 @@ def p_switch():
     return [("sample16", LINK_IN, 2000 | (66 << 16))]   # ~20 s (the scope formula)
 
 
+def p_waitcnt():
+    """G. Cartridge-bus timing: the DUO's own flash (64 KB of Datel's program) and the game's ROM
+    (64 KB) checksummed under all eight ROM wait-state settings, with and without prefetch. The
+    safe setting gives the reference; any other checksum that differs marks a setting that's too fast."""
+    ops = []
+    for m, base in ((DUO_MAP, 0x08000000), (GAME_MAP, 0x08000000)):
+        ops += [("w16", MAP, m), ("delay", 0, 0x1000), ("r8", 0x08000000, 1)]   # the wake read
+        for w in WAITS:
+            ops += [("w16", WAITCNT, w), ("crct", base, 0x10000)]
+        ops += [("w16", WAITCNT, 0x0003)] + _restore()
+    return ops
+
+
+def p_mirror():
+    """H. Mirrors and open bus, by checksum: the DUO's first 4 KB at +0, +512 KB, +1 MB, +16 MB;
+    the game's first 4 KB at +0, +8 MB, +16 MB, +31 MB. (Also answers whether the Actel's header
+    overlay, 0x20-0x9F, repeats in the mirror at 0x08080000: the +512K checksum differs if it doesn't.)"""
+    ops = [("crct", 0x08000000 + k, 0x1000) for k in (0, 0x80000, 0x100000, 0x1000000)]
+    ops += [("w16", MAP, GAME_MAP), ("delay", 0, 0x1000), ("r8", 0x08000000, 1)]
+    ops += [("crct", 0x08000000 + k, 0x1000) for k in (0, 0x800000, 0x1000000, 0x1F00000)]
+    return ops + _restore()
+
+
+def p_garble():
+    """I. The open question from sessions 6-7: are the first bytes after a start-up ever garbled?
+    The DUO's header read 16 times in one script (queued straight after a restart)."""
+    return [("r8", 0x08000000, 32) for _ in range(16)]
+
+
+def _speed(base, n):
+    return lambda: [("r16", base, n)]
+
+
+WAITS = [0x0000, 0x0004, 0x0008, 0x000C, 0x0010, 0x0014, 0x0018, 0x001C,
+         0x4000, 0x4004, 0x4008, 0x400C, 0x4010, 0x4014, 0x4018, 0x401C]
+
+# name: (script builder, question, group). Groups: core (no attention needed), restart (runs after a
+# restart), speed (timed by lab_runner), console (needs Fred at the console).
 PROBES = {
-    "p_regs": (p_regs, "Can Datel's write-only registers be read back? What do they hold at rest?"),
-    "p_decode": (p_decode, "Which address bits does the Actel decode? Are there registers Datel never touches?"),
-    "p_window": (p_window, "Is anything visible at 0x09FE0400, the code window, under the DUO's mapping?"),
-    "p_flash": (p_flash, "Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?"),
-    "p_busmap": (p_busmap, "Is anything else mapped in the cartridge space?"),
-    "p_switch": (p_switch, "Which LINK_IN bits follow the AT switch and a DS card? (needs you at the console)"),
+    "p_regs": (p_regs, "Can Datel's write-only registers be read back? What do they hold at rest?", "core"),
+    "p_decode": (p_decode, "Which address bits does the Actel decode? Are there registers Datel never touches?", "core"),
+    "p_window": (p_window, "Is anything visible at 0x09FE0400, the code window, under the DUO's mapping?", "core"),
+    "p_flash": (p_flash, "Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?", "core"),
+    "p_busmap": (p_busmap, "Is anything else mapped in the cartridge space?", "core"),
+    "p_waitcnt": (p_waitcnt, "Which ROM wait states can the DUO's flash, and the game, keep up with?", "core"),
+    "p_mirror": (p_mirror, "Where do the DUO's flash and the game's ROM mirror, and where is open bus?", "core"),
+    "p_garble": (p_garble, "Straight after a restart, are the first bytes read ever garbled?", "restart"),
+    "speed_ff_1k": (_speed(0x0802F000, 0x400), "Speed: 1 KB that compresses well (blank flash)", "speed"),
+    "speed_ff_64k": (_speed(0x08040000 - 0x10000, 0x10000), "Speed: 64 KB of Datel's storage area (mostly blank on most DUOs)", "speed"),
+    "speed_code_1k": (_speed(0x08001000, 0x400), "Speed: 1 KB that compresses badly (program)", "speed"),
+    "speed_code_16k": (_speed(0x08001000, 0x4000), "Speed: 16 KB that compresses badly", "speed"),
+    "speed_code_64k": (_speed(0x08001000, 0x10000), "Speed: 64 KB that compresses badly", "speed"),
+    "p_switch": (p_switch, "Which LINK_IN bits follow the AR switch, the AR button and a DS card?", "console"),
 }
 
 
@@ -130,28 +176,38 @@ def build(name):
 
 def cmd_plan():
     print(__doc__.split("\n\n")[0])
-    for name, (fn, q) in PROBES.items():
+    for name, (fn, q, group) in PROBES.items():
         ops = build(name)
         reads = sum(1 for o in ops if o[0].startswith(("r", "sample")))
-        print(f"\n{name}: {q}\n  {fn.__doc__.strip().splitlines()[0]}\n  {len(ops)} operations, {reads} reads; "
+        print(f"\n{name} [{group}]: {q}\n  {fn.__doc__.strip().splitlines()[0]}\n  {len(ops)} operations, {reads} reads; "
               f"writes: {sorted({hex(o[2]) for o in ops if o[0] == 'w16' and o[1] == MAP}) or 'none'} to the mapping register")
     print("\nusb: descriptors (standard GET_DESCRIPTOR requests) and 200 HELLO round trips, timed on the PC.")
 
 
 def cmd_write(queue):
     os.makedirs(OUT, exist_ok=True)
-    jobs = []
-    for name in PROBES:
+    jobs, console = [], []
+    for name, (fn, q, group) in PROBES.items():
         ops = build(name)
         path = os.path.join(OUT, name + ".json")
-        spec = {"timeout_s": 120 if name != "p_switch" else 240, "ops": [[o[0], hex(o[1]), hex(o[2])] for o in ops]}
+        spec = {"timeout_s": 240 if group == "console" else 180, "ops": [[o[0], hex(o[1]), hex(o[2])] for o in ops]}
         json.dump(spec, open(path, "w"), indent=0)
-        jobs.append({"id": f"{name}: {PROBES[name][1]}", "args": ["--lab", "script", f"lab/sessions/session32/{name}.json"]})
+        job = {"id": f"session32 {name}: {q}", "args": ["--lab", "script", f"lab/sessions/session32/{name}.json"]}
+        if group == "console":
+            console.append(job)
+            continue
+        if group == "restart":
+            jobs.append({"id": "session32 restart before p_garble", "args": ["--restart"]})
+        jobs.append(job)
+    jobs += [{"id": "session32 save-chip IDs under each mapping (the lab's own probe)", "args": ["--lab", "probe"]},
+             {"id": "session32 cartridge report", "args": ["--cart-report"]}]
     job = {"id": "session32 read-only hardware probes", "jobs": jobs}
     json.dump(job, open(os.path.join(OUT, "lab_job.json"), "w"), indent=1)
+    json.dump({"id": "session32 at the console", "jobs": console}, open(os.path.join(OUT, "lab_job_console.json"), "w"), indent=1)
     if queue:
         json.dump(job, open(os.path.join(ROOT, "lab_job.json"), "w"), indent=1)
-    print(f"wrote {len(jobs)} scripts to lab/sessions/session32/" + (" and queued them in lab_job.json" if queue else ""))
+    print(f"wrote {len(PROBES)} scripts to lab/sessions/session32/: {len(jobs)} queued jobs"
+          + (" (in lab_job.json)" if queue else "") + f", {len(console)} for the console")
 
 
 def cmd_usb():
@@ -234,6 +290,26 @@ def summarise(name, rec):
                 v = _vals(d.hex())
                 out.append(f"- {a:#010x}: {' '.join(f'{x:04x}' for x in v)}" +
                            ("  (open bus: address bits)" if v[0] == (a >> 1) & 0xFFFF else ""))
+    elif name == "p_waitcnt":
+        crcs = [d.hex() for o, d in res if o[0] == "crct"]
+        n = len(WAITS)
+        for label, part in (("DUO flash", crcs[:n]), ("game ROM", crcs[n:2 * n])):
+            ref = part[WAITS.index(0x0000)] if part else None
+            out.append(f"{label}: " + ", ".join(f"{w:#06x} {'ok' if c == ref else 'DIFFERS'}" for w, c in zip(WAITS, part)))
+    elif name == "p_mirror":
+        c = [d.hex() for o, d in res if o[0] == "crct"]
+        out.append(f"DUO: +0 {c[0]}, +512K {'same' if c[1] == c[0] else c[1]}, +1M {'same' if c[2] == c[0] else c[2]}, "
+                   f"+16M {'same' if c[3] == c[0] else c[3]}")
+        out.append(f"game: +0 {c[4]}, +8M {'same' if c[5] == c[4] else c[5]}, +16M {'same' if c[6] == c[4] else c[6]}, "
+                   f"+31M {'same' if c[7] == c[4] else c[7]}")
+    elif name == "p_garble":
+        reads = [d for o, d in res if o[0] == "r8"]
+        ref = max(set(reads), key=reads.count) if reads else b""
+        bad = [i for i, d in enumerate(reads) if d != ref]
+        out.append(f"{len(reads)} reads of the header; {len(bad)} differ from the rest" + (f": reads {bad}" if bad else ""))
+    elif name.startswith("speed_"):
+        d = res[0][1]
+        out.append(f"{len(d):,} bytes read; {d.count(0xFF) * 100 // max(len(d), 1)}% 0xFF; crc {zlib.crc32(d):08X}")
     elif name == "p_switch":
         s = _vals(res[0][1].hex())
         runs, last = [], None
@@ -249,14 +325,42 @@ def summarise(name, rec):
     return "\n".join(out)
 
 
+def _job_times():
+    """Seconds per session-32 job, from lab_runner's log ("=== job session32 NAME..." ... "took X s")."""
+    path, times, cur = os.path.join(ROOT, "lab_runner_log.txt"), {}, None
+    if not os.path.exists(path):
+        return times
+    for line in open(path, encoding="utf-8", errors="replace"):
+        if line.startswith("=== job session32 "):
+            cur = line.split()[3].rstrip(":")
+        elif cur and "took" in line and line.rstrip().endswith(" s"):
+            try:
+                times[cur] = float(line.rsplit("took", 1)[1].split()[0])
+            except ValueError:
+                pass
+            cur = None
+    return times
+
+
 def cmd_report():
     lines = ["# Session 32: read-only hardware probes - summary", "",
              "Made by `tools/probes/duo_probes.py report` from lab_results/ (raw data stays there).", ""]
-    for name, (fn, q) in PROBES.items():
+    times = _job_times()
+    for name, (fn, q, group) in PROBES.items():
         rec = _latest(name)
         lines += [f"## {name}: {q}", ""]
         lines.append(summarise(name, rec) if rec else "_not run yet_")
+        if group == "speed" and name in times:
+            lines.append(f"\nTime for the whole job (lab_runner): {times[name]:.2f} s")
         lines.append("")
+    fit = [(int(n.split("_")[-1][:-1]) * 1024, times[n]) for n in times if n.startswith("speed_code_")]
+    if len(fit) >= 2:
+        xs, ys = [x for x, _ in fit], [y for _, y in fit]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        b = sum((x - mx) * (y - my) for x, y in fit) / sum((x - mx) ** 2 for x in xs)
+        a = my - b * mx
+        lines += ["## Speed model", "", f"Incompressible reads: about {a:.2f} s fixed + {b * 8 * 1000:.2f} ms per 8 bytes "
+                  f"({1 / b / 1024:.2f} KB/s). Compare the October model: 2.6 s + 18 ms per packet pair.", ""]
     path = os.path.join(OUT, "summary.md")
     os.makedirs(OUT, exist_ok=True)
     open(path, "w", encoding="utf-8").write("\n".join(lines))

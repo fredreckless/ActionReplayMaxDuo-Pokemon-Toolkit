@@ -2,7 +2,7 @@
  "id": "session32 read-only hardware probes",
  "jobs": [
   {
-   "id": "p_regs: Can Datel's write-only registers be read back? What do they hold at rest?",
+   "id": "session32 p_regs: Can Datel's write-only registers be read back? What do they hold at rest?",
    "args": [
     "--lab",
     "script",
@@ -10,7 +10,7 @@
    ]
   },
   {
-   "id": "p_decode: Which address bits does the Actel decode? Are there registers Datel never touches?",
+   "id": "session32 p_decode: Which address bits does the Actel decode? Are there registers Datel never touches?",
    "args": [
     "--lab",
     "script",
@@ -18,7 +18,7 @@
    ]
   },
   {
-   "id": "p_window: Is anything visible at 0x09FE0400, the code window, under the DUO's mapping?",
+   "id": "session32 p_window: Is anything visible at 0x09FE0400, the code window, under the DUO's mapping?",
    "args": [
     "--lab",
     "script",
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "id": "p_flash: Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?",
+   "id": "session32 p_flash: Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank?",
    "args": [
     "--lab",
     "script",
@@ -34,7 +34,7 @@
    ]
   },
   {
-   "id": "p_busmap: Is anything else mapped in the cartridge space?",
+   "id": "session32 p_busmap: Is anything else mapped in the cartridge space?",
    "args": [
     "--lab",
     "script",
@@ -42,11 +42,86 @@
    ]
   },
   {
-   "id": "p_switch: Which LINK_IN bits follow the AT switch and a DS card? (needs you at the console)",
+   "id": "session32 p_waitcnt: Which ROM wait states can the DUO's flash, and the game, keep up with?",
    "args": [
     "--lab",
     "script",
-    "lab/sessions/session32/p_switch.json"
+    "lab/sessions/session32/p_waitcnt.json"
+   ]
+  },
+  {
+   "id": "session32 p_mirror: Where do the DUO's flash and the game's ROM mirror, and where is open bus?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_mirror.json"
+   ]
+  },
+  {
+   "id": "session32 restart before p_garble",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session32 p_garble: Straight after a restart, are the first bytes read ever garbled?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_garble.json"
+   ]
+  },
+  {
+   "id": "session32 speed_ff_1k: Speed: 1 KB that compresses well (blank flash)",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/speed_ff_1k.json"
+   ]
+  },
+  {
+   "id": "session32 speed_ff_64k: Speed: 64 KB of Datel's storage area (mostly blank on most DUOs)",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/speed_ff_64k.json"
+   ]
+  },
+  {
+   "id": "session32 speed_code_1k: Speed: 1 KB that compresses badly (program)",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/speed_code_1k.json"
+   ]
+  },
+  {
+   "id": "session32 speed_code_16k: Speed: 16 KB that compresses badly",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/speed_code_16k.json"
+   ]
+  },
+  {
+   "id": "session32 speed_code_64k: Speed: 64 KB that compresses badly",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/speed_code_64k.json"
+   ]
+  },
+  {
+   "id": "session32 save-chip IDs under each mapping (the lab's own probe)",
+   "args": [
+    "--lab",
+    "probe"
+   ]
+  },
+  {
+   "id": "session32 cartridge report",
+   "args": [
+    "--cart-report"
    ]
   }
  ]

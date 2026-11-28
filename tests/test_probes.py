@@ -16,10 +16,52 @@ import paths, hwsim, fixtures, maxduo_saves as M, duo_probes as P
 M.SHORT_TIMEOUT = 800
 
 
+def offline():
+    """The offline analysers on Datel's own image, when it is here (CRC 1767E827)."""
+    import zlib, fw_regscan, fw_map
+    path = os.path.join(ROOT, "firmware", "build", "fw.bin")
+    if not os.path.exists(path) or zlib.crc32(open(path, "rb").read()) != 0x1767E827:
+        print("SKIP offline analysers (Datel's 1.06 image isn't in firmware/build/fw.bin)")
+        return 0
+    fw = open(path, "rb").read()
+    fails = 0
+    lits, refs, acc, vals, unused = fw_regscan.scan(fw)
+    for reg, kind in ((0x09FE01C0, "R16"), (0x09FE01E0, "W16"), (0x09FE0160, "R16"), (0x09FFE140, "W16"), (0x0800009C, "W16")):
+        ok = kind in acc.get(reg, {})
+        fails += not ok
+        print(f"{'PASS' if ok else 'FAIL'} fw_regscan finds {kind} at {reg:#010x}")
+    datel = sorted({c for c in range(2, 0x28) if fw_map.word(fw, fw_map.JUMPTABLE + (c - 2) * 4) != fw_map.UNKNOWN})
+    ok = datel == [0x02, 0x0A, 0x0B, 0x0C, 0x11, 0x12, 0x13, 0x1A, 0x1C, 0x22, 0x24, 0x25, 0x26, 0x27]
+    fails += not ok
+    print(f"{'PASS' if ok else 'FAIL'} fw_map: Datel's command table answers {' '.join(f'{c:02X}' for c in datel)}")
+    return fails
+
+
+def trace_selftest():
+    """usb_trace on a synthetic USBPcap capture: five HELLOs, answers 9 ms later, one broken turn."""
+    import struct, usb_trace as U
+    def pkt(ep, info, payload):
+        return struct.pack("<HQIHBHHBBI", 27, 0, 0, 0, info, 0, 0, ep, 1, len(payload)) + payload
+    recs, t = [], 0.0
+    for _ in range(5):
+        recs.append((t, pkt(0x02, 0, b"CBW\x02" + bytes(4)))); t += 0.009
+        recs.append((t, pkt(0x81, 1, b"SBW\x03" + struct.pack("<I", 0x104)))); t += 0.001
+    recs.append((t, pkt(0x81, 1, b"SBW\x03" + bytes(4))))          # a second DUO packet in a row
+    out = struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 249)
+    for t, p in recs:
+        out += struct.pack("<IIII", int(t), int(round((t % 1) * 1e6)), len(p), len(p)) + p
+    path = os.path.join(tempfile.gettempdir(), "duo_trace_test.pcap")
+    open(path, "wb").write(out)
+    rows, broken, gaps, census = U.decode(path)
+    ok = len(rows) == 11 and len(broken) == 1 and abs(sorted(gaps)[2] - 9.0) < 0.01 and census[0x02] == 5
+    print(f"{'PASS' if ok else 'FAIL'} usb_trace decodes a synthetic capture (11 packets, 1 broken turn, 9 ms answers)")
+    return 0 if ok else 1
+
+
 def main():
+    fails = offline() + trace_selftest()
     fw = paths.read_build("fw_v42.bin")
     hw = hwsim.Hw(fw, hwsim.make_game_rom(), "sanyo", fixtures.make_gen3_save("May", 12345, save_no=337)).start()
-    fails = 0
     try:
         duo = M.MaxDuo(hwsim.Transport(hw))
         duo.hello()

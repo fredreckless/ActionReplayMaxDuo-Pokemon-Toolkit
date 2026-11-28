@@ -50,6 +50,8 @@ Read offline from how Datel's firmware uses it ([full note](lib-registers.html),
 - **Four write-only slots** (an address and a 16-bit value each, written by one routine) – our interpretation: the hardware behind Action Replay *ROM patch* codes.
 - **Mapping 0x0067** opens a code window at **0x09FE0400** that Datel's in-game routines jump into before settling on 0x0007 (the game with the Action Replay attached).
 
+Datel's USB command table (0x080074A8) answers only 14 of the 38 command numbers at the top level; the checksum and acknowledgement codes (0x16, 0x18, 0x19, 0x1F) are read inside transfers, never dispatched. The analysers are described in [Probes and analysers](lib-probes.html).
+
 None of this has been read on hardware yet beyond LINK_IN/OUT, 0x09FE0160 and 0x09FFE140. [Session 32](lab-session32.html) is a set of read-only probes, already tested in the simulator, that will check it.
 
 ## Rules the hardware taught us

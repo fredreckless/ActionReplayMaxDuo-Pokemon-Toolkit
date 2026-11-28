@@ -78,6 +78,22 @@ Datel's game-start routine (ARM code at 0x0800CFA4) reads the variant register, 
 above, pauses, writes the mapping value it was given, clears the GBA's I/O registers and stacks, and
 jumps to the game at 0x08000000.
 
+## Datel's USB command table
+
+`tools/probes/fw_map.py` reads the table at 0x080074A8 (one entry per command, 0x02-0x27). Datel's
+1.06 answers only **14** of the 38 numbers at the top level: 0x02 (hello), 0x0A, 0x0B, 0x0C, 0x11,
+0x12, 0x13, 0x1A, 0x1C, 0x22, 0x24, 0x25, 0x26 and 0x27. The other 24 go to "unknown command"
+(0x08007572), including 0x16, 0x18, 0x19, 0x1F, 0x0F and 0x20: those are answers *inside* a transfer
+or an update, read by the running command's own loop, never dispatched by the table. Reckless v4.2
+fills ten free slots (0x03-0x07, 0x09, 0x1E, 0x21, 0x23, and 0x02 is redirected to its own hello) and
+changes nothing else outside the padding except the start-up shortcut (8 bytes at 0x080073A0) and
+System Test's version pointer: `fw_map.py --compare` lists every changed word.
+
+The screen table at 0x0802AD80 has **19** entries (screen 7 is USB SERVER MODE). The hardware
+routines' callers: the SPI routines are used by eight routines clustered at 0x0800BC78-0x0800BF9C (the
+DS card code); the packet routines by the USB server (0x080073F4, 0x08007444) and its handlers; the AR
+switch by start-up (0x08003FD0, 0x08003FE4) and System Test (0x0800B2A0), which alone reads the button.
+
 ## Datel's firmware 1.06: a map
 
 The image is 191,172 bytes (0x08000000-0x0802EAC3).
@@ -119,6 +135,13 @@ writes in RAM, measured in the simulator, is in `extracted/duo_memory_map.txt` (
 `tools/duo_memory_map.py`): 134 KB of EWRAM and 3 KB of IWRAM over boot, a save backup and a
 multiboot send.
 
+## The probe and analysis toolkit
+
+All in `tools/probes/` ([README](../tools/probes/README.md)): `fw_regscan.py` and `fw_map.py` (offline,
+on your own image), `usb_trace.py` (decodes a Wireshark/USBPcap capture of Datel's PC program or this
+toolkit: packets named and timed, turn-taking checked) and `duo_probes.py` (session 32's lab scripts,
+the USB check and the report). `tests/test_probes.py` covers them all.
+
 ## Session 32: the probes that test this
 
 All read-only, all ordinary lab scripts, written by `python tools/probes/duo_probes.py write`
@@ -131,6 +154,10 @@ All read-only, all ordinary lab scripts, written by `python tools/probes/duo_pro
 | p_window | What reads at 0x09FE0400 (the code window) with the DUO's own mapping? |
 | p_flash | Are 0x0802EAC4-0x0802FFFF and 0x0803C000-0x0803FFFF blank? |
 | p_busmap | Is anything else mapped anywhere in the 32 MB cartridge space? |
+| p_waitcnt | Which of 16 ROM wait-state settings can the DUO's flash and the game keep up with? |
+| p_mirror | Where do the flash and the game mirror? Does the header overlay repeat in the flash's mirror? |
+| p_garble | Straight after a restart, are the first bytes ever garbled? |
+| speed_* | Five timed reads to refit the speed model (fixed cost + per-packet cost) |
 | p_switch | Which LINK_IN bits follow the AR switch, the AR button and a DS card? (needs you at the console) |
 | usb | The USB descriptors (bInterval settles the "~9 ms: chip or Windows?" question) and 200 timed HELLOs |
 

@@ -1,0 +1,13 @@
+{
+ "id": "session32 at the console",
+ "jobs": [
+  {
+   "id": "session32 p_switch: Which LINK_IN bits follow the AR switch, the AR button and a DS card?",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session32/p_switch.json"
+   ]
+  }
+ ]
+}
