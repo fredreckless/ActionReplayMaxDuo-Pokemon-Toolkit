@@ -3,7 +3,8 @@
 Worked out offline from Datel's firmware 1.06 (your own copy; addresses only, no code reproduced) with
 `tools/probes/fw_regscan.py`, `fw_map.py` and disassembly, and checked against what sessions 32-37
 measured. **Confidence: from the code**, except where a session number says measured. Not yet seen
-running on hardware (see [LIVE_VIEW_PLAN.md](LIVE_VIEW_PLAN.md), stage B).
+running on hardware (see [LIVE_VIEW_PLAN.md](LIVE_VIEW_PLAN.md), stage B), but **Datel's real trampoline and
+engine run correctly on this model in emulation** (`tools/probes/ar_engine_sim.py`).
 
 ## The pieces
 
@@ -45,6 +46,16 @@ are "0"), consistent with no game having been started with codes since it was la
   dispatches on each code's type (bits 27-31 of the value word) through a 17-entry table at 0x09FE04C0;
   a second table at 0x09FE07xx handles conditional types.
 - It returns to the trampoline, which writes 0x0007 again and returns to the game.
+
+## Details worth knowing
+
+- The trampoline has two `mov r8, r8` placeholders: Datel copies the game's two original halfwords at
+  the hook into them (it reads them through its read-from-game helper), so the replaced instructions are
+  still executed. A hook therefore needs two halfwords that don't depend on where they run.
+- 0x09FE0180 keeps the engine's place in the code list between calls and 0x09FE01A0 its flags (bit 7)
+  and how many codes to run per call (bits 0-6): long lists are spread over several frames.
+- Codes use Action Replay V3's raw layout: in the address word, bits 0-19 and 20-23 encode the address
+  (0x02000100 is 0x00200100), bits 25-26 the size, 27-29 the type and 30-31 the subtype.
 
 ## Why this matters for a live view
 

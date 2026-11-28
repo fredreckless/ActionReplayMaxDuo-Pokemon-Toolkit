@@ -72,8 +72,27 @@ def signature_selftest():
     return len(bad) > 0
 
 
+def ar_engine():
+    """Datel's real trampoline and engine on the modelled game-time hardware, then the live engine
+    answering a simulated PC through the USB-chip model (docs/AR_ENGINE.md, LIVE_VIEW_PLAN.md stage C)."""
+    import zlib
+    path = os.path.join(ROOT, "firmware", "build", "fw.bin")
+    if not os.path.exists(path) or zlib.crc32(open(path, "rb").read()) != 0x1767E827:
+        print("SKIP AR engine (Datel's 1.06 image isn't in firmware/build/fw.bin)")
+        return 0
+    import ar_engine_sim as A
+    m = A.Machine([(0x00200100, 0x0000005A)], 1)
+    m.program_hook()
+    out = bytes(m.run(5))
+    ok1 = out[0] == 0x5A and m.calls == 5 and m.maps_seen[:2] == [0x67, 0x07]
+    print(f"{'PASS' if ok1 else 'FAIL'} Datel's engine applies a code at the hook (5 calls, 0x0067 then 0x0007)")
+    ok2 = A.live_test()
+    print(f"{'PASS' if ok2 else 'FAIL'} the live engine serves 64 bytes of game RAM to the PC")
+    return (not ok1) + (not ok2)
+
+
 def main():
-    fails = offline() + trace_selftest() + signature_selftest()
+    fails = offline() + trace_selftest() + signature_selftest() + ar_engine()
     fw = paths.read_build("fw_v42.bin")
     hw = hwsim.Hw(fw, hwsim.make_game_rom(), "sanyo", fixtures.make_gen3_save("May", 12345, save_no=337)).start()
     try:

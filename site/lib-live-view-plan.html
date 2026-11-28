@@ -36,6 +36,7 @@
     <div class="toc-wrap"><div class="toc">
 <ul>
 <li><a href="#stages">Stages</a></li>
+<li><a href="#progress">Progress</a></li>
 <li><a href="#the-questions-each-stage-answers">The questions each stage answers</a></li>
 <li><a href="#safety-rules-for-this-project">Safety rules for this project</a></li>
 </ul>
@@ -89,6 +90,22 @@ saves. Built on Datel's own in-game code engine (<a href="lib-ar-engine.html">AR
 </tr>
 </tbody>
 </table>
+<h2 id="progress">Progress</h2>
+<ul>
+<li><strong>Stage C, part 1 (28 November): done in emulation.</strong> <code>tools/probes/ar_engine_sim.py</code> runs Datel's real
+  trampoline and engine (from your own image) on a model of the game-time hardware: the game reaches the
+  hook, the patched BL enters the trampoline at 0x08000020, mapping 0x0067 is written, Datel's engine at
+  0x09FE0400 applies a test code (an 8-bit write lands in EWRAM), mapping 0x0007 is written and the game
+  carries on - five frames out of five. Datel's own code accepting the model is good evidence the
+  reconstruction is right.</li>
+<li><strong>The Reckless live engine</strong> (<code>tools/probes/live_engine.py</code>, 184 bytes) then took the engine's place,
+  with the DUO's USB-chip model (duocore) behind LINK_IN/LINK_OUT: a simulated PC read 64 bytes of game
+  RAM, 8 bytes per frame, all correct. Cost to the game: 18 instructions per frame when idle, up to 579
+  with a packet (well under 1% of a frame). Both are in <code>tests/test_probes.py</code>.</li>
+<li><strong>Next:</strong> model the patch slots, the block-backed overlay and the 0x0067 window in duocore, so the
+  Virtual DUO can run real Ruby with the hook; choose a hook address for Ruby (or read Datel's from the
+  block after stage B); then the PC side, <code>duo_live.py</code>.</li>
+</ul>
 <h2 id="the-questions-each-stage-answers">The questions each stage answers</h2>
 <ul>
 <li>B: the block's real layout and the hook address Datel uses for Ruby; whether the trampoline really sits
