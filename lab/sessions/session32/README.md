@@ -1,4 +1,4 @@
-# Session 32 - read-only hardware probes (planned 28 November 2026; not run yet)
+# Session 32 - read-only hardware probes (run 28 November 2026, 14:49, started remotely by Claude)
 
 **Why.** Reading Datel's firmware offline (`tools/probes/fw_regscan.py`, written up in
 [docs/REGISTERS.md](../../../docs/REGISTERS.md)) showed 24 control registers, an AR button on LINK_IN
@@ -33,3 +33,21 @@ probe `p_switch`, the USB check, and `duo_probes.py report`, which writes `summa
 values) and WAITCNT, which the PC and the GBA both enforce. Every probe was run against the simulated
 DUO first (`tests/test_probes.py`: all pass). A read can at worst upset the link (cure: power cycle);
 none can write the DUO's flash or the cartridge.
+
+## Results (full table: [summary.md](summary.md))
+
+- **USB:** "Datel" / "GBA Link", USB 1.1, release 0x0001, 100 mA; interrupt IN interval 10 ms, OUT 1 ms.
+  HELLO round trip median 48 ms (min 11 ms); a stream costs about 16 ms per 8-byte packet.
+- **Control area:** only 0x09FE0000-0x09FE01FF is decoded. All of it reads 0 at rest except 0x09FE0080
+  (0x0FF0), LINK_IN (0xF5xx with the switch ON, also readable at 0x09FE01C2) and LINK_OUT (0x0002, not the
+  GBA's last write). From 0x09FE0200 up, including the four "patch slots", reads are open bus, with no
+  mirrors. **0x09FFE140 was never a readable register**: its 0xF0A0 is open bus.
+- **0x09FE0400 window** (DUO mapped): open bus.
+- **Flash:** 0x0802EAC4-0x0802FFFF holds zeros; 0x0803C000-0x0803FFFF is 99% blank.
+- **Bus map:** nothing else anywhere in the 32 MB cartridge space, DUO or game mapped.
+- **Wait states:** the DUO's flash reads correctly at all 16 settings.
+- **Sanyo ID mode:** AA-55-F0 never exits it (seven waits up to 0x40000); a lone F0 does. The lab probe
+  therefore left the chip in ID mode, which made the cartridge report's "two identical 32 KB halves"
+  warning a false alarm (session 33 confirmed: after a lone F0 the report is clean).
+- **Garble:** none in 16 reads after a restart.
+- **p_switch:** run with no one at the console, so only the idle state (0xF538) was seen.

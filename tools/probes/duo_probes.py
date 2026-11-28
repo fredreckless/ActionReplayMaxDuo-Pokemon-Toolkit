@@ -204,7 +204,8 @@ def cmd_plan():
 
 def cmd_write(queue):
     os.makedirs(OUT, exist_ok=True)
-    jobs, console = [], []
+    jobs = [{"id": "session32 start-up: wait for the DUO, send hello, switch the GBA on now", "special": "boot_hello", "wait_s": 300}]
+    console = []
     for name, (fn, q, group) in PROBES.items():
         ops = build(name)
         path = os.path.join(OUT, name + ".json")
@@ -306,8 +307,14 @@ def summarise(name, rec):
             a = int(o[1], 0) if isinstance(o[1], str) else o[1]
             if o[0] == "r16":
                 v = _vals(d.hex())
-                out.append(f"- {a:#010x}: {' '.join(f'{x:04x}' for x in v)}" +
-                           ("  (open bus: address bits)" if v[0] == (a >> 1) & 0xFFFF else ""))
+                if v[0] == (a >> 1) & 0xFFFF:
+                    out.append(f"- {a:#010x}: open bus (address bits)")
+                elif set(v) <= {0xFFFF}:
+                    out.append(f"- {a:#010x}: ffff (blank)")
+                elif set(v) <= {0}:
+                    out.append(f"- {a:#010x}: 0000")
+                else:
+                    out.append(f"- {a:#010x}: data")          # contents are not repeated here
     elif name == "p_waitcnt":
         crcs = [d.hex() for o, d in res if o[0] == "crct"]
         n = len(WAITS)

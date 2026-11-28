@@ -167,7 +167,7 @@ def test_render_matches_read():
     c = new(); g = GBA(c)
     c.usb_from_pc(b"\x5a\xa5zzzzzz")
     v, _ = c.read(LINK_IN, 2)
-    assert c.render(LINK_IN, 2) == v.to_bytes(2, "little") and v == 0x615A    # (bits 13-14: the switch, ON)
+    assert c.render(LINK_IN, 2) == v.to_bytes(2, "little") and v == 0xF55A    # (bits 13-14: the switch, ON; 10, 12 and 15 idle high, sessions 32-33)
 
 
 def test_at_switch():

@@ -21,7 +21,12 @@
 #define STROBE       0x0100u
 #define AT_SWITCH_ON 0x6000u    /* LINK_IN bits 13 and 14: the DUO's AT switch, ON (see below) */
 #define REG_0160     0x09FE0160u /* reads 0x0000 on hardware (lab probe, 22 October 2026) */
-#define REG_E140     0x09FFE140u /* reads 0xF0A0 on hardware (same probe); Datel writes 0x0FF0 */
+#define REG_E140     0x09FFE140u /* Datel writes 0x0FF0 here; reads are open bus (0xF0A0), session 32 */
+#define CTRL_LO      0x09FE0000u /* session 32: 0x09FE0000-0x09FE01FF is decoded (reads 0 unless below), */
+#define CTRL_HI      0x09FE0200u /*   everything from 0x09FE0200 up reads as open bus, no mirrors */
+#define REG_0080     0x09FE0080u /* reads 0x0FF0 at rest (session 32) */
+#define LINK_IN_REST 0x9400u    /* LINK_IN bits 10 (AR button up), 12 (serial in idle) and 15 read 1 at
+                                   rest (sessions 32-33: 0xF5xx with the switch ON) */
 
 /* The USB chip's side of the link (the Cypress, as observed: strict alternation). */
 enum cy_state {
@@ -179,15 +184,27 @@ static uint8_t open_bus(uint32_t off) {
     return (off & 1) ? (uint8_t)(h >> 8) : (uint8_t)h;
 }
 
+static int is_open_bus(const duo_t *d, uint32_t off) {
+    if (off < OVERLAY_HI) return 0;
+    if (d->mapped) return off >= d->game_len;
+    if (off < MIRROR_END) return 0;
+    if (off >= CTRL_LO - DUO_ROM_BASE && off < CTRL_HI - DUO_ROM_BASE) return 0;
+    return 1;
+}
+
 static uint8_t rom_byte(const duo_t *d, uint32_t off) {
     if (off >= OVERLAY_LO && off < OVERLAY_HI)              /* the Actel's window over the header */
         return off >= MAPREG_OFF ? MAPREG_READ[off - MAPREG_OFF] : 0;
     if (!d->mapped) {                                        /* the DUO's own flash */
-        if (off == LINK_IN - DUO_ROM_BASE) return (uint8_t)d->link_in;
-        if (off == LINK_IN - DUO_ROM_BASE + 1)
-            return (uint8_t)((d->link_in | (d->at_switch ? AT_SWITCH_ON : 0)) >> 8);
-        if ((off & ~1u) == REG_0160 - DUO_ROM_BASE) return 0x00;
-        if ((off & ~1u) == REG_E140 - DUO_ROM_BASE) return (off & 1) ? 0xF0 : 0xA0;
+        uint32_t li = (off & ~3u) == LINK_IN - DUO_ROM_BASE;          /* LINK_IN reads at both halfwords */
+        if (li && !(off & 1)) return (uint8_t)d->link_in;
+        if (li) return (uint8_t)((d->link_in | LINK_IN_REST | (d->at_switch ? AT_SWITCH_ON : 0)) >> 8);
+        if (off >= CTRL_LO - DUO_ROM_BASE && off < CTRL_HI - DUO_ROM_BASE) {
+            if ((off & ~1u) == REG_0080 - DUO_ROM_BASE) return (off & 1) ? 0x0F : 0xF0;
+            if ((off & ~1u) == LINK_OUT - DUO_ROM_BASE) return (off & 1) ? 0x00 : 0x02;   /* reads 0x0002, not the
+                                                                       GBA's last write (sessions 32-33) */
+            return 0x00;                                               /* 0x09FE0160 and the rest */
+        }
         if (d->flash_id && off < 4) return FLASH_ID[off];
         return off < MIRROR_END ? d->flash[off & (FLASH_SIZE - 1)] : open_bus(off);
     }
@@ -203,7 +220,7 @@ static uint8_t save_byte(const duo_t *d, uint32_t off) {
     if (!d->mapped || !d->awake || d->save_type == DUO_SAVE_EEPROM || d->save_type == DUO_SAVE_NONE)
         return 0xFF;                                         /* asleep, or nothing there */
     if (d->id_mode && is_flash(d->save_type))
-        return SAVE_IDS[d->save_type][off & 1];
+        return (off & 3) < 2 ? SAVE_IDS[d->save_type][off & 1] : 0x00;   /* ID, 00 00, repeating (session 32) */
     if (d->save_type == DUO_SAVE_SRAM)
         return d->save[off & 0x7FFF];
     return d->save[(uint32_t)d->bank * 0x10000 + off];
@@ -246,6 +263,8 @@ uint32_t duo_read(duo_t *d, uint32_t addr, int width, duo_result *r) {
             say(r, "read of DUO register area %s while the game was mapped", hx(a, addr));
         }
         for (int i = 0; i < width; i++) v |= (uint32_t)rom_byte(d, addr - DUO_ROM_BASE + i) << (8 * i);
+        if (width == 4 && is_open_bus(d, addr - DUO_ROM_BASE))
+            v = (v & 0xFFFFu) * 0x10001u;   /* a 32-bit read of open bus repeats the low halfword (session 33) */
         return v;
     }
     if (addr >= DUO_SAVE_BASE && addr < DUO_SAVE_BASE + 0x02000000u) {
@@ -392,8 +411,8 @@ static void save_write(duo_t *d, uint32_t off, uint32_t value, duo_result *r) {
         say(r, "write to %s cart at %s", type_name(t), hx(a, off));
         return;
     }
-    /* A Flash chip. */
-    if (off == 0 && v == 0xF0 && d->ncmd == 0) {   /* reset */
+    /* A Flash chip. A lone F0 at any address resets it (test 1, 22 October: at 0 and at 0x5555). */
+    if (v == 0xF0 && d->ncmd == 0) {               /* reset */
         d->id_mode = 0;
         if (r) r->flags |= DUO_F_SAVE_CHANGED;
         return;
@@ -419,7 +438,8 @@ static void save_write(duo_t *d, uint32_t off, uint32_t value, duo_result *r) {
         if (v == 0x90) {
             d->id_mode = 1;
         } else if (v == 0xF0) {
-            d->id_mode = 0;
+            if (t != DUO_SAVE_SANYO)                /* the Sanyo LE26FV10N1TS ignores AA-55-F0 (session 32, */
+                d->id_mode = 0;                     /*   seven waits up to 0x40000): only a lone F0 works */
         } else if (v == 0xB0 && banked(t)) {
             for (int i = 0; i < 3; i++) { d->cmd_off[i] = so[i]; d->cmd_val[i] = sv[i]; }
             d->ncmd = 3;
@@ -557,7 +577,7 @@ int duo_usb_take(duo_t *d, uint8_t *out) {
     return 1;
 }
 
-uint16_t duo_link_in(const duo_t *d) { return (uint16_t)(d->link_in | (d->at_switch ? AT_SWITCH_ON : 0)); }
+uint16_t duo_link_in(const duo_t *d) { return (uint16_t)(d->link_in | LINK_IN_REST | (d->at_switch ? AT_SWITCH_ON : 0)); }
 
 /* The DUO's AT switch. Datel's 0x0800BAF0 reads it: when 0x09FE0160 reads 1, ON is LINK_IN bit 9
  * clear; otherwise (0x0000, as measured) ON is LINK_IN bits 13 and 14 both set. Off, Datel's

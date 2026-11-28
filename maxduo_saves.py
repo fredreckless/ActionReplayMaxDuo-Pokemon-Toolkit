@@ -680,6 +680,7 @@ def lab_probe_ops():
                 ("w8", 0x0E005555, 0xAA), ("w8", 0x0E002AAA, 0x55), ("w8", 0x0E005555, 0x90),
                 ("delay", 0, 0x400), ("r8", 0x0E000000, 2),
                 ("w8", 0x0E005555, 0xAA), ("w8", 0x0E002AAA, 0x55), ("w8", 0x0E005555, 0xF0),
+                ("w8", 0x0E005555, 0xF0),     # Sanyo ignores AA-55-F0 but obeys a lone F0 (session 32)
                 ("delay", 0, 0x400), ("r8", 0x0E000000, 4),
                 ("w16", MAP_REG, 0x0120), ("delay", 0, 0x400)]
     return ops
@@ -1452,10 +1453,13 @@ def cart_report(duo, args):
         "stable": r1 == r2 and s1 == s2,
         "timing_game_ok": t_game == t_default, "timing_2cycle_ok": t_fast == t_default,
         "save_library": known[0] + " (known game)" if known else ", ".join(tags) or "none found",
+        "save_id_mode": save16[:4] * 4 == save16 and (save16[0], save16[1]) in FLASH_IDS,
         "save_halves_mirror": _w(c0) == _w(c1) and _w(c0) not in blank,
         "save_start": save16.hex(),
         "reference": f"{ref:08X}" if ref is not None else None,
     }
+    if report["save_id_mode"]:          # the chip is answering with its ID, not the save: the halves test means nothing
+        report["save_halves_mirror"] = False
     if ref is not None:
         report["verdict"] = ("genuine - matches the verified dump" if corrected == ref
                              else "does NOT match the verified dump - reproduction, other revision or bad contacts")
@@ -1483,7 +1487,10 @@ def print_cart_report(r):
     print(f"    Repeated reads identical:   {yes(r['stable'])}")
     print(f"    Reads OK at games' timing:  {yes(r['timing_game_ok'])};  at 2-cycle timing: {yes(r['timing_2cycle_ok'])}")
     print(f"    Save library:               {r['save_library']}")
-    if r["save_halves_mirror"]:
+    if r.get("save_id_mode"):
+        print("    !! The save chip is answering with its ID (left in ID mode by an earlier test), so the save")
+        print("       checks were skipped. Switch the GBA off and on, or run a save backup, then re-run this report.")
+    elif r["save_halves_mirror"]:
         print("    !! The save's two 32 KB halves are identical - typical of an SRAM chip on a reproduction.")
     print(f"    Verdict: {r['verdict']}")
 

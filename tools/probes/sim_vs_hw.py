@@ -58,6 +58,8 @@ def signature(op, addr, n, data=None, crc=None, earlier=()):
             return "openbus"
         return "data"
     if exact_region(op, addr, n):
+        if addr == 0x09FE01C0 or addr == 0x09FE01C2:      # LINK_IN: the low byte is the last USB byte (traffic)
+            return "linkin-high:" + bytes(data[i] for i in range(1, len(data), 2)).hex()
         return "exact:" + data.hex()
     if data == b"\xFF" * n:
         return "ff"
@@ -65,6 +67,8 @@ def signature(op, addr, n, data=None, crc=None, earlier=()):
         return "zero"
     if data == open_bus(addr, n):
         return "openbus"
+    if op == "r32" and data == b"".join(open_bus(a, 2) * 2 for a in range(addr & ~3, (addr & ~3) + n, 4)):
+        return "openbus32"
     if len(set(data)) == 1:
         return f"const:{data[0]:02x}"
     return "data"
@@ -104,10 +108,13 @@ def log_runs():
 def probe_runs():
     """The lab's own probe ('--lab probe'): register values, and per mapping the save area, the
     flash ID and what reads after leaving ID mode. Returns a list of dicts of hex strings (None = redacted)."""
-    path = os.path.join(ROOT, "lab", "lab_runner_log.txt")
     out, cur = [], None
     hexpat = r"((?:[0-9a-f]{2} )*[0-9a-f]{2})"
-    for line in open(path, encoding="utf-8", errors="replace"):
+    lines = []
+    for path in (os.path.join(ROOT, "lab", "lab_runner_log.txt"), os.path.join(ROOT, "lab_runner_log.txt")):
+        if os.path.exists(path):
+            lines += open(path, encoding="utf-8", errors="replace").readlines()
+    for line in lines:
         if line.startswith("args: ['--lab', 'probe']"):
             cur = {"maps": []}; out.append(cur)
         elif line.startswith("=== job"):
@@ -135,7 +142,12 @@ def compare_probes(sim, stats, mism, by_kind):
     runs = probe_runs()
     if not runs:
         return 0
-    res = [d for o, d in sim.lab.run(M.lab_probe_ops())]
+    ops, legacy = M.lab_probe_ops(), []
+    for o in ops:          # the recorded probes predate the extra lone F0 (session 33): replay them as they were
+        if legacy and o == ("w8", 0x0E005555, 0xF0) and legacy[-1] == o:
+            continue
+        legacy.append(o)
+    res = [d for o, d in sim.lab.run(legacy)]
     simv = {"regs": (res[0][::-1].hex() if False else struct.unpack("<H", res[0])[0], struct.unpack("<H", res[1])[0]),
             "duo_save": res[3].hex(" "), "maps": []}
     for k in range(3):
@@ -270,7 +282,7 @@ def compare(verbose=False, budget_s=150):
             if sh == "data" and ss.startswith("exact:"):
                 ss = "data"
             content = (0x08000000 <= addr < 0x08100000 and not (0x08000020 <= addr < 0x080000A0)
-                       and (mapped == 0x0120 or addr < 0x08800000)) or (mapped != 0x0120 and 0x08000000 <= addr < 0x08800000
+                       and (mapped == 0x0120 or addr < 0x08800000)) or (mapped != 0x0120 and 0x08000000 <= addr < 0x09000000
                        and not (0x08000020 <= addr < 0x080000A0))
             structural = {"openbus"}
             if area == "save chip" and sh != ss and "ff" not in (sh, ss) and not sh.startswith("exact") \

@@ -2,6 +2,11 @@
  "id": "session32 read-only hardware probes",
  "jobs": [
   {
+   "id": "session32 start-up: wait for the DUO, send hello, switch the GBA on now",
+   "special": "boot_hello",
+   "wait_s": 300
+  },
+  {
    "id": "session32 p_regs: Can Datel's write-only registers be read back? What do they hold at rest?",
    "args": [
     "--lab",

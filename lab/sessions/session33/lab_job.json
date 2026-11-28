@@ -1,0 +1,117 @@
+{
+ "id": "session33 automatic follow-ups",
+ "jobs": [
+  {
+   "id": "session33 s33_reset: leave ID mode with F0 at 0x5555",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_reset.json"
+   ]
+  },
+  {
+   "id": "session33 cartridge report after the reset",
+   "args": [
+    "--cart-report"
+   ]
+  },
+  {
+   "id": "session33 s33_openbus: open bus at each width",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_openbus.json"
+   ]
+  },
+  {
+   "id": "session33 s33_overlay: overlay in the mirror",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_overlay.json"
+   ]
+  },
+  {
+   "id": "session33 s33_idpersist: ID mode across remapping",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_idpersist.json"
+   ]
+  },
+  {
+   "id": "session33 s33_waitrand_duo: scattered DUO flash reads x 16 wait states",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_waitrand_duo.json"
+   ]
+  },
+  {
+   "id": "session33 s33_waitrand_game: scattered game ROM reads x 16 wait states",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_waitrand_game.json"
+   ]
+  },
+  {
+   "id": "session33 s33_ctrlwatch: control registers over time",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_ctrlwatch.json"
+   ]
+  },
+  {
+   "id": "session33 restart 1",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session33 s33_garble: header reads after restart 1",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_garble.json"
+   ]
+  },
+  {
+   "id": "session33 restart 2",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session33 s33_garble: header reads after restart 2",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_garble.json"
+   ]
+  },
+  {
+   "id": "session33 restart 3",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session33 s33_garble: header reads after restart 3",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_garble.json"
+   ]
+  },
+  {
+   "id": "session33 s33_speed_ff: 16 KB nearly blank, timed",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session33/s33_speed_ff.json"
+   ]
+  }
+ ]
+}
