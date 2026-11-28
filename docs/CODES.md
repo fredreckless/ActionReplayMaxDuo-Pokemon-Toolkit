@@ -94,6 +94,9 @@ From there it's Datel's own code:
 The launch writes that one block of the DUO's flash and nothing else. The cartridge save isn't touched.
 The tool runs a dry run unless you give it `--write-block`, and then asks you to type YES.
 
+On hardware (session 40, 28 November), Ruby USA rev 2 started from the PC with the master code and
+max money, and the game showed 999,999.
+
 Tests (`python tests/test_codes.py`) cover:
 
 - the published vectors;

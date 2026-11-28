@@ -1,0 +1,13 @@
+{
+ "id": "session40 keep the code block before the first launch",
+ "jobs": [
+  {
+   "id": "session40 block before launch",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session38/s38_block.json"
+   ]
+  }
+ ]
+}
