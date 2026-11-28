@@ -6,7 +6,7 @@ Each probe must pass the PC's validation, run to completion on the GBA-side inte
 DUO mapped back to its own program, and produce a summary. The simulator only knows the link
 registers, so the values are not the point; the scripts and the report are.
 """
-import os, sys, json, tempfile, time
+import os, sys, json, tempfile, time, struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "tools", "probes")]
@@ -90,7 +90,39 @@ def ar_engine():
     print(f"{'PASS' if ok2 else 'FAIL'} the live engine serves 64 bytes of game RAM to the PC")
     ok3 = A.live_party_test()
     print(f"{'PASS' if ok3 else 'FAIL'} duo_live.py decodes a Ruby party read through the live engine")
-    return (not ok1) + (not ok2) + (not ok3)
+    ok4 = launcher_dry_run()
+    print(f"{'PASS' if ok4 else 'FAIL'} the launcher has Datel's start routine write the block with the live engine and patch the hook")
+    return (not ok1) + (not ok2) + (not ok3) + (not ok4)
+
+
+def launcher_dry_run():
+    """tools/probes/live_launch.py on the simulated DUO (v4.2): Datel's own 0x0800C5F8 writes the 8 KB
+    block at 0x08020000 - live engine at +0x400, master code at +0x9C0, trampoline at +0x20 - and sets the
+    patch slots so the hook reads BL 0x08000020 under mapping 0x0007. (hwsim flags the flash write, as it
+    must: it is the one place the live view writes the DUO's flash.)"""
+    import duo_events as W, live_launch as L, live_engine, ar_engine_sim as A
+    hw = hwsim.Hw(paths.read_build("fw_v42.bin"), hwsim.make_game_rom(), "sanyo",
+                  fixtures.make_gen3_save("May", 12345, save_no=337)).start()
+    duo = M.MaxDuo(hwsim.Transport(hw)); duo.hello()
+    hook = 0x08000200
+    a, v = L.master_code(hook)
+    W.upload(duo, M.LAB_STAGE, L.image(a, v), None)
+    if duo.ask(W.CMD_RUN) != (W.CMD_RUN, W.RUN_ACK):
+        return False
+    for _ in range(40):
+        time.sleep(0.25)
+        if hw.bad:
+            break
+    time.sleep(2)
+    c = hw.core
+    c.write(0x0800009C, 2, 0x0120)
+    blk = c.render(0x08020000, 0x2000)
+    eng = live_engine.assemble()
+    c.write(0x0800009C, 2, 0x0007)
+    hi, lo = A.bl(hook, 0x08000020)
+    return (blk[0x400:0x400 + len(eng)] == eng and struct.unpack_from("<II", blk, 0x9C0) == (a, v)
+            and c.read(hook, 2)[0] == hi and c.read(hook + 2, 2)[0] == lo
+            and all("flash was programmed" in b for b in hw.bad))
 
 
 def main():

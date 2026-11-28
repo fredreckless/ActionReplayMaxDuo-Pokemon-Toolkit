@@ -26,9 +26,19 @@ saves. Built on Datel's own in-game code engine ([AR_ENGINE.md](AR_ENGINE.md)).
   with the DUO's USB-chip model (duocore) behind LINK_IN/LINK_OUT: a simulated PC read 64 bytes of game
   RAM, 8 bytes per frame, all correct. Cost to the game: 18 instructions per frame when idle, up to 579
   with a packet (well under 1% of a frame). Both are in `tests/test_probes.py`.
-- **Next:** model the patch slots, the block-backed overlay and the 0x0067 window in duocore, so the
-  Virtual DUO can run real Ruby with the hook; choose a hook address for Ruby (or read Datel's from the
-  block after stage B); then the PC side, `duo_live.py`.
+- **The core models it too** (`virtual/core/duocore.c`, `virtual/tests/test_ar.py`): six patch slots, the
+  block-backed overlay, the 0x0067 window with LINK and 0x0180/0x01A0, and the save chip staying awake
+  across the trampoline's 0x0007/0x0067 switches.
+- **The PC side, `duo_live.py`**, reads the party 8 bytes a frame and decodes species, level, HP, nature,
+  IVs and EVs; in emulation a Ruby party came through in 153 frames (about 2.5 s).
+- **The launcher** (`tools/probes/live_launch.py`, a 3 KB v4.2 RAM program) copies the live engine over
+  Datel's IWRAM copy of its engine and calls Datel's own start-with-codes routine with just a master code.
+  On the simulated DUO, Datel's routine then wrote the block (live engine at +0x400, master code at
+  +0x9C0, trampoline at +0x20) with its own flash routine and patched the hook to BL 0x08000020.
+- **Master codes**, as Datel reads them (0x0800C548): address word 0xC4000000 | hook address; value word
+  low byte = hook type (1-4 install a hook, 0 none), bits 8-14 = codes per call. Ruby's real master code
+  (hook address and type) comes from stage B.
+- **Next:** stage B on hardware (Ruby's master code from the block), then stage D with Fred's yes.
 
 ## The questions each stage answers
 
