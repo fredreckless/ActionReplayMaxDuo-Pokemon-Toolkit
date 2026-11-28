@@ -43,11 +43,12 @@ MAX_CODES = 200                                   # Datel's list: 0x640 bytes at
 FW_T1, FW_T2 = 0x0800EF4C, 0x0802E354 + (0x03002138 - 0x03002088)
 
 # The master-code hook: where each game reads the keys (ReadKeys), found by the same byte pattern in each
-# ROM (docs/CODES.md). Keyed by game code + revision byte (header 0xBC).
+# ROM (docs/CODES.md); AXVE rev 2 read from a cartridge in session 39. Keyed by game code + revision
+# byte (header 0xBC).
 HOOKS = {("BPEE", None): 0x080005EC, ("BPEJ", None): 0x080005EC, ("BPED", None): 0x080005EC,
          ("BPEF", None): 0x080005EC, ("BPES", None): 0x080005EC, ("BPEI", None): 0x080005EC,
          ("BPRE", 0): 0x080005F0, ("BPGE", 1): 0x08000604,
-         ("AXVE", 1): 0x08000430, ("AXPE", 1): 0x08000430, ("AXVJ", None): 0x08000434,
+         ("AXVE", 1): 0x08000430, ("AXVE", 2): 0x08000430, ("AXPE", 1): 0x08000430, ("AXVJ", None): 0x08000434,
          ("AXVS", None): 0x08000564, ("AXVD", None): 0x08000564, ("AXVF", None): 0x08000564,
          ("AXVI", None): 0x08000564}
 HOOK_PATTERN = re.compile(rb"\x00\xb5.\x48\x01\x88.\x4a\x10\x1c\x03\x1c\x4b\x40", re.S)

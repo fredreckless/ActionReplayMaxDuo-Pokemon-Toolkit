@@ -54,6 +54,7 @@ game, so one byte pattern finds the hook in any of these ROMs:
 | FireRed (BPRE rev 0) | 0x080005F0 |
 | LeafGreen (BPGE rev 1) | 0x08000604 |
 | Ruby/Sapphire USA rev 1 (AXVE/AXPE) | 0x08000430 |
+| Ruby USA rev 2 (AXVE, from the cartridge in session 39) | 0x08000430 |
 | Ruby Japan (AXVJ) | 0x08000434 |
 | Ruby Spain, Germany, France, Italy | 0x08000564 |
 
