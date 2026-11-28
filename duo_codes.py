@@ -438,7 +438,7 @@ def main(argv=None, transport=None):
             return None
     import maxduo_saves as Msav, duo_events as W
     duo = Msav.MaxDuo(transport or Msav.UsbTransport())
-    duo.hello()
+    duo.connect(wait_s=60)             # clears any packet left over from an interrupted run
     W.upload(duo, Msav.LAB_STAGE, img, None)
     reply = duo.ask(W.CMD_RUN)
     if reply != (W.CMD_RUN, W.RUN_ACK):

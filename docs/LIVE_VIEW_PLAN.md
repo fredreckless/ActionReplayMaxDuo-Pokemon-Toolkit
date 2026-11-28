@@ -39,7 +39,8 @@ saves. Built on Datel's own in-game code engine ([AR_ENGINE.md](AR_ENGINE.md)).
   low byte = hook type (1-4 install a hook, 0 none), bits 8-14 = codes per call. Ruby's real master code
   (hook address and type) comes from stage B.
 - **Session 40 (28 November):** Datel's start-with-codes routine, called from the PC (`duo_codes.py`), started Ruby USA rev 2 with codes on hardware (hook 0x08000430, read from the cartridge in session 39). That covers most of stage B. `duo_live.py launch` now sends the live engine the same way.
-- **Next:** read the block back (stage B, read-only), then stage D with Fred's yes.
+- **Stage D works on hardware (session 41, 28 November).** The block read-back matched the reconstruction. `duo_live.py launch` started Ruby with the live engine. A 90 s link test made 404 of 404 reads through the intro, the title screen and loading the save. `duo_live.py party` read the real party (species, level, HP, nature, IVs, EVs) from the running game in 1.4 s. One earlier attempt stalled after a few reads; its cause is still open.
+- **Next:** stage E features (live IVs in battle, RNG frame, auto-backup on save), and a long soak to catch the stall.
 
 ## The questions each stage answers
 

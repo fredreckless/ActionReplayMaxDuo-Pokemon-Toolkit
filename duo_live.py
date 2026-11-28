@@ -108,7 +108,7 @@ def launch(argv, transport=None):
     if not o.yes and input("This writes the DUO's 8 KB code block, then starts the game. Type YES: ").strip() != "YES":
         print("Nothing sent."); return None
     import maxduo_saves as Msav, duo_events as W
-    duo = Msav.MaxDuo(transport or Msav.UsbTransport()); duo.hello()
+    duo = Msav.MaxDuo(transport or Msav.UsbTransport()); duo.connect(wait_s=60)
     W.upload(duo, Msav.LAB_STAGE, img, None)
     reply = duo.ask(W.CMD_RUN)
     if reply != (W.CMD_RUN, W.RUN_ACK):
@@ -136,6 +136,31 @@ def main(argv=None, transport=None):
         every = float(argv[1]) if len(argv) > 1 else 3
         while True:
             print(time.strftime("%H:%M:%S")); show(party(link)); time.sleep(every)
+    if cmd == "linktest":                     # one 8-byte read every 0.2 s, logged with times, never giving up
+        secs = float(argv[1]) if len(argv) > 1 else 120
+        t0, ok, bad, last = time.time(), 0, 0, None
+        log = open(os.path.join(HERE, "lab_results", "linktest.txt"), "a")
+        for _ in range(8):                    # a reply left over from an earlier run would shift every answer
+            try:
+                transport.read(100)
+            except Exception:
+                break
+        while time.time() - t0 < secs:
+            try:
+                transport.write(b"CBW" + bytes([READ8]) + struct.pack("<I", 0x080000A0), 500)
+                data = bytes(transport.read(500))
+                state = "ok " + data.hex()
+                ok += 1
+            except Exception as e:
+                state = "FAIL " + type(e).__name__ + " " + str(e)[:60]
+                bad += 1
+            if state[:4] != (last or "")[:4]:
+                line = f"{time.time() - t0:7.2f}s  {state}  (ok {ok}, failed {bad})"
+                print(line, flush=True); log.write(line + "\n"); log.flush()
+            last = state
+            time.sleep(0.2)
+        print(f"done: ok {ok}, failed {bad}")
+        return ok, bad
     if cmd == "peek":
         addr, n = int(argv[1], 0), int(argv[2], 0) if len(argv) > 2 else 16
         data = link.read(addr, n)
