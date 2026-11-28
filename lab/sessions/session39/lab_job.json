@@ -1,0 +1,13 @@
+{
+ "id": "session39 find ReadKeys on the cartridge",
+ "jobs": [
+  {
+   "id": "session39 header and 0x08000400-0x080006FF",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session39/s39_hook.json"
+   ]
+  }
+ ]
+}
