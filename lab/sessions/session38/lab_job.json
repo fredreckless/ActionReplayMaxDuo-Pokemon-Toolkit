@@ -1,0 +1,13 @@
+{
+ "id": "session38 stage B",
+ "jobs": [
+  {
+   "id": "session38 the AR block after a start with codes",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session38/s38_block.json"
+   ]
+  }
+ ]
+}
