@@ -4,6 +4,8 @@
     python duo_live.py party            # the party, decoded: species, level, nature, IVs, EVs, moves
     python duo_live.py watch [SECONDS]  # the party again every few seconds
     python duo_live.py peek ADDR [N]    # N bytes of the game's memory (hex)
+    python duo_live.py battle           # the opponent's Pokemon in a battle: IVs and nature
+    python duo_live.py soak [SECONDS]   # the party every few seconds, logged with timings (a stall test)
     python duo_live.py launch --game AXVE --rev 2 [--write-block]   # start the game with the live engine
 
 Needs the Reckless live engine running at the game's Action Replay hook (docs/LIVE_VIEW_PLAN.md,
@@ -78,6 +80,28 @@ def show(mons):
               f"{m['nature']:<8} IVs {iv}  EVs {ev}{'  SHINY' if m['shiny'] else ''}{'  (egg)' if m['egg'] else ''}")
 
 
+# The opponent's party (gEnemyParty). Emerald and FireRed/LeafGreen: right after/before gPlayerParty in pret's
+# maps. Ruby/Sapphire: 0x030045C0 in pret's pokeruby map (0x030045B8 is checked too, by the checksum).
+ENEMY_AT = {"AXV": (0x030045C0, 0x030045B8), "AXP": (0x030045C0, 0x030045B8), "BPE": (0x02024744,),
+            "BPR": (0x0202402C,), "BPG": (0x0202402C,)}
+
+
+def enemy(link):
+    """The opponent's Pokemon (wild or trainer), first slot found with a good checksum."""
+    import duo_events as W
+    code = game_code(link)
+    for at in ENEMY_AT.get(code[:3], ()):
+        raw = link.read(at, 100)
+        if any(raw):
+            try:
+                f, problems = W.parse_pk3(raw)
+            except ValueError:
+                continue
+            if not problems:
+                return at, decode_party(bytes([1]), raw)
+    return None, []
+
+
 def party(link):
     code = game_code(link)
     if code[:3] not in PARTY_AT:
@@ -126,6 +150,11 @@ def main(argv=None, transport=None):
         transport = M.UsbTransport()
     link = LiveLink(transport)
     cmd = argv[0] if argv else "party"
+    for _ in range(8):                        # a reply left over from an interrupted run would shift every answer
+        try:
+            transport.read(60)
+        except Exception:
+            break
     if cmd == "party":
         t0 = time.time()
         mons = party(link)
@@ -136,6 +165,14 @@ def main(argv=None, transport=None):
         every = float(argv[1]) if len(argv) > 1 else 3
         while True:
             print(time.strftime("%H:%M:%S")); show(party(link)); time.sleep(every)
+    if cmd == "battle":                       # the opponent's Pokemon, with its hidden IVs and nature
+        at, mons = enemy(link)
+        if not mons:
+            print("No opponent found (not in a battle, or this game's address isn't known).")
+            return []
+        print(f"Opponent (at {at:#010x}):")
+        show(mons)
+        return mons
     if cmd == "linktest":                     # one 8-byte read every 0.2 s, logged with times, never giving up
         secs = float(argv[1]) if len(argv) > 1 else 120
         t0, ok, bad, last = time.time(), 0, 0, None
@@ -161,6 +198,43 @@ def main(argv=None, transport=None):
             time.sleep(0.2)
         print(f"done: ok {ok}, failed {bad}")
         return ok, bad
+    if cmd == "soak":                         # the party every few seconds: changes, timings and any stall, logged
+        secs = float(argv[1]) if len(argv) > 1 else 600
+        every = float(argv[2]) if len(argv) > 2 else 3
+        log = open(os.path.join(HERE, "lab_results", "soak.txt"), "a")
+        def say(line):
+            line = time.strftime("%H:%M:%S ") + line
+            print(line, flush=True); log.write(line + "\n"); log.flush()
+        for _ in range(8):
+            try:
+                transport.read(100)
+            except Exception:
+                break
+        t0, reads, fails, last, times = time.time(), 0, 0, None, []
+        say(f"soak for {secs:.0f} s, party every {every} s")
+        while time.time() - t0 < secs:
+            t1 = time.time()
+            try:
+                mons = party(link)
+                reads += 1
+                times.append(time.time() - t1)
+                now = [(m["dex"], m["level"], m["hp"][0], m["hp"][1]) for m in mons]
+                if now != last:
+                    say("party: " + ", ".join(f"{m['name'].strip()} Lv{m['level']} HP {m['hp'][0]}/{m['hp'][1]}" for m in mons)
+                        + f"  (read in {times[-1]:.1f} s)")
+                last = now
+            except BaseException as e:
+                if isinstance(e, KeyboardInterrupt):
+                    break
+                fails += 1
+                say(f"FAIL after {time.time() - t1:.1f} s: {type(e).__name__} {str(e)[:80]}")
+                time.sleep(2)
+            time.sleep(every)
+        if times:
+            times.sort()
+            say(f"done: {reads} party reads, {fails} failed; read time median {times[len(times)//2]:.2f} s, "
+                f"max {times[-1]:.2f} s; {link.requests} requests")
+        return reads, fails
     if cmd == "peek":
         addr, n = int(argv[1], 0), int(argv[2], 0) if len(argv) > 2 else 16
         data = link.read(addr, n)
