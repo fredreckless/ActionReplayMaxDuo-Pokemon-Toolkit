@@ -43,7 +43,7 @@ jobs:
           pip install markdown
           python site/build.py
           mkdir _site
-          cp -r site/*.html site/assets site/media _site/
+          cp -r site/*.html site/sitemap.xml site/assets site/media _site/
           rm -f _site/PLAN.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -17,6 +17,9 @@ Each page starts with a small front matter:
 import html, json, os, re, sys
 import markdown
 
+BASE = "https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/"
+DEFAULT_DESC = ("A toolkit and research wiki for the Action Replay MAX DUO: Gen 3 Pokémon trades, battles, Mystery Gift, "
+                "Mystery Event and Record Mixing from a PC, plus the DUO's registers, USB protocol and lab notebook.")
 GH = "https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, "content")
@@ -137,7 +140,9 @@ def build():
             pn += f'<a class="next" href="{next_p["slug"]}.html">{html.escape(next_p["title"])} &rarr;</a>'
         crumbs = f'<a href="index.html">Home</a> / {html.escape(p["section"])}' if p["slug"] != "index" else "Home"
         out = (template.replace("{{title}}", html.escape(p["title"]))
-               .replace("{{description}}", html.escape(p.get("summary", "")))
+               .replace("{{description}}", html.escape(p.get("summary", "") or DEFAULT_DESC))
+               .replace("{{url}}", BASE + ("" if p["slug"] == "index" else p["slug"] + ".html"))
+               .replace("{{base}}", BASE)
                .replace("{{nav}}", nav(pages, p["slug"]))
                .replace("{{crumbs}}", crumbs)
                .replace("{{status}}", badge(p.get("status", "")))
@@ -151,7 +156,26 @@ def build():
     with open(os.path.join(HERE, "assets", "search.js"), "w", encoding="utf-8") as f:
         f.write("window.SITE_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n")
     workshop()
+    seo([p for p in order if not p.get("hidden")])
     print(f"built {len(order)} pages")
+
+
+def seo(pages):
+    """sitemap.xml: every visible page, dated by its source file."""
+    import datetime
+    rows = []
+    for p in pages:
+        src = os.path.join(CONTENT, p["slug"] + ".md")
+        day = datetime.date.fromtimestamp(os.path.getmtime(src)).isoformat()
+        loc = BASE + ("" if p["slug"] == "index" else p["slug"] + ".html")
+        rows.append(f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>")
+    if os.path.exists(os.path.join(HERE, "workshop.html")):
+        rows.append(f"  <url><loc>{BASE}workshop.html</loc></url>")
+    with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "\n".join(rows) + "\n</urlset>\n")
+    # No robots.txt: Google only reads one at the domain's root, which a project site doesn't own.
+    # Submit the sitemap in Google Search Console instead.
 
 
 def workshop():
