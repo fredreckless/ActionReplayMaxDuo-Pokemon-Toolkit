@@ -42,17 +42,26 @@ Teardown photos are on [Hardware](hardware.html); the full note is [MAX DUO hard
 
 ## Inside the control area
 
-Read offline from how Datel's firmware uses it ([full note](lib-registers.html), with confidence for every line):
+First read offline from how Datel's firmware uses it, then **measured on the real DUO in sessions 32–37** (28 November 2026; [full note](lib-registers.html)):
 
-- **24 registers** between 0x09FE0000 and 0x09FE02E0, plus 0x09FFE140 (written 0x0FF0 whenever Datel maps itself back).
-- **LINK_IN (0x09FE01C0):** bits 0–7 a byte from the USB chip, bit 8 its strobe, bit 10 the **AR button** (System Test's "AR Button : DOWN"), bit 12 serial data in, bits 13–14 the **AR switch** (bit 9 on the other board variant, chosen by 0x09FE0160).
-- **LINK_OUT (0x09FE01E0):** bits 0–7 a byte to the USB chip, bit 8 the GBA's strobe, and bits 10–12 a **bit-banged SPI port** (select, clock, data out) – almost certainly the DS card's save chip, behind the DS commands and System Test's "DS Capacity".
-- **Four write-only slots** (an address and a 16-bit value each, written by one routine) – our interpretation: the hardware behind Action Replay *ROM patch* codes.
-- **Mapping 0x0067** opens a code window at **0x09FE0400** that Datel's in-game routines jump into before settling on 0x0007 (the game with the Action Replay attached).
+- **Only 0x09FE0000–0x09FE01FF is decoded.** At rest it all reads 0 except **0x09FE0080 = 0x0FF0**, LINK_IN and LINK_OUT; nothing there changes on its own. From **0x09FE0200 up** every read is open bus (the address bits), with no mirrors.
+- **0x09FFE140 is not a readable register:** the "0xF0A0" we recorded in October is simply open bus. Datel still writes 0x0FF0 to it.
+- **LINK_IN (0x09FE01C0, also readable at 0x01C2):** bits 0–7 a byte from the USB chip, bit 8 its strobe, bit 10 the **AR button** (System Test's "AR Button : DOWN"), bit 12 serial data in, bits 13–14 the **AR switch**, bit 15 high. It reads **0xF5xx** at rest and never flickers (4,000 samples at full speed).
+- **LINK_OUT (0x09FE01E0):** bits 0–7 a byte to the USB chip, bit 8 the GBA's strobe, bits 10–12 a **bit-banged SPI port** (select, clock, data out) – almost certainly the DS card's save chip. It reads back as **0x0002**, not the GBA's last write.
+- **Four write-only slots** (an address and a 16-bit value each, at 0x09FE0060–0x02E0) – our interpretation: the hardware behind Action Replay *ROM patch* codes. They read as open bus; what they do needs a write test.
+- **Mapping 0x0067** opens a code window at **0x09FE0400** that Datel's in-game routines jump into before settling on 0x0007. With the DUO mapped the window reads as open bus.
+- **With the game mapped** (0x0101, 0x0007 or 0x0001) the whole control area reads as open bus: a running game cannot see the Action Replay's registers.
 
 Datel's USB command table (0x080074A8) answers only 14 of the 38 command numbers at the top level; the checksum and acknowledgement codes (0x16, 0x18, 0x19, 0x1F) are read inside transfers, never dispatched. The analysers are described in [Probes and analysers](lib-probes.html).
 
-None of this has been read on hardware yet beyond LINK_IN/OUT, 0x09FE0160 and 0x09FFE140. [Session 32](lab-session32.html) is a set of read-only probes, already tested in the simulator, that will check it.
+## Save chip, flash and bus (sessions 32–37)
+
+- **Sanyo save chip:** it **ignores the AA-55-F0 exit from ID mode** (seven waits up to 0x40000) and obeys a lone F0. In ID mode it reads 62 13 00 00 repeating. ID mode and the selected bank **survive remapping and a DUO restart**; only power-cycling the cartridge resets them. (A stuck ID mode once made a cartridge report call a genuine Ruby a reproduction – both tools are fixed.)
+- **Save bus:** 8 bits wide (16-bit reads give each byte twice, 32-bit four times); the chip **repeats every 64 KB** up to 0x0FFFFFFF; it wakes on the first ROM read and stays awake while mapped (8 s idle), sleeping only on a remap.
+- **DUO flash:** 117 of 128 4 KB pages used, 8 blank (in Datel's storage), 3 zero; the mirror at 0x08080000 is a full copy except the mapping register (F0 0F vs 00 00). It reads correctly at all 16 ROM wait states.
+- **Game ROM timing:** 2-cycle first access flips a single bit (bit 1) in a few bytes of some pages, mostly repeatably; the games' own 0x4317 is clean.
+- **Open bus:** 8- and 16-bit reads return the address bits by halfword; a 32-bit read repeats the low halfword. Nothing else is mapped anywhere in the 32 MB cartridge space.
+- **Ruby's ROM** has data to ~6.75 MB and a second stretch at 13–14.7 MB, FF elsewhere to 16 MB.
 
 ## Rules the hardware taught us
 
@@ -66,6 +75,9 @@ None of this has been read on hardware yet beyond LINK_IN/OUT, 0x09FE0160 and 0x
 **Speed:** about 2.6 s fixed plus about 18 ms per 8-byte packet pair (≈9 ms each way). Run-length compression makes a near-empty bank take about 10 s and a 9-hour Pokémon save about 24 s per 64 KB bank. 21 consecutive backups of one cartridge were byte-identical.
 
 ## The USB protocol
+
+- **The chip:** "Datel" / "GBA Link", USB 1.1, bus-powered (100 mA); interrupt IN every 10 ms, OUT every 1 ms. Asking for string descriptors it doesn't have can knock it off the bus (it re-enumerates by itself).
+- **Timing (sessions 32, 36, 37):** about 8 ms per packet each way, so a round trip with Reckless is ~16 ms; Datel's HELLO takes ~48 ms because Datel's main loop checks for packets only every few frames. 1,300 timed round trips and repeated long streams: no errors. A DUO restart answers again in 0.50 s.
 
 - USB ID **05FD:DAAE** (InterAct), low-speed; interrupt OUT **0x02**, IN **0x81**.
 - Every message is **8 bytes**: PC→DUO `"CBW"` + command + 32-bit LE argument; DUO→PC `"SBW"` + code + 32-bit value.
@@ -93,7 +105,7 @@ Full detail, including the stream and staging formats: [The MAX DUO's USB protoc
 | FireRed | BPRE | 1 | 0x086FBF74 |
 | LeafGreen | BPGE | 1 | 0x086FB860 |
 
-All four use 16 MB ROM chips with data below 8 MB and open bus from 16 MB. Searching for the tag runs at about 1 s per MB; known games skip it.
+All four use 16 MB ROM chips, FF-padded, with open bus from 16 MB (Ruby: data to ~6.75 MB and again at 13–14.7 MB). Searching for the tag runs at about 1 s per MB; known games skip it.
 
 ## Being a Wireless Adapter
 
@@ -143,14 +155,13 @@ That **two-phase commit** is the game's link save; leaving it out gives a save b
 
 ## How faithful the simulator is
 
-Every recorded lab result has been replayed through the simulated DUO ([Simulator accuracy](lib-simulator-accuracy.html)). Of 347 behaviour comparisons, 342 agree; the five that don't all come from one finding: on the Sanyo save chip, the three-write exit from ID mode didn't take effect within a short wait, where the model exits at once. Session 32's `p_idexit` will pin it down before the model is changed.
+Every recorded lab result – 136 runs from October to session 37 – has been replayed through the simulated DUO ([Simulator accuracy](lib-simulator-accuracy.html)). After the model was corrected with this month's measurements, **1,808 of 1,813 behaviour comparisons agree**; the five that don't are 32-bit reads of open bus, which the test harness renders as memory. 31 of 46 tracked behaviours are now checked against hardware.
 
 ## Open questions
 
 - Why the friend Mystery Gift over the air never closes (READY_CLOSE unanswered).
 - The Battle Tower's failures in the European Emerald builds ([matrix](virtual-duo.html#the-cross-language-matrix)).
-- Whether the ~9 ms per USB transfer is the Cypress chip or Windows' polling (session 32's `usb` probe reads the descriptors).
-- What the control registers hold at rest, how the Actel decodes its addresses, and whether the four slots are ROM-patch hardware (session 32).
+- What the four write-only slots, the 0x0067 window and the 0x0FF0 register do (needs a write test), and how the AR switch, AR button and DS card show on LINK_IN (needs someone at the console).
 - What maxbtl's 0x88/0x77 parameter-block reads are for, and which Box modes handle the Hall of Fame.
 
 The working lists are in [Hardware queue](lib-hardware-queue.html) and [Roadmap](lib-roadmap.html).
