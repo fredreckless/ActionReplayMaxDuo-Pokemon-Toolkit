@@ -1,0 +1,3 @@
+version 0x09: n=1000, errors 0; min 9.81, median 16.00, 99% 24.13, max 26.10 ms
+HELLO 0x02: n=300, errors 0; min 13.51, median 48.01, 99% 56.69, max 57.17 ms
+restart to HELLO answered: 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.52, 0.50, 0.50, 0.52 s (median 0.50)

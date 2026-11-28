@@ -246,7 +246,11 @@ def compare(verbose=False, budget_s=150):
                     sim = Sim()
                 sim_res = sim.run(keep)
             except Exception as e:
-                skipped.append((name, f"simulator refused or failed: {type(e).__name__}: {str(e)[:80]}")); continue
+                why = "the simulator stops on wide save-area reads (a guard for the toolkit's own code)" \
+                    if "save bus is 8 bits wide" in str(e) else f"simulator refused or failed: {type(e).__name__}: {str(e)[:80]}"
+                skipped.append((name, why))
+                sim = None                      # start a fresh simulated DUO for the next run
+                continue
             json.dump([(o, a, n, d.hex()) for o, a, n, d in sim_res], open(cache, "w"))
         if len(sim_res) != len(hw_res):
             skipped.append((name, f"{len(hw_res)} recorded results, {len(sim_res)} from the script")); continue
@@ -277,13 +281,15 @@ def compare(verbose=False, budget_s=150):
             if sh is None:
                 continue
             area = ("control area" if 0x09FE0000 <= addr < 0x0A000000 else "header overlay" if 0x08000020 <= addr < 0x080000A0
-                    else "save chip" if 0x0E000000 <= addr < 0x0F000000 else "cartridge space" if 0x08000000 <= addr < 0x0A000000
+                    else "save chip" if 0x0E000000 <= addr < 0x10000000 else "cartridge space" if 0x08000000 <= addr < 0x0A000000
                     else "other")
             if sh == "data" and ss.startswith("exact:"):
                 ss = "data"
             content = (0x08000000 <= addr < 0x08100000 and not (0x08000020 <= addr < 0x080000A0)
                        and (mapped == 0x0120 or addr < 0x08800000)) or (mapped != 0x0120 and 0x08000000 <= addr < 0x09000000
                        and not (0x08000020 <= addr < 0x080000A0))
+            if addr < 0x08000000:
+                content = True            # the GBA's own RAM: power-on patterns and program state, not the DUO
             structural = {"openbus"}
             if area == "save chip" and sh != ss and "ff" not in (sh, ss) and not sh.startswith("exact") \
                     and not ss.startswith("exact"):

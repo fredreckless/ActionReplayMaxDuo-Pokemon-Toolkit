@@ -1,0 +1,21 @@
+{
+ "id": "session37b",
+ "jobs": [
+  {
+   "id": "session37 s37b_savemirror",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session37/s37b_savemirror.json"
+   ]
+  },
+  {
+   "id": "session37 s37b_mirrortail",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session37/s37b_mirrortail.json"
+   ]
+  }
+ ]
+}

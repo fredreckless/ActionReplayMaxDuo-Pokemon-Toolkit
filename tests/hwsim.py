@@ -197,6 +197,8 @@ class Hw:
         mu.mem_map(ROM, ROM_MAPPED, UC_PROT_READ | UC_PROT_EXEC)
         mu.mmio_map(CTRL, CTRLSZ, self.on_ctrl_read, None, self.on_ctrl_write, None)
         mu.mem_map(SAVE, 0x10000, UC_PROT_READ)
+        # the save chip repeats every 64 KB up to 0x0FFFFFFF (session 37b, hardware): the mirrors go through the core
+        mu.mmio_map(SAVE + 0x10000, 0x02000000 - 0x10000, self.on_save_mirror_read, None, self.on_save_mirror_write, None)
         # beyond the cartridge (open bus: the GBA returns the address bits), as the core reads it
         mu.mem_write(ROM + self.view, beyond_cartridge(self.core, self.view))
         self.show_duo()
@@ -858,6 +860,15 @@ class Hw:
             self.bad.append("save read with interrupts enabled")
         if self.mapped is not None and wc & 3 != 3:
             self.bad.append(f"save read with WAITCNT {wc:#x}")
+
+    def on_save_mirror_read(self, uc, offset, size, _):
+        v, r = self.core.read(SAVE + ((0x10000 + offset) & 0xFFFF), size)
+        if r.flags & duocore.F_BAD:
+            self.bad.append(r.msg)
+        return v
+
+    def on_save_mirror_write(self, uc, offset, size, value, _):
+        self.apply(self.core.write(SAVE + ((0x10000 + offset) & 0xFFFF), size, value))
 
     def on_save_write(self, mu, access, addr, size, value, _):
         # the save chip's command decoder, its sleep and every save-changing write: the core

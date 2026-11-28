@@ -211,7 +211,7 @@ static uint8_t rom_byte(const duo_t *d, uint32_t off) {
     if (off >= d->game_len) return open_bus(off);            /* the game's ROM chip, FF-padded */
     uint8_t b = d->game[off];
     if (too_fast(d->waitcnt) && off >= 0x100 && off < 0x80000 && ((off - 0x100) & 0xFFF) == 0)
-        b ^= 0x01;                                           /* 2-cycle first access: misread */
+        b ^= 0x02;                       /* 2-cycle first access: misread (bit 1 flipped on hardware, session 37) */
     return b;
 }
 
