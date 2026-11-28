@@ -4,14 +4,12 @@ The simulator (`virtual/core/duocore.c`, driven by `tests/hwsim.py` and the Virt
 the hardware facts behind it. This page keeps score: every behaviour, where the knowledge comes from, and
 whether the model has been compared with the real DUO. Made by `tools/probes/behaviours.py --write`.
 
-**46 behaviours: 31 checked against hardware, 7 modelled but not yet checked, 7 missing, 1 where hardware disagrees with the model.**
+**47 behaviours: 31 checked against hardware, 10 modelled but not yet checked, 5 missing, 1 where hardware disagrees with the model.**
 
 | Behaviour | Source | Status | Settled by |
 |---|---|---|---|
 | A 32-bit read of open bus repeats the low halfword | measured (session 33) | **disagrees** | s33_openbus |
 | EEPROM saves | - | **missing** | - |
-| Mapping 0x0067 opens a code window at 0x09FE0400 (with the DUO mapped it reads as open bus) | datel-code + measured (session 32) | **missing** | needs a write the lab forbids |
-| Four address/value slots (ROM patch hardware?) - write-only | datel-code (interpretation) | **missing** | needs writes |
 | A DUO restart answers HELLO again after 0.50 s (ten of ten) | measured (session 37) | **missing** | pc_soak |
 | DS card save chip over SPI on LINK_OUT 10-12 / LINK_IN 12 | datel-code | **missing** | a DS card |
 | USB 1.1 'Datel' / 'GBA Link', bus-powered 100 mA, IN 10 ms / OUT 1 ms; string requests beyond the two it has can knock it off the bus | measured (sessions 32, 36) | **missing** | usb, usb_deep |
@@ -21,6 +19,9 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 | SST command set (program, sector/block/chip erase, ID) | datasheet | **modelled** | - |
 | After the image (0x0802EAC4-0x0802FFFF) the flash holds zeros; 0x0803C000-0x0803FFFF is 99% blank | measured (session 32) | **modelled** | p_flash |
 | SST 39VF400A answers ID BF/2780 in software-ID mode | measured (October) | **modelled** | - |
+| Mapping 0x0067 shows the AR block (DUO flash 0x08020000) at 0x09FE0000 from 0x0200 up, with LINK and 0x0180/0x01A0 still answering; switching 0x0007<->0x0067 keeps the save chip awake | datel-code (Datel's engine runs on the model) | **modelled** | live view stage B/D |
+| The header overlay shows the AR block's +0x20 (the trampoline) - zeros while no codes are set | datel-code; consistent with sessions 32-34 | **modelled** | live view stage B |
+| Six address/value ROM-patch slots (two for the hook's BL, four for ROM-patch codes), applied in mappings 0x0007/0x0067 | datel-code (Datel's engine runs on the model) | **modelled** | live view stage B/D |
 | The USB chip holds one packet with the GBA off | measured (session 2b, session 32 start-up) | **modelled** | - |
 | 2-cycle first access flips a single bit (bit 1) in a few bytes of some pages; the same pages fail most passes with the same wrong result, others only sometimes; 3-cycle (0x4317) is clean | measured (sessions 3, 32-37) | **modelled** | s35_waitfast, s37_faultrep |
 | Nothing else mapped in the 32 MB cartridge space, DUO or game mapped | measured (session 32) | **checked** | p_busmap |
@@ -61,8 +62,8 @@ Made by `tools/probes/sim_vs_hw.py`: every recorded lab result replayed through 
 by content-independent signature (see the tool's notes).
 
 - recorded script runs: 136; replayed: 136; skipped: 0; lab probe runs: 2
-- results compared: 1813; **match: 1808**; **mismatch: 5**
-- set aside as contents, not behaviour: 1778 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)
+- results compared: 1808; **match: 1803**; **mismatch: 5**
+- set aside as contents, not behaviour: 1783 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)
 
 | Area | Match | Mismatch | Contents (not compared) |
 |---|---|---|---|
@@ -70,7 +71,7 @@ by content-independent signature (see the tool's notes).
 | control area | 284 | 0 | 0 |
 | save chip | 134 | 0 | 11 |
 | cartridge space | 1359 | 5 | 1500 |
-| other | 21 | 0 | 267 |
+| other | 16 | 0 | 272 |
 
 ## Mismatches
 

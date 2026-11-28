@@ -46,7 +46,7 @@
 <p>The simulator (<code>virtual/core/duocore.c</code>, driven by <code>tests/hwsim.py</code> and the Virtual DUO) is only as good as
 the hardware facts behind it. This page keeps score: every behaviour, where the knowledge comes from, and
 whether the model has been compared with the real DUO. Made by <code>tools/probes/behaviours.py --write</code>.</p>
-<p><strong>46 behaviours: 31 checked against hardware, 7 modelled but not yet checked, 7 missing, 1 where hardware disagrees with the model.</strong></p>
+<p><strong>47 behaviours: 31 checked against hardware, 10 modelled but not yet checked, 5 missing, 1 where hardware disagrees with the model.</strong></p>
 <table>
 <thead>
 <tr>
@@ -68,18 +68,6 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>-</td>
 <td><strong>missing</strong></td>
 <td>-</td>
-</tr>
-<tr>
-<td>Mapping 0x0067 opens a code window at 0x09FE0400 (with the DUO mapped it reads as open bus)</td>
-<td>datel-code + measured (session 32)</td>
-<td><strong>missing</strong></td>
-<td>needs a write the lab forbids</td>
-</tr>
-<tr>
-<td>Four address/value slots (ROM patch hardware?) - write-only</td>
-<td>datel-code (interpretation)</td>
-<td><strong>missing</strong></td>
-<td>needs writes</td>
 </tr>
 <tr>
 <td>A DUO restart answers HELLO again after 0.50 s (ten of ten)</td>
@@ -134,6 +122,24 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>measured (October)</td>
 <td><strong>modelled</strong></td>
 <td>-</td>
+</tr>
+<tr>
+<td>Mapping 0x0067 shows the AR block (DUO flash 0x08020000) at 0x09FE0000 from 0x0200 up, with LINK and 0x0180/0x01A0 still answering; switching 0x0007&lt;-&gt;0x0067 keeps the save chip awake</td>
+<td>datel-code (Datel's engine runs on the model)</td>
+<td><strong>modelled</strong></td>
+<td>live view stage B/D</td>
+</tr>
+<tr>
+<td>The header overlay shows the AR block's +0x20 (the trampoline) - zeros while no codes are set</td>
+<td>datel-code; consistent with sessions 32-34</td>
+<td><strong>modelled</strong></td>
+<td>live view stage B</td>
+</tr>
+<tr>
+<td>Six address/value ROM-patch slots (two for the hook's BL, four for ROM-patch codes), applied in mappings 0x0007/0x0067</td>
+<td>datel-code (Datel's engine runs on the model)</td>
+<td><strong>modelled</strong></td>
+<td>live view stage B/D</td>
 </tr>
 <tr>
 <td>The USB chip holds one packet with the GBA off</td>
@@ -340,8 +346,8 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 by content-independent signature (see the tool's notes).</p>
 <ul>
 <li>recorded script runs: 136; replayed: 136; skipped: 0; lab probe runs: 2</li>
-<li>results compared: 1813; <strong>match: 1808</strong>; <strong>mismatch: 5</strong></li>
-<li>set aside as contents, not behaviour: 1778 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)</li>
+<li>results compared: 1808; <strong>match: 1803</strong>; <strong>mismatch: 5</strong></li>
+<li>set aside as contents, not behaviour: 1783 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)</li>
 </ul>
 <table>
 <thead>
@@ -379,9 +385,9 @@ by content-independent signature (see the tool's notes).</p>
 </tr>
 <tr>
 <td>other</td>
-<td>21</td>
+<td>16</td>
 <td>0</td>
-<td>267</td>
+<td>272</td>
 </tr>
 </tbody>
 </table>

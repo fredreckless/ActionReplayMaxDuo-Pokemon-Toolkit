@@ -25,7 +25,8 @@ B = [
     ("overlay", "Header 0x08000020-0x9F reads zero in every mapping and width", "measured (sessions 3, 3b)", "checked", "", "duocore.c OVERLAY_LO/HI"),
     ("mapreg-read", "0x0800009C reads F0 0F; its mirror 0x0808009C reads 00 00", "measured (sessions 3, 33)", "checked", "s33_overlay", "duocore.c MAPREG_READ"),
     ("maps", "Mapping 0x0120 = DUO; 0x0101/0x0007/0x0001 = game", "measured", "checked", "", "duocore.c mapped"),
-    ("map-0067", "Mapping 0x0067 opens a code window at 0x09FE0400 (with the DUO mapped it reads as open bus)", "datel-code + measured (session 32)", "missing", "needs a write the lab forbids", "-"),
+    ("map-0067", "Mapping 0x0067 shows the AR block (DUO flash 0x08020000) at 0x09FE0000 from 0x0200 up, with LINK and 0x0180/0x01A0 still answering; switching 0x0007<->0x0067 keeps the save chip awake", "datel-code (Datel's engine runs on the model)", "modelled", "live view stage B/D", "duocore.c (AR block window)"),
+    ("overlay-block", "The header overlay shows the AR block's +0x20 (the trampoline) - zeros while no codes are set", "datel-code; consistent with sessions 32-34", "modelled", "live view stage B", "duocore.c overlay"),
     ("open-bus", "Above the cartridge the GBA reads the address bits; 8- and 16-bit reads by halfword", "measured (sessions 3, 33)", "checked", "s33_openbus", "duocore.c open_bus"),
     ("open-bus-32", "A 32-bit read of open bus repeats the low halfword", "measured (session 33)", "disagrees", "s33_openbus", "duocore.c (fixed); tests/hwsim.py renders open bus as memory, so 32-bit reads there still differ"),
     ("rom-end", "Game ROM: data, FF padding to 16 MB, open bus from 16 MB (Ruby also has small non-FF islands near 13-14 MB)", "measured (sessions 3, 4, 32)", "checked", "p_busmap", "hwsim.make_game_rom"),
@@ -62,7 +63,7 @@ B = [
     ("at-switch", "AR switch on LINK_IN bits 13-14 (variant 0); OFF state", "datel-code", "modelled", "p_switch (needs a hand)", "duocore.c AT_SWITCH_ON"),
     ("ar-button", "AR button on LINK_IN bit 10 (clear = pressed)", "datel-code; idle state measured", "modelled", "p_switch (needs a hand)", "duocore.c LINK_IN_REST"),
     ("spi", "DS card save chip over SPI on LINK_OUT 10-12 / LINK_IN 12", "datel-code", "missing", "a DS card", "-"),
-    ("patch-slots", "Four address/value slots (ROM patch hardware?) - write-only", "datel-code (interpretation)", "missing", "needs writes", "-"),
+    ("patch-slots", "Six address/value ROM-patch slots (two for the hook's BL, four for ROM-patch codes), applied in mappings 0x0007/0x0067", "datel-code (Datel's engine runs on the model)", "modelled", "live view stage B/D", "duocore.c SLOTS"),
     ("bus-other", "Nothing else mapped in the 32 MB cartridge space, DUO or game mapped", "measured (session 32)", "checked", "p_busmap", "hwsim"),
 ]
 
