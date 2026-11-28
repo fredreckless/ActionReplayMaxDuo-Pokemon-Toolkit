@@ -151,66 +151,131 @@ if __name__ == "__main__" and "--live" not in sys.argv:
 
 
 # ---------------------------------------------------------------- the Reckless live engine
+class LiveMachine(Machine):
+    """The game with the Reckless live engine at the hook and duocore's USB chip behind LINK."""
+    def __init__(self, header_code=b"AXVE"):
+        sys.path[:0] = [os.path.join(ROOT, "virtual", "core"), os.path.join(ROOT, "tests")]
+        import duocore, live_engine
+        self.eng = live_engine.assemble()
+        self.core = duocore.Core(FW, b"\xff" * 0x100, "none", b"")
+        super().__init__([], 0)
+        self.rom[0xAC:0xB0] = header_code
+        blk = bytearray(self.block)
+        blk[0x400:0x400 + ENGINE_LEN] = bytes(ENGINE_LEN)
+        blk[0x400:0x400 + len(self.eng)] = self.eng
+        self.block = bytes(blk)
+        self.render()
+        self.n, self.per_call = 0, []
+        self.mu.hook_add(UC_HOOK_CODE, self.count, begin=CTRL + 0x400, end=CTRL + 0x400 + len(self.eng))
+        self.mu.hook_add(UC_HOOK_CODE, self.frame, begin=HOOK + 4, end=HOOK + 5)
+        self.program_hook()
+        self.waiting, self.reply, self.pc = False, None, HOOK | 1
+        self.mu.reg_write(UC_ARM_REG_SP, 0x03007F00)
+        self.mu.reg_write(UC_ARM_REG_R6, 0x7FFFFFFF)
+        self.mu.reg_write(UC_ARM_REG_R7, 0)
+        self.frames = 0
+        self.started = False
+        # as the launcher will: the engine's state register says "started" and holds the strobe both
+        # sides agree on now (the link is idle when the game starts)
+        self.regs[0x0180] = 0x8000 | (self.core.link_in & 0x100)
+
+    def count(self, mu, addr, size, _):
+        self.n += 1
+
+    def frame(self, mu, addr, size, _):
+        self.per_call.append(self.n); self.n = 0
+        self.frames += 1
+        r = self.core.usb_take()
+        if r is not None:
+            self.reply = r
+            mu.emu_stop()
+
+    def on_ctrl_write(self, mu, access, addr, size, value, _):
+        if addr & ~1 == 0x09FE01E0:
+            self.core.write(addr & ~1, 2, value)
+        else:
+            super().on_ctrl_write(mu, access, addr, size, value, _)
+
+    def on_ctrl_read(self, mu, access, addr, size, value, _):
+        if addr & ~3 == 0x09FE01C0:
+            v, _r = self.core.read(0x09FE01C0, 2)
+            mu.mem_write(addr & ~1, struct.pack("<H", v))
+        else:
+            super().on_ctrl_read(mu, access, addr, size, value, _)
+
+    def run_frames(self, limit):
+        start = self.frames
+        while self.frames - start < limit and self.reply is None:
+            pc = (self.mu.reg_read(UC_ARM_REG_PC) | 1) if self.started else (HOOK | 1)
+            self.started = True
+            self.mu.emu_start(pc, LOOP_END, count=200_000)
+
+
+class SimTransport:
+    """What duo_live.py talks to: the PC's side of the USB chip, with the emulated game running between."""
+    def __init__(self, machine):
+        self.m = machine
+
+    def write(self, pkt, timeout=None):
+        self.m.reply = None
+        self.m.core.usb_from_pc(bytes(pkt))
+
+    def read(self, timeout=250):
+        self.m.run_frames(max(2, timeout // 16))           # ~16 ms a frame
+        if self.m.reply is None:
+            raise TimeoutError("no answer")
+        r, self.m.reply = self.m.reply, None
+        return r
+
+
+def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321):
+    """A Gen 3 Pokemon in the game's party form (synthetic), via the toolkit's own pk3 code."""
+    sys.path.insert(0, ROOT)
+    import duo_events as W
+    g = struct.pack("<HHIBBH", species, 0, exp, 0, 0, 0)
+    a = struct.pack("<4H4B", 33, 45, 0, 0, 35, 25, 0, 0)
+    e = bytes([4, 0, 0, 252, 0, 0]) + bytes(6)
+    iv = sum(v << (5 * i) for i, v in enumerate(ivs))
+    m = struct.pack("<BBHII", 0, 0, 5 | (2 << 7) | (4 << 11), iv, 0)
+    blocks = g + a + e + m
+    head = struct.pack("<II", pid, otid) + bytes([0xBB, 0xC8, 0xBF, 0xBB, 0xFF] + [0] * 5) + bytes([2, 0]) \
+        + bytes([0xC6, 0xBB, 0xFF, 0, 0, 0, 0]) + bytes(1)
+    data = head + struct.pack("<H", sum(struct.unpack("<24H", blocks)) & 0xFFFF) + bytes(2) + blocks
+    return W.pk3_party_form(data)
+
+
+def live_party_test():
+    """duo_live.py reads a (synthetic) Ruby party through the live engine and decodes it."""
+    sys.path.insert(0, ROOT)
+    import duo_live
+    m = LiveMachine(b"AXVE")
+    mons = [make_pk3(25, [31, 30, 29, 28, 27, 26]), make_pk3(280, [1, 2, 3, 4, 5, 6], pid=0x0BADF00D)]
+    m.mu.mem_write(0x03004350, bytes([2]))
+    m.mu.mem_write(0x03004360, b"".join(mons))
+    got = duo_live.main(["party"], transport=SimTransport(m))
+    ok = [(x["name"].lower(), x["ivs"]) for x in got] == [("pikachu", [31, 30, 29, 28, 27, 26]), ("torchic", [1, 2, 3, 4, 5, 6])]
+    print(f"duo_live party through the live engine: {ok} ({m.frames} frames)")
+    return ok
+
+
 def live_test(frames=40):
-    """The live engine in place of Datel's, with the DUO's real USB-chip model (duocore) behind
-    LINK_IN/LINK_OUT and a simulated PC asking for 64 bytes of 'party' at 0x02000000, 8 at a time."""
-    sys.path[:0] = [os.path.join(ROOT, "virtual", "core"), os.path.join(ROOT, "tests")]
-    import duocore, live_engine
-    eng = live_engine.assemble()
-    core = duocore.Core(FW, b"\xff" * 0x100, "none", b"")
-
-    class LiveMachine(Machine):
-        def __init__(self):
-            super().__init__([], 0)
-            blk = bytearray(self.block)
-            blk[0x400:0x400 + 0x5B4] = bytes(0x5B4)
-            blk[0x400:0x400 + len(eng)] = eng
-            self.block = bytes(blk)
-            self.render()
-            self.inside = 0
-            self.costs, self.n = [], 0
-            self.mu.hook_add(UC_HOOK_CODE, self.count, begin=CTRL + 0x400, end=CTRL + 0x400 + len(eng))
-
-        def count(self, mu, addr, size, _):
-            self.n += 1
-
-        def on_ctrl_write(self, mu, access, addr, size, value, _):
-            if addr & ~1 == 0x09FE01E0:
-                core.write(addr & ~1, 2, value)
-            else:
-                super().on_ctrl_write(mu, access, addr, size, value, _)
-
-        def on_ctrl_read(self, mu, access, addr, size, value, _):
-            if addr & ~3 == 0x09FE01C0:
-                v, _r = core.read(0x09FE01C0, 2)
-                mu.mem_write(addr & ~1, struct.pack("<H", v))
-            else:
-                super().on_ctrl_read(mu, access, addr, size, value, _)
-
+    """A simulated PC reads 64 bytes of 'party' at 0x02000000 through the live engine."""
     m = LiveMachine()
-    m.program_hook()
     party = bytes((i * 37 + 11) & 0xFF for i in range(64))
     m.mu.mem_write(0x02000000, party)
-    got, asked = bytearray(), [0]
-    per_call = []
-
-    def frame(mu, addr, size, _):
-        per_call.append(m.n); m.n = 0
-        r = core.usb_take()
-        if r is not None:
-            got.extend(r)
-        if core.turn == "pc" and asked[0] < 8 and len(got) == 8 * asked[0]:
-            core.usb_from_pc(b"CBW\x4c" + struct.pack("<I", 0x02000000 + 8 * asked[0]))
-            asked[0] += 1
-    m.mu.hook_add(UC_HOOK_CODE, frame, begin=HOOK + 4, end=HOOK + 5)
-    m.run(frames)
-    ok = bytes(got[:64]) == party
-    busy = [c for c in per_call if c > 40]
-    print(f"live engine ({len(eng)} bytes): read {len(got)} of 64 bytes, correct: {ok}; "
-          f"instructions per hook call: idle {min(per_call)}, with a packet up to {max(per_call)}; "
-          f"frames with a packet: {len(busy)}")
+    t = SimTransport(m)
+    got = bytearray()
+    for k in range(8):
+        t.write(b"CBW\x4c" + struct.pack("<I", 0x02000000 + 8 * k))
+        got += t.read()
+    ok = bytes(got) == party
+    busy = [c for c in m.per_call if c > 40]
+    print(f"live engine ({len(m.eng)} bytes): read {len(got)} of 64 bytes, correct: {ok}; "
+          f"instructions per hook call with a packet: up to {max(m.per_call)}; "
+          f"frames used: {m.frames} (with a packet: {len(busy)})")
     return ok
 
 
 if __name__ == "__main__" and "--live" in sys.argv:
     live_test()
+    live_party_test()

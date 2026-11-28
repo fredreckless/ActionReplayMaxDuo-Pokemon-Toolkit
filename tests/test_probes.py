@@ -88,7 +88,9 @@ def ar_engine():
     print(f"{'PASS' if ok1 else 'FAIL'} Datel's engine applies a code at the hook (5 calls, 0x0067 then 0x0007)")
     ok2 = A.live_test()
     print(f"{'PASS' if ok2 else 'FAIL'} the live engine serves 64 bytes of game RAM to the PC")
-    return (not ok1) + (not ok2)
+    ok3 = A.live_party_test()
+    print(f"{'PASS' if ok3 else 'FAIL'} duo_live.py decodes a Ruby party read through the live engine")
+    return (not ok1) + (not ok2) + (not ok3)
 
 
 def main():
