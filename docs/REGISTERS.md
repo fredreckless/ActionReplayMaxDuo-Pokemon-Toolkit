@@ -14,6 +14,18 @@ to be confirmed by the session 32 probes (`tools/probes/duo_probes.py`, below).
 
 ## The control area, 0x09FE0000-0x09FFFFFF
 
+**Measured on the real DUO (sessions 32-35, 28 November 2026):**
+
+- Only **0x09FE0000-0x09FE01FF** is decoded for reads. At rest everything there reads 0, except
+  0x09FE0080 (**0x0FF0**), LINK_IN at 0x09FE01C0 (0xF5xx with the switch ON; it also reads at 0x09FE01C2)
+  and LINK_OUT at 0x09FE01E0 (**0x0002**, not the GBA's last write). Nothing moved over ~2 s.
+- From **0x09FE0200 upwards** every read is open bus (the address bits): the four slot registers below
+  can be written but not read back, and nothing is mirrored at higher address bits.
+- **0x09FFE140 is not a readable register.** Its "0xF0A0" (October) is simply open bus; Datel's write of
+  0x0FF0 there may be what 0x09FE0080 shows, but that needs a write to test.
+- With the **game mapped** (0x0101, 0x0007 or 0x0001) the whole control area and 0x09FE0400 read as open
+  bus: the game cannot see the Action Replay's registers. The header overlay and mapping register remain.
+
 | Register | Datel's access | What it is | Confidence |
 |---|---|---|---|
 | 0x09FE0000 / 0x09FE0020 | write | A 32-bit value split into halves (written as an address in halfwords) | from the code |
@@ -27,7 +39,7 @@ to be confirmed by the session 32 probes (`tools/probes/duo_probes.py`, below).
 | 0x09FE0180, 0x09FE01A0 | read, write | Read, and written (0x0180 cleared to 0), by the same routines as the slots | from the code |
 | **0x09FE01C0** | read | **LINK_IN** (bits below) | measured + from the code |
 | **0x09FE01E0** | write | **LINK_OUT** (bits below) | measured + from the code |
-| 0x09FFE140 | write | Written 0x0FF0 every time Datel maps its own program back (routine 0x0800BA80, with mapping 0x0120). Reads 0xF0A0 | measured + from the code |
+| 0x09FFE140 | write | Written 0x0FF0 every time Datel maps its own program back (routine 0x0800BA80, with mapping 0x0120). Reads are open bus | measured + from the code |
 
 **The four slots.** One routine (0x0802E700) takes a slot number 0-3, a 32-bit value and a 16-bit
 value, and writes them to the three registers of that slot. Datel's Action Replay code formats
@@ -46,6 +58,7 @@ Unconfirmed, and deliberately not tested by writing (the lab allows no writes he
 | 10 | **AR Button**: System Test shows "AR Button : DOWN" when this bit is clear, otherwise UP | from the code (routine 0x0800BB2C) |
 | 12 | Serial data in (see LINK_OUT) | from the code (0x0800BBFC) |
 | 13, 14 | AR switch on variant-0 boards like this one: ON when both are set | from the code; switch behaviour seen on hardware |
+| 15 | Reads 1 at rest | measured (sessions 32-35) |
 | 12-15 | Datel's game-start routine waits while all four read 1 before handing over to the game | from the code |
 
 ## LINK_OUT (0x09FE01E0)

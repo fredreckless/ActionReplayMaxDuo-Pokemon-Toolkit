@@ -59,6 +59,18 @@ reproduced.</p>
 <strong>From the code</strong> means Datel's firmware plainly does it. <strong>Interpretation</strong> is our reading of why,
 to be confirmed by the session 32 probes (<code>tools/probes/duo_probes.py</code>, below).</p>
 <h2 id="the-control-area-0x09fe0000-0x09ffffff">The control area, 0x09FE0000-0x09FFFFFF</h2>
+<p><strong>Measured on the real DUO (sessions 32-35, 28 November 2026):</strong></p>
+<ul>
+<li>Only <strong>0x09FE0000-0x09FE01FF</strong> is decoded for reads. At rest everything there reads 0, except
+  0x09FE0080 (<strong>0x0FF0</strong>), LINK_IN at 0x09FE01C0 (0xF5xx with the switch ON; it also reads at 0x09FE01C2)
+  and LINK_OUT at 0x09FE01E0 (<strong>0x0002</strong>, not the GBA's last write). Nothing moved over ~2 s.</li>
+<li>From <strong>0x09FE0200 upwards</strong> every read is open bus (the address bits): the four slot registers below
+  can be written but not read back, and nothing is mirrored at higher address bits.</li>
+<li><strong>0x09FFE140 is not a readable register.</strong> Its "0xF0A0" (October) is simply open bus; Datel's write of
+  0x0FF0 there may be what 0x09FE0080 shows, but that needs a write to test.</li>
+<li>With the <strong>game mapped</strong> (0x0101, 0x0007 or 0x0001) the whole control area and 0x09FE0400 read as open
+  bus: the game cannot see the Action Replay's registers. The header overlay and mapping register remain.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -138,7 +150,7 @@ to be confirmed by the session 32 probes (<code>tools/probes/duo_probes.py</code
 <tr>
 <td>0x09FFE140</td>
 <td>write</td>
-<td>Written 0x0FF0 every time Datel maps its own program back (routine 0x0800BA80, with mapping 0x0120). Reads 0xF0A0</td>
+<td>Written 0x0FF0 every time Datel maps its own program back (routine 0x0800BA80, with mapping 0x0120). Reads are open bus</td>
 <td>measured + from the code</td>
 </tr>
 </tbody>
@@ -188,6 +200,11 @@ Unconfirmed, and deliberately not tested by writing (the lab allows no writes he
 <td>13, 14</td>
 <td>AR switch on variant-0 boards like this one: ON when both are set</td>
 <td>from the code; switch behaviour seen on hardware</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Reads 1 at rest</td>
+<td>measured (sessions 32-35)</td>
 </tr>
 <tr>
 <td>12-15</td>

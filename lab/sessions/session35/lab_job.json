@@ -1,0 +1,89 @@
+{
+ "id": "session35",
+ "jobs": [
+  {
+   "id": "session35 s35_waitfast",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_waitfast.json"
+   ]
+  },
+  {
+   "id": "session35 s35_bank1",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_bank1.json"
+   ]
+  },
+  {
+   "id": "session35 restart",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session35 s35_bankread",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_bankread.json"
+   ]
+  },
+  {
+   "id": "session35 s35_idon",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_idon.json"
+   ]
+  },
+  {
+   "id": "session35 restart",
+   "args": [
+    "--restart"
+   ]
+  },
+  {
+   "id": "session35 s35_idread",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_idread.json"
+   ]
+  },
+  {
+   "id": "session35 s35_clean",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_clean.json"
+   ]
+  },
+  {
+   "id": "session35 s35_linkfast",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_linkfast.json"
+   ]
+  },
+  {
+   "id": "session35 s35_layout",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_layout.json"
+   ]
+  },
+  {
+   "id": "session35 s35_clean",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session35/s35_clean.json"
+   ]
+  }
+ ]
+}

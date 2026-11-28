@@ -46,7 +46,7 @@
 <p>The simulator (<code>virtual/core/duocore.c</code>, driven by <code>tests/hwsim.py</code> and the Virtual DUO) is only as good as
 the hardware facts behind it. This page keeps score: every behaviour, where the knowledge comes from, and
 whether the model has been compared with the real DUO. Made by <code>tools/probes/behaviours.py --write</code>.</p>
-<p><strong>39 behaviours: 21 checked against hardware, 9 modelled but not yet checked, 8 missing, 1 where hardware disagrees with the model.</strong></p>
+<p><strong>42 behaviours: 26 checked against hardware, 8 modelled but not yet checked, 7 missing, 1 where hardware disagrees with the model.</strong></p>
 <table>
 <thead>
 <tr>
@@ -62,12 +62,6 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>measured (session 33)</td>
 <td><strong>disagrees</strong></td>
 <td>s33_openbus</td>
-</tr>
-<tr>
-<td>Are the control registers visible while the game is mapped?</td>
-<td>unknown</td>
-<td><strong>missing</strong></td>
-<td>session 34: s34_maps</td>
 </tr>
 <tr>
 <td>EEPROM saves</td>
@@ -148,22 +142,16 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>-</td>
 </tr>
 <tr>
-<td>128 KB Flash banks switched with AA-55-B0 then the bank number</td>
-<td>datasheet + games</td>
-<td><strong>modelled</strong></td>
-<td>session 34: s34_banks</td>
-</tr>
-<tr>
 <td>The USB chip holds one packet with the GBA off</td>
 <td>measured (session 2b, session 32 start-up)</td>
 <td><strong>modelled</strong></td>
 <td>-</td>
 </tr>
 <tr>
-<td>2-cycle first access corrupts some game ROM reads (Ruby; sequential checksums differ, 32 scattered reads didn't)</td>
-<td>measured (sessions 3, 32, 33)</td>
+<td>2-cycle first access corrupts a few game ROM pages (Ruby: 2-6 of 64 4 KB pages, which ones depends on the data and the setting); 3-cycle (0x4317) is clean</td>
+<td>measured (sessions 3, 32-35)</td>
 <td><strong>modelled</strong></td>
-<td>session 34: s34_wait2</td>
+<td>s35_waitfast</td>
 </tr>
 <tr>
 <td>Nothing else mapped in the 32 MB cartridge space, DUO or game mapped</td>
@@ -176,6 +164,12 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>measured (session 32)</td>
 <td><strong>checked</strong></td>
 <td>p_decode</td>
+</tr>
+<tr>
+<td>With the game mapped (0x0101, 0x0007, 0x0001) the control registers and 0x09FE0400 read as open bus; the overlay and mapping register stay</td>
+<td>measured (session 34)</td>
+<td><strong>checked</strong></td>
+<td>s34_maps</td>
 </tr>
 <tr>
 <td>The other decoded registers (0x09FE0000-0x01FF) read 0 at rest and stay still</td>
@@ -202,6 +196,12 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>s33_idpersist</td>
 </tr>
 <tr>
+<td>ID mode survives a DUO restart (the cartridge isn't power-cycled)</td>
+<td>measured (session 35)</td>
+<td><strong>checked</strong></td>
+<td>s35_idon</td>
+</tr>
+<tr>
 <td>LINK_IN/OUT: byte in bits 0-7, strobe bit 8, strict turn-taking</td>
 <td>measured + datel-code</td>
 <td><strong>checked</strong></td>
@@ -218,6 +218,12 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>measured (sessions 32, 33)</td>
 <td><strong>checked</strong></td>
 <td>p_regs, p_switch</td>
+</tr>
+<tr>
+<td>LINK_IN doesn't flicker at rest (4,000 samples at full speed)</td>
+<td>measured (session 35)</td>
+<td><strong>checked</strong></td>
+<td>s35_linkfast</td>
 </tr>
 <tr>
 <td>LINK_OUT reads 0x0002, not the GBA's last write</td>
@@ -268,6 +274,12 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>p_idexit, s33_reset</td>
 </tr>
 <tr>
+<td>128 KB Flash banks switched with AA-55-B0 then the bank number; the bank survives remapping and a DUO restart</td>
+<td>measured (sessions 34, 35)</td>
+<td><strong>checked</strong></td>
+<td>s34_banks, s35_bank1</td>
+</tr>
+<tr>
 <td>In ID mode the chip reads ID, 00, 00 repeating (Sanyo 62 13 00 00)</td>
 <td>measured (sessions 32, 33)</td>
 <td><strong>checked</strong></td>
@@ -278,6 +290,12 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <td>measured (early, sessions 1, 33)</td>
 <td><strong>checked</strong></td>
 <td>-</td>
+</tr>
+<tr>
+<td>The save chip answers straight after the wake read, no pause needed</td>
+<td>measured (session 34)</td>
+<td><strong>checked</strong></td>
+<td>s34_wake</td>
 </tr>
 <tr>
 <td>0x09FE0160 reads 0 on this DUO</td>
@@ -297,9 +315,9 @@ whether the model has been compared with the real DUO. Made by <code>tools/probe
 <p>Made by <code>tools/probes/sim_vs_hw.py</code>: every recorded lab result replayed through the simulated DUO and compared
 by content-independent signature (see the tool's notes).</p>
 <ul>
-<li>recorded script runs: 90; replayed: 90; skipped: 0; lab probe runs: 2</li>
-<li>results compared: 1266; <strong>match: 1261</strong>; <strong>mismatch: 5</strong></li>
-<li>set aside as contents, not behaviour: 815 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)</li>
+<li>recorded script runs: 104; replayed: 104; skipped: 0; lab probe runs: 2</li>
+<li>results compared: 1579; <strong>match: 1574</strong>; <strong>mismatch: 5</strong></li>
+<li>set aside as contents, not behaviour: 1486 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)</li>
 </ul>
 <table>
 <thead>
@@ -313,27 +331,27 @@ by content-independent signature (see the tool's notes).</p>
 <tbody>
 <tr>
 <td>header overlay</td>
-<td>3</td>
+<td>9</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
 <td>control area</td>
-<td>232</td>
+<td>284</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
 <td>save chip</td>
-<td>106</td>
+<td>121</td>
 <td>0</td>
 <td>4</td>
 </tr>
 <tr>
 <td>cartridge space</td>
-<td>920</td>
+<td>1160</td>
 <td>5</td>
-<td>811</td>
+<td>1482</td>
 </tr>
 </tbody>
 </table>

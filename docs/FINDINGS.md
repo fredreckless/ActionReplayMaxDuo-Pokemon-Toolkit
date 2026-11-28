@@ -46,10 +46,22 @@ The scripts and the complete output are in [lab/](../lab/); the chips are descri
 | FireRed | BPRE | 1 | 0x086FBF74 |
 | LeafGreen | BPGE | 1 | 0x086FB860 |
 
-All four use 16 MB ROM chips with data below 8 MB, FF padding above, and open bus from 16 MB.
+All four use 16 MB ROM chips with FF padding and open bus from 16 MB. (Session 35 mapped Ruby more finely: data up to about 6.75 MB, FF, then a second stretch of data from 13 MB to about 14.7 MB, then FF.)
 LeafGreen's corrected whole-ROM CRC-32 (DAFFECEC) matches the No-Intro value we had on record (worth verifying against the current database).
+
+## November additions (sessions 32-35)
+
+- The control area's layout, LINK_IN's idle bits and the open-bus behaviour are in [REGISTERS.md](REGISTERS.md).
+- **Sanyo save chip:** it ignores the three-write AA-55-F0 exit from ID mode and needs a lone F0. ID mode
+  and the selected bank survive remapping and a DUO restart (only power-cycling the cartridge resets
+  them). The lab probe left the chip in ID mode until this was found, which made one cartridge report
+  call a genuine Ruby a reproduction; both tools are fixed.
+- **Timing:** the DUO's own flash reads correctly at every wait state. The game's ROM fails at 2-cycle
+  first access in a few 4 KB pages (2-6 of 64, data-dependent); the games' own 3-cycle timing is clean.
+- **USB:** "Datel" / "GBA Link", USB 1.1, release 0x0001, 100 mA.
 
 ## Open questions
 
 - Twice, the first run after a start-up returned its first 3–5 output bytes garbled. It hasn't been seen since in more than 30 attempts. The tool now reads a 32-byte guard first, reports any garbling, and re-reads a header whose checksum fails.
-- Is the ~9 ms per transfer set by the DUO's USB chip or by Windows' polling? Reading the USB descriptors would tell.
+- ~~Is the ~9 ms per transfer the USB chip or Windows?~~ Session 32 read the descriptors: the DUO asks to be polled every 10 ms on its IN endpoint (1 ms OUT), so the per-packet time is the USB schedule the chip requests. A stream costs about 16 ms per packet; a HELLO round trip about 48 ms.
+- The garbled first bytes have not come back: 0 in 64 header reads after four restarts (sessions 32-33).

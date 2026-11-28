@@ -1,0 +1,45 @@
+{
+ "id": "session34 mapping the DUO",
+ "jobs": [
+  {
+   "id": "session34 s34_flashmap",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session34/s34_flashmap.json"
+   ]
+  },
+  {
+   "id": "session34 s34_wait2",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session34/s34_wait2.json"
+   ]
+  },
+  {
+   "id": "session34 s34_wake",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session34/s34_wake.json"
+   ]
+  },
+  {
+   "id": "session34 s34_banks",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session34/s34_banks.json"
+   ]
+  },
+  {
+   "id": "session34 s34_maps",
+   "args": [
+    "--lab",
+    "script",
+    "lab/sessions/session34/s34_maps.json"
+   ]
+  }
+ ]
+}

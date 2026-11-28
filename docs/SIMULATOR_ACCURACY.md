@@ -4,12 +4,11 @@ The simulator (`virtual/core/duocore.c`, driven by `tests/hwsim.py` and the Virt
 the hardware facts behind it. This page keeps score: every behaviour, where the knowledge comes from, and
 whether the model has been compared with the real DUO. Made by `tools/probes/behaviours.py --write`.
 
-**39 behaviours: 21 checked against hardware, 9 modelled but not yet checked, 8 missing, 1 where hardware disagrees with the model.**
+**42 behaviours: 26 checked against hardware, 8 modelled but not yet checked, 7 missing, 1 where hardware disagrees with the model.**
 
 | Behaviour | Source | Status | Settled by |
 |---|---|---|---|
 | A 32-bit read of open bus repeats the low halfword | measured (session 33) | **disagrees** | s33_openbus |
-| Are the control registers visible while the game is mapped? | unknown | **missing** | session 34: s34_maps |
 | EEPROM saves | - | **missing** | - |
 | First bytes after a start-up occasionally garbled (2 of 30+ in October; 0 of 64 reads after 4 restarts in November) | measured | **missing** | p_garble, s33_garble |
 | Mapping 0x0067 opens a code window at 0x09FE0400 (with the DUO mapped it reads as open bus) | datel-code + measured (session 32) | **missing** | needs a write the lab forbids |
@@ -23,18 +22,20 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 | After the image (0x0802EAC4-0x0802FFFF) the flash holds zeros; 0x0803C000-0x0803FFFF is 99% blank | measured (session 32) | **modelled** | p_flash |
 | SST 39VF400A answers ID BF/2780 in software-ID mode | measured (October) | **modelled** | - |
 | Save area is an 8-bit bus: wide reads repeat the byte | measured (session 5) | **modelled** | - |
-| 128 KB Flash banks switched with AA-55-B0 then the bank number | datasheet + games | **modelled** | session 34: s34_banks |
 | The USB chip holds one packet with the GBA off | measured (session 2b, session 32 start-up) | **modelled** | - |
-| 2-cycle first access corrupts some game ROM reads (Ruby; sequential checksums differ, 32 scattered reads didn't) | measured (sessions 3, 32, 33) | **modelled** | session 34: s34_wait2 |
+| 2-cycle first access corrupts a few game ROM pages (Ruby: 2-6 of 64 4 KB pages, which ones depends on the data and the setting); 3-cycle (0x4317) is clean | measured (sessions 3, 32-35) | **modelled** | s35_waitfast |
 | Nothing else mapped in the 32 MB cartridge space, DUO or game mapped | measured (session 32) | **checked** | p_busmap |
 | Only 0x09FE0000-0x09FE01FF is decoded; 0x09FE0200 up (the 'patch slots' too) reads as open bus, no mirrors | measured (session 32) | **checked** | p_decode |
+| With the game mapped (0x0101, 0x0007, 0x0001) the control registers and 0x09FE0400 read as open bus; the overlay and mapping register stay | measured (session 34) | **checked** | s34_maps |
 | The other decoded registers (0x09FE0000-0x01FF) read 0 at rest and stay still | measured (sessions 32, 33) | **checked** | p_regs, s33_ctrlwatch |
 | 0x09FFE140 is not a readable register: it reads as open bus (0xF0A0); Datel writes 0x0FF0 to it | measured (session 32) + datel-code | **checked** | p_decode |
 | DUO flash is 512 KB, mirrored once below 1 MB, open bus above | measured (sessions 1, 32) | **checked** | p_mirror |
 | ID mode survives remapping; the chip still sleeps until a ROM read | measured (session 33) | **checked** | s33_idpersist |
+| ID mode survives a DUO restart (the cartridge isn't power-cycled) | measured (session 35) | **checked** | s35_idon |
 | LINK_IN/OUT: byte in bits 0-7, strobe bit 8, strict turn-taking | measured + datel-code | **checked** | - |
 | LINK_IN also reads at 0x09FE01C2 | measured (session 32) | **checked** | p_decode |
 | LINK_IN reads 0xF5xx at rest with the switch ON: bits 10 (button up), 12 (serial in), 13-14 (switch), 15 high | measured (sessions 32, 33) | **checked** | p_regs, p_switch |
+| LINK_IN doesn't flicker at rest (4,000 samples at full speed) | measured (session 35) | **checked** | s35_linkfast |
 | LINK_OUT reads 0x0002, not the GBA's last write | measured (sessions 32, 33) | **checked** | p_regs, s33_ctrlwatch |
 | 0x0800009C reads F0 0F; its mirror 0x0808009C reads 00 00 | measured (sessions 3, 33) | **checked** | s33_overlay |
 | Mapping 0x0120 = DUO; 0x0101/0x0007/0x0001 = game | measured | **checked** | - |
@@ -43,8 +44,10 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 | 0x09FE0080 reads 0x0FF0 at rest | measured (sessions 32, 33) | **checked** | p_regs |
 | Game ROM: data, FF padding to 16 MB, open bus from 16 MB (Ruby also has small non-FF islands near 13-14 MB) | measured (sessions 3, 4, 32) | **checked** | p_busmap |
 | Sanyo ignores AA-55-F0 (seven waits up to 0x40000) and leaves ID mode on a lone F0 at any address | measured (test 1, sessions 32, 33) | **checked** | p_idexit, s33_reset |
+| 128 KB Flash banks switched with AA-55-B0 then the bank number; the bank survives remapping and a DUO restart | measured (sessions 34, 35) | **checked** | s34_banks, s35_bank1 |
 | In ID mode the chip reads ID, 00, 00 repeating (Sanyo 62 13 00 00) | measured (sessions 32, 33) | **checked** | - |
 | Save chip sleeps after every swap-in; any ROM read wakes it | measured (early, sessions 1, 33) | **checked** | - |
+| The save chip answers straight after the wake read, no pause needed | measured (session 34) | **checked** | s34_wake |
 | 0x09FE0160 reads 0 on this DUO | measured | **checked** | p_regs |
 | The DUO's own flash reads correctly at every ROM wait state, prefetch on or off | measured (sessions 32, 33) | **checked** | - |
 
@@ -53,16 +56,16 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 Made by `tools/probes/sim_vs_hw.py`: every recorded lab result replayed through the simulated DUO and compared
 by content-independent signature (see the tool's notes).
 
-- recorded script runs: 90; replayed: 90; skipped: 0; lab probe runs: 2
-- results compared: 1266; **match: 1261**; **mismatch: 5**
-- set aside as contents, not behaviour: 815 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)
+- recorded script runs: 104; replayed: 104; skipped: 0; lab probe runs: 2
+- results compared: 1579; **match: 1574**; **mismatch: 5**
+- set aside as contents, not behaviour: 1486 (the real DUO's stored data and code database, the real game's ROM and the real firmware build differ from the simulator's synthetic ones; only open bus is compared there)
 
 | Area | Match | Mismatch | Contents (not compared) |
 |---|---|---|---|
-| header overlay | 3 | 0 | 0 |
-| control area | 232 | 0 | 0 |
-| save chip | 106 | 0 | 4 |
-| cartridge space | 920 | 5 | 811 |
+| header overlay | 9 | 0 | 0 |
+| control area | 284 | 0 | 0 |
+| save chip | 121 | 0 | 4 |
+| cartridge space | 1160 | 5 | 1482 |
 
 ## Mismatches
 

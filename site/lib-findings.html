@@ -40,6 +40,7 @@
 <li><a href="#behaviour-that-shaped-the-firmware">Behaviour that shaped the firmware</a></li>
 <li><a href="#speed">Speed</a></li>
 <li><a href="#cartridge-baselines">Cartridge baselines</a></li>
+<li><a href="#november-additions-sessions-32-35">November additions (sessions 32-35)</a></li>
 <li><a href="#open-questions">Open questions</a></li>
 </ul>
 </div>
@@ -134,12 +135,24 @@ The scripts and the complete output are in <a href="https://github.com/fredreckl
 </tr>
 </tbody>
 </table>
-<p>All four use 16 MB ROM chips with data below 8 MB, FF padding above, and open bus from 16 MB.
+<p>All four use 16 MB ROM chips with FF padding and open bus from 16 MB. (Session 35 mapped Ruby more finely: data up to about 6.75 MB, FF, then a second stretch of data from 13 MB to about 14.7 MB, then FF.)
 LeafGreen's corrected whole-ROM CRC-32 (DAFFECEC) matches the No-Intro value we had on record (worth verifying against the current database).</p>
+<h2 id="november-additions-sessions-32-35">November additions (sessions 32-35)</h2>
+<ul>
+<li>The control area's layout, LINK_IN's idle bits and the open-bus behaviour are in <a href="lib-registers.html">REGISTERS.md</a>.</li>
+<li><strong>Sanyo save chip:</strong> it ignores the three-write AA-55-F0 exit from ID mode and needs a lone F0. ID mode
+  and the selected bank survive remapping and a DUO restart (only power-cycling the cartridge resets
+  them). The lab probe left the chip in ID mode until this was found, which made one cartridge report
+  call a genuine Ruby a reproduction; both tools are fixed.</li>
+<li><strong>Timing:</strong> the DUO's own flash reads correctly at every wait state. The game's ROM fails at 2-cycle
+  first access in a few 4 KB pages (2-6 of 64, data-dependent); the games' own 3-cycle timing is clean.</li>
+<li><strong>USB:</strong> "Datel" / "GBA Link", USB 1.1, release 0x0001, 100 mA.</li>
+</ul>
 <h2 id="open-questions">Open questions</h2>
 <ul>
 <li>Twice, the first run after a start-up returned its first 3–5 output bytes garbled. It hasn't been seen since in more than 30 attempts. The tool now reads a 32-byte guard first, reports any garbling, and re-reads a header whose checksum fails.</li>
-<li>Is the ~9 ms per transfer set by the DUO's USB chip or by Windows' polling? Reading the USB descriptors would tell.</li>
+<li>~~Is the ~9 ms per transfer the USB chip or Windows?~~ Session 32 read the descriptors: the DUO asks to be polled every 10 ms on its IN endpoint (1 ms OUT), so the per-packet time is the USB schedule the chip requests. A stream costs about 16 ms per packet; a HELLO round trip about 48 ms.</li>
+<li>The garbled first bytes have not come back: 0 in 64 header reads after four restarts (sessions 32-33).</li>
 </ul></article>
     <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-protocol.html">&larr; The MAX DUO&#x27;s USB protocol</a><a class="next" href="lib-duo-resources.html">How much of the MAX DUO the toolkit uses &rarr;</a></nav>
     <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
