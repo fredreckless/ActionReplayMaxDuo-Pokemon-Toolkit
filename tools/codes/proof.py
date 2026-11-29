@@ -146,6 +146,24 @@ class Lab(savegen.Game):
             self.tap("A", hold=3, gap=gap)
         raise RuntimeError(f"no message with {want!r} (last: {self.text()[:60]!r})")
 
+    def shoot_word(self, want, out, gap=70):
+        """The message being printed holds `want`: press A through the pages before it (each scroll 0xFA or
+        new page 0xFB), let it print, and keep the screenshot with `want` in the window."""
+        import iv_npc
+        rev = {b: c for c, b in iv_npc.CHARS.items()}
+        raw = self.read(self.f["text"], 0x100)
+        text, breaks = "", []
+        for b in raw:
+            if b == 0xFF: break
+            if b in (0xFA, 0xFB): breaks.append(len(text))
+            text += rev.get(b, " " if b in (0xFE, 0xFA, 0xFB) else "~")
+        at = text.lower().find(want.lower())
+        self.run(120)
+        for _ in range(sum(1 for k in breaks if k < at) if at >= 0 else 0):
+            self.tap("A", hold=3, gap=gap)
+        self.run(110)
+        self.screenshot(out)
+
     def obj(self, local_id):
         for i, lid, (x, y) in self.objects():
             if lid == local_id:
@@ -458,6 +476,9 @@ def save_tid(game):
 
 
 def raw_for(game, code_id, variant=0):
+    if code_id.startswith("part_"):
+        import record_codes as RC
+        return RC.raw(code_id[5:], part_file(code_id[5:]), {"ruby": "Ruby", "emerald": "Emerald"}[game])
     if code_id == "secret_base_code":
         import secret_bases as S
         return S.ar_raw(test_base(), {"ruby": "Ruby", "emerald": "Emerald"}[game])
@@ -580,9 +601,138 @@ def proof_secret_base(lab, out):
                     f"{S.decode_name(slot[2:9], 2)!r}, location {slot[0]}")
 
 
+PART_FILES = {"old_man": "BARD - song by WILLOW (ENG).om3", "trends": "TREND 1 - AWESOME BATTLE.dt3",
+              "tv": "TV - Pokémon Today caught - WILLOW (ENG).tv3", "news": "NEWS - Slateport sale.pn3",
+              "mail": "MAIL - a letter from WILLOW (ENG).dm3", "tower": "TOWER - WILLOW, streak 7 (ENG).bt3"}
+
+
+def part_file(part):
+    return open(os.path.join(ROOT, "docs", "examples", "record", PART_FILES[part]), "rb").read()
+
+
+def talk_texts(lab, presses=14, gap=45):
+    """Press A through a conversation, keeping every message the game prints."""
+    seen = []
+    for _ in range(presses):
+        t = lab.text().strip()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        lab.tap("A", hold=3, gap=gap)
+    return seen
+
+
+def proof_part_old_man(lab, out):
+    lab.go_to(10, 5, 2, 4)                                            # Mauville's Pokemon Center, below him
+    lab.face_and_talk(2)
+    lab.run(60)
+    texts, shot = [], False
+    for _ in range(14):
+        t = lab.text().strip()
+        if t and t not in texts:
+            texts.append(t)
+        if "happy friend" in t.lower() and not shot:             # WILLOW's song (the example .om3)
+            lab.run(420); lab.screenshot(out); shot = True
+        if len(texts) >= 3:
+            break
+        lab.tap("A", gap=50)
+    if not shot:
+        lab.screenshot(out)
+    joined = " / ".join(texts)
+    return shot, joined[:200]
+
+
+def proof_part_trends(lab, out):
+    lab.go_to(0, 11, 1, 7)                                            # Dewford Town, below the trendy-phrase boy
+    lab.face_and_talk(5)
+    for _ in range(20):
+        if "awesome battle" in lab.text().lower():
+            break
+        lab.tap("A", hold=3, gap=40)
+    msg = lab.text()
+    lab.shoot_word("awesome battle", out)
+    return "awesome battle" in msg.lower(), f"Dewford's boy: {msg.strip()[:140]!r}"
+
+
+def proof_part_mail(lab, out):
+    """Two Pokemon in the Day-Care (RAM); the code gives the first WILLOW's letter; take it back from the lady."""
+    pc = lab.p.gPlayerPartyCount
+    def before(l):
+        l.daycare_parents()
+        if l.read(pc, 1)[0] > 5:                                      # room for one more: the sixth place empty
+            l.write(pc, b"\x05"); l.write(l.p.gPlayerParty + 500, bytes(100))
+    lab.go_to(22, 0, 2, 4, before=before)                             # Route 117's Day-Care, across the counter
+    n0 = lab.read(pc, 1)[0]
+    lab.face_and_talk(1, dist=2)
+    seen = []
+    for _ in range(30):
+        t = lab.text().strip()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        if lab.read(pc, 1)[0] > n0:
+            lab.run(90); lab.screenshot(out)                         # "... took back ZIGZAGOON"
+            break
+        lab.tap("A", gap=45)
+    n1 = lab.read(pc, 1)[0]
+    mon = W.parse_pk3(lab.read(lab.p.gPlayerParty + 100 * (n1 - 1), 100))[0]
+    return n1 > n0 and mon["item"] == 121, (f"took {mon['name']} back from the Day-Care: it holds item {mon['item']} "
+                                            f"(121 = Orange Mail, WILLOW's letter); party {n0} -> {n1}")
+
+
+def proof_part_tower(lab, out):
+    """A memory check: the trainer lands in the last of the Battle Tower's five mixed-in records, whole, with a
+    checksum the game accepts (the Tower itself is post-game in the test save)."""
+    import records as R
+    lab.go_to(0, 9, 10, 12)
+    lab.run(120)
+    want = part_file("tower")
+    got = lab.read(0x02024EA4 + 0xA8 + 0xA4 + 4 * 164, 164)               # SaveBlock 2 battleTower.records[4]
+    lab.screenshot(out)
+    ok = got == want and R.tower_checksum(got) == struct.unpack_from("<I", got, 0xA0)[0]
+    return ok, f"SaveBlock 2's mixed Tower record 5 {'holds' if got == want else 'does not hold'} WILLOW's trainer; checksum {'good' if ok else 'bad'}"
+
+
+def proof_part_news(lab, out):
+    return watch_tv(lab, out, "slateport")
+
+
+def proof_part_tv(lab, out):
+    return watch_tv(lab, out, "willow")
+
+
+def watch_tv(lab, out, want):
+    def before(l):                                                    # the test save's own shows off the air,
+        at = {"ruby": 0x2738, "emerald": 0x27CC}[l.game]              # so the TV can only show the code's
+        for i in range(25):
+            a = l.sb1() + at + 36 * i + 1
+            l.write(a, b"\0")
+        sysf = {"ruby": 0x800, "emerald": 0x860}[l.game]
+        l.flag(sysf + 0x32); l.flag(sysf + 0x31, on=False)          # the TV started, not yet watched today
+    lab.go_to(2, 1, 2, 2, before=before)                              # a house in Oldale, below its TV at (2,1)
+    lab.tap("UP", hold=2, gap=10)
+    sysf = {"ruby": 0x800, "emerald": 0x860}[lab.game]
+    # The room's TV is switched on or off as the map loads; arriving by the continue-warp, the map loaded while
+    # the game was still reading the save, before the code's first write. Entering the room normally, with the
+    # code already running, it would be on: so clear the "watched" flag the load set, as that entrance would.
+    lab.flag(sysf + 0x31, on=False)
+    news = lab.read(lab.sb1() + {"ruby": 0x2ABC, "emerald": 0x2B50}[lab.game], 8)
+    state = f"(TV start {lab.flag_get(sysf + 0x32)}, watched {lab.flag_get(sysf + 0x31)}, news {news.hex()})"
+    lab.tap("A", gap=60)
+    seen = []
+    for _ in range(40):
+        t = lab.text().strip()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        if want in t.lower():
+            lab.shoot_word(want, out)
+            return True, f"the TV: {t[:140]!r}"
+        lab.tap("A", gap=45)
+    lab.screenshot(out)
+    return False, "the TV said: " + " / ".join(x[:60] for x in seen) + " " + state
+
+
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch, "feebas_fixed": proof_feebas, "secret_base_code": proof_secret_base}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch, "feebas_fixed": proof_feebas, "secret_base_code": proof_secret_base, "part_old_man": proof_part_old_man, "part_trends": proof_part_trends, "part_tv": proof_part_tv, "part_news": proof_part_news, "part_mail": proof_part_mail, "part_tower": proof_part_tower}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

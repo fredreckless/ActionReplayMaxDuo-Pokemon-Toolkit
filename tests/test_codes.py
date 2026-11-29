@@ -161,8 +161,36 @@ def secret_base_code():
           len(lines) == n and raw[0] == (S.AR_HOOK[game], 0x8401) and bytes(back) == bytes(want))
 
 
+def record_part_codes():
+    """record_codes.py: every Record Workshop part as a code; decrypted, the writes rebuild the part where it goes."""
+    import glob, record_codes as RC
+    for path in sorted(glob.glob(os.path.join(ROOT, "docs", "examples", "record", "*"))):
+        part = RC.PART_OF_EXT[os.path.splitext(path)[1]]
+        data = open(path, "rb").read()
+        for game in ("Ruby", "Emerald"):
+            if game == "Emerald" and part == "tower":
+                continue
+            lines = RC.code(part, data, game)
+            raw = [C.decrypt_pair(*(int(w, 16) for w in l.split())) for l in lines]
+            block, first, size, places, end = RC.DEST[part][RC.fam(game)]
+            mem = {}
+            for a, v in raw[1:]:
+                if game == "Ruby":
+                    at, n = C.code_address(a & 0x00FFFFFF) - RC.RUBY_BLOCK[block], {0x04: 4, 0x02: 2}[a >> 24]
+                    for i in range(n): mem[at + i] = v >> (8 * i) & 0xFF
+                else:
+                    at = (v >> 16) * 2
+                    mem[at], mem[at + 1] = v & 0xFF, v >> 8 & 0xFF
+            ok = raw[0] == (RC.HOOK[game], C.MASTER_VALUE)
+            for k, (fixed, item) in enumerate(RC.items_of(part, data)):
+                slot = fixed if fixed is not None else (places - 1 - k if end == "end" else k)
+                want = RC.for_game(part, item, game)
+                ok &= [mem.get(first + slot * size + i) for i in range(len(want))] == list(want)
+            t(f"{RC.LABEL[part]} code for {game} ({os.path.basename(path)}): {len(lines)} lines rebuild it in place", ok)
+
+
 if __name__ == "__main__":
-    offline(); codelist(); secret_base_code(); roms(); with_firmware()
+    offline(); codelist(); secret_base_code(); record_part_codes(); roms(); with_firmware()
     print(f"\n{sum(results)}/{len(results)} passed")
     sys.stdout.flush()
     os._exit(0 if all(results) else 1)

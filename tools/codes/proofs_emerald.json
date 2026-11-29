@@ -133,5 +133,55 @@
   "ok": true,
   "detail": "walked into the entrance at Route 116 (71,4): now on map 0.31 (not a base); base slot 19 holds '', location 0",
   "when": "2026-11-29 15:51"
+ },
+ "part_trends": {
+  "ok": true,
+  "detail": "Dewford's boy: \"I like what's hip, happening, and trendy.\\nI'm always checking it out. Listen, have you heard about this new\\n~AWESOME BATTLE~? That's right!\\n\"",
+  "when": "2026-11-29 16:59"
+ },
+ "part_old_man": {
+  "ok": true,
+  "detail": "Hi, I'm the BARD.\nWould you like to hear my song? / HAPPY FRIEND\nTOGETHER~~AWESOME SONG\nFOREVER / So?\nHow do you like my song? But I'm none too happy about\nthe lyrics. How would you like to write some",
+  "when": "2026-11-29 17:03"
+ },
+ "part_tv": {
+  "ok": true,
+  "detail": "the TV: \"Hello! It's time for POK\u00e9MON TODAY! BIG SIS: Hi! Is everyone peachy and\\nperky today? Today, we're going to look at WILLOW's\\nPOK\u00e9MON ZIGZAGOO\"",
+  "when": "2026-11-29 16:59"
+ },
+ "part_news": {
+  "ok": true,
+  "detail": "the TV: \"Greetings!\\nIt's time for POK\u00e9MON NEWS. SLATEPORT's most popular kind of guy,\\nthe ENERGY GURU, is in the news again! He promises to, ~Stupend\"",
+  "when": "2026-11-29 17:01"
+ },
+ "part_mail": {
+  "ok": true,
+  "detail": "took ZIGZAGOON back from the Day-Care: it holds item 121 (121 = Orange Mail, WILLOW's letter); party 5 -> 6",
+  "when": "2026-11-29 17:00"
+ },
+ "part_trends:control": {
+  "ok": true,
+  "detail": "error: no message with 'awesome battle' (last: \"I like what's hip, happening, and trendy.\\nI'm always checkin\")",
+  "when": "2026-11-29 16:57"
+ },
+ "part_old_man:control": {
+  "ok": true,
+  "detail": "I'm GIDDY!\nI have a scintillating story for you! Would you like to hear my story? / PLANS is so amusing!\nDon't you agree? / Also, I was thinking\u2026",
+  "when": "2026-11-29 16:58"
+ },
+ "part_tv:control": {
+  "ok": true,
+  "detail": "the TV said: MOM might like this program.\n\u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 (TV start 1, watched 0, news 0000000000000000)",
+  "when": "2026-11-29 17:02"
+ },
+ "part_news:control": {
+  "ok": true,
+  "detail": "the TV said: DAD might like this program.\n\u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 \u2026 (TV start 1, watched 0, news 0000000000000000)",
+  "when": "2026-11-29 17:02"
+ },
+ "part_mail:control": {
+  "ok": true,
+  "detail": "took ZIGZAGOON back from the Day-Care: it holds item 0 (121 = Orange Mail, WILLOW's letter); party 5 -> 6",
+  "when": "2026-11-29 16:58"
  }
 }

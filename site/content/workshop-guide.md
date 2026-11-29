@@ -21,15 +21,25 @@ checks it the way the game will, shows what the game will do with it, and saves 
 | **Battle Tower** | a trainer, a greeting, a team | the trainer card the Tower shows |
 | **Record** | load a `.rm3` or a save backup; choose the parts; Ruby or Emerald layout; a gift item | the record part by part, and what the game will keep |
 
-**New: an Action Replay code for any base.** Under *The file*, the Secret Bases tab also gives the base as
-an AR MAX / AR V3 code for English Ruby, Sapphire or Emerald (choose the game; the master code comes first),
-so you don't need the DUO's Record Mixing to visit it: turn the code on, go to the spot and walk in. The
-code puts the base in the last of the game's twenty places for other players' bases, never in your own.
-`python secret_bases.py code FILE.sb3 Ruby` prints the same code. Tested on the [Virtual DUO](virtual-duo.html)
-through Datel's own code engine with WILLOW's sample base moved to Route 116: the entrance opens and you
-walk into her room (below, Ruby and Emerald); without the code the cave wall stays shut.
+**New: every tab as an Action Replay code.** Under each tab's file there's now *As an Action Replay code*:
+choose Ruby/Sapphire or Emerald and copy the code (master code first) or save it as a .txt. The Whole record
+tab gives a code for each part, and the whole record as one code when it fits Datel's 200 lines. A code puts
+the part straight where Record Mixing would leave it, so you don't need the DUO's mixing at all: turn it on,
+see it, save. `python record_codes.py FILE GAME` (and `secret_bases.py code` for a base) prints the same codes.
+Each was tested on the [Virtual DUO](virtual-duo.html) through Datel's own code engine, with a run without the
+code to compare ({{gh:docs/RECORD_CODES.md|docs/RECORD_CODES.md}} has the details):
 
-<div class="shots"><figure><img src="media/codes/ruby/secret_base_code.png" alt="Inside WILLOW's Secret Base in Ruby, put there by the Action Replay code" width="480" height="320" loading="lazy"><figcaption>Ruby: walked in at Route 116</figcaption></figure><figure><img src="media/codes/emerald/secret_base_code.png" alt="Inside WILLOW's Secret Base in Emerald, put there by the Action Replay code" width="480" height="320" loading="lazy"><figcaption>Emerald: the same base</figcaption></figure></div>
+| Tab | What you'll see | Ruby/Sapphire | Emerald |
+|---|---|---|---|
+| Secret Bases | the base's entrance opens; walk in | tested | tested |
+| Old man | the Bard sings your song | tested | tested |
+| Trends | Dewford's boy talks about your phrase | tested | tested |
+| TV | any TV airs your show | tested | tested |
+| PokéNews | the TV announces your news | tested | tested |
+| Mail | take your day-care Pokémon back: it holds the letter | tested | tested |
+| Battle Tower | the trainer joins the Tower's mixed-in trainers | memory check | (a Ruby trainer doesn't fit Emerald's Tower) |
+
+<div class="shots"><figure><img src="media/codes/ruby/secret_base_code.png" alt="Inside WILLOW's Secret Base in Ruby, put there by the code" width="480" height="320" loading="lazy"><figcaption>A Secret Base: walked in at Route 116</figcaption></figure><figure><img src="media/codes/ruby/part_old_man.png" alt="The Bard singing WILLOW's song" width="480" height="320" loading="lazy"><figcaption>The old man: the Bard sings WILLOW's song</figcaption></figure><figure><img src="media/codes/ruby/part_trends.png" alt="Dewford's boy talking about AWESOME BATTLE" width="480" height="320" loading="lazy"><figcaption>Trends: "AWESOME BATTLE" in Dewford</figcaption></figure><figure><img src="media/codes/ruby/part_tv.png" alt="A TV airing Pokémon Today about WILLOW's Zigzagoon" width="480" height="320" loading="lazy"><figcaption>TV: WILLOW's show on the air</figcaption></figure><figure><img src="media/codes/ruby/part_news.png" alt="The TV announcing the Slateport news" width="480" height="320" loading="lazy"><figcaption>PokéNews: the Slateport news</figcaption></figure><figure><img src="media/codes/emerald/part_old_man.png" alt="The Bard in Emerald singing WILLOW's song" width="480" height="320" loading="lazy"><figcaption>Emerald: the same song</figcaption></figure></div>
 
 ## Your own ROM's words and pictures
 
