@@ -211,6 +211,23 @@ CODES.append(dict(
     how="The same idea as the IV Checker: a program in memory the game never uses decrypts the lead's Effort and IV data, "
         "then works out Hidden Power with the game's own formula (bits 0 and 1 of each IV)."))
 
+LOTTERY_L = {"ruby": ("fixed", RUBY_SB1 + 0x1340 + 2 * 0x4B), "emerald": ("ptr", 0x139C + 2 * 0x4B)}   # VAR_LOTTERY_RND_L
+
+
+def lottery_code(game, tid):
+    kind, where = LOTTERY_L[game]
+    return [w16(where, tid)] if kind == "fixed" else [e16(where, tid)]
+
+
+CODES.append(dict(
+    id="lottery_jackpot", title="Win the lottery jackpot (your own code)",
+    summary="The Lilycove lottery's ticket number becomes your Trainer ID, so every Pokémon you caught yourself matches all five digits: the jackpot, a Master Ball, every time you draw.",
+    notes=["Type your Trainer ID (IDNo. on your Trainer Card) to make your code.",
+           "One draw a day: add the New day code to draw again straight away."],
+    generator=True,
+    games={g: [("", lottery_code(g, 12345))] for g in ("ruby", "emerald")},
+    how="The lottery compares the last digits of its number (VAR_LOTTERY_RND_L) with each of your Pokémon's OT ID. The code sets the number to your ID."))
+
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

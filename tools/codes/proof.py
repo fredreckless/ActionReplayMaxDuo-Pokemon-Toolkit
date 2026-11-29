@@ -422,14 +422,42 @@ import codebook as _B
 _B.CODES_BY_ID = {c["id"]: c for c in _B.CODES}
 
 
+def save_tid(game):
+    """The test save's Trainer ID (SaveBlock2 +0x0A, in the newest slot's sector 0)."""
+    d = open(GAMES[game]["sav"], "rb").read()
+    best = None
+    for slot in (0, 1):
+        for s_ in range(14):
+            off = (slot * 14 + s_) * 0x1000
+            sid, ck, sig, cnt = struct.unpack_from("<HHII", d, off + 0xFF4)
+            if sig == 0x08012025 and sid == 0 and (best is None or cnt > best[0]):
+                best = (cnt, off)
+    return struct.unpack_from("<H", d, best[1] + 0x0A)[0]
+
+
 def raw_for(game, code_id, variant=0):
-    label, raw = _B.CODES_BY_ID[code_id]["games"][game][variant]
+    c = _B.CODES_BY_ID[code_id]
+    if c.get("generator"):
+        return _B.lottery_code(game, save_tid(game))
+    label, raw = c["games"][game][variant]
     return raw
+
+
+def proof_lottery(lab, out):
+    f = lab.f
+    def before(lab):
+        lab.flag(f["clock_flag"]); lab.flag(f["lotto_flag"], on=False)       # today's ticket not drawn yet
+    lab.go_to(*f["lilycove_1f"], 10, 4, before=before)
+    lab.face_and_talk(2, dist=2)
+    msg = lab.talk_until("master ball", presses=60)
+    lab.screenshot(out)
+    tid = save_tid(lab.game)
+    return "master ball" in msg.lower(), f"TESTER's ID is {tid:05d}; the clerk: {msg.strip()[:90]!r}"
 
 
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

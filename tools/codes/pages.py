@@ -34,6 +34,7 @@ CAPTIONS = {   # what the proof screenshot shows
     "caves_lit": "Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).",
     "day_and_night": "Littleroot Town at 22:00 by the game's clock. Without the code it looks the same as at noon.",
     "ev_hp_checker": "The youngster reading a test Ralts trained in HP and Speed. Next box: its Hidden Power, Grass, power 70, as the formula says.",
+    "lottery_jackpot": "With the code made from TESTER's Trainer ID, the lottery clerk: all five digits matched, the jackpot.",
     "littleroot_healer": "The boy has just healed a team whose lead was down to 1 HP: it's back to full.",
     "bike_run_indoors": "On the Mach Bike inside Professor Birch's lab. Without the code the game won't let you get on.",
 }
@@ -44,9 +45,11 @@ def slug(s):
 
 
 def code_files(game):
-    """[(code id, variant label, file name, encrypted lines)]"""
+    """[(code id, variant label, file name, encrypted lines)] (personal codes have no file)"""
     out = []
     for c in B.CODES:
+        if c.get("generator"):
+            continue
         vs = c["games"][game]
         for label, raw in vs:
             name = c["id"] + (f"_{slug(label)}" if len(vs) > 1 else "")
@@ -62,10 +65,23 @@ def box(label, lines, path):
             f'<div class="count">{n} line{"s" if n > 1 else ""} · <a href="{REPO}/blob/main/codes/{path}">plain file</a></div></div>')
 
 
+def generator(game, c):
+    """A personal code: the raw line with the Trainer ID in its low half, encrypted in the page."""
+    (a, v), = c["games"][game][0][1]
+    base = v & 0xFFFF0000
+    return (f'<div class="codebox gen" data-addr="{a:08X}" data-base="{base:08X}">'
+            f'<label for="tid_{game}_{c["id"]}">Your Trainer ID</label><input id="tid_{game}_{c["id"]}" inputmode="numeric" maxlength="5" placeholder="e.g. 12345">'
+            f'<p class="genmsg"></p><p class="label">Your code</p><button class="copy" type="button" style="top:auto;margin-top:-30px">Copy</button>'
+            f'<pre class="codes">(type your Trainer ID above)</pre><div class="count">1 line, made in your browser</div></div>')
+
+
 def card(game, c, proofs, featured=False):
     P = PAGES[game]
     files = {(cid, lab): name for cid, lab, name, _ in code_files(game)}
-    boxes = "".join(box(lab, B.encrypted(raw), f"{P['folder']}/{files[(c['id'], lab)]}.txt") for lab, raw in c["games"][game])
+    if c.get("generator"):
+        boxes = generator(game, c)
+    else:
+        boxes = "".join(box(lab, B.encrypted(raw), f"{P['folder']}/{files[(c['id'], lab)]}.txt") for lab, raw in c["games"][game])
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in c.get("notes", []))
     res = proofs.get(c["id"], {})
     tested = '<span class="tested">tested</span>' if res.get("ok") else ""

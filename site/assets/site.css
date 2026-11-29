@@ -96,3 +96,6 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 .codebox .count{font-size:.8rem;color:var(--muted);margin-top:4px}
 .tested{display:inline-block;font-size:.78rem;font-weight:600;color:var(--proven);border:1px solid currentColor;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 @media (max-width:780px){.codecard{grid-template-columns:1fr}.codecard figure{max-width:360px}}
+.gen label{display:block;font-weight:600;font-size:.9rem;margin:8px 0 4px}
+.gen input{font:16px ui-monospace,Menlo,Consolas,monospace;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:9em}
+.gen .genmsg{color:var(--accent);font-size:.85rem;min-height:1.2em}
