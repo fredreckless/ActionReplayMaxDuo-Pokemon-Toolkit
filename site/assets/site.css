@@ -99,3 +99,7 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 .gen label{display:block;font-weight:600;font-size:.9rem;margin:8px 0 4px}
 .gen input{font:16px ui-monospace,Menlo,Consolas,monospace;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:9em}
 .gen .genmsg{color:var(--accent);font-size:.85rem;min-height:1.2em}
+.codelist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+.codelist .label{font-weight:700;margin:0 0 6px}
+.codelist ul{margin:0;padding-left:18px;columns:2 260px;column-gap:28px}
+.codelist li{break-inside:avoid;margin:2px 0}

@@ -104,6 +104,22 @@ def page(game):
     feat = [c for c in B.CODES if c.get("featured")]
     rest = [c for c in B.CODES if not c.get("featured")]
     n = len(B.CODES)
+    # the list of codes at the top: every card, by group, as links
+    items, seen = ["[Master code](#master)"], set()
+    for c in feat + rest:
+        g = c.get("group")
+        if g and g in seen:
+            continue
+        if g:
+            seen.add(g)
+            members = [x for x in rest if x.get("group") == g]
+            items.append(f"[{g}](#{members[0]['id']}) ("
+                         + ", ".join(f"[{x['title'].split(': ')[-1]}](#{x['id']})" for x in members) + ")")
+        else:
+            items.append(f"[{c['title']}](#{c['id']})")
+    jump = ('<nav class="codelist" aria-label="All the codes"><p class="label">All the codes</p><ul>'
+            + "".join("<li>" + re.sub(r"\[([^\]]+)\]\(#([^)]+)\)", r'<a href="#\2">\1</a>', i) + "</li>" for i in items)
+            + "</ul></nav>")
     md = [f"""---
 title: Action Replay codes for {P['name']}
 section: Features
@@ -119,12 +135,14 @@ New Action Replay codes for **Pokémon {P['name']}**: ordinary AR MAX / AR V3 co
 <div class="step"><b>3. Play</b>Each card says where to go to see it work.</div>
 </div>
 
+{jump}
+
 <div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p>{box("", master, P['folder'] + "/master_code.txt")}</div><div></div></div>
 
 ## The checker characters
 
 Characters who tell you what the game keeps hidden. Each is a long code: add it as one cheat, on its own, next to the master code.
-"""]
+""".replace("{jump}", jump)]
     md += [card(game, c, proofs, featured=True) for c in feat]
     if game == "ruby":
         md.append('<figure><video controls preload="none" poster="media/codes/iv_checker_poster.jpg" width="640"><source src="media/codes/iv_checker.mp4" type="video/mp4"></video><figcaption>The IV Checker in 30 seconds.</figcaption></figure>\n')
