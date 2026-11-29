@@ -7,7 +7,7 @@ os.environ["ACTIONREPLAY_NO_LOG"] = "1"
 from vduo import Runner
 import maxduo_saves as M, duo_codes as C
 ROM = glob.glob(R + "/*Ruby*V1.1*.gba")[0]
-SAV = sorted(glob.glob(R + "/saves/AXVE POKEMON RUBY/*Arthur*.sav"))[-1]
+SAV = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob(R + "/saves/AXVE POKEMON RUBY/*.sav"))[-1]   # a save standing in Birch's lab
 OUT = os.path.expanduser("~/vbuild/runs/video")
 os.system(f"python3 {R}/tools/codes/iv_npc.py > {OUT}/codes.txt")
 res = {}
