@@ -1,6 +1,7 @@
 """iv_npc_rehearsal.py - the IV Checker on the Virtual DUO: launch English Ruby 1.1 with the codes through
-Datel's engine, walk to the scientist in Littleroot, talk, and screenshot the three messages; checks the
-numbers against the lead's IVs. Needs the ROM, a save standing in Littleroot's lab, and a built vduo.
+Datel's engine, walk up to Professor Birch's aide (found in the game's object table: he wanders), talk,
+and screenshot the three messages; prints them for checking against the lead's IVs. Needs the ROM, a
+save standing in Birch's lab, and a built vduo.
 """
 import os, sys, threading, time, glob, struct
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,6 +15,8 @@ SAV = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob(R + "/saves/AXVE PO
 OUT = os.path.expanduser("~/vbuild/runs/ivnpc")
 os.system(f"python3 {R}/tools/codes/iv_npc.py > {OUT}/codes.txt")
 res = {}
+PATH = [tuple(x.split(":")) for x in os.environ.get("IVPATH", "").split(",") if x]
+PATH = [(d, int(n)) for d, n in PATH]
 with Runner(duo_fw=R + "/firmware/build/duo_flash.bin", slot=ROM, slot_save=SAV, slot_type="sanyo", wait_for_hello=True) as v:
     threading.Thread(target=lambda: [None for l in v.p.stderr], daemon=True).start()
     t = M.VirtualTransport(f"127.0.0.1:{v.usb_port}")
@@ -28,13 +31,27 @@ with Runner(duo_fw=R + "/firmware/build/duo_flash.bin", slot=ROM, slot_save=SAV,
         v.run_frames("duo", 60)
         if i % 4 == 3: v.press("duo", "A", frames=4, then=4)
     pos = lambda: struct.unpack("<hh", v.read("duo", 0x02025734, 4)) + tuple(v.read("duo", 0x02025738, 2))
-    for k in range(12): v.press("duo", "DOWN", frames=16, then=2)
-    v.run_frames("duo", 200); print("outside at", pos(), flush=True)
-    tmpl = v.read("duo", 0x020263CC, 0x18).hex(); print("template:", tmpl, flush=True)
+    print("in the lab at", pos(), "aide template:", v.read("duo", 0x02025734 + 0xC20, 0x18).hex(), flush=True)
     def walk(d, n):
         for _ in range(n): v.press("duo", d, frames=16, then=2)
         v.run_frames("duo", 20); print(d, n, "->", pos(), flush=True)
-    walk("RIGHT", 4); walk("UP", 3); v.screenshot("duo", OUT + "/near.png"); walk("UP", 3); walk("UP", 1)
+    def aide():
+        for i in range(16):
+            o = v.read("duo", 0x030048A0 + 0x24 * i, 0x24)
+            if o[0] & 1 and o[8] == 1 and o[9] == 4 and o[10] == 1:
+                x, y = struct.unpack_from("<hh", o, 0x10)
+                return x - 7, y - 7
+    for attempt in range(6):
+        ax, ay = aide(); px, py = pos()[:2]
+        print("aide at", (ax, ay), "player at", (px, py), flush=True)
+        if (px, py) == (ax, ay + 1):
+            v.press("duo", "UP", frames=3, then=6)        # face him (a tap turns without stepping)
+            break
+        tx, ty = ax, ay + 1
+        if px != tx: walk("RIGHT" if tx > px else "LEFT", abs(tx - px))
+        px, py = pos()[:2]
+        if py != ty: walk("DOWN" if ty > py else "UP", abs(ty - py))
+    v.screenshot("duo", OUT + "/near.png")
     v.screenshot("duo", OUT + "/facing.png")
     for name, base, size in (("ewram", 0x02000000, 0x40000), ("iwram", 0x03000000, 0x8000)):
         open(f"{OUT}/{name}.bin", "wb").write(b"".join(v.read("duo", base + o, 0x1000) for o in range(0, size, 0x1000)))

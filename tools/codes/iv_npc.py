@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""iv_npc.py - the IV Checker: a new character in Littleroot Town who tells you your first Pokemon's IVs.
+"""iv_npc.py - the IV Checker: Professor Birch's aide tells you your first Pokemon's IVs.
 Action Replay codes for English Ruby and Sapphire (every revision). docs/RUBY_CODES.md.
 
-    python3 tools/codes/iv_npc.py            # print the codes (encrypted, and raw as comments)
+    python3 tools/codes/iv_npc.py            # print the codes: Birch's aide, in his lab (the default)
+    python3 tools/codes/iv_npc.py --town     # or a new scientist outside, on the moving truck's spot
     python3 tools/codes/iv_npc.py --test     # run the IV program on test Pokemon in an emulator
 
 How it works:
-  - Littleroot's moving-truck template (slot 5, hidden for good after the intro) is rewritten while you're
+  - In the lab (an "if" code on gSaveBlock1.location: map 1.4), the aide's template (the lab's first
+    object, a scientist at 9,8) gets our script: one word. Everything else about him is the game's own.
+  - --town instead: Littleroot's moving-truck template (slot 5, hidden for good after the intro) is rewritten while you're
     in Littleroot (an "if" code on gSaveBlock1.location): a scientist on the truck's spot, always shown,
     whose script is ours.
   - The script, in the unused end of EWRAM: callnative IV_PROGRAM; msgbox OUT, MSGBOX_NPC; end.
@@ -30,6 +33,8 @@ LITTLEROOT = 0x0900                    # group 0, map 9 (as the halfword at LOCA
 TEMPLATE = SB1 + 0xC20 + 5 * 0x18      # Littleroot's object 6 (the moving truck)
 SCRIPT_AT, TABLE_AT, TEXT_AT, CODE_AT, OUT_AT = 0x0203F800, 0x0203F810, 0x0203F830, 0x0203F900, 0x0203FA00
 GFX_SCIENTIST, MOVE_FACE_DOWN = 46, 8
+BIRCHS_LAB = 0x0401                    # group 1, map 4
+AIDE_SCRIPT = SB1 + 0xC20 + 0 * 0x18 + 0x10   # the lab's object 1 (the aide): his script pointer
 
 CHARS = {" ": 0x00, "é": 0x1B, "!": 0xAB, "?": 0xAC, ".": 0xAD, "-": 0xAE, "…": 0xB0, "'": 0xB4, ",": 0xB8,
          "/": 0xBA, ":": 0xF0, "\n": 0xFE}
@@ -208,7 +213,7 @@ def check_thumb1(code):
             i += 2
 
 
-def raw_codes():
+def raw_codes(where="lab"):
     """[(name, address word, value word)] in launch order (no master code)."""
     script, table, text, code = program()
     out = []
@@ -217,6 +222,10 @@ def raw_codes():
         blob = blob + b"\0" * (-len(blob) % 4)
         for i in range(0, len(blob), 4):
             out.append((name, *C.write_code(base + i, 2, struct.unpack_from("<I", blob, i)[0])))
+    if where == "lab":                 # only in Birch's lab (subtype 0: the next line), the aide's script
+        out.append(("in Birch's lab only", (0 << 30) | (1 << 27) | (1 << 25) | C.raw_address(LOCATION), BIRCHS_LAB))
+        out.append(("the aide", *C.write_code(AIDE_SCRIPT, 2, SCRIPT_AT)))
+        return out
     # only in Littleroot (subtype 2: everything after it), the template
     out.append(("in Littleroot only", (2 << 30) | (1 << 27) | (1 << 25) | C.raw_address(LOCATION), LITTLEROOT))
     tmpl = struct.pack("<BBBxhhBBBxHHIHxx", 6, GFX_SCIENTIST, 0, 11, 10, 3, MOVE_FACE_DOWN, 0, 0, 0, SCRIPT_AT, 0)
@@ -265,8 +274,10 @@ def test():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         sys.exit(0 if test() else 1)
-    rows = raw_codes()
-    print(f"# IV Checker (Littleroot Town), {len(rows) + 1} lines with the master code")
+    town = "--town" in sys.argv
+    rows = raw_codes("town" if town else "lab")
+    print(f"# IV Checker ({'a new scientist in Littleroot Town' if town else 'Professor Birch' + chr(39) + 's aide'}), "
+          f"{len(rows) + 1} lines with the master code")
     print("%08X %08X   # master code" % C.encrypt_pair(0xC4000430, C.MASTER_VALUE))
     for name, a, v in rows:
         print("%08X %08X   # raw %08X %08X  %s" % (*C.encrypt_pair(a, v), a, v, name))

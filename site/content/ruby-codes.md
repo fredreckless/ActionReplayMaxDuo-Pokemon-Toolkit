@@ -81,22 +81,24 @@ The tests used English Ruby v1.1 (the same RAM layout as v1.0 and v1.2), with ev
 
 The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/codes/validate_ruby_codes.py`. The codes are also in `codes/ruby_sapphire_novel.txt`. With a DUO, `python duo_codes.py launch codes.txt --write-block` starts the game with them from the PC.
 
-## Bonus: a new character, the IV Checker
+## Bonus: Professor Birch's aide becomes an IV Checker
 
-A scientist now stands in Littleroot Town, where the moving truck was. Talk to him and he tells you your first Pokémon's **IVs** and their total: the hidden stats the game never shows.
+Talk to the scientist in **Professor Birch's lab** and he tells you your first Pokémon's **IVs** and their total: the hidden stats the game never shows.
 
-<figure><img src="media/codes/iv_checker_1.png" alt="The IV Checker introduces himself" width="480" height="320" loading="lazy"><figcaption>The scientist in Littleroot.</figcaption></figure>
+<figure><img src="media/codes/iv_checker_1.png" alt="Birch's aide introduces the IV check" width="480" height="320" loading="lazy"><figcaption>Birch's aide, in his lab.</figcaption></figure>
 <figure><img src="media/codes/iv_checker_2.png" alt="He lists the six IVs" width="480" height="320" loading="lazy"><figcaption>Your lead's six IVs, read from the game.</figcaption></figure>
 <figure><img src="media/codes/iv_checker_3.png" alt="And the total out of 186" width="480" height="320" loading="lazy"><figcaption>And the total out of 186.</figcaption></figure>
 
-It's **113 lines** with the master code, in [codes/ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt). That's long to type in, but easy to paste or send from the PC with `duo_codes.py`. How it works:
+It's **108 lines** with the master code, in [codes/ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt). That's long to type in, but easy to paste or send from the PC with `duo_codes.py`. How it works:
 
-1. **The character.** One "if" code checks that you're in Littleroot. Only then do six codes rewrite the moving truck's entry in the map's character list, which the game keeps hidden for good after the intro. They give it a scientist's sprite, make it always visible and point it at a new script. The game then spawns and runs it like any other townsperson.
+1. **The aide.** The game keeps the current map's characters in a list in memory: sprite, position and the script that runs when you talk to them. One "if" code checks you're in the lab, and one more line points the aide at a new script. His sprite, movement and everything else stay the game's own. While the codes are on, he gives the IV check instead of his usual lines.
 2. **The script,** in a part of memory the game never uses (the end of EWRAM), is 14 bytes: `callnative` (run native code), then the game's own message box.
 3. **The native code** decrypts your lead's IV word itself, using the game's own scheme. The key is personality XOR OT ID, and personality mod 24 says where the IVs sit. It writes the six numbers and the total into the message. It calls nothing in the ROM, so it works on every English version.
+
+`python3 tools/codes/iv_npc.py --town` makes the other version: a new scientist standing outside in Littleroot Town, on the moving truck's old spot.
 
 **How it was tested:**
 
 - **The decoder:** checked against 24 test Pokémon, one for each data order.
-- **The character:** run in the Virtual DUO through Datel's engine. The numbers he gave matched the lead Treecko's real IVs: 10/1/12/9/28/15, total 75.
+- **The aide:** run in the Virtual DUO through Datel's engine. The numbers he gave matched the lead Treecko's real IVs: 10/1/12/9/28/15, total 75.
 - **A bug the testing caught:** the first build had three instructions the GBA's CPU can't run. The game stalled, and a check now rejects any such instruction.
