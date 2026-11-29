@@ -1,48 +1,46 @@
-# Novel Action Replay codes for Pokemon Ruby and Sapphire (English, every revision)
-# From the ActionReplayMaxDuo-Pokemon-Toolkit. Encrypted for the AR MAX / AR V3; raw form in the comment.
-# Use the master code plus any of the others. Tested: see docs/RUBY_CODES.md.
+Pokemon Ruby & Sapphire (English, all versions) - Action Replay MAX / AR V3
+Enter the master code, then any of the others. One weather code and one egg code at a time.
+Each cheat is also in its own file in codes/ruby_sapphire/, ready to paste.
 
-Master code (Ruby/Sapphire USA, all revisions)
-DE00AAFD 2EBD05D0   # raw C4000430 00008401
+Master code (must be on)
+DE00AAFD 2EBD05D0
 
 Weather: snow
-6D8C247E 19864429   # raw 0022FEB9 00000004
+6D8C247E 19864429
 
 Weather: volcanic ash
-E56AE096 495960EE   # raw 0022FEB9 00000007
+E56AE096 495960EE
 
 Weather: sandstorm (also in battle)
-36ED3BBE 8EE336DA   # raw 0022FEB9 00000008
+36ED3BBE 8EE336DA
 
 Weather: downpour (rain in battle)
-1D1C83F6 4E59B881   # raw 0022FEB9 0000000D
+1D1C83F6 4E59B881
 
 Weather: drought (sun in battle)
-F270F9F4 2411AE18   # raw 0022FEB9 0000000C
+F270F9F4 2411AE18
 
 Weather: thick fog
-9A5291D3 A9F9F35A   # raw 0022FEB9 00000006
+9A5291D3 A9F9F35A
 
 New day on demand
-AD079B7C E460F818   # raw 02226AF4 00000000
+AD079B7C E460F818
 
 Instant Day-Care egg: male, first ability
-73074786 05F5DD69   # raw 022287E8 000001FE
+73074786 05F5DD69
 
 Instant Day-Care egg: male, second ability
-ECB5D73A CD72D136   # raw 022287E8 000001FF
+ECB5D73A CD72D136
 
 Instant Day-Care egg: female, first ability
-43AA81F2 063BEA18   # raw 022287E8 00000100
+43AA81F2 063BEA18
 
 Instant Day-Care egg: female, second ability
-8F12A8CA 81967F07   # raw 022287E8 00000101
+8F12A8CA 81967F07
 
-Day-Care to Lv 100 (first Pokemon)
-4D106990 BCF20C55   # raw 042287E0 00190640
-
-Day-Care to Lv 100 (second Pokemon)
-13B7BE26 88EBDDE8   # raw 042287E4 00190640
+Day-Care to Lv 100 (both Pokemon)
+4D106990 BCF20C55
+13B7BE26 88EBDDE8
 
 Latios/Latias on Route 101
-BB774561 B5CD2DFD   # raw 02239302 00001000
+BB774561 B5CD2DFD

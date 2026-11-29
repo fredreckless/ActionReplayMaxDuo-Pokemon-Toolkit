@@ -6,7 +6,7 @@ These five codes came out of mapping the MAX DUO and Datel's code engine, using 
 
 ## The codes
 
-Enter the **master code**, then the codes you want. Use one weather code at a time, and one egg code at a time.
+Enter the **master code**, then the codes you want. Use one weather code at a time, and one egg code at a time. Every cheat is also a plain file in [codes/ruby_sapphire](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/codes/ruby_sapphire), ready to paste.
 
 | Code | Enter this | What it does |
 |---|---|---|
@@ -74,7 +74,7 @@ The tests used English Ruby v1.1 (the same RAM layout as v1.0 and v1.2), with ev
 3. **The battle weather** comes from the game's source: battles start rain, sandstorm or sun from the overworld weather (`AbilityBattleEffects`, "weather from overworld"). Snow, ash and fog are visual only.
 4. **On a real DUO:** Ruby v1.2 started from the PC with codes on 28 November, and the money code showed ¥999,999. The new codes are next on hardware.
 
-The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/codes/validate_ruby_codes.py`. The codes are also in `codes/ruby_sapphire_novel.txt`. With a DUO, `python duo_codes.py launch codes.txt --write-block` starts the game with them from the PC.
+The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/codes/validate_ruby_codes.py`. The codes are also in `codes/ruby_sapphire_novel.txt`, and one file per cheat in `codes/ruby_sapphire/`. With a DUO, `python duo_codes.py launch codes.txt --write-block` starts the game with them from the PC.
 
 ## Bonus: Professor Birch's aide becomes an IV Checker
 
@@ -86,7 +86,10 @@ Talk to the scientist in **Professor Birch's lab** and he tells you your first P
 <figure><img src="../site/media/codes/iv_checker_2.png" alt="He lists the six IVs" width="480" height="320" loading="lazy"><figcaption>Your lead's six IVs, read from the game.</figcaption></figure>
 <figure><img src="../site/media/codes/iv_checker_3.png" alt="And the total out of 186" width="480" height="320" loading="lazy"><figcaption>And the total out of 186.</figcaption></figure>
 
-It's **108 lines** with the master code, in [codes/ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt). That's long to type in, but easy to paste or send from the PC with `duo_codes.py`. How it works:
+It's **107 lines**, plus the master code. That's long to type in, but the files are plain code lines, ready to paste:
+
+- [iv_checker_birchs_aide.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/iv_checker_birchs_aide.txt): the IV Checker on its own, to add as one cheat next to the master code.
+- [ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt): the same with the master code as its first line (108 lines). That's what `duo_codes.py launch` takes on a MAX DUO. How it works:
 
 1. **The aide.** The game keeps the current map's characters in a list in memory: sprite, position and the script that runs when you talk to them. One "if" code checks you're in the lab, and one more line points the aide at a new script. His sprite, movement and everything else stay the game's own. While the codes are on, he gives the IV check instead of his usual lines.
 2. **The script,** in a part of memory the game never uses (the end of EWRAM), is 14 bytes: `callnative` (run native code), then the game's own message box.

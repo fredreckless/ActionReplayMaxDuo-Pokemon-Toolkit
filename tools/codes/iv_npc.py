@@ -2,7 +2,8 @@
 """iv_npc.py - the IV Checker: Professor Birch's aide tells you your first Pokemon's IVs.
 Action Replay codes for English Ruby and Sapphire (every revision). docs/RUBY_CODES.md.
 
-    python3 tools/codes/iv_npc.py            # print the codes: Birch's aide, in his lab (the default)
+    python3 tools/codes/iv_npc.py            # print the codes, ready to paste: Birch's aide (the default)
+    python3 tools/codes/iv_npc.py --annotated   # the same with the raw codes and what each line is for
     python3 tools/codes/iv_npc.py --town     # or a new scientist outside, on the moving truck's spot
     python3 tools/codes/iv_npc.py --test     # run the IV program on test Pokemon in an emulator
 
@@ -276,6 +277,11 @@ if __name__ == "__main__":
         sys.exit(0 if test() else 1)
     town = "--town" in sys.argv
     rows = raw_codes("town" if town else "lab")
+    if "--annotated" not in sys.argv:          # just the codes, ready to paste
+        print("%08X %08X" % C.encrypt_pair(0xC4000430, C.MASTER_VALUE))
+        for name, a, v in rows:
+            print("%08X %08X" % C.encrypt_pair(a, v))
+        sys.exit()
     print(f"# IV Checker ({'a new scientist in Littleroot Town' if town else 'Professor Birch' + chr(39) + 's aide'}), "
           f"{len(rows) + 1} lines with the master code")
     print("%08X %08X   # master code" % C.encrypt_pair(0xC4000430, C.MASTER_VALUE))
