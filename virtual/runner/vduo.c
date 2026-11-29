@@ -815,6 +815,13 @@ static void command(char* line) {
 		free(st);
 		free(ds);
 		reply(ok ? "ok" : "err can't write %s", argv[2]);
+	} else if (!strcmp(c, "regs") && argc == 2) {         /* the CPU's registers (a debugging aid) */
+		struct Player* p = named(argv[1]);
+		if (!p) { reply("err no such player"); return; }
+		struct ARMCore* cpu = ((struct GBA*) p->core->board)->cpu;
+		reply("ok r0=%08x r1=%08x r2=%08x r3=%08x r4=%08x r5=%08x r6=%08x r7=%08x sp=%08x lr=%08x pc=%08x cpsr=%08x",
+		      cpu->gprs[0], cpu->gprs[1], cpu->gprs[2], cpu->gprs[3], cpu->gprs[4], cpu->gprs[5], cpu->gprs[6],
+		      cpu->gprs[7], cpu->gprs[13], cpu->gprs[14], cpu->gprs[15], cpu->cpsr.packed);
 	} else if (!strcmp(c, "state_load") && argc == 3) {
 		size_t len;
 		uint8_t* buf = slurp(argv[2], &len);

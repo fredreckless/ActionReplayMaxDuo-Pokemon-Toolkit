@@ -80,3 +80,23 @@ The tests used English Ruby v1.1 (the same RAM layout as v1.0 and v1.2), with ev
 4. **On a real DUO:** Ruby v1.2 started from the PC with codes on 28 November, and the money code showed ¥999,999. The new codes are next on hardware.
 
 The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/codes/validate_ruby_codes.py`. The codes are also in `codes/ruby_sapphire_novel.txt`. With a DUO, `python duo_codes.py launch codes.txt --write-block` starts the game with them from the PC.
+
+## Bonus: a new character, the IV Checker
+
+A scientist now stands in Littleroot Town, where the moving truck was. Talk to him and he tells you your first Pokémon's **IVs** and their total: the hidden stats the game never shows.
+
+<figure><img src="media/codes/iv_checker_1.png" alt="The IV Checker introduces himself" width="480" height="320" loading="lazy"><figcaption>The scientist in Littleroot.</figcaption></figure>
+<figure><img src="media/codes/iv_checker_2.png" alt="He lists the six IVs" width="480" height="320" loading="lazy"><figcaption>Your lead's six IVs, read from the game.</figcaption></figure>
+<figure><img src="media/codes/iv_checker_3.png" alt="And the total out of 186" width="480" height="320" loading="lazy"><figcaption>And the total out of 186.</figcaption></figure>
+
+It's **113 lines** with the master code, in [codes/ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt). That's long to type in, but easy to paste or send from the PC with `duo_codes.py`. How it works:
+
+1. **The character.** One "if" code checks that you're in Littleroot. Only then do six codes rewrite the moving truck's entry in the map's character list, which the game keeps hidden for good after the intro. They give it a scientist's sprite, make it always visible and point it at a new script. The game then spawns and runs it like any other townsperson.
+2. **The script,** in a part of memory the game never uses (the end of EWRAM), is 14 bytes: `callnative` (run native code), then the game's own message box.
+3. **The native code** decrypts your lead's IV word itself, using the game's own scheme. The key is personality XOR OT ID, and personality mod 24 says where the IVs sit. It writes the six numbers and the total into the message. It calls nothing in the ROM, so it works on every English version.
+
+**How it was tested:**
+
+- **The decoder:** checked against 24 test Pokémon, one for each data order.
+- **The character:** run in the Virtual DUO through Datel's engine. The numbers he gave matched the lead Treecko's real IVs: 10/1/12/9/28/15, total 75.
+- **A bug the testing caught:** the first build had three instructions the GBA's CPU can't run. The game stalled, and a check now rejects any such instruction.
