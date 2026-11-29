@@ -13,7 +13,7 @@ New Action Replay codes for **Pokémon Emerald**: ordinary AR MAX / AR V3 codes,
 <div class="step"><b>3. Play</b>Each card says where to go to see it work.</div>
 </div>
 
-<nav class="codelist" aria-label="All the codes"><p class="label">All the codes</p><ul><li><a href="#master">Master code</a></li><li><a href="#iv_checker">IV Checker: Professor Birch's aide</a></li><li><a href="#ev_hp_checker">EV and Hidden Power checker: the youngster on Route 101</a></li><li><a href="#weather_snow">Weather anywhere</a> (<a href="#weather_snow">snow</a>, <a href="#weather_volcanic_ash">volcanic ash</a>, <a href="#weather_sandstorm">sandstorm</a>, <a href="#weather_downpour">downpour</a>, <a href="#weather_drought">drought</a>, <a href="#weather_fog">thick fog</a>)</li><li><a href="#new_day">New day on demand</a></li><li><a href="#instant_egg">Instant Day-Care egg, your choice of gender</a></li><li><a href="#daycare_lv100">Day-Care to Lv 100</a></li><li><a href="#roamer_route101">Latios/Latias on Route 101</a></li><li><a href="#mass_outbreak">Mass outbreak of a rare Pokémon on Route 101</a></li><li><a href="#caves_lit">Dark caves lit without Flash</a></li><li><a href="#bike_run_indoors">Bike and run indoors</a></li><li><a href="#day_and_night">Day and night</a></li><li><a href="#littleroot_healer">A healer in Littleroot Town</a></li><li><a href="#lottery_jackpot">Win the lottery jackpot (your own code)</a></li><li><a href="#roaming_legendary">A roaming legendary of your choice on Route 101</a></li></ul></nav>
+<nav class="codelist" aria-label="All the codes"><p class="label">All the codes</p><ul><li><a href="#master">Master code</a></li><li><a href="#iv_checker">IV Checker: Professor Birch's aide</a></li><li><a href="#ev_hp_checker">EV and Hidden Power checker: the youngster on Route 101</a></li><li><a href="#weather_snow">Weather anywhere</a> (<a href="#weather_snow">snow</a>, <a href="#weather_volcanic_ash">volcanic ash</a>, <a href="#weather_sandstorm">sandstorm</a>, <a href="#weather_downpour">downpour</a>, <a href="#weather_drought">drought</a>, <a href="#weather_fog">thick fog</a>)</li><li><a href="#new_day">New day on demand</a></li><li><a href="#instant_egg">Instant Day-Care egg, your choice of gender</a></li><li><a href="#daycare_lv100">Day-Care to Lv 100</a></li><li><a href="#roamer_route101">Latios/Latias on Route 101</a></li><li><a href="#mass_outbreak">Mass outbreak of a rare Pokémon on Route 101</a></li><li><a href="#caves_lit">Dark caves lit without Flash</a></li><li><a href="#bike_run_indoors">Bike and run indoors</a></li><li><a href="#day_and_night">Day and night</a></li><li><a href="#littleroot_healer">A healer in Littleroot Town</a></li><li><a href="#lottery_jackpot">Win the lottery jackpot (your own code)</a></li><li><a href="#roaming_legendary">A roaming legendary of your choice on Route 101</a></li><li><a href="#rematch_anytime">Trainer rematches whenever you like</a></li></ul></nav>
 
 <div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">D8BAE4D9 4864DCE5</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/master_code.txt">plain file</a></div></div></div><div></div></div>
 
@@ -469,6 +469,38 @@ C079531E F94CCCA7
 E09E6D08 AB1D4299
 A2271ABF 6C7D7DF7
 AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_ho_oh.txt">plain file</a></div></div><ul><li>Use one at a time. Don&#x27;t use it together with the Latios/Latias code: they share the same slot.</li><li>It turns up in about one wild encounter in four on Route 101. Bring Poké Balls.</li><li>If you catch it, the code brings it straight back, so turn it off once you have what you wanted.</li><li>Replaces the real roaming Latios or Latias while it&#x27;s on.</li></ul><p class="how"><b>How it works:</b> Writes the game&#x27;s own roamer record (species, level, IVs, personality, HP, &#x27;active&#x27;) and holds its location on Route 101. The game creates the wild Pokémon from that record.</p></div><figure><img src="media/codes/emerald/roaming_legendary.png" alt="A roaming legendary of your choice on Route 101: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The Mew code: a wild Mew, Lv 30 at full HP, on Route 101 in a brand-new game.</figcaption></figure></div>
+<div class="codecard" id="rematch_anytime"><div><h3>Trainer rematches whenever you like<span class="tested">tested</span></h3><p class="sum">Every trainer who has a rematch team is always ready for one: talk to a trainer you&#x27;ve already beaten and they battle you again with their next, stronger team.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">6C898470 4DC2AB79
+26A5DBCF A5A53CF9
+BEB65581 DBE1A10A
+F72A8B4F 41AF8B95
+C04E275C 1E237A70
+0627F59C 81C00A46
+77A64B35 877F3627
+FBDB06C8 A82F1809
+70B80C90 8854ED23
+D8833CC0 5DE34CBC
+A2D8834C 47246FF8
+5CDEBE3D D4C93A88
+7BE4EBAB 14ED5A61
+98A9895B EC83BAC4
+0359FD5A F58DFDC5
+EDBC14EC DBD165FB
+04212D28 9F017C59
+974F948C 54F698F2
+5EE1317A 0AE44414
+6B937B2C E9FE256A
+AE01023B 1AAA329D
+F91AF435 13DE7C5C
+4863B914 4BAF162F
+1925D18A 356D0A58
+1744E788 22B1D60C
+5B3C2949 4A78A850
+28310724 8F6F4EEE
+63202B95 C04D16F4
+BDF892AC 68859024
+ECA6E2A1 609B329A
+2E7F6E5C 77A07A74
+CD1EE700 DDA500C7</pre><div class="count">32 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/rematch_anytime.txt">plain file</a></div></div><ul><li>They move up a team each time you beat them, the same way the game&#x27;s own rematches do, up to their fifth and strongest team.</li><li>Good for EXP and prize money, and for seeing trainers&#x27; late-game teams early.</li><li>Gym leaders and the Elite Four aren&#x27;t affected.</li></ul><p class="how"><b>How it works:</b> The save keeps one &#x27;wants a rematch&#x27; byte per trainer in the rematch table (the one the PokéNav&#x27;s Trainer&#x27;s Eye or Match Call reads). Normally the game sets one at random now and then as you walk; the code keeps them all set, so the trainer&#x27;s own script always goes down its rematch branch.</p></div><figure><img src="media/codes/emerald/rematch_anytime.png" alt="Trainer rematches whenever you like: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Youngster Calvin on Route 102, already beaten, battles again with his second team. Without the code he just says you should have told him you were strong.</figcaption></figure></div>
 
 ## How these were tested
 

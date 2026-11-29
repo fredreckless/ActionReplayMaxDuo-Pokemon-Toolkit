@@ -477,9 +477,31 @@ def proof_lottery(lab, out):
     return "master ball" in msg.lower(), f"TESTER's ID is {tid:05d}; the clerk: {msg.strip()[:90]!r}"
 
 
+def proof_rematch(lab, out):
+    """Calvin on Route 102 (33,14 in both games), already beaten: talk to him and he should battle with CALVIN_2."""
+    fl = 0x500 + 318                                        # TRAINER_FLAGS_START + TRAINER_CALVIN_1 (both games)
+    lab.go_to(0, 17, 33, 16, before=lambda l: l.flag(fl))   # Route 102, two tiles below him
+    sym = {"ruby": 0x0202FF5E, "emerald": 0x02038BCA}[lab.game]   # gTrainerBattleOpponent(_A)
+    lab.face_and_talk(2)
+    for _ in range(40):
+        if not lab.in_overworld() and lab.in_battle():
+            break
+        lab.tap("A", gap=30)
+    else:
+        return False, f"no battle (message: {lab.text().strip()[:70]!r})"
+    opp = struct.unpack("<H", lab.read(sym, 2))[0]
+    for _ in range(80):
+        if "sent out" in lab.text(lab.f["battle_text"]).lower() or "would like" in lab.text(lab.f["battle_text"]).lower():
+            break
+        lab.run(10)
+    lab.run(110)                                            # let "would like to battle!" finish typing
+    lab.screenshot(out)
+    return opp == 328, f"beaten Youngster Calvin battled again: opponent id {opp} (CALVIN_2 is 328; CALVIN_1 is 318)"
+
+
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

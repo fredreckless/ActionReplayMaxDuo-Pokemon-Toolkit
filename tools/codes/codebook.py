@@ -257,6 +257,25 @@ CODES.append(dict(
     games={g: [(name, roamer_codes(g, sp, hp)) for name, sp, hp in ROAMERS] for g in ("ruby", "emerald")},
     how="Writes the game's own roamer record (species, level, IVs, personality, HP, 'active') and holds its location on Route 101. The game creates the wild Pokémon from that record."))
 
+def rematch_codes(game):
+    """Every rematch-table entry 'wants a rematch' (Ruby/Sapphire's 56 Trainer's Eye trainers; Emerald's 64 ordinary ones)."""
+    if game == "ruby":
+        a = RUBY_SB1 + 0x97A                                   # trainerRematches[56], 2-aligned
+        return [w16(a, 0x0101)] + [w32(a + 2 + 4 * i, 0x01010101) for i in range(13)] + [w16(a + 54, 0x0101)]
+    return [e16(0x9CA + 2 * i, 0x0101) for i in range(32)]     # entries 0-63 (Rose to Wally's last route battle)
+
+
+CODES.append(dict(
+    id="rematch_anytime", title="Trainer rematches whenever you like",
+    summary="Every trainer who has a rematch team is always ready for one: talk to a trainer you've already beaten and they battle you again with their next, stronger team.",
+    notes=["They move up a team each time you beat them, the same way the game's own rematches do, up to their fifth and strongest team.",
+           "Good for EXP and prize money, and for seeing trainers' late-game teams early.",
+           "Gym leaders and the Elite Four aren't affected."],
+    games={g: [("", rematch_codes(g))] for g in ("ruby", "emerald")},
+    how="The save keeps one 'wants a rematch' byte per trainer in the rematch table (the one the PokéNav's Trainer's Eye or Match Call reads). "
+        "Normally the game sets one at random now and then as you walk; the code keeps them all set, so the trainer's own script always goes down its rematch branch."))
+
+
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

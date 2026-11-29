@@ -103,5 +103,15 @@
   "ok": true,
   "detail": "a wild MEW Lv 30, HP (106, 106), on Route 101 after 5 steps",
   "when": "2026-11-29 10:14"
+ },
+ "rematch_anytime": {
+  "ok": true,
+  "detail": "beaten Youngster Calvin battled again: opponent id 328 (CALVIN_2 is 328; CALVIN_1 is 318)",
+  "when": "2026-11-29 11:34"
+ },
+ "rematch_anytime:control": {
+  "ok": true,
+  "detail": "no battle (message: \"Listen, you. If you're strong,\\nyou should have told me before!\")",
+  "when": "2026-11-29 11:33"
  }
 }
