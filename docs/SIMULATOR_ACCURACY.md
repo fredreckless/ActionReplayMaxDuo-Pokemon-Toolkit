@@ -17,6 +17,7 @@ whether the model has been compared with the real DUO. Made by `tools/probes/beh
 | AR button on LINK_IN bit 10 (clear = pressed) | datel-code; idle state measured | **modelled** | p_switch (needs a hand) |
 | AR switch on LINK_IN bits 13-14 (variant 0); OFF state | datel-code | **modelled** | p_switch (needs a hand) |
 | SST command set (program, sector/block/chip erase, ID) | datasheet | **modelled** | - |
+| A sector erase clears 8 KB as the GBA sees it (Datel writes 8 KB per erase when the chip answers BFBF) | inferred from Datel's firmware (0x0800BA2C), 29 Nov | **modelled** | codelist_rehearsal |
 | After the image (0x0802EAC4-0x0802FFFF) the flash holds zeros; 0x0803C000-0x0803FFFF is 99% blank | measured (session 32) | **modelled** | p_flash |
 | SST 39VF400A answers ID BF/2780 in software-ID mode | measured (October) | **modelled** | - |
 | Mapping 0x0067 shows the AR block (DUO flash 0x08020000) at 0x09FE0000 from 0x0200 up, with LINK and 0x0180/0x01A0 still answering; switching 0x0007<->0x0067 keeps the save chip awake | datel-code (Datel's engine runs on the model) | **modelled** | live view stage B/D |

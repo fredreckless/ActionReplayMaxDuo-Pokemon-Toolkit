@@ -116,8 +116,34 @@ def roms():
             t(f"the ReadKeys pattern finds {game} rev {rev}'s hook in your ROM", C.find_hook(rom) == want)
 
 
+def codelist():
+    """tools/codes/codelist.py: the code-list file Datel's receive-a-file command stores (docs/CODELIST.md)."""
+    sys.path[:0] = [os.path.join(ROOT, "tools", "codes")]
+    import codelist as CL
+    for game, carts in CL.CARTS.items():
+        for code, name in carts:
+            blob, es = CL.file_image(game, None, (code, name))
+            hdr, body = blob[:0x20], blob[0x20:]
+            blocks = struct.unpack_from(">H", hdr, 0x1E)[0]
+            ok = (hdr[:4] == code.encode() and hdr[4:4 + len(name)] == name.encode() and hdr[0x1B] == 0x1F
+                  and len(body) == blocks * 0x80 and len(blob) % 8 == 0 and len(blob) <= 0x23000)
+            n, = struct.unpack_from("<I", body)
+            pos, walked, master_on = 4, 0, False
+            for i in range(n):
+                w, = struct.unpack_from("<I", body, pos)
+                words, bits = w & 0xFFFF, w >> 16
+                if i == 0:
+                    master_on = bits == 0xC000 and C.decrypt_pair(*struct.unpack_from("<II", body, pos + 0x18)) == (
+                        0xC4000000 | ({"ruby": 0x08000430, "emerald": 0x080005EC}[game] & 0x1FFFFFF), C.MASTER_VALUE)
+                elif bits:
+                    ok = False                                   # everything else starts switched off
+                pos += 0x18 + 4 * words; walked += 1
+            t(f"code list {name} ({code}): Datel's entry and {n} codes, master code on, the rest off, "
+              f"{len(blob)} bytes", ok and walked == n == len(es) and master_on and body[pos:].strip(b"\0") == b"")
+
+
 if __name__ == "__main__":
-    offline(); roms(); with_firmware()
+    offline(); codelist(); roms(); with_firmware()
     print(f"\n{sum(results)}/{len(results)} passed")
     sys.stdout.flush()
     os._exit(0 if all(results) else 1)

@@ -106,3 +106,6 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 
 .codecard figure.map{margin:.8em 0 0}
 .codecard figure.map img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+
+.codes-duo{margin:1em 0;padding:.8em 1em;border:1px solid var(--line);border-left:3px solid var(--accent2);background:var(--panel);border-radius:6px}
+.codes-duo code{white-space:nowrap}

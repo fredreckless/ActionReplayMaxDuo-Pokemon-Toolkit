@@ -138,6 +138,8 @@ New Action Replay codes for **Pokémon {P['name']}**: ordinary AR MAX / AR V3 co
 <div class="step"><b>3. Play</b>Each card says where to go to see it work.</div>
 </div>
 
+<p class="codes-duo"><b>Got a MAX DUO?</b> Put every code on it in one go: run <code>python tools/codes/codelist.py upload {game}</code> from the repository, with the DUO in USB server mode. They go into the Action Replay's own code list, named and switched off, so you tick the ones you want on the GBA: <i>ACTION REPLAY &gt; SELECT CODES &gt; CURRENT GAME</i>, then START. (Proven end to end on the Virtual DUO; Datel allows 200 lines switched on at once.)</p>
+
 {jump}
 
 <div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p>{box("", master, P['folder'] + "/master_code.txt")}</div><div></div></div>

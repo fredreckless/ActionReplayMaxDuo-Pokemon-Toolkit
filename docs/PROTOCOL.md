@@ -24,7 +24,8 @@ This was worked out from Datel's 2005 PC program (NintendoDSMaxDrive.exe) and fr
 | 0x22 | Replies with a fixed value (0x40000) | asked once, by `lab_runner.py` |
 | 0x0C / 0x0F / 0x20 | Firmware update: receive, checksum, "is the file good" | `--update` only, after you type UPDATE |
 | **0x1C** | **DeleteFile: deletes stored file N** | **refused** |
-| 0x0A / 0x0B / 0x25 | Receive a file: writes to the DUO's memory or a DS card | **refused** |
+| 0x0B | Receive a file into the DUO's storage (Datel's md_AddFile) | `tools/codes/codelist.py upload` only, for code lists, after you type YES ([CODELIST.md](CODELIST.md)) |
+| 0x0A / 0x25 | Receive a file: writes to a DS card | **refused** |
 | 0x27 | DS card status: sends commands to a DS card's save chip | **refused** |
 
 Saves exported from the DUO's own storage arrive compressed:

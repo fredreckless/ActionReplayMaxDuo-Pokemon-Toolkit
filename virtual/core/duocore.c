@@ -379,7 +379,10 @@ static int flash_command(duo_t *d, uint32_t off, uint32_t value, duo_result *r) 
     if (n == 5) {                                       /* the last cycle of an erase */
         d->fcmd_n = 0;
         uint32_t lo, len;
-        if (c == 0x30) { lo = (w & ~0x7FFu) << 1; len = 0x1000; }
+        /* A sector erase clears 8 KB as the GBA sees it, not the datasheet's 4 KB: Datel's firmware
+         * (0x0800BA2C) uses an 8 KB write step when the chip answers BFBF, as this one does, and erases
+         * once per step, so with 4 KB its storage FAT kept stale bytes (seen with the code list, 29 Nov). */
+        if (c == 0x30) { lo = (w & ~0xFFFu) << 1; len = 0x2000; }
         else if (c == 0x50) { lo = (w & ~0x7FFFu) << 1; len = 0x10000; }
         else if (c == 0x10 && w == 0x5555) { lo = 0; len = FLASH_SIZE; }
         else return 0;

@@ -1,8 +1,8 @@
 {
  "iv_checker": {
   "ok": true,
-  "detail": "lead SCEPTILE IVs [20, 20, 20, 20, 20, 20]; the aide's message: HP 20  ATTACK 20  DEFENSE 20 / SP.ATK 20  SP.DEF 20  SPEED 20",
-  "when": "2026-11-29 08:07"
+  "detail": "lead MUDKIP IVs [31, 4, 19, 27, 8, 13]; the aide's message: HP 31  ATTACK  4  DEFENSE 19 / SP.ATK  8  SP.DEF 13  SPEED 27",
+  "when": "2026-11-29 13:27"
  },
  "weather_snow": {
   "ok": true,
