@@ -10,7 +10,7 @@ check the game's memory, and keep the screenshot as site/media/codes/<game>/<cod
 tools/codes/proofs_<game>.json. The ROMs and saves are your own and stay local; the test saves are
 savegen's (virtual/savegen: trainer TESTER).
 """
-import glob, json, os, struct, sys, threading, time
+import glob, json, os, re, struct, sys, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [ROOT, HERE, os.path.join(ROOT, "tools", "probes"), os.path.join(ROOT, "virtual", "runner"),
@@ -396,6 +396,28 @@ def proof_healer(lab, out):
     return after == mx and mx > 1, f"the lead had 1/{mx} HP; after talking to the boy: {after}/{mx}"
 
 
+def proof_ev_checker(lab, out):
+    import ev_npc
+    ivs, evs = [31, 30, 31, 31, 30, 31], [252, 0, 4, 252, 0, 0]           # a Ralts, trained in HP and Speed
+    lab.go_to(0, 16, 15, 10, before=route101_ready)
+    import ar_engine_sim as A
+    otid = struct.unpack("<I", lab.read(lab.p.gPlayerParty + 4, 4))[0]
+    lab.write(lab.p.gPlayerParty, A.make_pk3(392, ivs, exp=2000, pid=0x5C3A91E2, otid=otid, nickname="RALTS", evs=evs))
+    lab.face_and_talk(1)
+    lab.talk_until("power")
+    text = lab.text()
+    lab.run(60); lab.tap("A"); lab.run(150)                       # the second box: the EVs
+    lab.screenshot(out)
+    o = lab.read(ev_npc.OUT_AT, 0xA0)
+    import iv_npc
+    rev = {b: c for c, b in iv_npc.CHARS.items()}
+    full = "".join(rev.get(b, " ") for b in o if b != 0xFF)
+    t, p = ev_npc.hidden_power(ivs)
+    got = dict(re.findall(r"(HP|ATK|DEF|SPA|SPD|SPE) +(\d+)", full))
+    ok = got == dict(zip(ev_npc.EV_LABELS, map(str, evs))) and t in text and f"Power {p}" in text
+    return ok, f"a Ralts with EVs {evs}, IVs {ivs}: the youngster says EVs {got}; {text.strip()[:60]!r} (Hidden Power {t} {p})"
+
+
 import codebook as _B
 _B.CODES_BY_ID = {c["id"]: c for c in _B.CODES}
 
@@ -407,7 +429,7 @@ def raw_for(game, code_id, variant=0):
 
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

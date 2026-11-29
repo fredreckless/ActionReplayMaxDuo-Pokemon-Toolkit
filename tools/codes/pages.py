@@ -33,6 +33,7 @@ CAPTIONS = {   # what the proof screenshot shows
     "mass_outbreak": "The first wild Pokémon on Route 101 with the Eevee code: an Eevee, with the moves the code gave it.",
     "caves_lit": "Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).",
     "day_and_night": "Littleroot Town at 22:00 by the game's clock. Without the code it looks the same as at noon.",
+    "ev_hp_checker": "The youngster reading a test Ralts trained in HP and Speed. Next box: its Hidden Power, Grass, power 70, as the formula says.",
     "littleroot_healer": "The boy has just healed a team whose lead was down to 1 HP: it's back to full.",
     "bike_run_indoors": "On the Mach Bike inside Professor Birch's lab. Without the code the game won't let you get on.",
 }
@@ -92,7 +93,7 @@ title: Action Replay codes for {P['name']}
 section: Features
 order: {P['order']}
 nav: {P['short']} codes
-summary: New Action Replay codes for Pokémon {P['name']}, each with a copy button and a screenshot of it working. Including an IV Checker: Professor Birch's aide tells you your Pokémon's hidden IVs.
+summary: New Action Replay codes for Pokémon {P['name']}, each with a copy button and a screenshot of it working, including characters who tell you your Pokémon's hidden IVs, EVs and Hidden Power.
 ---
 New Action Replay codes for **Pokémon {P['name']}**: ordinary AR MAX / AR V3 codes, made from what the decompilation of the game shows. They work on {P['versions']}. Every code has a copy button and a screenshot of it working in the game. **Playing {O['name']}?** [The {O['name']} codes are here]({O['file']}.html).
 
@@ -104,7 +105,9 @@ New Action Replay codes for **Pokémon {P['name']}**: ordinary AR MAX / AR V3 co
 
 <div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p>{box("", master, P['folder'] + "/master_code.txt")}</div><div></div></div>
 
-## The IV Checker
+## The checker characters
+
+Characters who tell you what the game keeps hidden. Each is a long code: add it as one cheat, on its own, next to the master code.
 """]
     md += [card(game, c, proofs, featured=True) for c in feat]
     if game == "ruby":

@@ -228,14 +228,14 @@ class SimTransport:
         return r
 
 
-def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321, nickname=None):
+def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321, nickname=None, evs=(4, 0, 0, 252, 0, 0)):
     """A Gen 3 Pokemon in the game's party form (synthetic), via the toolkit's own pk3 code. nickname: capital
     letters (default "ANEA", as the tests have always had)."""
     sys.path.insert(0, ROOT)
     import duo_events as W
     g = struct.pack("<HHIBBH", species, 0, exp, 0, 0, 0)
     a = struct.pack("<4H4B", 33, 45, 0, 0, 35, 25, 0, 0)
-    e = bytes([4, 0, 0, 252, 0, 0]) + bytes(6)
+    e = bytes(evs) + bytes(6)                      # HP, Attack, Defense, Speed, Sp. Atk, Sp. Def; then condition
     iv = sum(v << (5 * i) for i, v in enumerate(ivs))
     m = struct.pack("<BBHII", 0, 0, 5 | (2 << 7) | (4 << 11), iv, 0)
     blocks = g + a + e + m

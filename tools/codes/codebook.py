@@ -201,6 +201,16 @@ CODES.append(dict(
     notes=["Littleroot is one Fly away from almost anywhere once you have Fly.", "While it's on, he heals instead of his usual line."],
     games={g: [("", heal_codes(g))] for g in ("ruby", "emerald")},
     how="A short game script in memory the game never uses: two messages around the game's own HealPlayerParty special. The boy's script is pointed at it while you're in Littleroot."))
+import ev_npc
+CODES.append(dict(
+    id="ev_hp_checker", title="EV and Hidden Power checker: the youngster on Route 101", featured=True,
+    summary="Talk to the youngster on Route 101 and he reads your first Pokémon's EVs (the training it's had) and tells you its Hidden Power type and power.",
+    notes=["It's long: add it as one cheat next to the master code, on its own. With the master code it fits in one launch from a MAX DUO.",
+           "While it's on, the youngster gives the reading instead of his usual line.", "It only reads your Pokémon. Nothing in your save changes."],
+    games={g: [("", ev_npc.raw_codes(g))] for g in ("ruby", "emerald")},
+    how="The same idea as the IV Checker: a program in memory the game never uses decrypts the lead's Effort and IV data, "
+        "then works out Hidden Power with the game's own formula (bits 0 and 1 of each IV)."))
+
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

@@ -98,5 +98,10 @@
   "ok": true,
   "detail": "the lead had 1/140 HP; after talking to the boy: 140/140",
   "when": "2026-11-29 08:39"
+ },
+ "ev_hp_checker": {
+  "ok": true,
+  "detail": "a Ralts with EVs [252, 0, 4, 252, 0, 0], IVs [31, 30, 31, 31, 30, 31]: the youngster says EVs {'HP': '252', 'ATK': '0', 'DEF': '4', 'SPA': '0', 'SPD': '0', 'SPE': '252'}; 'Let me read the training of\\nyour first POK\u00e9MON\u2026 EVs: HP 252 ' (Hidden Power GRASS 70)",
+  "when": "2026-11-29 08:43"
  }
 }
