@@ -13,7 +13,7 @@ New Action Replay codes for **Pokémon Emerald**: ordinary AR MAX / AR V3 codes,
 <div class="step"><b>3. Play</b>Each card says where to go to see it work.</div>
 </div>
 
-<nav class="codelist" aria-label="All the codes"><p class="label">All the codes</p><ul><li><a href="#master">Master code</a></li><li><a href="#iv_checker">IV Checker: Professor Birch's aide</a></li><li><a href="#ev_hp_checker">EV and Hidden Power checker: the youngster on Route 101</a></li><li><a href="#weather_snow">Weather anywhere</a> (<a href="#weather_snow">snow</a>, <a href="#weather_volcanic_ash">volcanic ash</a>, <a href="#weather_sandstorm">sandstorm</a>, <a href="#weather_downpour">downpour</a>, <a href="#weather_drought">drought</a>, <a href="#weather_fog">thick fog</a>)</li><li><a href="#new_day">New day on demand</a></li><li><a href="#instant_egg">Instant Day-Care egg, your choice of gender</a></li><li><a href="#daycare_lv100">Day-Care to Lv 100</a></li><li><a href="#roamer_route101">Latios/Latias on Route 101</a></li><li><a href="#mass_outbreak">Mass outbreak of a rare Pokémon on Route 101</a></li><li><a href="#caves_lit">Dark caves lit without Flash</a></li><li><a href="#bike_run_indoors">Bike and run indoors</a></li><li><a href="#day_and_night">Day and night</a></li><li><a href="#littleroot_healer">A healer in Littleroot Town</a></li><li><a href="#lottery_jackpot">Win the lottery jackpot (your own code)</a></li></ul></nav>
+<nav class="codelist" aria-label="All the codes"><p class="label">All the codes</p><ul><li><a href="#master">Master code</a></li><li><a href="#iv_checker">IV Checker: Professor Birch's aide</a></li><li><a href="#ev_hp_checker">EV and Hidden Power checker: the youngster on Route 101</a></li><li><a href="#weather_snow">Weather anywhere</a> (<a href="#weather_snow">snow</a>, <a href="#weather_volcanic_ash">volcanic ash</a>, <a href="#weather_sandstorm">sandstorm</a>, <a href="#weather_downpour">downpour</a>, <a href="#weather_drought">drought</a>, <a href="#weather_fog">thick fog</a>)</li><li><a href="#new_day">New day on demand</a></li><li><a href="#instant_egg">Instant Day-Care egg, your choice of gender</a></li><li><a href="#daycare_lv100">Day-Care to Lv 100</a></li><li><a href="#roamer_route101">Latios/Latias on Route 101</a></li><li><a href="#mass_outbreak">Mass outbreak of a rare Pokémon on Route 101</a></li><li><a href="#caves_lit">Dark caves lit without Flash</a></li><li><a href="#bike_run_indoors">Bike and run indoors</a></li><li><a href="#day_and_night">Day and night</a></li><li><a href="#littleroot_healer">A healer in Littleroot Town</a></li><li><a href="#lottery_jackpot">Win the lottery jackpot (your own code)</a></li><li><a href="#roaming_legendary">A roaming legendary of your choice on Route 101</a></li></ul></nav>
 
 <div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">D8BAE4D9 4864DCE5</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/master_code.txt">plain file</a></div></div></div><div></div></div>
 
@@ -408,6 +408,67 @@ FEA1B217 2E20FE0B
 B08E05C5 766F98E6
 2D1D529F 3FBA4E45</pre><div class="count">34 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/littleroot_healer.txt">plain file</a></div></div><ul><li>Littleroot is one Fly away from almost anywhere once you have Fly.</li><li>While it&#x27;s on, he heals instead of his usual line.</li></ul><p class="how"><b>How it works:</b> A short game script in memory the game never uses: two messages around the game&#x27;s own HealPlayerParty special. The boy&#x27;s script is pointed at it while you&#x27;re in Littleroot.</p></div><figure><img src="media/codes/emerald/littleroot_healer.png" alt="A healer in Littleroot Town: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The boy has just healed a team whose lead was down to 1 HP: it&#x27;s back to full.</figcaption></figure></div>
 <div class="codecard" id="lottery_jackpot"><div><h3>Win the lottery jackpot (your own code)<span class="tested">tested</span></h3><p class="sum">The Lilycove lottery&#x27;s ticket number becomes your Trainer ID, so every Pokémon you caught yourself matches all five digits: the jackpot, a Master Ball, every time you draw.</p><div class="codebox gen" data-addr="42305D8C" data-base="0A190000"><label for="tid_emerald_lottery_jackpot">Your Trainer ID</label><input id="tid_emerald_lottery_jackpot" inputmode="numeric" maxlength="5" placeholder="e.g. 12345"><p class="genmsg"></p><p class="label">Your code</p><button class="copy" type="button" style="top:auto;margin-top:-30px">Copy</button><pre class="codes">(type your Trainer ID above)</pre><div class="count">1 line, made in your browser</div></div><ul><li>Type your Trainer ID (IDNo. on your Trainer Card) to make your code.</li><li>One draw a day: add the New day code to draw again straight away.</li></ul><p class="how"><b>How it works:</b> The lottery compares the last digits of its number (VAR_LOTTERY_RND_L) with each of your Pokémon&#x27;s OT ID. The code sets the number to your ID.</p></div><figure><img src="media/codes/emerald/lottery_jackpot.png" alt="Win the lottery jackpot (your own code): the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code made from TESTER&#x27;s Trainer ID, the lottery clerk: all five digits matched, the jackpot.</figcaption></figure></div>
+<div class="codecard" id="roaming_legendary"><div><h3>A roaming legendary of your choice on Route 101<span class="tested">tested</span></h3><p class="sum">Turn the roaming-Pokémon slot on from the very start and fill it with a Pokémon you can&#x27;t normally find in the game: Mew, Celebi, Jirachi, Deoxys, Lugia or Ho-Oh, roaming Route 101 at Lv 30.</p><div class="codebox"><p class="label">Mew</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+188FE9F5 412F8935
+A5E4AFAA 9C900FD2
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_mew.txt">plain file</a></div></div><div class="codebox"><p class="label">Celebi</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+6C00DF67 872F3625
+A5E4AFAA 9C900FD2
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_celebi.txt">plain file</a></div></div><div class="codebox"><p class="label">Jirachi</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+EDD774BF 5A0AB6D2
+A5E4AFAA 9C900FD2
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_jirachi.txt">plain file</a></div></div><div class="codebox"><p class="label">Deoxys</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+5A9A4107 A4727190
+B9B22CF8 6FE9BFFE
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_deoxys.txt">plain file</a></div></div><div class="codebox"><p class="label">Lugia</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+A95E1757 F720D672
+8A11AE1A 50CEA99F
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_lugia.txt">plain file</a></div></div><div class="codebox"><p class="label">Ho-Oh</p><button class="copy" type="button">Copy</button><pre class="codes">44ED4A79 291E2596
+A4FB4D13 6292F6F0
+072C305D B439A4E7
+DBB7B6E6 2C959445
+C079531E F94CCCA7
+8A11AE1A 50CEA99F
+4A6DFAED 46063C3E
+8662E9EE 2475248A
+E09E6D08 AB1D4299
+A2271ABF 6C7D7DF7
+AC021F76 9010A6AC</pre><div class="count">11 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roaming_legendary_ho_oh.txt">plain file</a></div></div><ul><li>Use one at a time. Don&#x27;t use it together with the Latios/Latias code: they share the same slot.</li><li>It turns up in about one wild encounter in four on Route 101. Bring Poké Balls.</li><li>If you catch it, the code brings it straight back, so turn it off once you have what you wanted.</li><li>Replaces the real roaming Latios or Latias while it&#x27;s on.</li></ul><p class="how"><b>How it works:</b> Writes the game&#x27;s own roamer record (species, level, IVs, personality, HP, &#x27;active&#x27;) and holds its location on Route 101. The game creates the wild Pokémon from that record.</p></div><figure><img src="media/codes/emerald/roaming_legendary.png" alt="A roaming legendary of your choice on Route 101: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The Mew code: a wild Mew, Lv 30 at full HP, on Route 101 in a brand-new game.</figcaption></figure></div>
 
 ## How these were tested
 

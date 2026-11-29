@@ -228,6 +228,35 @@ CODES.append(dict(
     games={g: [("", lottery_code(g, 12345))] for g in ("ruby", "emerald")},
     how="The lottery compares the last digits of its number (VAR_LOTTERY_RND_L) with each of your Pokémon's OT ID. The code sets the number to your ID."))
 
+ROAMERS = [("Mew", 151, 100), ("Celebi", 251, 100), ("Jirachi", 409, 100), ("Deoxys", 410, 50),
+           ("Lugia", 249, 106), ("Ho-Oh", 250, 106)]             # name, species (Gen 3 index), base HP
+ROAMER_REC = {"ruby": RUBY_SB1 + 0x3144, "emerald": 0x31DC}
+ROAMER_LOC = {"ruby": 0x02039302, "emerald": 0x0203BC86}
+
+
+def roamer_codes(game, species, base_hp, level=30, iv=20):
+    import struct
+    hp = (2 * base_hp + iv) * level // 100 + level + 10            # its real maximum HP at this level
+    ivs = sum(iv << (5 * i) for i in range(6))
+    rec = struct.pack("<IIHHBBBBBBBB", ivs, 0x8A3C1D55, species, hp, level, 0, 0, 0, 0, 0, 0, 1)   # ...active = 1
+    words = struct.unpack("<5I", rec)
+    if game == "ruby":
+        out = [w32(ROAMER_REC["ruby"] + 4 * i, wd) for i, wd in enumerate(words)]
+    else:
+        out = [x for i, wd in enumerate(words) for x in e32(ROAMER_REC["emerald"] + 4 * i, wd)]
+    return out + [w16(ROAMER_LOC[game], 0x1000)]
+
+
+CODES.append(dict(
+    id="roaming_legendary", title="A roaming legendary of your choice on Route 101",
+    summary="Turn the roaming-Pokémon slot on from the very start and fill it with a Pokémon you can't normally find in the game: Mew, Celebi, Jirachi, Deoxys, Lugia or Ho-Oh, roaming Route 101 at Lv 30.",
+    notes=["Use one at a time. Don't use it together with the Latios/Latias code: they share the same slot.",
+           "It turns up in about one wild encounter in four on Route 101. Bring Poké Balls.",
+           "If you catch it, the code brings it straight back, so turn it off once you have what you wanted.",
+           "Replaces the real roaming Latios or Latias while it's on."],
+    games={g: [(name, roamer_codes(g, sp, hp)) for name, sp, hp in ROAMERS] for g in ("ruby", "emerald")},
+    how="Writes the game's own roamer record (species, level, IVs, personality, HP, 'active') and holds its location on Route 101. The game creates the wild Pokémon from that record."))
+
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

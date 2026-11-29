@@ -98,5 +98,10 @@
   "ok": true,
   "detail": "TESTER's ID is 46948; the clerk: \"Oh, my goodness, all five digits\\nmatched! You've won the jackpot prize!\\nYou've won the MAS\"",
   "when": "2026-11-29 08:46"
+ },
+ "roaming_legendary": {
+  "ok": true,
+  "detail": "a wild MEW Lv 30, HP (106, 106), on Route 101 after 5 steps",
+  "when": "2026-11-29 10:14"
  }
 }

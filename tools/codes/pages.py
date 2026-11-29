@@ -35,6 +35,7 @@ CAPTIONS = {   # what the proof screenshot shows
     "day_and_night": "Littleroot Town at 22:00 by the game's clock. Without the code it looks the same as at noon.",
     "ev_hp_checker": "The youngster reading a test Ralts trained in HP and Speed. Next box: its Hidden Power, Grass, power 70, as the formula says.",
     "lottery_jackpot": "With the code made from TESTER's Trainer ID, the lottery clerk: all five digits matched, the jackpot.",
+    "roaming_legendary": "The Mew code: a wild Mew, Lv 30 at full HP, on Route 101 in a brand-new game.",
     "littleroot_healer": "The boy has just healed a team whose lead was down to 1 HP: it's back to full.",
     "bike_run_indoors": "On the Mach Bike inside Professor Birch's lab. Without the code the game won't let you get on.",
 }

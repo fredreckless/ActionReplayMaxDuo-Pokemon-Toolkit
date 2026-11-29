@@ -418,6 +418,28 @@ def proof_ev_checker(lab, out):
     return ok, f"a Ralts with EVs {evs}, IVs {ivs}: the youngster says EVs {got}; {text.strip()[:60]!r} (Hidden Power {t} {p})"
 
 
+def proof_roaming_legendary(lab, out, variant=0):
+    import codebook as B
+    name, species, _hp = B.ROAMERS[variant]
+    lab.go_to(0, 16, 5, 15, before=route101_ready)
+    for step in range(400):
+        lab.step("UP" if step % 2 else "DOWN")
+        if not lab.in_overworld():
+            lab.run(200)
+            foe = W.parse_pk3(lab.read(lab.f["enemy"], 100))[0]
+            raw = lab.read(lab.f["enemy"], 100)
+            if foe["species"] == species:
+                lab.shoot_battle_intro(out)
+                return True, f"a wild {foe['name']} Lv {raw[0x54]}, HP {struct.unpack_from('<HH', raw, 0x56)}, on Route 101 after {step + 1} steps"
+            for k in ("RIGHT", "DOWN", "A"):
+                lab.tap(k, gap=20)
+            for _ in range(60):
+                if lab.in_overworld(): break
+                lab.tap("A", gap=30)
+            lab.run(60)
+    return False, f"no {name} in 400 steps"
+
+
 import codebook as _B
 _B.CODES_BY_ID = {c["id"]: c for c in _B.CODES}
 
@@ -457,7 +479,7 @@ def proof_lottery(lab, out):
 
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 
