@@ -103,3 +103,6 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 .codelist .label{font-weight:700;margin:0 0 6px}
 .codelist ul{margin:0;padding-left:18px;columns:2 260px;column-gap:28px}
 .codelist li{break-inside:avoid;margin:2px 0}
+
+.codecard figure.map{margin:.8em 0 0}
+.codecard figure.map img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px}

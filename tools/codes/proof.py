@@ -499,9 +499,60 @@ def proof_rematch(lab, out):
     return opp == 328, f"beaten Youngster Calvin battled again: opponent id {opp} (CALVIN_2 is 328; CALVIN_1 is 318)"
 
 
+FISHING = {"ruby": (0x03004B20, 0x0805A39C), "emerald": (0x03005E00, 0x0808C8C0)}   # gTasks, Task_Fishing
+
+
+def proof_feebas(lab, out):
+    """Seeded tile (17,22) on Route 119, fished with the Old Rod from the bank at (16,22) facing east."""
+    tasks, task_fn = FISHING[lab.game]
+    def before(l):
+        sb1 = l.sb1()
+        kpocket = {"ruby": 0x5B0, "emerald": 0x5D8}[l.game]
+        key = 0 if l.game == "ruby" else l.u32(l.sb2() + 0xAC) & 0xFFFF
+        l.write(sb1 + kpocket, struct.pack("<HH", 262, 1 ^ key))      # ITEM_OLD_ROD in the Key Items pocket
+        l.write(sb1 + 0x496, struct.pack("<H", 262))                    # ...registered to SELECT
+    lab.go_to(0, 34, 16, 22, before=before)
+    lab.tap("RIGHT", hold=2, gap=10)
+    seen = []
+    for cast in range(24):
+        lab.tap("SELECT", hold=3, gap=10)
+        for _ in range(400):
+            step = None
+            for i in range(16):
+                t = lab.read(tasks + 0x28 * i, 10)
+                if struct.unpack_from("<I", t)[0] == task_fn | 1 and t[4]:
+                    step = struct.unpack_from("<h", t, 8)[0]
+            if step == 7:
+                lab.tap("A", hold=2, gap=2)
+            if not lab.in_overworld():
+                break
+            if step is None and lab.frames and _ > 30:
+                break
+            lab.run(3)
+        if not lab.in_overworld():
+            lab.run(200)
+            raw = lab.read(lab.f["enemy"], 100)
+            foe = W.parse_pk3(raw)[0]
+            seen.append(foe["name"])
+            if foe["species"] == 328 or foe["name"].upper() == "FEEBAS":
+                lab.shoot_battle_intro(out)
+                return True, f"a wild FEEBAS Lv {raw[0x54]} on cast {cast + 1} from the bank at (16,22) (earlier bites: {', '.join(seen[:-1]) or 'none'})"
+            for k in ("RIGHT", "DOWN", "A"):
+                lab.tap(k, gap=20)
+            for _ in range(60):
+                if lab.in_overworld(): break
+                lab.tap("A", gap=30)
+            lab.run(60); lab.tap("RIGHT", hold=2, gap=10)
+        else:
+            for _ in range(6):
+                lab.tap("A", gap=20)
+            lab.run(30)
+    return False, f"no Feebas in 24 casts (bites: {', '.join(seen) or 'none'})"
+
+
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch, "feebas_fixed": proof_feebas}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

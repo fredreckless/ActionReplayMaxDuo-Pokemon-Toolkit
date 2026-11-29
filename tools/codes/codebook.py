@@ -276,6 +276,24 @@ CODES.append(dict(
         "Normally the game sets one at random now and then as you walk; the code keeps them all set, so the trainer's own script always goes down its rematch branch."))
 
 
+FEEBAS_SEED = 3173       # tools/codes/feebas_map.py --search: one of two seeds whose six tiles can all be fished from the bank
+
+
+CODES.append(dict(
+    id="feebas_fixed", title="Feebas on six known tiles of Route 119",
+    summary="Feebas only lives on six water tiles of Route 119, and normally nobody knows which. This code fixes them to the six marked on the map below, every one of which you can fish from the riverbank: no Surf needed.",
+    notes=["Any rod works. On a marked tile about half your bites are Feebas (the game's own odds); the rest are the route's usual fish.",
+           "Stand on the bank square shown for each tile and face the water. The tiles are the same in Ruby, Sapphire and Emerald.",
+           "Feebas evolves into Milotic when its Beauty is high: feed it dry Pokéblocks (Blue ones help)."],
+    extra=('<figure class="map"><img src="media/codes/{game}/feebas_fixed_map.png" width="1120" height="320" alt="Route 119 with the six Feebas tiles marked" loading="lazy">'
+           '<figcaption>Route 119 on its side: north (towards Fortree) on the left, south (Route 118) on the right. '
+           'Red: the six Feebas tiles, numbered north to south. White: the bank square to stand on, facing the red tile next to it.</figcaption></figure>'),
+    games={"ruby": [("", [w16(RUBY_SB1 + 0x2DD6, FEEBAS_SEED)])],
+           "emerald": [("", [e16(0x2E6A, FEEBAS_SEED)])]},
+    how="The game works out Feebas's tiles from a seed: the random number stored with Dewford Town's trendy phrase, which changes whenever the phrase does. "
+        "The code holds that number at one we picked by running the game's own tile algorithm on Route 119's map for every possible seed, so the six tiles never move."))
+
+
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

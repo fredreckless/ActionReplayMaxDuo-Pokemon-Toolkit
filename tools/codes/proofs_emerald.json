@@ -113,5 +113,15 @@
   "ok": true,
   "detail": "no battle (message: \"Listen, you. If you're strong,\\nyou should have told me before!\")",
   "when": "2026-11-29 11:33"
+ },
+ "feebas_fixed": {
+  "ok": true,
+  "detail": "a wild FEEBAS Lv 21 on cast 5 from the bank at (16,22) (earlier bites: none)",
+  "when": "2026-11-29 12:07"
+ },
+ "feebas_fixed:control": {
+  "ok": true,
+  "detail": "no Feebas in 24 casts (bites: MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, TENTACOOL, MAGIKARP, MAGIKARP, MAGIKARP)",
+  "when": "2026-11-29 12:12"
  }
 }
