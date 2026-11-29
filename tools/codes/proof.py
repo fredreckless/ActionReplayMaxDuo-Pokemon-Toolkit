@@ -28,10 +28,10 @@ GAMES = {
                     sav=ROOT + "/virtual/runs/savegen/made_emerald/emerald.sav", hook=0x080005EC),
 }
 FACTS = {   # pret's symbol maps and headers
-    "ruby": dict(enemy=0x030045C0, text=0x020234CC, battle_text=0x020238CC, sb1_daycare=0x2F9C, mon_stride=0x50, roamer=0x3144,
+    "ruby": dict(avatar=0x0202E858, enemy=0x030045C0, text=0x020234CC, battle_text=0x020238CC, sb1_daycare=0x2F9C, mon_stride=0x50, roamer=0x3144,
                  flags=0x1220, vars=0x1340, route101_hide=(0x2EE, 0x381), clock_flag=0x835, lotto_flag=0x8CA, lilycove_1f=(13, 17),
                  weather=0x0202F7E8),
-    "emerald": dict(enemy=0x02024744, text=0x02021FC4, battle_text=0x02022E2C, sb1_daycare=0x3030, mon_stride=0x8C, roamer=0x31DC,
+    "emerald": dict(avatar=0x02037590, enemy=0x02024744, text=0x02021FC4, battle_text=0x02022E2C, sb1_daycare=0x3030, mon_stride=0x8C, roamer=0x31DC,
                     flags=0x1270, vars=0x139C, route101_hide=(0x2EE, 0x381), clock_flag=0x895, lotto_flag=0x92A, lilycove_1f=(13, 16),
                     weather=0x02038454),
 }
@@ -173,6 +173,15 @@ class Lab(savegen.Game):
             self.walk_to(ox, oy + dist)
         raise RuntimeError("couldn't reach the character")
 
+    def shoot_battle_intro(self, out):
+        """Wait for "Wild ... appeared!" in the battle's message buffer, then keep the screenshot."""
+        for _ in range(80):
+            if "appeared" in self.text(self.f["battle_text"]).lower():
+                self.run(45)
+                break
+            self.run(10)
+        self.screenshot(out)
+
     def in_battle(self):
         return self.callback2() == self.p.sym.get("BattleMainCB2", 0) & ~1 or (
             not self.in_overworld() and self.u32(self.f["battle_text"]) != 0)
@@ -283,12 +292,7 @@ def proof_daycare_lv100(lab, out):
 def proof_roamer(lab, out):
     import ar_engine_sim as A
     species = 408 if lab.game == "ruby" else 407                    # Latios in Ruby; Latias in Emerald's default
-    def before(lab):                    # Birch's rescue is over (the test save is from the very start)
-        a = lab.sb1() + lab.f["vars"] + 2 * 0x60
-        lab.write(a, struct.pack("<H", 3))                         # VAR_ROUTE101_STATE
-        for fl in (0x52, 0x2BC, 0x2D0) + lab.f["route101_hide"]:
-            lab.flag(fl)
-    lab.go_to(0, 16, 5, 15, before=before)                         # Route 101, in the grass
+    lab.go_to(0, 16, 5, 15, before=route101_ready)                 # Route 101, in the grass
     r = lab.sb1() + lab.f["roamer"]
     lab.write(r, struct.pack("<IIHHBB", 0x3FFFFFFF & 0x1F7BDEF7, 0x10D7E5A3, species, 120, 40, 0) + bytes(5) + b"\1")
     for step in range(400):
@@ -297,7 +301,7 @@ def proof_roamer(lab, out):
             lab.run(200)
             foe = W.parse_pk3(lab.read(lab.f["enemy"], 100))[0]
             if foe.get("dex") in (380, 381):
-                lab.run(120); lab.screenshot(out)
+                lab.shoot_battle_intro(out)
                 return True, f"a wild {foe['name']} on Route 101 after {step + 1} steps"
             for k in ("RIGHT", "DOWN", "A"):                        # RUN
                 lab.tap(k, gap=20)
@@ -306,6 +310,55 @@ def proof_roamer(lab, out):
                 lab.tap("A", gap=30)
             lab.run(60)
     return False, "no roamer in 400 steps"
+
+
+def route101_ready(lab):
+    """Birch's rescue is over (the test save is from the very start)."""
+    a = lab.sb1() + lab.f["vars"] + 2 * 0x60
+    lab.write(a, struct.pack("<H", 3))                             # VAR_ROUTE101_STATE
+    for fl in (0x52, 0x2BC, 0x2D0) + lab.f["route101_hide"]:
+        lab.flag(fl)
+
+
+def proof_mass_outbreak(lab, out, variant=0):
+    import codebook as B
+    name, species, moves = B.OUTBREAKS[variant]
+    lab.go_to(0, 16, 5, 15, before=route101_ready)
+    for step in range(200):
+        lab.step("UP" if step % 2 else "DOWN")
+        if not lab.in_overworld():
+            lab.shoot_battle_intro(out)
+            raw = lab.read(lab.f["enemy"], 100)
+            foe = W.parse_pk3(raw)[0]
+            got = list(foe.get("moves", []))
+            ok = foe["species"] == species and got[:4] == moves
+            return ok, f"the first wild Pokémon on Route 101: {foe.get('name')} Lv {raw[0x54]}, moves {got} (step {step + 1})"
+    return False, "no wild battle in 200 steps"
+
+
+def proof_caves_lit(lab, out):
+    lab.go_to(24, 8, 25, 13)                                       # Granite Cave B1F, by the ladder
+    lab.run(120)
+    lab.screenshot(out)
+    from PIL import Image
+    im = Image.open(out).convert("L")
+    dark = sum(1 for v in im.getdata() if v < 16) / (im.width * im.height)
+    return dark < 0.2, f"Granite Cave B1F: {dark:.0%} of the screen is black (without the code: 95%)"
+
+
+def proof_bike_indoors(lab, out):
+    p = lab.p
+    def before(lab):                                               # a Mach Bike, registered to SELECT
+        key = lab.qty_key()
+        lab.write(lab.sb1() + p.SB1_KEYITEMS, struct.pack("<HH", 259, 1 ^ key))
+        lab.write(lab.sb1() + 0x496, struct.pack("<H", 259))
+    lab.go_to(1, 4, 9, 11, before=before)                          # Professor Birch's lab
+    lab.tap("SELECT", hold=4, gap=60)
+    lab.run(60)
+    lab.step("LEFT", 2); lab.run(30)
+    lab.screenshot(out)
+    flags = lab.read(lab.f["avatar"], 1)[0]
+    return bool(flags & 2), f"in Birch's lab, SELECT (the registered Mach Bike): avatar flags {flags:#04x} ({'on the Mach Bike' if flags & 2 else 'not on the bike'})"
 
 
 import codebook as _B
@@ -318,7 +371,8 @@ def raw_for(game, code_id, variant=0):
 
 
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
-             "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer}
+             "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
+             "mass_outbreak": proof_mass_outbreak, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

@@ -58,5 +58,30 @@
   "ok": true,
   "detail": "the game's current weather is 6 (the code asks for 6)",
   "when": "2026-11-29 08:16"
+ },
+ "mass_outbreak": {
+  "ok": true,
+  "detail": "the first wild Pok\u00e9mon on Route 101: EEVEE Lv 5, moves [33, 39, 270, 28] (step 4)",
+  "when": "2026-11-29 08:28"
+ },
+ "caves_lit": {
+  "ok": true,
+  "detail": "Granite Cave B1F: 0% of the screen is black (dark without Flash: about 85%)",
+  "when": "2026-11-29 08:26"
+ },
+ "caves_lit:control": {
+  "ok": true,
+  "detail": "Granite Cave B1F: 95% of the screen is black (dark without Flash: about 85%)",
+  "when": "2026-11-29 08:26"
+ },
+ "bike_run_indoors": {
+  "ok": true,
+  "detail": "in Birch's lab, SELECT (the registered Mach Bike): avatar flags 0x02 (on the Mach Bike)",
+  "when": "2026-11-29 08:26"
+ },
+ "bike_run_indoors:control": {
+  "ok": true,
+  "detail": "in Birch's lab, SELECT (the registered Mach Bike): avatar flags 0x21 (not on the bike)",
+  "when": "2026-11-29 08:26"
  }
 }

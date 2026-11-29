@@ -58,5 +58,25 @@
   "ok": true,
   "detail": "a wild LATIAS on Route 101 after 21 steps",
   "when": "2026-11-29 08:18"
+ },
+ "mass_outbreak": {
+  "ok": true,
+  "detail": "the first wild Pok\u00e9mon on Route 101: EEVEE Lv 5, moves [33, 39, 270, 28] (step 17)",
+  "when": "2026-11-29 08:27"
+ },
+ "caves_lit": {
+  "ok": true,
+  "detail": "Granite Cave B1F: 0% of the screen is black (without the code: 95%)",
+  "when": "2026-11-29 08:26"
+ },
+ "bike_run_indoors": {
+  "ok": true,
+  "detail": "in Birch's lab, SELECT (the registered Mach Bike): avatar flags 0x02 (on the Mach Bike)",
+  "when": "2026-11-29 08:26"
+ },
+ "bike_run_indoors:control": {
+  "ok": true,
+  "detail": "in Birch's lab, SELECT (the registered Mach Bike): avatar flags 0x21 (not on the bike)",
+  "when": "2026-11-29 08:26"
  }
 }

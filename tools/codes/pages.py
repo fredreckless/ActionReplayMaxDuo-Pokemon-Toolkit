@@ -30,6 +30,9 @@ CAPTIONS = {   # what the proof screenshot shows
     "instant_egg": "The Day-Care Man hands over the egg. Its personality says male, first ability{nat}, as the code asks.",
     "daycare_lv100": "The Day-Care lady: a Lv 5 Zigzagoon \"has grown by 95\" levels.",
     "roamer_route101": "A wild {roamer} on Route 101.",
+    "mass_outbreak": "The first wild Pokémon on Route 101 with the Eevee code: an Eevee, with the moves the code gave it.",
+    "caves_lit": "Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).",
+    "bike_run_indoors": "On the Mach Bike inside Professor Birch's lab. Without the code the game won't let you get on.",
 }
 
 

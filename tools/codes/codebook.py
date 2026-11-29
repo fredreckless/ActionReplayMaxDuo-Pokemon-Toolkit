@@ -108,6 +108,50 @@ CODES.append(dict(
     how="Holds the roamer's location (map group 0, map 16) on Route 101; the game moves it every time you change maps."))
 
 
+def e8(off, v):                                  # Emerald: an 8-bit pointer write (offset = the value's upper 24 bits)
+    return (1 << 30) | (0 << 25) | C.raw_address(E_SB1_PTR), (off << 8) | (v & 0xFF)
+def if8(addr, val, sub=0):                       # "if the byte at addr == val": sub 0 = the next line, 1 = the next two
+    return (sub << 30) | (1 << 27) | (0 << 25) | C.raw_address(addr), val
+
+
+MAP_HEADER = {"ruby": 0x0202E828, "emerald": 0x02037318}      # gMapHeader (fixed RAM in both)
+OUTBREAKS = [("Eevee", 133, [33, 39, 270, 28]), ("Bagon that knows Dragon Dance", 395, [99, 349, 44, 43]),
+             ("Beldum", 398, [36, 0, 0, 0]), ("Larvitar that knows Dragon Dance", 246, [44, 43, 349, 201])]
+
+
+def outbreak(game, species, moves, level=5, chance=100, where=(0, 16)):
+    group, num = where
+    f = [(0x00, species), (0x02, num | group << 8), (0x04, level), (0x08, moves[0]), (0x0A, moves[1]),
+         (0x0C, moves[2]), (0x0E, moves[3]), (0x10, chance << 8), (0x12, 1)]     # (offset from the record, 16 bits)
+    if game == "ruby":
+        return [w16(RUBY_SB1 + 0x2AFC + o, v) for o, v in f]
+    return [e16(0x2B90 + o, v) for o, v in f]
+
+
+CODES.append(dict(
+    id="mass_outbreak", title="Mass outbreak of a rare Pokémon on Route 101",
+    summary="Start a mass outbreak (the kind the TV announces) of a Pokémon you'd never normally find, with moves you choose: every wild encounter on Route 101 becomes it.",
+    notes=["Use one outbreak code at a time.", "They're Lv 5, so they're easy to catch with your first Poké Balls.",
+           "Bagon and Larvitar already know Dragon Dance, which they'd normally only get by breeding."],
+    games={g: [(name, outbreak(g, sp, mv)) for name, sp, mv in OUTBREAKS] for g in ("ruby", "emerald")},
+    how="Writes the game's own mass-outbreak record: species, map, level, four moves, the chance per encounter (100%) and a day left. The game's wild-encounter code does the rest."))
+
+CODES.append(dict(
+    id="caves_lit", title="Dark caves lit without Flash",
+    summary="Dark caves like Granite Cave are lit as if you'd used Flash, without needing the HM or a Pokémon to carry it.",
+    notes=["It only acts on cave maps."],
+    games={g: [("", [if8(MAP_HEADER[g] + 0x15, 1), w16(0x0400004A, 0x1F1F)])] for g in ("ruby", "emerald")},
+    how="A dark cave is drawn with a window: inside the light circle every layer shows, outside it only a black one. "
+        "On cave maps (the map header's cave flag) the code sets the outside of the window (WINOUT) to show every layer too. "
+        "Just holding the save's flash level at 0 isn't enough: the darkness is set up as the map loads."))
+
+CODES.append(dict(
+    id="bike_run_indoors", title="Bike and run indoors",
+    summary="Ride your bike and use the Running Shoes inside buildings: Pokémon Centers, the Department Store, gyms.",
+    notes=["Ruby/Sapphire: the game treats buildings like towns while it's on, so Fly and Dig work indoors too."],
+    games={"ruby": [("", [if8(MAP_HEADER["ruby"] + 0x17, 8), w8(MAP_HEADER["ruby"] + 0x17, 1)])],
+           "emerald": [("", [if8(MAP_HEADER["emerald"] + 0x17, 8), w8(MAP_HEADER["emerald"] + 0x1A, 0x07)])]},
+    how="Ruby/Sapphire only ban the bike and running shoes on maps of the indoor type, so the code makes indoor maps count as towns. Emerald has a permission byte in its map header (bike, escape, running), which the code sets on indoor maps."))
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

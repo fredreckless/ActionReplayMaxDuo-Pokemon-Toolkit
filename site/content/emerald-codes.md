@@ -145,6 +145,43 @@ F3ABBBD9 6B8CB004</pre><div class="count">2 lines · <a href="https://github.com
 F6F477CA 0D48710E
 BEAAAE7D 4EF35CF1</pre><div class="count">4 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/daycare_lv100.txt">plain file</a></div></div><ul><li>The Day-Care charges for the levels: about ¥9,600 from Lv 5.</li></ul><p class="how"><b>How it works:</b> Sets both step counters to 1,640,000, the most experience any Pokémon needs for Lv 100. The game adds the steps as experience when you take them back.</p></div><figure><img src="media/codes/emerald/daycare_lv100.png" alt="Day-Care to Lv 100: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The Day-Care lady: a Lv 5 Zigzagoon &quot;has grown by 95&quot; levels.</figcaption></figure></div>
 <div class="codecard" id="roamer_route101"><div><h3>Latios/Latias on Route 101<span class="tested">tested</span></h3><p class="sum">The roaming legendary stays on Route 101, where it turns up in about one wild encounter in four.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">AC021F76 9010A6AC</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/roamer_route101.txt">plain file</a></div></div><ul><li>It must already be roaming (after the Elite Four and the TV news).</li></ul><p class="how"><b>How it works:</b> Holds the roamer&#x27;s location (map group 0, map 16) on Route 101; the game moves it every time you change maps.</p></div><figure><img src="media/codes/emerald/roamer_route101.png" alt="Latios/Latias on Route 101: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>A wild Latias or Latios on Route 101.</figcaption></figure></div>
+<div class="codecard" id="mass_outbreak"><div><h3>Mass outbreak of a rare Pokémon on Route 101<span class="tested">tested</span></h3><p class="sum">Start a mass outbreak (the kind the TV announces) of a Pokémon you&#x27;d never normally find, with moves you choose: every wild encounter on Route 101 becomes it.</p><div class="codebox"><p class="label">Eevee</p><button class="copy" type="button">Copy</button><pre class="codes">31334699 A8C10F75
+F1676599 E0A803C0
+A5DB7070 DDBA805F
+FF52A498 CFD537A0
+1B96D9E5 E5196756
+88A2BB39 92D1C12A
+C17D3A92 8BC35FD7
+CA5CF668 3E257850
+FCE7A041 1B55EFD0</pre><div class="count">9 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/mass_outbreak_eevee.txt">plain file</a></div></div><div class="codebox"><p class="label">Bagon that knows Dragon Dance</p><button class="copy" type="button">Copy</button><pre class="codes">1E30E941 2119B966
+F1676599 E0A803C0
+A5DB7070 DDBA805F
+EDC7A39F AD74651D
+C7232525 A935FDFF
+A388F3C5 E88CF73B
+C6C61181 315148B1
+CA5CF668 3E257850
+FCE7A041 1B55EFD0</pre><div class="count">9 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/mass_outbreak_bagon_that_knows_dragon_dance.txt">plain file</a></div></div><div class="codebox"><p class="label">Beldum</p><button class="copy" type="button">Copy</button><pre class="codes">D8B1184D 1E2A6D5C
+F1676599 E0A803C0
+A5DB7070 DDBA805F
+084D6484 E240E565
+2B0CFBAC 359194A2
+EE405109 658C5A2A
+121560B7 EDC75CD3
+CA5CF668 3E257850
+FCE7A041 1B55EFD0</pre><div class="count">9 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/mass_outbreak_beldum.txt">plain file</a></div></div><div class="codebox"><p class="label">Larvitar that knows Dragon Dance</p><button class="copy" type="button">Copy</button><pre class="codes">18AB54C9 D62BE36F
+F1676599 E0A803C0
+A5DB7070 DDBA805F
+026BC6DD 5DB6257F
+6DA1B823 D4479A9D
+2FD68943 42395B42
+A6C3C673 8140D795
+CA5CF668 3E257850
+FCE7A041 1B55EFD0</pre><div class="count">9 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/mass_outbreak_larvitar_that_knows_dragon_dance.txt">plain file</a></div></div><ul><li>Use one outbreak code at a time.</li><li>They&#x27;re Lv 5, so they&#x27;re easy to catch with your first Poké Balls.</li><li>Bagon and Larvitar already know Dragon Dance, which they&#x27;d normally only get by breeding.</li></ul><p class="how"><b>How it works:</b> Writes the game&#x27;s own mass-outbreak record: species, map, level, four moves, the chance per encounter (100%) and a day left. The game&#x27;s wild-encounter code does the rest.</p></div><figure><img src="media/codes/emerald/mass_outbreak.png" alt="Mass outbreak of a rare Pokémon on Route 101: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The first wild Pokémon on Route 101 with the Eevee code: an Eevee, with the moves the code gave it.</figcaption></figure></div>
+<div class="codecard" id="caves_lit"><div><h3>Dark caves lit without Flash<span class="tested">tested</span></h3><p class="sum">Dark caves like Granite Cave are lit as if you&#x27;d used Flash, without needing the HM or a Pokémon to carry it.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">602F097A B7E5FD37
+FE10AEB8 A6F14F93</pre><div class="count">2 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/caves_lit.txt">plain file</a></div></div><ul><li>It only acts on cave maps.</li></ul><p class="how"><b>How it works:</b> A dark cave is drawn with a window: inside the light circle every layer shows, outside it only a black one. On cave maps (the map header&#x27;s cave flag) the code sets the outside of the window (WINOUT) to show every layer too. Just holding the save&#x27;s flash level at 0 isn&#x27;t enough: the darkness is set up as the map loads.</p></div><figure><img src="media/codes/emerald/caves_lit.png" alt="Dark caves lit without Flash: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).</figcaption></figure></div>
+<div class="codecard" id="bike_run_indoors"><div><h3>Bike and run indoors<span class="tested">tested</span></h3><p class="sum">Ride your bike and use the Running Shoes inside buildings: Pokémon Centers, the Department Store, gyms.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">25B1AFE2 5B58E7BB
+25D40BB2 D8C3F0B9</pre><div class="count">2 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/emerald/bike_run_indoors.txt">plain file</a></div></div><ul><li>Ruby/Sapphire: the game treats buildings like towns while it&#x27;s on, so Fly and Dig work indoors too.</li></ul><p class="how"><b>How it works:</b> Ruby/Sapphire only ban the bike and running shoes on maps of the indoor type, so the code makes indoor maps count as towns. Emerald has a permission byte in its map header (bike, escape, running), which the code sets on indoor maps.</p></div><figure><img src="media/codes/emerald/bike_run_indoors.png" alt="Bike and run indoors: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>On the Mach Bike inside Professor Birch&#x27;s lab. Without the code the game won&#x27;t let you get on.</figcaption></figure></div>
 
 ## How these were tested
 
