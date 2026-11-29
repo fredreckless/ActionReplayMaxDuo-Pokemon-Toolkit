@@ -32,6 +32,8 @@ CAPTIONS = {   # what the proof screenshot shows
     "roamer_route101": "A wild {roamer} on Route 101.",
     "mass_outbreak": "The first wild Pokémon on Route 101 with the Eevee code: an Eevee, with the moves the code gave it.",
     "caves_lit": "Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).",
+    "day_and_night": "Littleroot Town at 22:00 by the game's clock. Without the code it looks the same as at noon.",
+    "littleroot_healer": "The boy has just healed a team whose lead was down to 1 HP: it's back to full.",
     "bike_run_indoors": "On the Mach Bike inside Professor Birch's lab. Without the code the game won't let you get on.",
 }
 

@@ -176,6 +176,49 @@ E0D390FC F4050E0F
 FE10AEB8 A6F14F93</pre><div class="count">2 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/caves_lit.txt">plain file</a></div></div><ul><li>It only acts on cave maps.</li></ul><p class="how"><b>How it works:</b> A dark cave is drawn with a window: inside the light circle every layer shows, outside it only a black one. On cave maps (the map header&#x27;s cave flag) the code sets the outside of the window (WINOUT) to show every layer too. Just holding the save&#x27;s flash level at 0 isn&#x27;t enough: the darkness is set up as the map loads.</p></div><figure><img src="media/codes/ruby/caves_lit.png" alt="Dark caves lit without Flash: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Granite Cave B1F, which is pitch black without Flash (95% of the screen; 0% with the code).</figcaption></figure></div>
 <div class="codecard" id="bike_run_indoors"><div><h3>Bike and run indoors<span class="tested">tested</span></h3><p class="sum">Ride your bike and use the Running Shoes inside buildings: Pokémon Centers, the Department Store, gyms.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">AEDBDB49 80B64D08
 60FE0F0B 57C51C5C</pre><div class="count">2 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/bike_run_indoors.txt">plain file</a></div></div><ul><li>Ruby/Sapphire: the game treats buildings like towns while it&#x27;s on, so Fly and Dig work indoors too.</li></ul><p class="how"><b>How it works:</b> Ruby/Sapphire only ban the bike and running shoes on maps of the indoor type, so the code makes indoor maps count as towns. Emerald has a permission byte in its map header (bike, escape, running), which the code sets on indoor maps.</p></div><figure><img src="media/codes/ruby/bike_run_indoors.png" alt="Bike and run indoors: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>On the Mach Bike inside Professor Birch&#x27;s lab. Without the code the game won&#x27;t let you get on.</figcaption></figure></div>
+<div class="codecard" id="day_and_night"><div><h3>Day and night<span class="tested">tested</span></h3><p class="sum">Ruby, Sapphire and Emerald have a real-time clock but no day and night. With this code the world grows dark from 7 pm to 6 am, by the game&#x27;s own clock.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">8EA680A8 F7B1B417
+AC61E9EC 3D3D18CB
+A3210252 A0C01289
+1CC001A6 E87B1198
+7F87E5B7 B4976B64
+0AE21363 7B495C81
+AC61E9EC 3D3D18CB
+A3210252 A0C01289
+88849D68 F45A6EA6
+7F87E5B7 B4976B64</pre><div class="count">10 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/day_and_night.txt">plain file</a></div></div><ul><li>Text boxes stay bright, so you can still read everything.</li><li>It dims everything at night, indoors too, and some battle effects look different at night.</li></ul><p class="how"><b>How it works:</b> Reads the hour from the game&#x27;s clock (gLocalTime). After 18:59 or before 06:00 it sets the GBA&#x27;s blending to darken (BLDCNT, BLDY 7 of 16) and lets effects show inside the overworld&#x27;s windows (WININ), every frame.</p></div><figure><img src="media/codes/ruby/day_and_night.png" alt="Day and night: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Littleroot Town at 22:00 by the game&#x27;s clock. Without the code it looks the same as at noon.</figcaption></figure></div>
+<div class="codecard" id="littleroot_healer"><div><h3>A healer in Littleroot Town<span class="tested">tested</span></h3><p class="sum">The boy who walks about outside Professor Birch&#x27;s lab in Littleroot Town heals your whole team, like a Pokémon Center, whenever you talk to him.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">8BB42CCB ACED96CA
+544BCCE8 7D218199
+1BA51CE4 763AFC62
+BEB5A547 B9E2C8B1
+2B205EB8 45AED0B4
+8EFFC62D 9E09D47A
+68EDCD35 EFC4570C
+C2946947 89422BFA
+DE8C2F34 3A4815B7
+AF529DB9 A6726CE2
+D97D8247 3B613E38
+8554F88F B18B1920
+D3E2B03A 186D3CD3
+26D446DC B170C273
+81DBFF77 AE079978
+D0D5FC42 35CC938A
+D3411F5C 086ADD38
+DAFBDBC1 5303F0D4
+0B5F48CE 4E22167B
+D8FF6FD4 AFEBDB10
+F7BF9D81 79122E7A
+6EAAD21A 3AD72509
+041EA37C 73E5DCE4
+F814FC3C E0D2F8F6
+0F3D2BD9 B455BBAB
+1B6423B9 EDAA769A
+A09A2387 461ACAEB
+BFF9FF6D 63469BA6
+D39EB6A1 32873840
+AF635D3A 9B7C8807
+FEA1B217 2E20FE0B
+1BF59F64 67F8AED3
+D52D2512 16DDFCF2</pre><div class="count">33 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/littleroot_healer.txt">plain file</a></div></div><ul><li>Littleroot is one Fly away from almost anywhere once you have Fly.</li><li>While it&#x27;s on, he heals instead of his usual line.</li></ul><p class="how"><b>How it works:</b> A short game script in memory the game never uses: two messages around the game&#x27;s own HealPlayerParty special. The boy&#x27;s script is pointed at it while you&#x27;re in Littleroot.</p></div><figure><img src="media/codes/ruby/littleroot_healer.png" alt="A healer in Littleroot Town: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The boy has just healed a team whose lead was down to 1 HP: it&#x27;s back to full.</figcaption></figure></div>
 
 ## How these were tested
 

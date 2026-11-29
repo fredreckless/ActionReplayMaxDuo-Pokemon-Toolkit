@@ -83,5 +83,20 @@
   "ok": true,
   "detail": "in Birch's lab, SELECT (the registered Mach Bike): avatar flags 0x21 (not on the bike)",
   "when": "2026-11-29 08:26"
+ },
+ "day_and_night": {
+  "ok": true,
+  "detail": "the game's clock says 22:00; the screen's mean brightness is 89 (about 150 by day)",
+  "when": "2026-11-29 08:38"
+ },
+ "day_and_night:control": {
+  "ok": true,
+  "detail": "the game's clock says 22:00; the screen's mean brightness is 159 (about 150 by day)",
+  "when": "2026-11-29 08:38"
+ },
+ "littleroot_healer": {
+  "ok": true,
+  "detail": "the lead had 1/140 HP; after talking to the boy: 140/140",
+  "when": "2026-11-29 08:39"
  }
 }

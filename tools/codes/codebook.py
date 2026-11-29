@@ -152,6 +152,55 @@ CODES.append(dict(
     games={"ruby": [("", [if8(MAP_HEADER["ruby"] + 0x17, 8), w8(MAP_HEADER["ruby"] + 0x17, 1)])],
            "emerald": [("", [if8(MAP_HEADER["emerald"] + 0x17, 8), w8(MAP_HEADER["emerald"] + 0x1A, 0x07)])]},
     how="Ruby/Sapphire only ban the bike and running shoes on maps of the indoor type, so the code makes indoor maps count as towns. Emerald has a permission byte in its map header (bike, escape, running), which the code sets on indoor maps."))
+def if_(kind, size, addr, val, sub=0):          # Datel's comparisons (checked on the engine): 1 ==, 2 !=,
+    return (sub << 30) | (kind << 27) | (size << 25) | C.raw_address(addr), val   # 3/4 < > signed, 5/6 < > unsigned, 7 AND
+
+
+def blob_writes(base, data):
+    """32-bit writes of a block of bytes (scripts, text, programs) into the unused end of EWRAM."""
+    data = data + b"\0" * (-len(data) % 4)
+    import struct
+    return [w32(base + i, struct.unpack_from("<I", data, i)[0]) for i in range(0, len(data), 4)]
+
+
+LOCAL_TIME = {"ruby": 0x03004038, "emerald": 0x03005CF8}       # gLocalTime: days, hours, minutes, seconds
+NIGHT_BLDCNT, NIGHT_BLDY = 0x1EFE, 7      # darken BG1-3, sprites and backdrop (not BG0: text boxes stay clear),
+NIGHT_WININ = 0x3F3F                      # keeping the shadows' blend targets; and let effects happen inside the windows
+CODES.append(dict(
+    id="day_and_night", title="Day and night",
+    summary="Ruby, Sapphire and Emerald have a real-time clock but no day and night. With this code the world grows dark from 7 pm to 6 am, by the game's own clock.",
+    notes=["Text boxes stay bright, so you can still read everything.", "It dims everything at night, indoors too, and some battle effects look different at night."],
+    games={g: [("", [if_(6, 0, LOCAL_TIME[g] + 2, 18, sub=1), w16(0x04000050, NIGHT_BLDCNT), w16(0x04000054, NIGHT_BLDY),
+                     if_(6, 0, LOCAL_TIME[g] + 2, 18), w16(0x04000048, NIGHT_WININ),
+                     if_(5, 0, LOCAL_TIME[g] + 2, 6, sub=1), w16(0x04000050, NIGHT_BLDCNT), w16(0x04000054, NIGHT_BLDY),
+                     if_(5, 0, LOCAL_TIME[g] + 2, 6), w16(0x04000048, NIGHT_WININ)])]
+           for g in ("ruby", "emerald")},
+    how="Reads the hour from the game's clock (gLocalTime). After 18:59 or before 06:00 it sets the GBA's blending to darken "
+        "(BLDCNT, BLDY 7 of 16) and lets effects show inside the overworld's windows (WININ), every frame."))
+
+HEAL_SCRIPT, HEAL_TEXT1, HEAL_TEXT2 = 0x0203FB00, 0x0203FB20, 0x0203FB70
+
+
+def heal_codes(game):
+    import struct
+    script = (b"\x0f\x00" + struct.pack("<I", HEAL_TEXT1) + b"\x09\x02" + b"\x25\x00\x00"      # msgbox; special HealPlayerParty
+              + b"\x0f\x00" + struct.pack("<I", HEAL_TEXT2) + b"\x09\x02" + b"\x02")              # msgbox; end
+    t1 = iv_npc.encode("You look tired! Let me heal\nyour POKéMON for you.")
+    t2 = iv_npc.encode("There! They're all fit again.\nGood luck out there!")
+    out = blob_writes(HEAL_SCRIPT, script) + blob_writes(HEAL_TEXT1, t1) + blob_writes(HEAL_TEXT2, t2)
+    off = 0x18 * 2 + 0x10                                          # Littleroot's object 3 (the boy by the lab): his script
+    if game == "ruby":
+        return out + [if_(1, 1, RUBY_SB1 + 4, 0x0900), w32(RUBY_SB1 + 0xC20 + off, HEAL_SCRIPT)]
+    return out + [if_(1, 1, MAP_HEADER["emerald"] + 0x12, 10, sub=1), e16(0xC70 + off, HEAL_SCRIPT & 0xFFFF),
+                  e16(0xC70 + off + 2, HEAL_SCRIPT >> 16)]
+
+
+CODES.append(dict(
+    id="littleroot_healer", title="A healer in Littleroot Town",
+    summary="The boy who walks about outside Professor Birch's lab in Littleroot Town heals your whole team, like a Pokémon Center, whenever you talk to him.",
+    notes=["Littleroot is one Fly away from almost anywhere once you have Fly.", "While it's on, he heals instead of his usual line."],
+    games={g: [("", heal_codes(g))] for g in ("ruby", "emerald")},
+    how="A short game script in memory the game never uses: two messages around the game's own HealPlayerParty special. The boy's script is pointed at it while you're in Littleroot."))
 def lines(game, code):
     """All of a code's raw lines for a game (every variant)."""
     return [l for _, ls in code["games"][game] for l in ls]

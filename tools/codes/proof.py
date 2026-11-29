@@ -28,10 +28,10 @@ GAMES = {
                     sav=ROOT + "/virtual/runs/savegen/made_emerald/emerald.sav", hook=0x080005EC),
 }
 FACTS = {   # pret's symbol maps and headers
-    "ruby": dict(avatar=0x0202E858, enemy=0x030045C0, text=0x020234CC, battle_text=0x020238CC, sb1_daycare=0x2F9C, mon_stride=0x50, roamer=0x3144,
+    "ruby": dict(local_time=0x03004038, avatar=0x0202E858, enemy=0x030045C0, text=0x020234CC, battle_text=0x020238CC, sb1_daycare=0x2F9C, mon_stride=0x50, roamer=0x3144,
                  flags=0x1220, vars=0x1340, route101_hide=(0x2EE, 0x381), clock_flag=0x835, lotto_flag=0x8CA, lilycove_1f=(13, 17),
                  weather=0x0202F7E8),
-    "emerald": dict(avatar=0x02037590, enemy=0x02024744, text=0x02021FC4, battle_text=0x02022E2C, sb1_daycare=0x3030, mon_stride=0x8C, roamer=0x31DC,
+    "emerald": dict(local_time=0x03005CF8, avatar=0x02037590, enemy=0x02024744, text=0x02021FC4, battle_text=0x02022E2C, sb1_daycare=0x3030, mon_stride=0x8C, roamer=0x31DC,
                     flags=0x1270, vars=0x139C, route101_hide=(0x2EE, 0x381), clock_flag=0x895, lotto_flag=0x92A, lilycove_1f=(13, 16),
                     weather=0x02038454),
 }
@@ -162,15 +162,22 @@ class Lab(savegen.Game):
         px, py = self.player_xy()
         if py != y: self.step("DOWN" if y > py else "UP", abs(y - py))
 
-    def face_and_talk(self, local_id, tries=8, dist=1):
-        """Walk below the character (they may wander; dist 2 talks across a counter), face up, press A."""
-        for _ in range(tries):
+    def face_and_talk(self, local_id, tries=12, dist=1):
+        """Walk next to the character (they may wander; dist 2 talks across a counter), trying below, above,
+        left and right in turn; face them and press A."""
+        sides = [((0, dist), "UP"), ((0, -dist), "DOWN"), ((-dist, 0), "RIGHT"), ((dist, 0), "LEFT")]
+        for t in range(tries):
             ox, oy = self.obj(local_id)
-            if self.player_xy() == (ox, oy + dist):
-                self.tap("UP", hold=2, gap=8)
+            (dx, dy), face = sides[(t // 3) % 4]
+            if self.player_xy() == (ox + dx, oy + dy):
+                self.tap(face, hold=2, gap=8)
                 self.tap("A", hold=3, gap=4)
                 return True
-            self.walk_to(ox, oy + dist)
+            self.walk_to(ox + dx, oy + dy)
+            if self.player_xy() == (ox + dx, oy + dy) and self.obj(local_id) == (ox, oy):
+                self.tap(face, hold=2, gap=8)
+                self.tap("A", hold=3, gap=4)
+                return True
         raise RuntimeError("couldn't reach the character")
 
     def shoot_battle_intro(self, out):
@@ -361,6 +368,34 @@ def proof_bike_indoors(lab, out):
     return bool(flags & 2), f"in Birch's lab, SELECT (the registered Mach Bike): avatar flags {flags:#04x} ({'on the Mach Bike' if flags & 2 else 'not on the bike'})"
 
 
+def proof_day_and_night(lab, out):
+    import time as _t
+    def before(lab):                    # the save's clock offset so the game's local time is 22:xx (local = RTC - offset)
+        rtc_hour = _t.localtime().tm_hour
+        a = lab.sb2() + 0x98
+        lab.write(a + 2, struct.pack("<b", rtc_hour - 22))
+        lab.flag(lab.f["clock_flag"])
+    lab.go_to(0, 9, 10, 12, before=before)                        # Littleroot Town
+    lab.run(120)
+    lab.screenshot(out)
+    hour = lab.read(lab.f["local_time"] + 2, 1)[0]
+    from PIL import Image, ImageStat
+    bright = ImageStat.Stat(Image.open(out).convert("L")).mean[0]
+    return hour == 22 and bright < 95, f"the game's clock says {hour}:00; the screen's mean brightness is {bright:.0f} (about 150 by day)"
+
+
+def proof_healer(lab, out):
+    lab.go_to(0, 9, 14, 15)                                        # Littleroot Town, near the boy by the lab
+    hp_at = lab.p.gPlayerParty + 0x56
+    cur, mx = struct.unpack("<HH", lab.read(hp_at, 4))
+    lab.write(hp_at, struct.pack("<H", 1))                         # the lead down to 1 HP
+    lab.face_and_talk(3)
+    lab.talk_until("fit again")
+    lab.screenshot(out)
+    after = struct.unpack("<H", lab.read(hp_at, 2))[0]
+    return after == mx and mx > 1, f"the lead had 1/{mx} HP; after talking to the boy: {after}/{mx}"
+
+
 import codebook as _B
 _B.CODES_BY_ID = {c["id"]: c for c in _B.CODES}
 
@@ -372,7 +407,7 @@ def raw_for(game, code_id, variant=0):
 
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 
