@@ -78,6 +78,8 @@ The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/c
 
 ## Bonus: Professor Birch's aide becomes an IV Checker
 
+<figure><video controls preload="none" poster="../site/media/codes/iv_checker_poster.jpg" width="640"><source src="../site/media/codes/iv_checker.mp4" type="video/mp4"></video><figcaption>The IV Checker in 30 seconds: three demos and how to set it up.</figcaption></figure>
+
 Talk to the scientist in **Professor Birch's lab** and he tells you your first Pokémon's **IVs** and their total: the hidden stats the game never shows.
 
 <figure><img src="../site/media/codes/iv_checker_1.png" alt="Birch's aide introduces the IV check" width="480" height="320" loading="lazy"><figcaption>Birch's aide, in his lab.</figcaption></figure>
