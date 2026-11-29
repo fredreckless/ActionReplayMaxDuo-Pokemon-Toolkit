@@ -458,6 +458,9 @@ def save_tid(game):
 
 
 def raw_for(game, code_id, variant=0):
+    if code_id == "secret_base_code":
+        import secret_bases as S
+        return S.ar_raw(test_base(), {"ruby": "Ruby", "emerald": "Emerald"}[game])
     c = _B.CODES_BY_ID[code_id]
     if c.get("generator"):
         return _B.lottery_code(game, save_tid(game))
@@ -550,9 +553,36 @@ def proof_feebas(lab, out):
     return False, f"no Feebas in 24 casts (bites: {', '.join(seen) or 'none'})"
 
 
+def test_base():
+    """WILLOW's sample base (docs/examples/Willow.txt), moved to Route 116's first blue cave (location 81)."""
+    import secret_bases as S
+    card = open(os.path.join(ROOT, "docs", "examples", "Willow.txt"), encoding="utf-8").read()
+    card = re.sub(r"(?m)^location .*$", "location   = Blue cave, room 1, Route 116", card)
+    return S.card_to_sb3(card, seed_from=1)
+
+
+def proof_secret_base(lab, out):
+    """The Record Workshop's AR code: the base's entrance on Route 116 is open; walk in; WILLOW's room."""
+    g = {"ruby": 0x0202E828, "emerald": 0x02037318}[lab.game]          # gMapHeader (its location bytes aren't used)
+    lab.go_to(0, 31, 71, 5)                                           # below the entrance at (71, 4)
+    lab.run(30)
+    lab.tap("UP", hold=3, gap=20)
+    for _ in range(6):
+        lab.tap("A", gap=40)                                          # any "enter?" question; then let the warp finish
+    lab.run(240)
+    loc = lab.read(lab.sb1() + 4, 2)                                  # SaveBlock 1 location: map group, map number
+    lab.screenshot(out)
+    inside = loc[0] == 25                                             # gMapGroup_IndoorDynamic: the Secret Base rooms
+    slot = lab.read(lab.sb1() + {"ruby": 0x1A08, "emerald": 0x1A9C}[lab.game] + 19 * 160, 16)
+    import secret_bases as S
+    return inside, (f"walked into the entrance at Route 116 (71,4): now on map {loc[0]}.{loc[1]} "
+                    f"({'a Secret Base room' if inside else 'not a base'}); base slot 19 holds "
+                    f"{S.decode_name(slot[2:9], 2)!r}, location {slot[0]}")
+
+
 SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
              "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer,
-             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch, "feebas_fixed": proof_feebas}
+             "mass_outbreak": proof_mass_outbreak, "day_and_night": proof_day_and_night, "littleroot_healer": proof_healer, "ev_hp_checker": proof_ev_checker, "lottery_jackpot": proof_lottery, "roaming_legendary": proof_roaming_legendary, "caves_lit": proof_caves_lit, "bike_run_indoors": proof_bike_indoors, "rematch_anytime": proof_rematch, "feebas_fixed": proof_feebas, "secret_base_code": proof_secret_base}
 for _wid, _name, _val, _what in _B.WEATHER:
     SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
 

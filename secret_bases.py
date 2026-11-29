@@ -773,6 +773,40 @@ def predict_mix(own, ours, player):
     return [bytes(b) for b in mine]
 
 
+# ---------------------------------------------------------------- an Action Replay code for a base
+# The base goes straight into the save's list of twenty (SaveBlock 1), into the last slot, where Record
+# Mixing puts other players' bases; slot 0 is the player's own and is never touched. Ruby and Sapphire's
+# SaveBlock 1 is fixed (0x02025734), so the code is 40 plain 32-bit writes. Emerald moves its SaveBlock 1
+# (the pointer at 0x03005D8C), so the code is 80 of Datel's 16-bit pointer writes. The master code comes
+# first. Proven on the Virtual DUO (tools/codes/proof.py ... secret_base_code).
+AR_SLOT = BASES_IN_SAVE - 1
+AR_HOOK = {"Ruby": 0xC4000430, "Sapphire": 0xC4000430, "Emerald": 0xC40005EC}
+RUBY_SB1, EMERALD_SB1_PTR = 0x02025734, 0x03005D8C
+
+
+def ar_raw(data, game, slot=AR_SLOT):
+    """[(address word, value word)] unencrypted, without the master code."""
+    b = bytearray(normalise(data))
+    if game in ("Ruby", "Sapphire"):
+        b[0x0D] = 0                                  # padding in Ruby and Sapphire
+    elif not b[0x0D]:
+        b[0x0D] = 2                                  # Emerald keeps a language; unknown = English
+    base = BASES_AT[game] + slot * SB3_SIZE
+    if game in ("Ruby", "Sapphire"):
+        a = RUBY_SB1 + base
+        return [(0x04000000 | (((a + i) >> 4) & 0x00F00000) | ((a + i) & 0x000FFFFF),
+                 struct.unpack_from("<I", b, i)[0]) for i in range(0, SB3_SIZE, 4)]
+    p = (1 << 30) | (1 << 25) | ((EMERALD_SB1_PTR >> 4) & 0x00F00000) | (EMERALD_SB1_PTR & 0x000FFFFF)
+    return [(p, ((base + i) // 2) << 16 | struct.unpack_from("<H", b, i)[0]) for i in range(0, SB3_SIZE, 2)]
+
+
+def ar_code(data, game, slot=AR_SLOT):
+    """The encrypted code, master code first: a list of 'XXXXXXXX YYYYYYYY' lines."""
+    import duo_codes
+    lines = [(AR_HOOK[game], 0x00008401)] + ar_raw(data, game, slot)
+    return ["%08X %08X" % duo_codes.encrypt_pair(a, v) for a, v in lines]
+
+
 # ---------------------------------------------------------------- the command line
 def _cli(argv):
     import argparse
@@ -788,8 +822,21 @@ def _cli(argv):
     x.add_argument("save")
     x.add_argument("--game", choices=["Ruby", "Sapphire", "Emerald"])
     x.add_argument("--out", help="folder (default: a 'bases' folder beside this tool)")
+    c = sub.add_parser("code", help="print an Action Replay code that puts a base in the game (Ruby/Sapphire or Emerald)")
+    c.add_argument("file")
+    c.add_argument("game", choices=["Ruby", "Sapphire", "Emerald"])
     a = ap.parse_args(argv)
-    return {"show": show_files, "make": make_cards, "save": save_bases}[a.cmd](a)
+    return {"show": show_files, "make": make_cards, "save": save_bases, "code": code_file}[a.cmd](a)
+
+
+def code_file(a):
+    data = open(a.file, "rb").read()
+    f, problems, warnings = check_sb3(data, a.game)
+    if problems:
+        raise ValueError("; ".join(problems))
+    _say(f"# {owner_name(f)}'s base at {location_text(f['location'])}, for {a.game} (AR MAX / V3; master code first)")
+    for line in ar_code(data, a.game):
+        _say(line)
 
 
 def _say(text):

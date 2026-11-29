@@ -123,5 +123,15 @@
   "ok": true,
   "detail": "no Feebas in 24 casts (bites: MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, MAGIKARP, TENTACOOL, MAGIKARP, MAGIKARP, MAGIKARP)",
   "when": "2026-11-29 12:12"
+ },
+ "secret_base_code": {
+  "ok": true,
+  "detail": "walked into the entrance at Route 116 (71,4): now on map 25.2 (a Secret Base room); base slot 19 holds 'WILLOW', location 81",
+  "when": "2026-11-29 15:50"
+ },
+ "secret_base_code:control": {
+  "ok": true,
+  "detail": "walked into the entrance at Route 116 (71,4): now on map 0.31 (not a base); base slot 19 holds '', location 0",
+  "when": "2026-11-29 15:51"
  }
 }

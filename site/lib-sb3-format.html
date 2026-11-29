@@ -47,6 +47,7 @@
 <li><a href="#making-one-by-hand-the-base-card">Making one by hand: the base card</a></li>
 <li><a href="#appendix-the-24-rooms">Appendix: the 24 rooms</a></li>
 <li><a href="#version">Version</a></li>
+<li><a href="#as-an-action-replay-code">As an Action Replay code</a></li>
 </ul>
 </div>
 </div>
@@ -395,7 +396,21 @@ checks follow decoration.c's <code>CanPlaceDecoration</code>:</p>
 </ul>
 <h2 id="version">Version</h2>
 <p>This is version 1. If it ever needs to change, the 160-byte record stays as it is. Anything extra
-would go beside it, never inside it, so every <code>.sb3</code> stays exactly what the game holds.</p></article>
+would go beside it, never inside it, so every <code>.sb3</code> stays exactly what the game holds.</p>
+<h2 id="as-an-action-replay-code">As an Action Replay code</h2>
+<p><code>python secret_bases.py code FILE.sb3 Ruby|Sapphire|Emerald</code>, and the Record Workshop's Secret Bases tab
+(<em>Or as an Action Replay code</em>), turn a base into an AR MAX / AR V3 code for the English games, master code
+first. The code writes the 160 bytes, as a file holds them (the receiving player's fields cleared; byte 0x0D
+0 for Ruby and Sapphire, the language for Emerald), into the <strong>last of the save's twenty bases</strong> (SaveBlock 1
++0x1A08 in Ruby and Sapphire, +0x1A9C in Emerald, + 19 × 160), the place Record Mixing fills with other
+players' bases; place 0, the player's own, is never touched. Ruby and Sapphire: 40 32-bit writes
+(SaveBlock 1 is fixed at 0x02025734). Emerald: 80 of Datel's 16-bit pointer writes through 0x03005D8C,
+because Emerald moves its SaveBlock 1. The game opens the entrance whenever it loads that map, so turn the
+code on, go to the spot and walk in.</p>
+<p>Tested on the Virtual DUO through Datel's engine (<code>tools/codes/proof.py ruby|emerald secret_base_code</code>):
+WILLOW's sample base moved to Route 116's first blue cave; the entrance at (71,4) opens and the player walks
+into her room; a control run without the code stays on Route 116. <code>tests/test_codes.py</code> decrypts the code and
+rebuilds the base from it, and the workshop's JavaScript gives the same lines as the Python.</p></article>
     <nav class="prevnext" aria-label="Previous and next"><a class="prev" href="lib-record-workshop.html">&larr; The Record Workshop – a plan</a><a class="next" href="lib-pk3-events.html">Gen 3 Pokémon in Project Pokémon&#x27;s gallery, and how each was given out &rarr;</a></nav>
     <footer class="foot">Not affiliated with or endorsed by Datel or Nintendo. "Action Replay" is a trademark of Datel; Pokémon is a trademark of Nintendo, Creatures and GAME FREAK. Nothing of theirs is on this site.</footer>
   </main>

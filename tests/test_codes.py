@@ -142,8 +142,27 @@ def codelist():
               f"{len(blob)} bytes", ok and walked == n == len(es) and master_on and body[pos:].strip(b"\0") == b"")
 
 
+def secret_base_code():
+    """secret_bases.ar_code: the Record Workshop's code for a base (the workshop's JavaScript gives the same lines)."""
+    import secret_bases as S
+    card = open(os.path.join(ROOT, "docs", "examples", "Willow.txt"), encoding="utf-8").read()
+    sb3 = S.card_to_sb3(card, seed_from=1)
+    for game, n in (("Ruby", 41), ("Emerald", 81)):
+        lines = S.ar_code(sb3, game)
+        raw = [C.decrypt_pair(*(int(w, 16) for w in l.split())) for l in lines]
+        back = bytearray(160)
+        for a, v in raw[1:]:
+            if game == "Ruby":
+                struct.pack_into("<I", back, C.code_address(a & 0x00FFFFFF) - 0x02025734 - 0x1A08 - 19 * 160, v)
+            else:
+                struct.pack_into("<H", back, (v >> 16) * 2 - 0x1A9C - 19 * 160, v & 0xFFFF)
+        want = bytearray(S.normalise(sb3)); want[0x0D] = 0 if game == "Ruby" else (want[0x0D] or 2)
+        t(f"secret base AR code for {game}: master code + {n - 1} writes that rebuild the base in slot 19",
+          len(lines) == n and raw[0] == (S.AR_HOOK[game], 0x8401) and bytes(back) == bytes(want))
+
+
 if __name__ == "__main__":
-    offline(); codelist(); roms(); with_firmware()
+    offline(); codelist(); secret_base_code(); roms(); with_firmware()
     print(f"\n{sum(results)}/{len(results)} passed")
     sys.stdout.flush()
     os._exit(0 if all(results) else 1)

@@ -225,3 +225,20 @@ checks follow decoration.c's `CanPlaceDecoration`:
 
 This is version 1. If it ever needs to change, the 160-byte record stays as it is. Anything extra
 would go beside it, never inside it, so every `.sb3` stays exactly what the game holds.
+
+## As an Action Replay code
+
+`python secret_bases.py code FILE.sb3 Ruby|Sapphire|Emerald`, and the Record Workshop's Secret Bases tab
+(*Or as an Action Replay code*), turn a base into an AR MAX / AR V3 code for the English games, master code
+first. The code writes the 160 bytes, as a file holds them (the receiving player's fields cleared; byte 0x0D
+0 for Ruby and Sapphire, the language for Emerald), into the **last of the save's twenty bases** (SaveBlock 1
++0x1A08 in Ruby and Sapphire, +0x1A9C in Emerald, + 19 × 160), the place Record Mixing fills with other
+players' bases; place 0, the player's own, is never touched. Ruby and Sapphire: 40 32-bit writes
+(SaveBlock 1 is fixed at 0x02025734). Emerald: 80 of Datel's 16-bit pointer writes through 0x03005D8C,
+because Emerald moves its SaveBlock 1. The game opens the entrance whenever it loads that map, so turn the
+code on, go to the spot and walk in.
+
+Tested on the Virtual DUO through Datel's engine (`tools/codes/proof.py ruby|emerald secret_base_code`):
+WILLOW's sample base moved to Route 116's first blue cave; the entrance at (71,4) opens and the player walks
+into her room; a control run without the code stays on Route 116. `tests/test_codes.py` decrypts the code and
+rebuilds the base from it, and the workshop's JavaScript gives the same lines as the Python.
