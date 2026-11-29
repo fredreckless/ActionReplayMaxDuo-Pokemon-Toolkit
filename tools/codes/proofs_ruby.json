@@ -1,0 +1,62 @@
+{
+ "iv_checker": {
+  "ok": true,
+  "detail": "lead SCEPTILE IVs [20, 20, 20, 20, 20, 20]; the aide's message: HP 20  ATTACK 20  DEFENSE 20 / SP.ATK 20  SP.DEF 20  SPEED 20",
+  "when": "2026-11-29 08:07"
+ },
+ "weather_snow": {
+  "ok": true,
+  "detail": "the game's current weather is 4 (the code asks for 4)",
+  "when": "2026-11-29 08:11"
+ },
+ "new_day": {
+  "ok": true,
+  "detail": "today's-ticket flag cleared by the new day; lottery number now (34164, 2272); the clerk: 'This is the POK\u00e9MON LOTTERY CORNER. All shoppers visiting our DEPARTME'",
+  "when": "2026-11-29 08:11"
+ },
+ "new_day:control": {
+  "ok": true,
+  "detail": "today's-ticket flag still set; lottery number now (10500, 36955); the clerk: 'Please come back tomorrow.'",
+  "when": "2026-11-29 08:11"
+ },
+ "instant_egg": {
+  "ok": true,
+  "detail": "party 5->6, an egg (ZIGZAGOON), personality F1DB01FE: male, ability 2, Hardy (Male, first ability)",
+  "when": "2026-11-29 08:12"
+ },
+ "daycare_lv100": {
+  "ok": true,
+  "detail": "the Day-Care lady: 'By level, your ZIGZAGOON has grown\\nby 95.'",
+  "when": "2026-11-29 08:13"
+ },
+ "roamer_route101": {
+  "ok": true,
+  "detail": "a wild LATIOS on Route 101 after 8 steps",
+  "when": "2026-11-29 08:16"
+ },
+ "weather_volcanic_ash": {
+  "ok": true,
+  "detail": "the game's current weather is 7 (the code asks for 7)",
+  "when": "2026-11-29 08:16"
+ },
+ "weather_sandstorm": {
+  "ok": true,
+  "detail": "the game's current weather is 8 (the code asks for 8)",
+  "when": "2026-11-29 08:16"
+ },
+ "weather_downpour": {
+  "ok": true,
+  "detail": "the game's current weather is 13 (the code asks for 13)",
+  "when": "2026-11-29 08:16"
+ },
+ "weather_drought": {
+  "ok": true,
+  "detail": "the game's current weather is 12 (the code asks for 12)",
+  "when": "2026-11-29 08:16"
+ },
+ "weather_fog": {
+  "ok": true,
+  "detail": "the game's current weather is 6 (the code asks for 6)",
+  "when": "2026-11-29 08:16"
+ }
+}

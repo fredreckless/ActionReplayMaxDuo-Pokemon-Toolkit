@@ -1,109 +1,147 @@
 ---
-title: Five new Action Replay codes for Ruby and Sapphire
+title: Action Replay codes for Ruby and Sapphire
 section: Features
 order: 30
-nav: New Ruby codes
-summary: Weather anywhere, a new day on demand, instant Day-Care eggs with your choice of gender and ability, Day-Care to Lv 100, and Latios/Latias on Route 101. Ordinary AR MAX/V3 codes, tested against the games' own code.
+nav: Ruby/Sapphire codes
+summary: New Action Replay codes for Pokémon Ruby and Sapphire, each with a copy button and a screenshot of it working. Including an IV Checker: Professor Birch's aide tells you your Pokémon's hidden IVs.
 ---
-These five codes came out of mapping the MAX DUO and Datel's code engine, using pret's decompilation for the exact addresses. The big public code lists have Day-Care codes, and ROM hacks change the weather, but we haven't found these particular codes published: the gender-and-ability egg, the battle-weather trick, the new day on demand and the roamer pin. Each one is tested against the game's own code. They're ordinary Action Replay memory writes, so **any AR MAX or AR V3 for the GBA can use them**, not only the DUO. They work on every **English Ruby and Sapphire**: v1.0, v1.1 and v1.2. pret's symbol maps show the addresses are the same in all six versions, and so is the master code's hook.
+New Action Replay codes for **Pokémon Ruby and Sapphire**: ordinary AR MAX / AR V3 codes, made from what the decompilation of the game shows. They work on every English Ruby and Sapphire (v1.0, v1.1 and v1.2). Every code has a copy button and a screenshot of it working in the game. **Playing Emerald?** [The Emerald codes are here](emerald-codes.html).
 
-<figure><img src="media/codes/ruby_snow_littleroot.png" alt="Snow falling in Littleroot Town" width="480" height="320" loading="lazy"><figcaption>Snow in Littleroot Town: Ruby running the weather code through Datel's own engine (Virtual DUO).</figcaption></figure>
+<div class="codes-intro">
+<div class="step"><b>1. Add the master code</b>Make it its own cheat and keep it on. It's in the first box below.</div>
+<div class="step"><b>2. Add the codes you want</b>Each code is one cheat. Press <i>Copy</i> and paste, or type the lines in.</div>
+<div class="step"><b>3. Play</b>Each card says where to go to see it work.</div>
+</div>
 
-## The codes
+<div class="codecard" id="master"><div><h3>Master code (must be on)</h3><p class="sum">Every other code on this page needs it. It hooks the game where it reads the buttons.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">DE00AAFD 2EBD05D0</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/master_code.txt">plain file</a></div></div></div><div></div></div>
 
-Enter the **master code**, then the codes you want. Use one weather code at a time, and one egg code at a time. Every cheat is also a plain file in [codes/ruby_sapphire](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/codes/ruby_sapphire), ready to paste.
+## The IV Checker
+<div class="codecard featured" id="iv_checker"><div><h3>IV Checker: Professor Birch&#x27;s aide<span class="tested">tested</span></h3><p class="sum">Talk to the scientist in Professor Birch&#x27;s lab and he tells you your first Pokémon&#x27;s IVs and their total: the hidden stats the game never shows.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">835EB613 5E871724
+4B37B3B7 C6B6F1AA
+CCE54930 E04479DB
+3588FDD2 D84EDF32
+1E865D5E 91FE5740
+4F8A750D A12C8563
+1D2ABDBF AF6B1E9D
+B1D5FACD 7E99F90B
+28CF6E5D 441B9668
+5ED93AB0 EF21FD6C
+886BE50C E56DFC91
+F7BB2391 185A5748
+0CE42147 026DEDB2
+3C038C48 0208B784
+AABA7A4A 967A7499
+3A771351 7B3C7C09
+8AD38477 ABCB17E8
+33679872 8A0F9A47
+BB519E88 9288DF08
+F70253EE C3D0A1A5
+E035A3FD 4BF4382C
+9D5FB152 1A90CA6A
+FF1335DB 3C8AA049
+D27199A6 32C5CCAB
+5644D94D DF436C80
+A23F4CC2 EE7BBB07
+134AAB9D 3F2CA0B3
+1E3D14D3 25321152
+E6FB9C7F 1BD48378
+AFF1EBE0 B5F4AC31
+BD7AC669 84781CEF
+D0102F65 4168E663
+CE71D531 52383166
+7F7FE1BB ECCA0B5B
+986EB666 3F962790
+A736142E C6DFF8A3
+977EA238 3A5B5E37
+2FC56E34 7152B65F
+54414824 CB83B0E2
+C39FEF61 0C41E07D
+4E51CEB5 BA0626FB
+B07F6044 3C9953F3
+0D40A9E9 F5BBBBF9
+E8251220 E224280A
+681E46A1 8DA50EFD
+D738ADB0 11F6E5AF
+700BCE40 C3554525
+AF683732 EBE9694B
+714AC271 30903F1A
+62C4228B 0EADC108
+16489934 041B7350
+D760399E 858E4A9E
+FB3BB6A7 4C79C764
+72D69E8B 277B7622
+95864A32 5FC224A5
+AFC7A071 95D27CF5
+D505C7F6 15A0BA39
+914B353A 39817B1E
+6CF1251E 95C1321E
+A7FE5ECD 93201101
+41060277 2FBBF6EB
+01144E5E 818D31BD
+378829C3 764276FD
+7C0845BC 5BE8BB0F
+C2BB85EC 9F779414
+58F34CA6 39D76C11
+73419D11 9514A4DB
+A67232A4 5ACF1CD1
+9A5EF007 8271CF34
+09A1AA2D B5D424CF
+0A8765CF 3C6A3F16
+56D24C74 402A6FB1
+F4DFCAA8 E437A799
+D7F8D092 25D97A0A
+6409EC7D 5F80EBB0
+4F3CFAAF FD2540E6
+6524C6CB EAA4E894
+2F597EB4 773E9144
+6623DD62 1A0C79DA
+244C156E D5261DE3
+07D5D623 FC74D08E
+C73E4EAB 9BDD2F66
+D1D83059 85887730
+70F964C6 4EFCDF3E
+4C105CDA 38F94854
+68DDE977 341E4067
+F6F984CC FAA91FB4
+52049AAE 724C646C
+EFB4679D 72ADBCF7
+53615AF8 6D019DCD
+DD204E90 D193A41E
+34DA001A 75513FE7
+131E1BDB C015C875
+E7C26249 0ED9C3B6
+65D5B022 0B82EFAA
+870973ED EBC17A6D
+F746AAB7 C0B7DB5C
+37A283B7 0DE93B9A
+2172E8DB 12A03C1C
+44E009C6 9312ACA8
+E1BDD003 FCDEAF47
+4A38A35B CADF3AC4
+26CBDFC5 3BD9BC99
+9397766E E70AAA4D
+8B186CE4 15713EF4
+E3F992E0 C7BDB289
+CA439820 3E18CC1B</pre><div class="count">107 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/iv_checker.txt">plain file</a></div></div><ul><li>It&#x27;s long: add it as one cheat next to the master code. Paste it, or send it from the PC with the toolkit.</li><li>While it&#x27;s on, the aide gives the IV check instead of his usual lines. Turn it off and he&#x27;s back to normal.</li><li>It only reads your Pokémon. Nothing in your save changes.</li></ul><p class="how"><b>How it works:</b> A small native program, kept in memory the game never uses, decrypts your lead&#x27;s IVs with the game&#x27;s own scheme. The aide&#x27;s script is pointed at it while you&#x27;re in the lab.</p></div><figure><img src="media/codes/ruby/iv_checker.png" alt="IV Checker: Professor Birch&#x27;s aide: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Birch&#x27;s aide reading a test Mudkip&#x27;s IVs (IVs 20/20/20/20/20/20).</figcaption></figure></div>
+<figure><video controls preload="none" poster="media/codes/iv_checker_poster.jpg" width="640"><source src="media/codes/iv_checker.mp4" type="video/mp4"></video><figcaption>The IV Checker in 30 seconds.</figcaption></figure>
 
-| Code | Enter this | What it does |
-|---|---|---|
-| **Master code** (must be on) | `DE00AAFD 2EBD05D0` | Hooks the game where it reads the buttons (0x08000430). |
-| Weather: snow | `6D8C247E 19864429` | Snow falls outdoors on every map. |
-| Weather: volcanic ash | `E56AE096 495960EE` | Ash falls everywhere, as on Route 113. |
-| Weather: sandstorm | `36ED3BBE 8EE336DA` | Sandstorm everywhere, **and a permanent sandstorm in every battle**. |
-| Weather: downpour | `1D1C83F6 4E59B881` | Heavy rain everywhere, **and permanent rain in every battle**. |
-| Weather: drought | `F270F9F4 2411AE18` | Harsh sun everywhere, **and permanent sun in every battle**. |
-| Weather: thick fog | `9A5291D3 A9F9F35A` | Fog everywhere. |
-| **New day on demand** | `AD079B7C E460F818` | Each time the game checks the clock (going through a door, for example), it starts a new day. |
-| **Instant egg: male, first ability** | `73074786 05F5DD69` | The Day-Care Man always has an egg ready, male, with the species' first ability. |
-| Instant egg: male, second ability | `ECB5D73A CD72D136` | The same, second ability. |
-| Instant egg: female, first ability | `43AA81F2 063BEA18` | The same, female. |
-| Instant egg: female, second ability | `8F12A8CA 81967F07` | The same, female, second ability. |
-| **Day-Care to Lv 100** | `4D106990 BCF20C55` `13B7BE26 88EBDDE8` | Both Day-Care Pokémon come out at **Lv 100**, learning their moves on the way. |
-| **Latios/Latias on Route 101** | `BB774561 B5CD2DFD` | The roaming legendary stays on Route 101. |
+## More codes
 
-### What the new day gives you
+### Weather anywhere
+<div class="codecard" id="weather_snow"><div><h3>Weather: snow<span class="tested">tested</span></h3><p class="sum">Snow falls outdoors on every map.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">6D8C247E 19864429</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_snow.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_snow.png" alt="Weather: snow: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="weather_volcanic_ash"><div><h3>Weather: volcanic ash<span class="tested">tested</span></h3><p class="sum">Ash falls everywhere, as on Route 113.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">E56AE096 495960EE</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_volcanic_ash.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_volcanic_ash.png" alt="Weather: volcanic ash: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="weather_sandstorm"><div><h3>Weather: sandstorm<span class="tested">tested</span></h3><p class="sum">A sandstorm everywhere, and a permanent sandstorm in every battle.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">36ED3BBE 8EE336DA</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_sandstorm.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_sandstorm.png" alt="Weather: sandstorm: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="weather_downpour"><div><h3>Weather: downpour<span class="tested">tested</span></h3><p class="sum">Heavy rain everywhere, and permanent rain in every battle.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">1D1C83F6 4E59B881</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_downpour.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_downpour.png" alt="Weather: downpour: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="weather_drought"><div><h3>Weather: drought<span class="tested">tested</span></h3><p class="sum">Harsh sun everywhere, and permanent sun in every battle.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">F270F9F4 2411AE18</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_drought.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_drought.png" alt="Weather: drought: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="weather_fog"><div><h3>Weather: thick fog<span class="tested">tested</span></h3><p class="sum">Fog everywhere.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">9A5291D3 A9F9F35A</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/weather_fog.txt">plain file</a></div></div><ul><li>Use one weather code at a time.</li></ul><p class="how"><b>How it works:</b> Sets the weather the game is changing to (gWeather.nextWeather). Battles take rain, sun and sandstorm from the overworld weather.</p></div><figure><img src="media/codes/ruby/weather_fog.png" alt="Weather: thick fog: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>With the code on, in Littleroot Town.</figcaption></figure></div>
+<div class="codecard" id="new_day"><div><h3>New day on demand<span class="tested">tested</span></h3><p class="sum">Each time the game checks the clock (going through a door, for example), a new day begins: a new lottery number and another ticket, a new Mirage Island roll, the Shoal Cave items back, the daily berry gifts again.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">AD079B7C E460F818</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/new_day.txt">plain file</a></div></div><ul><li>Needs a working clock: the game must think at least a day has passed since you started.</li><li>Each new day counts all the time since the start, so Pokérus wears off (its stat boost stays).</li><li>Leave it off when you don&#x27;t need it: it keeps rerolling.</li></ul><p class="how"><b>How it works:</b> Holds the game&#x27;s day counter (VAR_DAYS) at zero, so the clock is always a day or more ahead of it and the day-change routine runs.</p></div><figure><img src="media/codes/ruby/new_day.png" alt="New day on demand: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>Today&#x27;s ticket was already drawn, yet the clerk offers another draw: a new day has begun. Without the code she says &quot;Please come back tomorrow.&quot;</figcaption></figure></div>
+<div class="codecard" id="instant_egg"><div><h3>Instant Day-Care egg, your choice of gender<span class="tested">tested</span></h3><p class="sum">The Day-Care Man always has an egg ready, and you choose its gender. On Ruby/Sapphire you also choose the ability; on Emerald, the nature too.</p><div class="codebox"><p class="label">Male, first ability</p><button class="copy" type="button">Copy</button><pre class="codes">73074786 05F5DD69</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/instant_egg_male_first_ability.txt">plain file</a></div></div><div class="codebox"><p class="label">Male, second ability</p><button class="copy" type="button">Copy</button><pre class="codes">ECB5D73A CD72D136</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/instant_egg_male_second_ability.txt">plain file</a></div></div><div class="codebox"><p class="label">Female, first ability</p><button class="copy" type="button">Copy</button><pre class="codes">43AA81F2 063BEA18</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/instant_egg_female_first_ability.txt">plain file</a></div></div><div class="codebox"><p class="label">Female, second ability</p><button class="copy" type="button">Copy</button><pre class="codes">8F12A8CA 81967F07</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/instant_egg_female_second_ability.txt">plain file</a></div></div><ul><li>You need two compatible Pokémon in the Day-Care.</li><li>Use one egg code at a time.</li><li>Ruby/Sapphire: nature and shininess come from a random half the code can&#x27;t touch.</li></ul><p class="how"><b>How it works:</b> Sets the Day-Care&#x27;s pending-egg personality. Ruby/Sapphire keep the low half (gender in the low byte, ability in bit 0); Emerald keeps all of it, nature included.</p></div><figure><img src="media/codes/ruby/instant_egg.png" alt="Instant Day-Care egg, your choice of gender: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The Day-Care Man hands over the egg. Its personality says male, first ability, as the code asks.</figcaption></figure></div>
+<div class="codecard" id="daycare_lv100"><div><h3>Day-Care to Lv 100<span class="tested">tested</span></h3><p class="sum">Both Pokémon in the Day-Care come out at Lv 100, learning their moves on the way.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">4D106990 BCF20C55
+13B7BE26 88EBDDE8</pre><div class="count">2 lines · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/daycare_lv100.txt">plain file</a></div></div><ul><li>The Day-Care charges for the levels: about ¥9,600 from Lv 5.</li></ul><p class="how"><b>How it works:</b> Sets both step counters to 1,640,000, the most experience any Pokémon needs for Lv 100. The game adds the steps as experience when you take them back.</p></div><figure><img src="media/codes/ruby/daycare_lv100.png" alt="Day-Care to Lv 100: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>The Day-Care lady: a Lv 5 Zigzagoon &quot;has grown by 95&quot; levels.</figcaption></figure></div>
+<div class="codecard" id="roamer_route101"><div><h3>Latios/Latias on Route 101<span class="tested">tested</span></h3><p class="sum">The roaming legendary stays on Route 101, where it turns up in about one wild encounter in four.</p><div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">BB774561 B5CD2DFD</pre><div class="count">1 line · <a href="https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/roamer_route101.txt">plain file</a></div></div><ul><li>It must already be roaming (after the Elite Four and the TV news).</li></ul><p class="how"><b>How it works:</b> Holds the roamer&#x27;s location (map group 0, map 16) on Route 101; the game moves it every time you change maps.</p></div><figure><img src="media/codes/ruby/roamer_route101.png" alt="Latios/Latias on Route 101: the proof screenshot" width="480" height="320" loading="lazy"><figcaption>A wild Latios on Route 101.</figcaption></figure></div>
 
-The code holds the game's day counter at zero. So whenever the game compares it with the clock, a new day has begun and all of Ruby's daily events run again:
+## How these were tested
 
-- a new lottery number, and you can draw another ticket;
-- a new Mirage Island roll;
-- the Shoal Cave items come back;
-- the daily berry gifts can be collected again;
-- the TV and Dewford trends move on.
+Each code was run the way you'd run it, on the [Virtual DUO](virtual-duo.html): the real game in an emulated MAX DUO, started with the encrypted code through **Datel's own code engine**. The test save (trainer TESTER) is continued right where the code matters, and the test does what a player would: walk up, talk, choose, battle. It checks the game's memory, then keeps the screenshot you see. A code gets the *tested* badge only when that check passes. Where something could happen without the code, like a real new day, there's also a control run without it.
 
-Some things to know:
-
-- It needs a working clock (the game must think at least a day has passed since you started). Carts with a dry clock battery won't benefit.
-- Each "new day" counts the full time since the start. Pokérus wears off, though its stat boost stays.
-- Leave it off when you don't need it, because it keeps rerolling.
-
-### The egg codes
-
-The game builds an egg's personality value from a pending number in the Day-Care, plus a random upper half. The code sets that pending number, which does two things:
-
-- The egg is waiting at once, and again every time you collect one.
-- The low byte fixes the gender (0xFE: male for every species that can be male; 0x00: female for every species that can be female). Bit 0 picks the ability.
-
-Nature and shininess depend on the random half, so the code can't fix them. You need two compatible Pokémon in the Day-Care.
-
-### Day-Care to Lv 100
-
-The code sets the Day-Care's step counters to 1,640,000, which is the most experience any Pokémon needs for Lv 100. When you take a Pokémon back, the game adds those steps as experience. On the way up it teaches the moves it would have learned and recalculates its stats. The Day-Care charges for the levels gained: about ¥9,600 from Lv 5.
-
-### Latios/Latias on Route 101
-
-After the Elite Four, the roaming Latios (Ruby) or Latias (Sapphire) moves to a new route each time you change maps. The code keeps its location on Route 101. That route is small and full of grass, so it turns up in about one wild encounter in four there. It must already be roaming (after the TV news report).
-
-## How they were tested
-
-The tests used English Ruby v1.1 (the same RAM layout as v1.0 and v1.2), with every code encrypted exactly as you'd type it in:
-
-1. **Through Datel's own engine.** The [Virtual DUO](virtual-duo.html) launched the game with the codes using Datel's real start-with-codes routine. After 40 seconds of play, every address held its code's value. Weather switched to snow, shown above.
-2. **Against the game's own code.** On a snapshot of the running game's memory, the game's own functions were run with and without each code:
-   - `GiveEggFromDaycare` gave a male Zigzagoon egg with personality xxxx01FE and a valid checksum.
-   - `TakeSelectedPokemonFromDaycare` returned a Lv 5 Zigzagoon at **Lv 100**; without the code, it stayed at Lv 5.
-   - The day-change routine (`UpdatePerDay`) did these things. Without the code, it did nothing.
-     - cleared the lottery-ticket flag;
-     - drew a new lottery number;
-     - rolled Mirage Island again.
-   - `IsRoamerAt(Route 101)` returned TRUE; without the code, FALSE.
-3. **The battle weather** comes from the game's source: battles start rain, sandstorm or sun from the overworld weather (`AbilityBattleEffects`, "weather from overworld"). Snow, ash and fog are visual only.
-4. **On a real DUO:** Ruby v1.2 started from the PC with codes on 28 November, and the money code showed ¥999,999. The new codes are next on hardware.
-
-The scripts are in the repository: `tools/codes/codes_rehearsal.py` and `tools/codes/validate_ruby_codes.py`. The codes are also in `codes/ruby_sapphire_novel.txt`, and one file per cheat in `codes/ruby_sapphire/`. With a DUO, `python duo_codes.py launch codes.txt --write-block` starts the game with them from the PC.
-
-## Bonus: Professor Birch's aide becomes an IV Checker
-
-<figure><video controls preload="none" poster="media/codes/iv_checker_poster.jpg" width="640"><source src="media/codes/iv_checker.mp4" type="video/mp4"></video><figcaption>The IV Checker in 30 seconds: three demos and how to set it up.</figcaption></figure>
-
-Talk to the scientist in **Professor Birch's lab** and he tells you your first Pokémon's **IVs** and their total: the hidden stats the game never shows.
-
-<figure><img src="media/codes/iv_checker_1.png" alt="Birch's aide introduces the IV check" width="480" height="320" loading="lazy"><figcaption>Birch's aide, in his lab.</figcaption></figure>
-<figure><img src="media/codes/iv_checker_2.png" alt="He lists the six IVs" width="480" height="320" loading="lazy"><figcaption>Your lead's six IVs, read from the game.</figcaption></figure>
-<figure><img src="media/codes/iv_checker_3.png" alt="And the total out of 186" width="480" height="320" loading="lazy"><figcaption>And the total out of 186.</figcaption></figure>
-
-It's **107 lines**, plus the master code. That's long to type in, but the files are plain code lines, ready to paste:
-
-- [iv_checker_birchs_aide.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire/iv_checker_birchs_aide.txt): the IV Checker on its own, to add as one cheat next to the master code.
-- [ruby_sapphire_iv_checker.txt](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/blob/main/codes/ruby_sapphire_iv_checker.txt): the same with the master code as its first line (108 lines). That's what `duo_codes.py launch` takes on a MAX DUO. How it works:
-
-1. **The aide.** The game keeps the current map's characters in a list in memory: sprite, position and the script that runs when you talk to them. One "if" code checks you're in the lab, and one more line points the aide at a new script. His sprite, movement and everything else stay the game's own. While the codes are on, he gives the IV check instead of his usual lines.
-2. **The script,** in a part of memory the game never uses (the end of EWRAM), is 14 bytes: `callnative` (run native code), then the game's own message box.
-3. **The native code** decrypts your lead's IV word itself, using the game's own scheme. The key is personality XOR OT ID, and personality mod 24 says where the IVs sit. It writes the six numbers and the total into the message. It calls nothing in the ROM, so it works on every English version.
-
-`python3 tools/codes/iv_npc.py --town` makes the other version: a new scientist standing outside in Littleroot Town, on the moving truck's old spot.
-
-**How it was tested:**
-
-- **The decoder:** checked against 24 test Pokémon, one for each data order.
-- **The aide:** run in the Virtual DUO through Datel's engine. The numbers he gave matched the lead Treecko's real IVs: 10/1/12/9/28/15, total 75.
-- **A bug the testing caught:** the first build had three instructions the GBA's CPU can't run. The game stalled, and a check now rejects any such instruction.
+The tools are in the repository: `tools/codes/codebook.py` (every code), `proof.py` (the tests) and `pages.py` (this page). The plain code files are in [codes/ruby_sapphire](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/codes/ruby_sapphire). With a MAX DUO, `python duo_codes.py launch FILE --write-block` starts the game with any of them from the PC.

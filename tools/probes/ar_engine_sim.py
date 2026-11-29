@@ -228,8 +228,9 @@ class SimTransport:
         return r
 
 
-def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321):
-    """A Gen 3 Pokemon in the game's party form (synthetic), via the toolkit's own pk3 code."""
+def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321, nickname=None):
+    """A Gen 3 Pokemon in the game's party form (synthetic), via the toolkit's own pk3 code. nickname: capital
+    letters (default "ANEA", as the tests have always had)."""
     sys.path.insert(0, ROOT)
     import duo_events as W
     g = struct.pack("<HHIBBH", species, 0, exp, 0, 0, 0)
@@ -238,7 +239,9 @@ def make_pk3(species, ivs, exp=1000, pid=0x12345678, otid=0x87654321):
     iv = sum(v << (5 * i) for i, v in enumerate(ivs))
     m = struct.pack("<BBHII", 0, 0, 5 | (2 << 7) | (4 << 11), iv, 0)
     blocks = g + a + e + m
-    head = struct.pack("<II", pid, otid) + bytes([0xBB, 0xC8, 0xBF, 0xBB, 0xFF] + [0] * 5) + bytes([2, 0]) \
+    nick = bytes([0xBB, 0xC8, 0xBF, 0xBB, 0xFF] + [0] * 5) if nickname is None else \
+        (bytes(0xBB + ord(c) - 65 for c in nickname[:10]) + b"\xff" * 10)[:10]
+    head = struct.pack("<II", pid, otid) + nick + bytes([2, 0]) \
         + bytes([0xC6, 0xBB, 0xFF, 0, 0, 0, 0]) + bytes(1)
     data = head + struct.pack("<H", sum(struct.unpack("<24H", blocks)) & 0xFFFF) + bytes(2) + blocks
     return W.pk3_party_form(data)

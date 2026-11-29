@@ -79,6 +79,7 @@ struct Duo {
 	struct GBACartBus bus;
 	duo_t* core;
 	struct GBA* gba;
+	int rtc;                    /* the slot's game has a real-time clock (Ruby, Sapphire, Emerald) */
 	uint8_t usbOut[64][8];      /* GBA packets on their way to the PC */
 	int usbOutHead, usbOutTail;
 	struct Event events[MAX_EVENTS];
@@ -149,9 +150,21 @@ static int unmodelled(uint32_t address) {
 	return address >= DUO_CTRL_LO && address <= DUO_CTRL_HI && (address & ~1u) != 0x09FE01C0u && (address & ~1u) != 0x09FE01E0u;
 }
 
+/* The game's real-time clock (Ruby, Sapphire, Emerald): the DUO passes the cartridge's GPIO through, so
+ * with the game mapped in, 0x080000C4-0x080000C9 go to mGBA's own RTC (its pins live in the ROM buffer). */
+static int gpioReg(struct Duo* duo, uint32_t address) {
+	uint32_t a = address & 0x0FFFFFFFu;
+	return duo->rtc && duo_mapped(duo->core) && a >= 0x080000C4u && a <= 0x080000C9u;
+}
+
 static uint32_t _duoLoad(struct GBACartBus* bus, uint32_t address, int width) {
 	struct Duo* duo = bus->context;
 	duo_result r;
+	if (gpioReg(duo, address)) {
+		uint8_t* rom = (uint8_t*) duo->gba->memory.rom;
+		uint32_t a = address & 0xFFFFFF;
+		return width == 1 ? rom[a] : width == 2 ? rom[a] | rom[a + 1] << 8 : rom[a] | rom[a + 1] << 8 | rom[a + 2] << 16 | (uint32_t) rom[a + 3] << 24;
+	}
 	uint32_t v = duo_read(duo->core, address, width, &r);
 	apply(duo, &r);
 	if (unmodelled(address) && !duo_mapped(duo->core)) {
@@ -170,6 +183,10 @@ static void _duoStore(struct GBACartBus* bus, uint32_t address, int width, uint3
 	duo_result r;
 	if (duo->ctrlLog && address >= DUO_CTRL_LO && address <= DUO_CTRL_HI) {
 		fprintf(duo->ctrlLog, "w %08X %d %04X pc=%08X\n", address, width, value, pcOf(duo));
+	}
+	if (gpioReg(duo, address)) {
+		GBAHardwareGPIOWrite(&duo->gba->memory.hw, address & 0xFFFFFE, (uint16_t) value);
+		return;
 	}
 	duo_write(duo->core, address, width, value, &r);
 	if (r.status == DUO_FAIL) {
@@ -582,6 +599,9 @@ static void duoAfterReset(void) {
 	struct GBA* gba = duoPlayer->core->board;
 	gba->memory.cartBus = &duo.bus;
 	gba->memory.hw.devices = HW_NONE;            /* the DUO's own header mustn't switch on an RTC */
+	if (duo.rtc) {
+		GBAHardwareInitRTC(&gba->memory.hw);     /* the game's clock, reached through the DUO (gpioReg) */
+	}
 	GBASavedataForceType(&gba->memory.savedata, SAVEDATA_FORCE_NONE);
 	gba->idleOptimization = IDLE_LOOP_IGNORE;
 	duo.gba = gba;
@@ -997,6 +1017,7 @@ int main(int argc, char** argv) {
 	size_t fwLen, gameLen = 0, saveLen = 0;
 	uint8_t* fwData = slurp(fw, &fwLen);
 	uint8_t* game = slot ? slurp(slot, &gameLen) : NULL;
+	duo.rtc = game && gameLen > 0xB0 && (!memcmp(game + 0xAC, "AXV", 3) || !memcmp(game + 0xAC, "AXP", 3) || !memcmp(game + 0xAC, "BPE", 3));
 	uint8_t* save = slotSave ? slurp(slotSave, &saveLen) : NULL;
 	duo.core = duo_new(fwData, fwLen, game ? game : (const uint8_t*) "", gameLen, type, save ? save : (const uint8_t*) "", saveLen);
 	duo.bus = (struct GBACartBus) { .context = &duo, .load = _duoLoad, .store = _duoStore, .fetch = _duoFetch, .waitcnt = _duoWaitcnt };

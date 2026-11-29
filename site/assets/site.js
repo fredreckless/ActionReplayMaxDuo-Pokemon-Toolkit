@@ -14,3 +14,16 @@ function toggleTheme(){var r=document.documentElement;var dark=r.dataset.theme?r
     res.classList.add("show");});
   document.addEventListener("click",function(e){if(!res.contains(e.target)&&e.target!==q)res.classList.remove("show");});
 })();
+(function(){  /* a Copy button on every code box: copies just the code lines */
+  var boxes=document.querySelectorAll(".codebox");
+  for(var i=0;i<boxes.length;i++)(function(box){
+    var pre=box.querySelector("pre.codes"),b=box.querySelector("button.copy");if(!pre||!b)return;
+    b.addEventListener("click",function(){
+      var text=pre.textContent.replace(/\s+$/,"")+"\n";
+      function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500);}
+      function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);
+        try{document.execCommand("copy");done();}catch(e){b.textContent="Select and copy";}}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
+    });
+  })(boxes[i]);
+})();

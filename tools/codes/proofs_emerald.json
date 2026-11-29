@@ -1,0 +1,62 @@
+{
+ "iv_checker": {
+  "ok": true,
+  "detail": "lead MUDKIP IVs [31, 4, 19, 27, 8, 13]; the aide's message: HP 31  ATTACK  4  DEFENSE 19 / SP.ATK  8  SP.DEF 13  SPEED 27",
+  "when": "2026-11-29 08:08"
+ },
+ "weather_snow": {
+  "ok": true,
+  "detail": "the game's current weather is 4 (the code asks for 4)",
+  "when": "2026-11-29 08:11"
+ },
+ "weather_volcanic_ash": {
+  "ok": true,
+  "detail": "the game's current weather is 7 (the code asks for 7)",
+  "when": "2026-11-29 08:17"
+ },
+ "weather_sandstorm": {
+  "ok": true,
+  "detail": "the game's current weather is 8 (the code asks for 8)",
+  "when": "2026-11-29 08:17"
+ },
+ "weather_downpour": {
+  "ok": true,
+  "detail": "the game's current weather is 13 (the code asks for 13)",
+  "when": "2026-11-29 08:17"
+ },
+ "weather_drought": {
+  "ok": true,
+  "detail": "the game's current weather is 12 (the code asks for 12)",
+  "when": "2026-11-29 08:17"
+ },
+ "weather_fog": {
+  "ok": true,
+  "detail": "the game's current weather is 6 (the code asks for 6)",
+  "when": "2026-11-29 08:17"
+ },
+ "new_day": {
+  "ok": true,
+  "detail": "today's-ticket flag cleared by the new day; lottery number now (24639, 61912); the clerk: 'This is the POK\u00e9MON LOTTERY CORNER. All shoppers at our DEPARTMENT STO'",
+  "when": "2026-11-29 08:17"
+ },
+ "new_day:control": {
+  "ok": true,
+  "detail": "today's-ticket flag still set; lottery number now (9614, 14478); the clerk: 'Please come back tomorrow.'",
+  "when": "2026-11-29 08:17"
+ },
+ "instant_egg": {
+  "ok": true,
+  "detail": "party 5->6, an egg (ZIGZAGOON), personality 001710FE: male, ability 1, Adamant (Male, Adamant)",
+  "when": "2026-11-29 08:18"
+ },
+ "daycare_lv100": {
+  "ok": true,
+  "detail": "the Day-Care lady: 'By level, your ZIGZAGOON has\\ngrown by 95.'",
+  "when": "2026-11-29 08:18"
+ },
+ "roamer_route101": {
+  "ok": true,
+  "detail": "a wild LATIAS on Route 101 after 21 steps",
+  "when": "2026-11-29 08:18"
+ }
+}

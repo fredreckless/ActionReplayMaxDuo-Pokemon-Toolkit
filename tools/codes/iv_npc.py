@@ -4,6 +4,7 @@ Action Replay codes for English Ruby and Sapphire (every revision). docs/RUBY_CO
 
     python3 tools/codes/iv_npc.py            # print the codes, ready to paste: Birch's aide (the default)
     python3 tools/codes/iv_npc.py --annotated   # the same with the raw codes and what each line is for
+    python3 tools/codes/iv_npc.py --emerald  # the Emerald version (Birch's aide too)
     python3 tools/codes/iv_npc.py --town     # or a new scientist outside, on the moving truck's spot
     python3 tools/codes/iv_npc.py --test     # run the IV program on test Pokemon in an emulator
 
@@ -77,7 +78,7 @@ ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM"
           "EGAM", "EGMA", "EAGM", "EAMG", "EMGA", "EMAG", "MGAE", "MGEA", "MAGE", "MAEG", "MEGA", "MEAG"]
 
 
-def program():
+def program(party=PARTY):
     from keystone import Ks, KS_ARCH_ARM, KS_MODE_THUMB
     enc, offs = template_and_offsets()
     src = f"""
@@ -92,7 +93,7 @@ def program():
         adds r1, #1
         subs r2, #1
         bne  copy
-        ldr  r0, ={PARTY:#x}
+        ldr  r0, ={party:#x}
         ldr  r1, [r0]                   @ personality
         ldr  r2, [r0, #4]               @ OT ID
         eors r2, r1                     @ the key
@@ -214,15 +215,33 @@ def check_thumb1(code):
             i += 2
 
 
-def raw_codes(where="lab"):
+# Emerald (pret pokeemerald.sym): the party doesn't move, but gSaveBlock1 does (gSaveBlock1Ptr), so the
+# aide's script pointer is two 16-bit pointer writes (Datel's engine: subtype 1, offset = 2 x the value's
+# upper half), gated on gMapHeader.mapLayoutId (fixed RAM) being the lab's layout.
+E_PARTY, E_SB1_PTR = 0x020244EC, 0x03005D8C
+E_MAP_LAYOUT_ID, E_LAB_LAYOUT = 0x02037318 + 0x12, 58
+E_AIDE_SCRIPT_OFF = 0xC70 + 0 * 0x18 + 0x10
+
+
+def ptr_write16(ptr, offset, value):
+    assert offset % 2 == 0 and offset < 0x20000
+    return (1 << 30) | (1 << 25) | C.raw_address(ptr), ((offset // 2) << 16) | (value & 0xFFFF)
+
+
+def raw_codes(where="lab", game="ruby"):
     """[(name, address word, value word)] in launch order (no master code)."""
-    script, table, text, code = program()
+    script, table, text, code = program(E_PARTY if game == "emerald" else PARTY)
     out = []
     for name, base, blob in (("script", SCRIPT_AT, script), ("tables", TABLE_AT, table), ("message", TEXT_AT, text),
                              ("program", CODE_AT, code)):
         blob = blob + b"\0" * (-len(blob) % 4)
         for i in range(0, len(blob), 4):
             out.append((name, *C.write_code(base + i, 2, struct.unpack_from("<I", blob, i)[0])))
+    if game == "emerald":              # only in Birch's lab (subtype 1: the next two lines), the aide's script
+        out.append(("in Birch's lab only", (1 << 30) | (1 << 27) | (1 << 25) | C.raw_address(E_MAP_LAYOUT_ID), E_LAB_LAYOUT))
+        out.append(("the aide (low half)", *ptr_write16(E_SB1_PTR, E_AIDE_SCRIPT_OFF, SCRIPT_AT & 0xFFFF)))
+        out.append(("the aide (high half)", *ptr_write16(E_SB1_PTR, E_AIDE_SCRIPT_OFF + 2, SCRIPT_AT >> 16)))
+        return out
     if where == "lab":                 # only in Birch's lab (subtype 0: the next line), the aide's script
         out.append(("in Birch's lab only", (0 << 30) | (1 << 27) | (1 << 25) | C.raw_address(LOCATION), BIRCHS_LAB))
         out.append(("the aide", *C.write_code(AIDE_SCRIPT, 2, SCRIPT_AT)))
@@ -276,14 +295,16 @@ if __name__ == "__main__":
     if "--test" in sys.argv:
         sys.exit(0 if test() else 1)
     town = "--town" in sys.argv
-    rows = raw_codes("town" if town else "lab")
+    game = "emerald" if "--emerald" in sys.argv else "ruby"
+    rows = raw_codes("town" if town else "lab", game)
+    master = (0xC4000000 | (0x080005EC if game == "emerald" else 0x08000430) & 0x1FFFFFF, C.MASTER_VALUE)
     if "--annotated" not in sys.argv:          # just the codes, ready to paste
-        print("%08X %08X" % C.encrypt_pair(0xC4000430, C.MASTER_VALUE))
+        print("%08X %08X" % C.encrypt_pair(*master))
         for name, a, v in rows:
             print("%08X %08X" % C.encrypt_pair(a, v))
         sys.exit()
     print(f"# IV Checker ({'a new scientist in Littleroot Town' if town else 'Professor Birch' + chr(39) + 's aide'}), "
           f"{len(rows) + 1} lines with the master code")
-    print("%08X %08X   # master code" % C.encrypt_pair(0xC4000430, C.MASTER_VALUE))
+    print("%08X %08X   # master code" % C.encrypt_pair(*master))
     for name, a, v in rows:
         print("%08X %08X   # raw %08X %08X  %s" % (*C.encrypt_pair(a, v), a, v, name))

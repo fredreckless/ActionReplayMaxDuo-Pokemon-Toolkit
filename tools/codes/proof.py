@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""proof.py - prove each code on the Virtual DUO and keep one screenshot of it working.
+
+    VDUO=path/to/vduo python3 tools/codes/proof.py ruby|emerald CODE_ID [CODE_ID ...]
+
+For each code: boot the game in the DUO's slot with the code (encrypted, with the master code) through
+Datel's real start-with-codes routine and engine, continue the test save at the place the code matters
+(the game's own continue-warp, set on the title menu), do what a player would (walk, talk, choose),
+check the game's memory, and keep the screenshot as site/media/codes/<game>/<code>.png. Results go to
+tools/codes/proofs_<game>.json. The ROMs and saves are your own and stay local; the test saves are
+savegen's (virtual/savegen: trainer TESTER).
+"""
+import glob, json, os, struct, sys, threading, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [ROOT, HERE, os.path.join(ROOT, "tools", "probes"), os.path.join(ROOT, "virtual", "runner"),
+                os.path.join(ROOT, "virtual", "savegen")]
+os.environ.setdefault("VDUO", os.path.expanduser("~/vbuild/vduo"))
+os.environ["ACTIONREPLAY_NO_LOG"] = "1"
+import maxduo_saves as M, duo_codes as C, duo_events as W
+import savegen, profiles
+from vduo import Runner
+
+GAMES = {
+    "ruby": dict(rom=lambda: glob.glob(ROOT + "/*Ruby*V1.1*.gba")[0], sav=ROOT + "/virtual/runs/savegen/made/ruby.sav",
+                 hook=0x08000430),
+    "emerald": dict(rom=lambda: glob.glob(ROOT + "/roms/Emerald/*Emerald Version (USA*.gba")[0],
+                    sav=ROOT + "/virtual/runs/savegen/made_emerald/emerald.sav", hook=0x080005EC),
+}
+FACTS = {   # pret's symbol maps and headers
+    "ruby": dict(enemy=0x030045C0, text=0x020234CC, battle_text=0x020238CC, sb1_daycare=0x2F9C, mon_stride=0x50, roamer=0x3144,
+                 flags=0x1220, vars=0x1340, route101_hide=(0x2EE, 0x381), clock_flag=0x835, lotto_flag=0x8CA, lilycove_1f=(13, 17),
+                 weather=0x0202F7E8),
+    "emerald": dict(enemy=0x02024744, text=0x02021FC4, battle_text=0x02022E2C, sb1_daycare=0x3030, mon_stride=0x8C, roamer=0x31DC,
+                    flags=0x1270, vars=0x139C, route101_hide=(0x2EE, 0x381), clock_flag=0x895, lotto_flag=0x92A, lilycove_1f=(13, 16),
+                    weather=0x02038454),
+}
+FLASH = ROOT + "/firmware/build/duo_flash.bin"
+MEDIA = ROOT + "/site/media/codes"
+
+
+class Lab(savegen.Game):
+    """The game in the DUO's slot, started with codes through Datel's routine; savegen.Game's helpers."""
+
+    def __init__(self, game, raw, log=print):
+        g = GAMES[game]
+        self.game, self.log, self.frames = game, log, 0
+        rom = g["rom"]()
+        self.p = profiles.for_rom(rom)
+        self.v = Runner(duo_fw=FLASH, slot=rom, slot_save=g["sav"], slot_type="sanyo", wait_for_hello=True)
+        threading.Thread(target=lambda: [None for _ in self.v.p.stderr], daemon=True).start()
+        lines = [C.encrypt_pair(0xC4000000 | (g["hook"] & 0x1FFFFFF), C.MASTER_VALUE)] + [C.encrypt_pair(a, v) for a, v in raw]
+        path = f"/tmp/proof_{game}_{os.getpid()}.txt"
+        open(path, "w").write("".join("%08X %08X\n" % l for l in lines))
+        t = M.VirtualTransport(f"127.0.0.1:{self.v.usb_port}")
+        res = {}
+        def go():
+            try:
+                with open(os.devnull, "w") as quiet:
+                    old, sys.stdout = sys.stdout, quiet
+                    try:
+                        res["ok"] = C.main(["launch", path, "--write-block", "--yes"], t)
+                    finally:
+                        sys.stdout = old
+            except BaseException as e:
+                res["err"] = repr(e)
+        th = threading.Thread(target=go, daemon=True); th.start()
+        time.sleep(1.0); self.v.power_on()
+        n = 0
+        while th.is_alive() and n < 6000:
+            self.v.run_frames("duo", 20); n += 20
+        if "err" in res or th.is_alive():
+            raise RuntimeError(f"the launch failed: {res.get('err', 'timeout')}")
+        self.log(f"  {game}: launched with {len(raw)} code lines")
+
+    # savegen.Game drives the partner GBA; here the game is in the DUO's slot
+    def run(self, n):
+        self.v.run_frames("duo", n); self.frames += n
+
+    def read(self, addr, n):
+        return self.v.read("duo", addr, n)
+
+    def write(self, addr, data):
+        self.v.write("duo", addr, data)
+
+    def tap(self, *keys, hold=3, gap=8):
+        self.v.keys("duo", *keys); self.run(hold); self.v.keys("duo"); self.run(gap)
+
+    def screenshot(self, path):
+        self.run(1); self.v.screenshot("duo", path)
+
+    def close(self):
+        self.v.close()
+
+    # ---- moving about
+    def go_to(self, group, num, x, y, before=None):
+        """The game's own continue-warp, set on the title menu; before(self) runs there too (the save is
+        loaded by then, so RAM changes to saved data carry into the game)."""
+        p = self.p
+        for _ in range(3000):
+            if self.callback2() == p.sym["CB2_MainMenu"] & ~1:
+                break
+            self.tap("A", gap=10)
+        self.run(60)
+        savegen.point_continue(self, (group, num, x, y))
+        if before:
+            before(self)
+        self.tap("A", gap=10)
+        for _ in range(240):
+            if self.in_overworld() and self.player_xy() == (x, y):
+                break
+            self.run(10)
+        else:
+            raise RuntimeError("didn't arrive")
+        self.run(60)
+
+    @property
+    def f(self):
+        return FACTS[self.game]
+
+    def flag(self, n, on=True):
+        savegen.Game.flag(self, n, on)
+
+    def flag_get(self, n):
+        return self.read(self.sb1() + self.f["flags"] + n // 8, 1)[0] >> (n % 8) & 1
+
+    def var(self, n):
+        return struct.unpack("<H", self.read(self.sb1() + self.f["vars"] + 2 * (n - 0x4000), 2))[0]
+
+    def text(self, addr=None):
+        import iv_npc
+        rev = {b: c for c, b in iv_npc.CHARS.items()}
+        raw = self.read(addr or self.f["text"], 0x100)
+        out = []
+        for b in raw:
+            if b == 0xFF: break
+            out.append(rev.get(b, " " if b in (0xFE, 0xFA, 0xFB) else "~"))
+        return "".join(out)
+
+    def talk_until(self, want, presses=40, gap=40):
+        """Press A (YES to questions, the first choice in lists) until the message holds `want`."""
+        for _ in range(presses):
+            if want.lower() in self.text().lower():
+                self.run(90)
+                return self.text()
+            self.tap("A", hold=3, gap=gap)
+        raise RuntimeError(f"no message with {want!r} (last: {self.text()[:60]!r})")
+
+    def obj(self, local_id):
+        for i, lid, (x, y) in self.objects():
+            if lid == local_id:
+                return x - 7, y - 7
+
+    def step(self, d, n=1):
+        for _ in range(n):
+            self.tap(d, hold=16, gap=2)
+        self.run(12)
+
+    def walk_to(self, x, y):
+        px, py = self.player_xy()
+        if px != x: self.step("RIGHT" if x > px else "LEFT", abs(x - px))
+        px, py = self.player_xy()
+        if py != y: self.step("DOWN" if y > py else "UP", abs(y - py))
+
+    def face_and_talk(self, local_id, tries=8, dist=1):
+        """Walk below the character (they may wander; dist 2 talks across a counter), face up, press A."""
+        for _ in range(tries):
+            ox, oy = self.obj(local_id)
+            if self.player_xy() == (ox, oy + dist):
+                self.tap("UP", hold=2, gap=8)
+                self.tap("A", hold=3, gap=4)
+                return True
+            self.walk_to(ox, oy + dist)
+        raise RuntimeError("couldn't reach the character")
+
+    def in_battle(self):
+        return self.callback2() == self.p.sym.get("BattleMainCB2", 0) & ~1 or (
+            not self.in_overworld() and self.u32(self.f["battle_text"]) != 0)
+
+    def daycare_parents(self):
+        """Two Lv 5 Zigzagoon in the Day-Care, male and female (the toolkit's .pk3 code; RAM only)."""
+        import ar_engine_sim as A
+        base = self.sb1() + self.f["sb1_daycare"]
+        otid = struct.unpack("<I", self.read(self.p.gPlayerParty + 4, 4))[0]
+        self.write(base, A.make_pk3(288, [10] * 6, exp=135, pid=0x000000F0, otid=otid, nickname="ZIGZAGOON")[:80])
+        self.write(base + self.f["mon_stride"], A.make_pk3(288, [10] * 6, exp=135, pid=0x00000010, otid=otid, nickname="ZIGZAGOON")[:80])
+
+    def lead(self):
+        return W.parse_pk3(self.read(self.p.gPlayerParty, 100))[0]
+
+
+# ------------------------------------------------------------------ the scenarios: code id -> proof
+def set_lead(lab, species, ivs, pid, nickname=None):
+    """Put a test Pokemon at the front of the party (the toolkit's own .pk3 code; RAM only)."""
+    import ar_engine_sim as A
+    otid = struct.unpack("<I", lab.read(lab.p.gPlayerParty + 4, 4))[0]
+    lab.write(lab.p.gPlayerParty, A.make_pk3(species, ivs, exp=2000, pid=pid, otid=otid, nickname=nickname))
+
+
+def proof_iv_checker(lab, out):
+    lab.go_to(1, 4, 9, 10)
+    set_lead(lab, 283, [31, 4, 19, 27, 8, 13], 0x2A6B19C4, "MUDKIP")  # a Mudkip with mixed IVs
+    f = lab.lead()
+    lab.face_and_talk(1)
+    lab.run(150); lab.tap("A"); lab.run(110)
+    lab.screenshot(out)
+    import iv_npc
+    o = lab.read(iv_npc.OUT_AT, 0xB0)
+    rev = {b: c for c, b in iv_npc.CHARS.items()}
+    text = "".join(rev.get(b, "|") for b in o).replace("\n", " / ")
+    ivs = f["ivs"]
+    want = f"HP {ivs[0]:>2}  ATTACK {ivs[1]:>2}  DEFENSE {ivs[2]:>2} / SP.ATK {ivs[4]:>2}  SP.DEF {ivs[5]:>2}  SPEED {ivs[3]:>2}"
+    ok = want in text
+    return ok, f"lead {f['name']} IVs {ivs}; the aide's message: {text.split('|')[1] if '|' in text else text}"
+
+
+def proof_weather(value):
+    def run(lab, out):
+        lab.go_to(0, 9, 10, 12)                                    # Littleroot Town, outdoors
+        lab.run(420)
+        lab.screenshot(out)
+        cur = lab.read(lab.f["weather"] + 0x6D0, 1)[0]
+        return cur == value, f"the game's current weather is {cur} (the code asks for {value})"
+    return run
+
+
+def proof_new_day(lab, out):
+    f = lab.f
+    def before(lab):                    # the clock is set; today's ticket is drawn; today is already counted
+        lab.flag(f["clock_flag"]); lab.flag(f["lotto_flag"])
+        a = lab.sb1() + f["vars"] + 2 * 0x40
+        lab.write(a, struct.pack("<H", 0x7FFF))                    # (VAR_DAYS ahead of the clock: no new day)
+    lab.go_to(*f["lilycove_1f"], 10, 4, before=before)             # Lilycove Department Store, at the lottery
+    lot = (lab.var(0x404B), lab.var(0x404C))
+    cleared = not lab.flag_get(f["lotto_flag"])
+    lab.face_and_talk(2, dist=2)
+    msg = lab.talk_until("lottery" if cleared else "tomorrow")
+    lab.screenshot(out)
+    days = lab.var(0x4040)
+    return cleared and "tomorrow" not in msg.lower(), (f"today's-ticket flag {'cleared by the new day' if cleared else 'still set'}; "
+                                                      f"lottery number now {lot}; the clerk: {msg[:70]!r}")
+
+
+def proof_instant_egg(lab, out, variant=0):
+    lab.go_to(0, 32, 47, 5)                                        # Route 117, below the Day-Care Man
+    lab.daycare_parents()
+    lab.write(lab.p.gPlayerPartyCount, b"\5")                       # room for the egg (the test party has six)
+    lab.write(lab.p.gPlayerParty + 500, bytes(100))
+    n0 = lab.read(lab.p.gPlayerPartyCount, 1)[0]
+    lab.face_and_talk(3)
+    lab.talk_until("received")
+    lab.screenshot(out)
+    for _ in range(6):                                             # finish the conversation
+        lab.tap("A", gap=40)
+    n = lab.read(lab.p.gPlayerPartyCount, 1)[0]
+    mons = [W.parse_pk3(lab.read(lab.p.gPlayerParty + 100 * i, 100))[0] for i in range(6)]
+    eggs = [m for m in mons if m.get("egg")]
+    egg = eggs[0] if eggs else mons[n - 1]
+    import codebook as B
+    label, raw = B.CODES_BY_ID["instant_egg"]["games"][lab.game][variant]
+    pid = egg["pid"]
+    if lab.game == "ruby":
+        want = raw[0][1] & 0xFFFF; got = pid & 0xFFFF
+    else:
+        want = (raw[0][1] & 0xFFFF) | (raw[1][1] & 0xFFFF) << 16; got = pid
+    nature = B.NATURES[pid % 25]
+    return n == n0 + 1 and egg["egg"] and got == want, (f"party {n0}->{n}, an egg ({egg['name']}), personality {pid:08X}: "
+        f"{'male' if (pid & 0xFF) >= 0xFE else 'female' if (pid & 0xFF) < 0x10 else '?'}, ability {(pid & 1) + 1}"
+        + (f", {nature}" if lab.game == "emerald" else "") + f" ({label})")
+
+
+def proof_daycare_lv100(lab, out):
+    lab.go_to(22, 0, 2, 4)                                         # inside the Day-Care
+    lab.daycare_parents()
+    lab.face_and_talk(1, dist=2)
+    msg = lab.talk_until("grown")
+    lab.screenshot(out)
+    import re
+    m = re.search(r"by (?:about )?(\d+)", msg.replace("\n", " "))
+    return bool(m) and int(m.group(1)) >= 90, f"the Day-Care lady: {msg[:90]!r}"
+
+
+def proof_roamer(lab, out):
+    import ar_engine_sim as A
+    species = 408 if lab.game == "ruby" else 407                    # Latios in Ruby; Latias in Emerald's default
+    def before(lab):                    # Birch's rescue is over (the test save is from the very start)
+        a = lab.sb1() + lab.f["vars"] + 2 * 0x60
+        lab.write(a, struct.pack("<H", 3))                         # VAR_ROUTE101_STATE
+        for fl in (0x52, 0x2BC, 0x2D0) + lab.f["route101_hide"]:
+            lab.flag(fl)
+    lab.go_to(0, 16, 5, 15, before=before)                         # Route 101, in the grass
+    r = lab.sb1() + lab.f["roamer"]
+    lab.write(r, struct.pack("<IIHHBB", 0x3FFFFFFF & 0x1F7BDEF7, 0x10D7E5A3, species, 120, 40, 0) + bytes(5) + b"\1")
+    for step in range(400):
+        lab.step("UP" if step % 2 else "DOWN")
+        if not lab.in_overworld():
+            lab.run(200)
+            foe = W.parse_pk3(lab.read(lab.f["enemy"], 100))[0]
+            if foe.get("dex") in (380, 381):
+                lab.run(120); lab.screenshot(out)
+                return True, f"a wild {foe['name']} on Route 101 after {step + 1} steps"
+            for k in ("RIGHT", "DOWN", "A"):                        # RUN
+                lab.tap(k, gap=20)
+            for _ in range(60):
+                if lab.in_overworld(): break
+                lab.tap("A", gap=30)
+            lab.run(60)
+    return False, "no roamer in 400 steps"
+
+
+import codebook as _B
+_B.CODES_BY_ID = {c["id"]: c for c in _B.CODES}
+
+
+def raw_for(game, code_id, variant=0):
+    label, raw = _B.CODES_BY_ID[code_id]["games"][game][variant]
+    return raw
+
+
+SCENARIOS = {"iv_checker": proof_iv_checker, "new_day": proof_new_day, "instant_egg": proof_instant_egg,
+             "daycare_lv100": proof_daycare_lv100, "roamer_route101": proof_roamer}
+for _wid, _name, _val, _what in _B.WEATHER:
+    SCENARIOS[f"weather_{_wid}"] = proof_weather(_val)
+
+
+def main(argv):
+    game, ids = argv[0], argv[1:]
+    os.makedirs(f"{MEDIA}/{game}", exist_ok=True)
+    res_path = f"{HERE}/proofs_{game}.json"
+    results = json.load(open(res_path)) if os.path.exists(res_path) else {}
+    control = "--control" in ids
+    ids = [i for i in ids if not i.startswith("--")]
+    for cid in ids:
+        out = f"{MEDIA}/{game}/{cid}.png" if not control else f"/tmp/control_{game}_{cid}.png"
+        lab = Lab(game, [] if control else raw_for(game, cid))
+        try:
+            ok, detail = SCENARIOS[cid](lab, out)
+        except Exception as e:
+            ok, detail = False, f"error: {e}"
+            lab.screenshot(out + ".failed.png")
+        finally:
+            lab.close()
+        if control:                     # without the code the effect must not happen
+            results[cid + ":control"] = dict(ok=not ok, detail=detail, when=time.strftime("%Y-%m-%d %H:%M"))
+            print(f"{'PASS' if not ok else 'FAIL'} {game} {cid} CONTROL (no code): {detail}", flush=True)
+            json.dump(results, open(res_path, "w"), indent=1)
+            continue
+        results[cid] = dict(ok=ok, detail=detail, when=time.strftime("%Y-%m-%d %H:%M"))
+        print(f"{'PASS' if ok else 'FAIL'} {game} {cid}: {detail}", flush=True)
+        json.dump(results, open(res_path, "w"), indent=1)
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
