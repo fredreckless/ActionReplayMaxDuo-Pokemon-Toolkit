@@ -38,3 +38,10 @@ Boy Color cable. Each step that sent anything to the DUO had his yes in chat fir
   chip that takes strict turns, with stalls of 0-20 timeouts: every read correct, no extra requests.
 - **Retest:** linktest, two saves: each gave one timeout, then the next read was fine 0.2 s later (365 ok,
   2 failed). Soak, 120 s: 28 party reads, 0 failed, median 1.29 s, max 1.56 s. **Pass.**
+
+## 4. The IV Checker on a real cartridge, 21:10
+
+With Fred's yes: `duo_codes.py launch` with the master code and `codes/ruby_sapphire/iv_checker.txt` (108
+lines; the tool's check: "Looks right"), `--game AXVE --rev 1 --write-block`. In Professor Birch's lab the
+aide read out the lead's IVs, and they matched the live view's reading of the same Rayquaza (24/1/31/0/25/30),
+two independent tools agreeing. **Pass.** The Ruby codes page now marks it "on real hardware".

@@ -121,6 +121,7 @@ the GBA (not the GBA link cable: docs/WIRELESS.md).
 
 - 3 December (session 42): `duo_rom.py` (test 9), the read exact and the workshop drawing from it (about
   22 minutes, not two); the live view's link through the game's saves, after a PC-side fix.
+  The IV Checker code on Ruby rev 1: the aide's IVs matched the live view's.
 - 7 November: the first link battle (the probe, a single battle against English Ruby, to the end and
   out of the room); Record Mixing with a whole record (Arthur's Blue Cave); TV and the Bard's song.
 - 6 November: Record Mixing with English Ruby (both bases rounds; the DUO walked round a blocking player).

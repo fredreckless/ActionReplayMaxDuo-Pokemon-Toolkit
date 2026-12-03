@@ -24,6 +24,11 @@ PAGES = {
                     versions="English Emerald (there's only one version)", other="ruby", order=31,
                     roamer="Latias or Latios (whichever is roaming)"),
 }
+# Codes that have also run on a real MAX DUO and cartridge (lab sessions), by page and code id
+ON_HARDWARE = {
+    ("ruby", "iv_checker"): "3 December 2026, Ruby USA rev 1 (lab session 42): the aide's IVs matched the live view's",
+}
+
 CAPTIONS = {   # what the proof screenshot shows
     "iv_checker": "Birch's aide reading a test Mudkip's IVs ({detail_ivs}).",
     "new_day": "Today's ticket was already drawn, yet the clerk offers another draw: a new day has begun. Without the code she says \"Please come back tomorrow.\"",
@@ -88,6 +93,9 @@ def card(game, c, proofs, featured=False):
     notes = "".join(f"<li>{html.escape(n)}</li>" for n in c.get("notes", []))
     res = proofs.get(c["id"], {})
     tested = '<span class="tested">tested</span>' if res.get("ok") else ""
+    hw = ON_HARDWARE.get((game, c["id"]))
+    if hw:
+        tested += f'<span class="tested" title="{html.escape(hw)}">on real hardware</span>'
     img = f"media/codes/{game}/{c['id']}.png"
     cap = CAPTIONS.get(c["id"], "With the code on, in Littleroot Town.")
     m = re.search(r"IVs \[([^\]]+)\]", res.get("detail", ""))
@@ -162,6 +170,8 @@ Characters who tell you what the game keeps hidden. Each is a long code: add it 
 ## How these were tested
 
 Each code was run the way you'd run it, on the [Virtual DUO](virtual-duo.html): the real game in an emulated MAX DUO, started with the encrypted code through **Datel's own code engine**. The test save (trainer TESTER) is continued right where the code matters, and the test does what a player would: walk up, talk, choose, battle. It checks the game's memory, then keeps the screenshot you see. A code gets the *tested* badge only when that check passes. Where something could happen without the code, like a real new day, there's also a control run without it.
+
+A code marked *on real hardware* has also run on a real MAX DUO with a real cartridge; hover over the badge for when and how. The rest are tested on the Virtual DUO only so far.
 
 The tools are in the repository: `tools/codes/codebook.py` (every code), `proof.py` (the tests) and `pages.py` (this page). The plain code files are in [codes/{P['folder']}]({REPO}/tree/main/codes/{P['folder']}). With a MAX DUO, `python duo_codes.py launch FILE --write-block` starts the game with any of them from the PC.
 """)

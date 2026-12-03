@@ -509,4 +509,6 @@ CD1EE700 DDA500C7</pre><div class="count">32 lines · <a href="https://github.co
 
 Each code was run the way you'd run it, on the [Virtual DUO](virtual-duo.html): the real game in an emulated MAX DUO, started with the encrypted code through **Datel's own code engine**. The test save (trainer TESTER) is continued right where the code matters, and the test does what a player would: walk up, talk, choose, battle. It checks the game's memory, then keeps the screenshot you see. A code gets the *tested* badge only when that check passes. Where something could happen without the code, like a real new day, there's also a control run without it.
 
+A code marked *on real hardware* has also run on a real MAX DUO with a real cartridge; hover over the badge for when and how. The rest are tested on the Virtual DUO only so far.
+
 The tools are in the repository: `tools/codes/codebook.py` (every code), `proof.py` (the tests) and `pages.py` (this page). The plain code files are in [codes/emerald](https://github.com/fredreckless/ActionReplayMaxDuo-Pokemon-Toolkit/tree/main/codes/emerald). With a MAX DUO, `python duo_codes.py launch FILE --write-block` starts the game with any of them from the PC.
