@@ -31,19 +31,32 @@ PARTY_AT = {"AXV": (0x03004350, 0x03004360), "AXP": (0x03004350, 0x03004360),   
 
 class LiveLink:
     """Reads the game's memory through the live engine, 8 bytes a frame."""
-    def __init__(self, transport, timeout_ms=250, retries=8):
-        self.t, self.timeout, self.retries = transport, timeout_ms, retries
+    def __init__(self, transport, timeout_ms=250, retries=4, waits=24):
+        self.t, self.timeout, self.retries, self.waits = transport, timeout_ms, retries, waits   # (6 s a request)
         self.requests = 0
 
     def read8(self, addr):
+        # The USB link strictly takes turns (PC packet, GBA packet). So once a request is sent, wait for
+        # its answer rather than asking again: while the game saves or loads it may not call the hook for
+        # a second or two, and a second request then either is refused (the chip still holds the late
+        # answer) or gets the late answer, for the wrong address (hardware, 3 December: session 42).
         last = None
         for _ in range(self.retries):
-            self.t.write(b"CBW" + bytes([READ8]) + struct.pack("<I", addr))
-            self.requests += 1
             try:
-                return bytes(self.t.read(self.timeout))
-            except Exception as e:                # no hook call in time (a pause, a loading screen): ask again
+                self.t.write(b"CBW" + bytes([READ8]) + struct.pack("<I", addr))
+            except Exception as e:                # refused: a late answer is still waiting; clear it
                 last = e
+                try:
+                    self.t.read(self.timeout)
+                except Exception:
+                    pass
+                continue
+            self.requests += 1
+            for _ in range(self.waits):
+                try:
+                    return bytes(self.t.read(self.timeout))
+                except Exception as e:            # no hook call yet (a save, a loading screen): keep waiting
+                    last = e
         raise IOError(f"the live engine didn't answer at {addr:#010x} ({last})")
 
     def read(self, addr, n):
@@ -191,6 +204,10 @@ def main(argv=None, transport=None):
             except Exception as e:
                 state = "FAIL " + type(e).__name__ + " " + str(e)[:60]
                 bad += 1
+                try:                          # a late answer would block every later request: take it
+                    transport.read(3000)
+                except Exception:
+                    pass
             if state[:4] != (last or "")[:4]:
                 line = f"{time.time() - t0:7.2f}s  {state}  (ok {ok}, failed {bad})"
                 print(line, flush=True); log.write(line + "\n"); log.flush()

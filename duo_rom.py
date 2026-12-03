@@ -1,13 +1,14 @@
 """Copy what the Secret Base Workshop needs from the Pokemon cartridge in the Action Replay MAX DUO
 to a ROM file on this PC (read-only).
 
-    python duo_rom.py                  the parts the workshop draws with (about two minutes)
-    python duo_rom.py --whole          the cartridge's whole ROM, any game (16 MB: well over an hour)
+    python duo_rom.py                  the parts the workshop draws with (about 590 KB: some 22 minutes)
+    python duo_rom.py --whole          the cartridge's whole ROM, any game (16 MB: about ten hours)
     python duo_rom.py --out FOLDER     somewhere else than a 'roms' folder beside the tools
 
 Made for the Secret Base Workshop (secret_base_workshop.html), which reads the game's own room
 tiles, decorations and dolls from your ROM in your browser, so the toolkit itself never carries any
-of the game's art. Reading through the DUO is slow (about 3 KB a second), so by default only those
+of the game's art. Reading through the DUO is slow (about 0.45 KB a second: game data hardly compresses, so each
+8-byte packet costs the full ~18 ms; measured on hardware, 3 December 2026), so by default only those
 parts are read: the 24 room layouts and their tiles, the decoration table, and the doll and cushion
 pictures - found by the addresses pret's symbol files give for each game (addresses only, nothing
 of the game's data), checked on the cartridge before they're trusted, and followed from there. The
@@ -297,7 +298,7 @@ def dump(duo, args):
         if f"{info['code']}{info['revision']}" not in WORKSHOP_PARTS:
             raise DuoError(f"this {game} ({info['code']}, revision {info['revision']}) isn't one whose addresses "
                            "are known yet (English Ruby, Sapphire and Emerald are). python duo_rom.py --whole copies "
-                           f"the whole ROM instead, at about 3 KB a second ({size >> 20} MB: well over an hour)")
+                           f"the whole ROM instead, at about 0.45 KB a second ({size >> 20} MB: about ten hours)")
         os.makedirs(out, exist_ok=True)
         t0 = time.time()
         print("  Reading only what the workshop draws with (the rooms, the decorations, the dolls)...")
@@ -335,7 +336,7 @@ def dump(duo, args):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="duo_rom.py", description="Copy what the Secret Base Workshop needs from the "
                                  "cartridge in the DUO to a ROM file (read-only).")
-    ap.add_argument("--whole", action="store_true", help="copy the whole ROM, any game (slow: well over an hour)")
+    ap.add_argument("--whole", action="store_true", help="copy the whole ROM, any game (slow: about ten hours)")
     ap.add_argument("--out", metavar="FOLDER", help="where to save it (default: a 'roms' folder beside this tool)")
     ap.add_argument("--map", type=lambda v: int(v, 0), default=None, help="cartridge mapping (default 0x101, as for saves)")
     ap.add_argument("--wait", type=int, default=120, help="seconds to wait for the GBA to be switched on (default 120)")
