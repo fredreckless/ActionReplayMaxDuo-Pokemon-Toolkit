@@ -27,6 +27,9 @@ PAGES = {
 # Codes that have also run on a real MAX DUO and cartridge (lab sessions), by page and code id
 ON_HARDWARE = {
     ("ruby", "iv_checker"): "3 December 2026, Ruby USA rev 1 (lab session 42): the aide's IVs matched the live view's",
+    ("ruby", "littleroot_healer"): "3 December 2026, Ruby USA rev 1 (lab session 42): he healed the party",
+    ("ruby", "roaming_legendary"): "3 December 2026, Ruby USA rev 1 (lab session 42): Mew on the 5th battle on Route 101 (the code on its own)",
+    ("ruby", "rematch_anytime"): "3 December 2026, Ruby USA rev 1 (lab session 42): a beaten youngster battled again with his Lv 28-30 rematch team",
 }
 
 CAPTIONS = {   # what the proof screenshot shows

@@ -45,3 +45,39 @@ With Fred's yes: `duo_codes.py launch` with the master code and `codes/ruby_sapp
 lines; the tool's check: "Looks right"), `--game AXVE --rev 1 --write-block`. In Professor Birch's lab the
 aide read out the lead's IVs, and they matched the live view's reading of the same Rayquaza (24/1/31/0/25/30),
 two independent tools agreeing. **Pass.** The Ruby codes page now marks it "on real hardware".
+
+## 5. Four more codes in one launch, 21:15
+
+With Fred's yes: master code, Littleroot healer, rematches whenever you like, roaming Mew on Route 101 and
+Feebas fixed (56 lines, `--game AXVE --rev 1 --write-block`).
+
+- **Healer: pass.** He healed the party.
+- **Rematches: pass.** A youngster already beaten battled again with a Lv 28 Swellow and a Lv 30 Linoone.
+- **Roaming Mew: not seen.** No Mew on Route 101. This save has already caught its Latios. Still to
+  find out: how many wild battles, and whether a Repel was on. The code passed on the Virtual DUO alone
+  (a test save that never had a roamer: Mew after 25 steps).
+- **Feebas:** not tried.
+
+### 5b. The Mew on its own, 21:23
+
+With Fred's yes: only the master code and the Mew code (7 lines). **Mew appeared on the 5th wild battle on
+Route 101: pass.** So the code works on this save (Latios already caught), and the failure in step 5 came from
+the combination.
+
+**Leading suspect:** the healer's last two lines are "if the map is Littleroot (0x02025738 == 0x0900), then
+the next line". `codebook.py` takes subtype 0 to mean "only the next line". If Datel's engine instead skips
+everything after a false conditional (or starts the list again), then outside Littleroot none of the codes
+after the healer ran. That fits all three results: the Mew record's "active" written while in Littleroot stays
+in the save, but its location isn't held on Route 101, so the game moves it on; and the rematch bytes, set
+while in Littleroot, stay set in the save until each trainer is beaten. The Virtual DUO proofs ran every code
+alone, so they couldn't show this.
+
+### 5c. The same two codes, the other way round, 21:27
+
+With Fred's yes: master code, then the Mew, then the healer (the conditional last). **Mew on the first wild
+battle on Route 101.** Together with 5 (healer first: no Mew in 15 battles) and 5b, this confirms it on
+hardware: **on the real DUO, codes after a false conditional don't run**, at least with Datel's engine and the
+healer's "if == 16-bit, subtype 0". Still to find out from Datel's engine (its conditional table at
+0x09FE07xx) and the Virtual DUO: whether a false conditional skips the rest of the list or starts it again,
+and why the Virtual DUO's proofs (each code alone) never met it. Until then, putting the conditional codes last
+is safe only for one such code: two together (the healer and the IV Checker) would still clash.
