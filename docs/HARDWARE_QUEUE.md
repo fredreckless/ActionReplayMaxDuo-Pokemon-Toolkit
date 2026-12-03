@@ -122,9 +122,9 @@ the GBA (not the GBA link cable: docs/WIRELESS.md).
 - 3 December (session 42): `duo_rom.py` (test 9), the read exact and the workshop drawing from it (about
   22 minutes, not two); the live view's link through the game's saves, after a PC-side fix.
   The IV Checker code on Ruby rev 1: the aide's IVs matched the live view's.
-  The Littleroot healer, rematches and the roaming Mew on Ruby rev 1. **Found:** codes listed after a false
-  conditional (the healer's "only in Littleroot") don't run on the real DUO; the conditional codes need
-  looking at before codes are combined (session 42, step 5c).
+  The Littleroot healer, rematches and the roaming Mew on Ruby rev 1 (the Mew on its own; with the healer
+  first, no Mew in 15 battles, not explained: Datel's engine and the Virtual DUO both say the order doesn't
+  matter. **Retest:** session 42's step 5 list again, straight to Route 101, 20 battles).
 - 7 November: the first link battle (the probe, a single battle against English Ruby, to the end and
   out of the room); Record Mixing with a whole record (Arthur's Blue Cave); TV and the Bard's song.
 - 6 November: Record Mixing with English Ruby (both bases rounds; the DUO walked round a blocking player).

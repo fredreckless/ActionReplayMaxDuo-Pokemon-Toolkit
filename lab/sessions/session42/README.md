@@ -74,10 +74,24 @@ alone, so they couldn't show this.
 
 ### 5c. The same two codes, the other way round, 21:27
 
-With Fred's yes: master code, then the Mew, then the healer (the conditional last). **Mew on the first wild
-battle on Route 101.** Together with 5 (healer first: no Mew in 15 battles) and 5b, this confirms it on
-hardware: **on the real DUO, codes after a false conditional don't run**, at least with Datel's engine and the
-healer's "if == 16-bit, subtype 0". Still to find out from Datel's engine (its conditional table at
-0x09FE07xx) and the Virtual DUO: whether a false conditional skips the rest of the list or starts it again,
-and why the Virtual DUO's proofs (each code alone) never met it. Until then, putting the conditional codes last
-is safe only for one such code: two together (the healer and the IV Checker) would still clash.
+With Fred's yes: master code, then the Mew, then the healer. **Mew on the first wild battle on Route 101.**
+
+## Afterwards: the conditional idea checked, and not borne out (21:35-)
+
+At the console the three results looked like "codes after a false conditional don't run". Checked offline
+afterwards, that doesn't hold up:
+
+- **Datel's engine** (firmware 1.06, the 0x5B4-byte engine at 0x09FE0400, disassembled): a false conditional
+  adds `1 << subtype` to the code index (subtype 0: skip the next line; 1: the next two), subtype 2 skips the
+  rest of this pass, and subtype 3 steps back one. The healer's conditional is subtype 0, so on false the engine
+  skips only the healer's last line. The index lives in the DUO's register 0x09FE0180 between calls.
+- **The Virtual DUO** (built fresh, `tools/codes/combo_proof.py`): with step 5's exact list (healer,
+  rematches, Mew, Feebas: 55 lines plus the master code) the Mew came after 6 steps on Route 101; with the Mew
+  and the healer either way round, after 11 and 6; rematches then Mew, after 7.
+
+So the order doesn't explain step 5. What's left: chance (no Mew in 15 battles at one in four is about 1 in
+75), something about the way Fred reached Route 101 that the Virtual DUO's proof doesn't repeat (it starts on
+Route 101 by the continue-warp; Fred walked there from Littleroot via other routes), or something only the
+real DUO does. An attempt to repeat the walk from Littleroot on the Virtual DUO stopped at the test save's
+"need a Pokemon" trigger at Littleroot's north exit. **Next on hardware:** step 5's list again, straight to
+Route 101's grass, 20 battles; if the Mew comes, step 5 was chance.
