@@ -47,6 +47,9 @@ class WildGame(V.Game):
 
     def in_overworld(self): return self.callback2() == self.p.sym["CB2_Overworld"] & ~1
 
+    def level_now(self):
+        return self.read(self.w["enemy"] + 0x54, 1)[0]
+
     def encounter(self, steps=800):
         for i in range(steps):
             self.tap("UP" if i % 2 else "DOWN", hold=16, gap=2)
@@ -85,6 +88,8 @@ def species_list():
     return [(i, B.species_name(i)) for i in range(1, 412) if B.species_name(i) not in ("?", "")]
 
 def main(argv):
+    if argv and argv[0] == "--levels":
+        return levels(argv[1:])
     game, only = argv[0], set(argv[1:])
     fam = GAMES[game]["family"]
     out_path = os.path.join(V.DATA, f"{game}.results.json")
@@ -112,6 +117,36 @@ def main(argv):
     finally:
         g.close()
         json.dump(results, open(out_path, "w"), indent=0)
+
+
+
+def levels(argv):
+    """The wild level modifiers: the level written next to the species (the same routine's next argument)."""
+    game, only = argv[0], set(argv[1:])
+    out_path = os.path.join(V.DATA, f"{game}.results.json")
+    results = json.load(open(out_path)) if os.path.exists(out_path) else {}
+    g = WildGame(game); w = g.w
+    passed = failed = 0
+    try:
+        g.continue_in_grass()
+        for lv in range(1, 101):
+            if only and str(lv) not in only:
+                continue
+            g.set_list([C.write_code(w["stack"] + 2, 0, lv)])
+            got = g.encounter()
+            seen = g.level_now() if got is not None else None
+            ok = seen == lv
+            passed += ok; failed += not ok
+            results[f"wild_level_{lv}"] = dict(ok=ok, how="wild battle (Datel's engine, Virtual DUO)", seen=[seen], when=time.strftime("%Y-%m-%d"))
+            if not ok:
+                print(f"  FAIL level {lv}: met level {seen}", flush=True)
+            if got is not None and not g.run_away():
+                print(f"  could not get back to the map after level {lv}", flush=True); break
+        print(f"{game}: level modifiers {passed} passed, {failed} failed", flush=True)
+    finally:
+        g.close()
+        json.dump(results, open(out_path, "w"), indent=0)
+
 
 if __name__ == "__main__":
     main(sys.argv[1:])

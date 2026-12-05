@@ -142,6 +142,11 @@ def build(game):
         add(f"wild_{sid}", f"Wild Pokémon: {name.title()}", "Wild Pokémon (modifier)", [C.write_code(w["stack"], 1, sid)],
             [dict(wild=sid)], summary=f"Every wild Pokémon is {name.title()}, at the level the place gives.",
             notes=["Needs the wild Pokémon modifier's own master code (above), on its own."])
+    for lv in range(1, 101):
+        add(f"wild_level_{lv}", f"Wild Pokémon at level {lv}", "Wild Pokémon (level)", [C.write_code(w["stack"] + 2, 0, lv)],
+            [dict(wild_level=lv)], summary=f"Every wild Pokémon is level {lv}. Use it with a species code, or alone.",
+            notes=["Needs the wild Pokémon modifier's own master code, as the species codes do.",
+                   "Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."])
     if not f["encrypted_money"]:
         add("money_max", "Money: ¥999,999", "Money and coins", W.w32(1, f["money"], 999999), [expect(1, f["money"], 4, 999999)])
         add("coins_max", "Coins: 9,999", "Money and coins", W.w16(1, f["coins"], 9999), [expect(1, f["coins"], 2, 9999)])

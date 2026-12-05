@@ -1,0 +1,234 @@
+{
+"emerald:h_master": {
+"game": "emerald",
+"id": "h_master",
+"title": "Master code (with the ID line)",
+"lines": [
+"D8BAE4D9 4864DCE5",
+"A86CDBA5 19BA49B3"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-emerald/13884/important-pokemon-emerald-game/",
+"ok": true,
+"how": "decodes to exactly our tested code 'master'",
+"when": "2026-12-05"
+},
+"emerald:h_rare_candy_pc": {
+"game": "emerald",
+"id": "h_rare_candy_pc",
+"title": "Rare Candy in the PC (fixed address)",
+"lines": [
+"BFF956FA 2F9EC50D"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-emerald-cheats/",
+"ok": false,
+"how": "the PC's first slot stayed empty: the code writes a fixed address, 0x02025ee0, which is the slot only while the save data sits at its starting place (here it was at 0x2025a34)",
+"when": "2026-12-05"
+},
+"emerald:h_master_ball_pc": {
+"game": "emerald",
+"id": "h_master_ball_pc",
+"title": "Master Ball in the PC (fixed address)",
+"lines": [
+"128898B6 EDA43037"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-emerald-cheats/",
+"ok": false,
+"how": "the PC's first slot stayed empty: the code writes a fixed address, 0x02025ee0, which is the slot only while the save data sits at its starting place (here it was at 0x2025a58)",
+"when": "2026-12-05"
+},
+"emerald:h_gender_female": {
+"game": "emerald",
+"id": "h_gender_female",
+"title": "Wild Pok\u00e9mon are female",
+"lines": [
+"7F06853C D823D089",
+"0A694B5A 43A6964F"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-emerald-cheats/",
+"ok": true,
+"how": "four wild battles, genders FFFF",
+"when": "2026-12-05"
+},
+"emerald:h_gender_male": {
+"game": "emerald",
+"id": "h_gender_male",
+"title": "Wild Pok\u00e9mon are male",
+"lines": [
+"7F06853C D823D089",
+"7980105E FC3721D0"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-emerald-cheats/",
+"ok": true,
+"how": "four wild battles, genders MMMM",
+"when": "2026-12-05"
+},
+"emerald:h_wild_master": {
+"game": "emerald",
+"id": "h_wild_master",
+"title": "Wild Pok\u00e9mon modifier master code",
+"lines": [
+"B749822B CE9BFAC1",
+"A86CDBA5 19BA49B3"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-emerald/13884/important-pokemon-emerald-game/",
+"ok": true,
+"how": "decodes to exactly our tested code 'wild_master'",
+"when": "2026-12-05"
+},
+"emerald:h_wild_ivysaur": {
+"game": "emerald",
+"id": "h_wild_ivysaur",
+"title": "Wild Pok\u00e9mon modifier: Ivysaur",
+"lines": [
+"AA167F67 3FA554EE"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-emerald/13884/important-pokemon-emerald-game/",
+"ok": true,
+"how": "decodes to exactly our tested code 'wild_2'",
+"when": "2026-12-05"
+},
+"emerald:h_level_1": {
+"game": "emerald",
+"id": "h_level_1",
+"title": "Wild level modifier: level 1",
+"lines": [
+"65B97174 4A8FBA5C"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-emerald/3211/ar-codes/the-forgotten-codes-of-encount/",
+"ok": true,
+"how": "decodes to exactly our tested code 'wild_level_1'",
+"when": "2026-12-05"
+},
+"ruby:h_master_enc": {
+"game": "ruby",
+"id": "h_master_enc",
+"title": "Encounter master code",
+"lines": [
+"A2E564FE 0FB58A54",
+"530823D9 16558191"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-ruby/4360/ar-codes/all-pokemon-codes/",
+"ok": true,
+"how": "decodes to exactly our tested code 'wild_master'",
+"when": "2026-12-05"
+},
+"ruby:h_mightyena": {
+"game": "ruby",
+"id": "h_mightyena",
+"title": "Encounter: Mightyena",
+"lines": [
+"E97C5568 52CCE3BF"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-ruby/4360/ar-codes/all-pokemon-codes/",
+"ok": true,
+"how": "decodes to exactly our tested code 'wild_286'",
+"when": "2026-12-05"
+},
+"ruby:h_no_random": {
+"game": "ruby",
+"id": "h_no_random",
+"title": "No random battles",
+"lines": [
+"3B0C8C5E 96FB832D"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-ruby-cheats/",
+"ok": true,
+"how": "without it, a battle came in tall grass (True); with it, 300 steps brought no battle",
+"when": "2026-12-05"
+},
+"ruby:h_gen1_bulbasaur": {
+"game": "ruby",
+"id": "h_gen1_bulbasaur",
+"title": "Gen 1 encounter: Bulbasaur (ROM patch)",
+"lines": [
+"39E924C4 4136A9DD",
+"AD86124F 2823D8DA"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-ruby/13967/these-are-100-working-pokemon/",
+"ok": false,
+"how": "no wild battle came in 800 steps of tall grass with it on (without it, one comes within a few dozen). Our Ruby is v1.1, and the bytes it patches there are part of a different instruction, so it may have been written for v1.0",
+"when": "2026-12-05"
+},
+"ruby:h_level_master_1": {
+"game": "ruby",
+"id": "h_level_master_1",
+"title": "Wild level 1 (with its own ROM-patch master)",
+"lines": [
+"BB0C2FFA D24902D2",
+"8BB602F7 8CEB681A"
+],
+"source": "Retro Dodo",
+"url": "https://retrododo.com/pokemon-ruby-cheats/",
+"ok": false,
+"how": "met a level 8 Pok\u00e9mon. Our Ruby is v1.1, and the bytes it patches there are part of a different instruction, so it may have been written for v1.0",
+"when": "2026-12-05"
+},
+"firered:h_master": {
+"game": "firered",
+"id": "h_master",
+"title": "Master code",
+"lines": [
+"72BC6DFB E9CA5465",
+"A47FB2DC 1AF3CA86"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-leafgreen/4270/ar-codes/pokemon-firered-leafgreen-ar/",
+"ok": true,
+"how": "decodes to exactly our tested code 'master'",
+"when": "2026-12-05"
+},
+"firered:h_wtw": {
+"game": "firered",
+"id": "h_wtw",
+"title": "Walk through walls",
+"lines": [
+"509197D3 542975F4",
+"78DA95DF 44018CB4"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-firered-rocket-edition-cheats/",
+"ok": true,
+"how": "against a wall: without the code the player stayed put (True); with it, walked through (True)",
+"when": "2026-12-05"
+},
+"firered:h_no_wild": {
+"game": "firered",
+"id": "h_no_wild",
+"title": "No wild encounters",
+"lines": [
+"D41DD0CA 33A629E5",
+"8E883EFF 92E9660D"
+],
+"source": "PokemonCoders",
+"url": "https://www.pokemoncoders.com/pokemon-firered-rocket-edition-cheats/",
+"ok": true,
+"how": "without it, a battle came in tall grass (True); with it, 300 steps brought no battle",
+"when": "2026-12-05"
+},
+"leafgreen:h_master": {
+"game": "leafgreen",
+"id": "h_master",
+"title": "Master code (LeafGreen)",
+"lines": [
+"72BC6DFB E9CA5465",
+"56671F3A 6F4F4D6B"
+],
+"source": "SuperCheats",
+"url": "https://www.supercheats.com/gameboyadvance/pokemon-leafgreen/4270/ar-codes/pokemon-firered-leafgreen-ar/",
+"ok": false,
+"how": "with it as the master code, no code ran on our LeafGreen (v1.1): it hooks 0x080005F0 (FireRed v1.0's place), where v1.1 needs 0x08000604",
+"when": "2026-12-05"
+}
+}

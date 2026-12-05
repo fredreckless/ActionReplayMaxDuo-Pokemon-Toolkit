@@ -54,7 +54,20 @@ def entries(game):
                         notes=c["notes"], encrypted=c["encrypted"], status=status,
                         how=f"{r.get('how', '')}, {r.get('when', '')}" if r else ""))
     master = out[0]
-    return [master] + handmade(game) + out[1:]
+    return [master] + handmade(game) + community(game) + out[1:]
+
+def community(game):
+    """Codes the community published, as published, with credit: only those that passed our test."""
+    hp = os.path.join(DATA, "harvested.json")
+    out = []
+    for k, h in (json.load(open(hp)) if os.path.exists(hp) else {}).items():
+        if h["game"] != game or not h["ok"]:
+            continue
+        out.append(dict(id=h["id"], title=h["title"], category="Community codes (credited)",
+                        summary=f"As published on {h['source']}, line for line.", notes=[],
+                        encrypted=h["lines"], status="tested", how=f"{h['how']}, {h['when']}",
+                        source=h["source"], url=h["url"]))
+    return out
 
 PAGE_JS = r"""
 <div class="encyc-tools">
@@ -76,6 +89,7 @@ function card(c){
       (c.how ? ' title="' + esc(c.how) + '"' : "") + ">" + LABEL[c.status] + "</span>";
   var notes = (c.notes || []).map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("");
   var more = c.page ? ' <a href="' + c.page + '">More, with a screenshot</a>' : "";
+  if (c.url) more += ' <a href="' + esc(c.url) + '" rel="noopener">Source: ' + esc(c.source) + "</a>";
   return '<div class="codecard" id="' + esc(c.id) + '"><div><h3>' + esc(c.title) + badge + "</h3>" +
     (c.summary ? '<p class="sum">' + esc(c.summary) + more + "</p>" : "") +
     '<div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">' +
@@ -156,11 +170,15 @@ summary: {total} Action Replay codes for the five Gen 3 Pokémon games, {tested}
 |---|---|---|---|
 {rows}
 
-## How the codes are made
-
 ## Wild Pokémon modifiers
 
 Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For LeafGreen v1.1 the routine sits 0x14 bytes later than in FireRed, so its master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
+
+The wild **level** modifiers (levels 1 to 100) work the same way, writing the level beside the species, as the community's 2005 Emerald level codes do. All 500 were tested in wild battles too, and they combine with a species code.
+
+## Community codes
+
+Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead, and a few ROM-patch codes seem to be written for a different revision of the game.
 
 ## How the other codes are made
 

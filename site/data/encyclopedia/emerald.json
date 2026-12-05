@@ -20964,6 +20964,2406 @@
 "encrypted": [
 "D0ED151F 60B2ADE0"
 ]
+},
+{
+"id": "wild_level_1",
+"title": "Wild Pok\u00e9mon at level 1",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 1. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+1
+]
+],
+"tests": [
+{
+"wild_level": 1
+}
+],
+"encrypted": [
+"65B97174 4A8FBA5C"
+]
+},
+{
+"id": "wild_level_2",
+"title": "Wild Pok\u00e9mon at level 2",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 2. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+2
+]
+],
+"tests": [
+{
+"wild_level": 2
+}
+],
+"encrypted": [
+"C1AEDD79 5939EF0C"
+]
+},
+{
+"id": "wild_level_3",
+"title": "Wild Pok\u00e9mon at level 3",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 3. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+3
+]
+],
+"tests": [
+{
+"wild_level": 3
+}
+],
+"encrypted": [
+"4CDE397B EFF6E457"
+]
+},
+{
+"id": "wild_level_4",
+"title": "Wild Pok\u00e9mon at level 4",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 4. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+4
+]
+],
+"tests": [
+{
+"wild_level": 4
+}
+],
+"encrypted": [
+"86CB4F01 FB39B8BA"
+]
+},
+{
+"id": "wild_level_5",
+"title": "Wild Pok\u00e9mon at level 5",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 5. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+5
+]
+],
+"tests": [
+{
+"wild_level": 5
+}
+],
+"encrypted": [
+"EDBF0C4A FA18FA9F"
+]
+},
+{
+"id": "wild_level_6",
+"title": "Wild Pok\u00e9mon at level 6",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 6. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+6
+]
+],
+"tests": [
+{
+"wild_level": 6
+}
+],
+"encrypted": [
+"2C79FE38 E30F38FE"
+]
+},
+{
+"id": "wild_level_7",
+"title": "Wild Pok\u00e9mon at level 7",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 7. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+7
+]
+],
+"tests": [
+{
+"wild_level": 7
+}
+],
+"encrypted": [
+"A1EA0A38 A5E9063B"
+]
+},
+{
+"id": "wild_level_8",
+"title": "Wild Pok\u00e9mon at level 8",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 8. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+8
+]
+],
+"tests": [
+{
+"wild_level": 8
+}
+],
+"encrypted": [
+"04756825 0807C6A1"
+]
+},
+{
+"id": "wild_level_9",
+"title": "Wild Pok\u00e9mon at level 9",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 9. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+9
+]
+],
+"tests": [
+{
+"wild_level": 9
+}
+],
+"encrypted": [
+"717DA41F 3FD37B40"
+]
+},
+{
+"id": "wild_level_10",
+"title": "Wild Pok\u00e9mon at level 10",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 10. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+10
+]
+],
+"tests": [
+{
+"wild_level": 10
+}
+],
+"encrypted": [
+"076F8D1D EE3C0CD9"
+]
+},
+{
+"id": "wild_level_11",
+"title": "Wild Pok\u00e9mon at level 11",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 11. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+11
+]
+],
+"tests": [
+{
+"wild_level": 11
+}
+],
+"encrypted": [
+"B69C8450 473A2A6A"
+]
+},
+{
+"id": "wild_level_12",
+"title": "Wild Pok\u00e9mon at level 12",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 12. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+12
+]
+],
+"tests": [
+{
+"wild_level": 12
+}
+],
+"encrypted": [
+"B3401E47 CF42C6B5"
+]
+},
+{
+"id": "wild_level_13",
+"title": "Wild Pok\u00e9mon at level 13",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 13. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+13
+]
+],
+"tests": [
+{
+"wild_level": 13
+}
+],
+"encrypted": [
+"46657519 7800204C"
+]
+},
+{
+"id": "wild_level_14",
+"title": "Wild Pok\u00e9mon at level 14",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 14. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+14
+]
+],
+"tests": [
+{
+"wild_level": 14
+}
+],
+"encrypted": [
+"6E6EAE73 5F46BEDD"
+]
+},
+{
+"id": "wild_level_15",
+"title": "Wild Pok\u00e9mon at level 15",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 15. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+15
+]
+],
+"tests": [
+{
+"wild_level": 15
+}
+],
+"encrypted": [
+"A48D6017 E245D5ED"
+]
+},
+{
+"id": "wild_level_16",
+"title": "Wild Pok\u00e9mon at level 16",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 16. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+16
+]
+],
+"tests": [
+{
+"wild_level": 16
+}
+],
+"encrypted": [
+"E9D7E085 67756459"
+]
+},
+{
+"id": "wild_level_17",
+"title": "Wild Pok\u00e9mon at level 17",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 17. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+17
+]
+],
+"tests": [
+{
+"wild_level": 17
+}
+],
+"encrypted": [
+"61F31742 495EF9E6"
+]
+},
+{
+"id": "wild_level_18",
+"title": "Wild Pok\u00e9mon at level 18",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 18. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+18
+]
+],
+"tests": [
+{
+"wild_level": 18
+}
+],
+"encrypted": [
+"8C48D400 C701EBD6"
+]
+},
+{
+"id": "wild_level_19",
+"title": "Wild Pok\u00e9mon at level 19",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 19. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+19
+]
+],
+"tests": [
+{
+"wild_level": 19
+}
+],
+"encrypted": [
+"5D38792B D1EC3503"
+]
+},
+{
+"id": "wild_level_20",
+"title": "Wild Pok\u00e9mon at level 20",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 20. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+20
+]
+],
+"tests": [
+{
+"wild_level": 20
+}
+],
+"encrypted": [
+"B717825B 7A66F6A1"
+]
+},
+{
+"id": "wild_level_21",
+"title": "Wild Pok\u00e9mon at level 21",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 21. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+21
+]
+],
+"tests": [
+{
+"wild_level": 21
+}
+],
+"encrypted": [
+"C90DB070 BE358A19"
+]
+},
+{
+"id": "wild_level_22",
+"title": "Wild Pok\u00e9mon at level 22",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 22. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+22
+]
+],
+"tests": [
+{
+"wild_level": 22
+}
+],
+"encrypted": [
+"BFA8DF8D 806599B4"
+]
+},
+{
+"id": "wild_level_23",
+"title": "Wild Pok\u00e9mon at level 23",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 23. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+23
+]
+],
+"tests": [
+{
+"wild_level": 23
+}
+],
+"encrypted": [
+"E5125084 0C4E73CE"
+]
+},
+{
+"id": "wild_level_24",
+"title": "Wild Pok\u00e9mon at level 24",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 24. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+24
+]
+],
+"tests": [
+{
+"wild_level": 24
+}
+],
+"encrypted": [
+"308CCC86 A32374F3"
+]
+},
+{
+"id": "wild_level_25",
+"title": "Wild Pok\u00e9mon at level 25",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 25. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+25
+]
+],
+"tests": [
+{
+"wild_level": 25
+}
+],
+"encrypted": [
+"8478EB4A 57D82CBB"
+]
+},
+{
+"id": "wild_level_26",
+"title": "Wild Pok\u00e9mon at level 26",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 26. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+26
+]
+],
+"tests": [
+{
+"wild_level": 26
+}
+],
+"encrypted": [
+"2E3B86B4 1A2623D7"
+]
+},
+{
+"id": "wild_level_27",
+"title": "Wild Pok\u00e9mon at level 27",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 27. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+27
+]
+],
+"tests": [
+{
+"wild_level": 27
+}
+],
+"encrypted": [
+"792D8658 E6CD2F14"
+]
+},
+{
+"id": "wild_level_28",
+"title": "Wild Pok\u00e9mon at level 28",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 28. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+28
+]
+],
+"tests": [
+{
+"wild_level": 28
+}
+],
+"encrypted": [
+"DAABA89A CD8FD51E"
+]
+},
+{
+"id": "wild_level_29",
+"title": "Wild Pok\u00e9mon at level 29",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 29. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+29
+]
+],
+"tests": [
+{
+"wild_level": 29
+}
+],
+"encrypted": [
+"E4E4CA17 0386E75A"
+]
+},
+{
+"id": "wild_level_30",
+"title": "Wild Pok\u00e9mon at level 30",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 30. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+30
+]
+],
+"tests": [
+{
+"wild_level": 30
+}
+],
+"encrypted": [
+"640BC06E 716F7457"
+]
+},
+{
+"id": "wild_level_31",
+"title": "Wild Pok\u00e9mon at level 31",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 31. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+31
+]
+],
+"tests": [
+{
+"wild_level": 31
+}
+],
+"encrypted": [
+"D7C48346 0C094A48"
+]
+},
+{
+"id": "wild_level_32",
+"title": "Wild Pok\u00e9mon at level 32",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 32. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+32
+]
+],
+"tests": [
+{
+"wild_level": 32
+}
+],
+"encrypted": [
+"EF3658F0 6036495C"
+]
+},
+{
+"id": "wild_level_33",
+"title": "Wild Pok\u00e9mon at level 33",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 33. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+33
+]
+],
+"tests": [
+{
+"wild_level": 33
+}
+],
+"encrypted": [
+"7E63F78B FD346BBC"
+]
+},
+{
+"id": "wild_level_34",
+"title": "Wild Pok\u00e9mon at level 34",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 34. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+34
+]
+],
+"tests": [
+{
+"wild_level": 34
+}
+],
+"encrypted": [
+"80548C01 6804F508"
+]
+},
+{
+"id": "wild_level_35",
+"title": "Wild Pok\u00e9mon at level 35",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 35. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+35
+]
+],
+"tests": [
+{
+"wild_level": 35
+}
+],
+"encrypted": [
+"4376B266 5BEABEF3"
+]
+},
+{
+"id": "wild_level_36",
+"title": "Wild Pok\u00e9mon at level 36",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 36. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+36
+]
+],
+"tests": [
+{
+"wild_level": 36
+}
+],
+"encrypted": [
+"31A2B5C3 9B086C90"
+]
+},
+{
+"id": "wild_level_37",
+"title": "Wild Pok\u00e9mon at level 37",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 37. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+37
+]
+],
+"tests": [
+{
+"wild_level": 37
+}
+],
+"encrypted": [
+"FB3D5638 6665FC5A"
+]
+},
+{
+"id": "wild_level_38",
+"title": "Wild Pok\u00e9mon at level 38",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 38. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+38
+]
+],
+"tests": [
+{
+"wild_level": 38
+}
+],
+"encrypted": [
+"A983268B A4800A5D"
+]
+},
+{
+"id": "wild_level_39",
+"title": "Wild Pok\u00e9mon at level 39",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 39. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+39
+]
+],
+"tests": [
+{
+"wild_level": 39
+}
+],
+"encrypted": [
+"EF5C2FD1 979F146D"
+]
+},
+{
+"id": "wild_level_40",
+"title": "Wild Pok\u00e9mon at level 40",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 40. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+40
+]
+],
+"tests": [
+{
+"wild_level": 40
+}
+],
+"encrypted": [
+"0DD48BFF CA04B434"
+]
+},
+{
+"id": "wild_level_41",
+"title": "Wild Pok\u00e9mon at level 41",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 41. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+41
+]
+],
+"tests": [
+{
+"wild_level": 41
+}
+],
+"encrypted": [
+"0E183E24 7565CD99"
+]
+},
+{
+"id": "wild_level_42",
+"title": "Wild Pok\u00e9mon at level 42",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 42. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+42
+]
+],
+"tests": [
+{
+"wild_level": 42
+}
+],
+"encrypted": [
+"405D137B A9EA697E"
+]
+},
+{
+"id": "wild_level_43",
+"title": "Wild Pok\u00e9mon at level 43",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 43. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+43
+]
+],
+"tests": [
+{
+"wild_level": 43
+}
+],
+"encrypted": [
+"338BB970 618C9289"
+]
+},
+{
+"id": "wild_level_44",
+"title": "Wild Pok\u00e9mon at level 44",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 44. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+44
+]
+],
+"tests": [
+{
+"wild_level": 44
+}
+],
+"encrypted": [
+"3D4129AD 3F389E0B"
+]
+},
+{
+"id": "wild_level_45",
+"title": "Wild Pok\u00e9mon at level 45",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 45. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+45
+]
+],
+"tests": [
+{
+"wild_level": 45
+}
+],
+"encrypted": [
+"78937EED BD8501FC"
+]
+},
+{
+"id": "wild_level_46",
+"title": "Wild Pok\u00e9mon at level 46",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 46. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+46
+]
+],
+"tests": [
+{
+"wild_level": 46
+}
+],
+"encrypted": [
+"843AEF6E EB4896DD"
+]
+},
+{
+"id": "wild_level_47",
+"title": "Wild Pok\u00e9mon at level 47",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 47. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+47
+]
+],
+"tests": [
+{
+"wild_level": 47
+}
+],
+"encrypted": [
+"E3E9EC3B ADD8FA82"
+]
+},
+{
+"id": "wild_level_48",
+"title": "Wild Pok\u00e9mon at level 48",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 48. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+48
+]
+],
+"tests": [
+{
+"wild_level": 48
+}
+],
+"encrypted": [
+"9C2970FF 7954A215"
+]
+},
+{
+"id": "wild_level_49",
+"title": "Wild Pok\u00e9mon at level 49",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 49. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+49
+]
+],
+"tests": [
+{
+"wild_level": 49
+}
+],
+"encrypted": [
+"22A2A040 8618D6B6"
+]
+},
+{
+"id": "wild_level_50",
+"title": "Wild Pok\u00e9mon at level 50",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 50. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+50
+]
+],
+"tests": [
+{
+"wild_level": 50
+}
+],
+"encrypted": [
+"93C37C9C 0419D3FE"
+]
+},
+{
+"id": "wild_level_51",
+"title": "Wild Pok\u00e9mon at level 51",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 51. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+51
+]
+],
+"tests": [
+{
+"wild_level": 51
+}
+],
+"encrypted": [
+"2B297F54 9510DB40"
+]
+},
+{
+"id": "wild_level_52",
+"title": "Wild Pok\u00e9mon at level 52",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 52. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+52
+]
+],
+"tests": [
+{
+"wild_level": 52
+}
+],
+"encrypted": [
+"A04A94AF 6479DACA"
+]
+},
+{
+"id": "wild_level_53",
+"title": "Wild Pok\u00e9mon at level 53",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 53. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+53
+]
+],
+"tests": [
+{
+"wild_level": 53
+}
+],
+"encrypted": [
+"56571931 747837C4"
+]
+},
+{
+"id": "wild_level_54",
+"title": "Wild Pok\u00e9mon at level 54",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 54. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+54
+]
+],
+"tests": [
+{
+"wild_level": 54
+}
+],
+"encrypted": [
+"569B7C43 6157E073"
+]
+},
+{
+"id": "wild_level_55",
+"title": "Wild Pok\u00e9mon at level 55",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 55. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+55
+]
+],
+"tests": [
+{
+"wild_level": 55
+}
+],
+"encrypted": [
+"0ED659B3 0A74B037"
+]
+},
+{
+"id": "wild_level_56",
+"title": "Wild Pok\u00e9mon at level 56",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 56. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+56
+]
+],
+"tests": [
+{
+"wild_level": 56
+}
+],
+"encrypted": [
+"1D6FDAFA E4DAF9FC"
+]
+},
+{
+"id": "wild_level_57",
+"title": "Wild Pok\u00e9mon at level 57",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 57. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+57
+]
+],
+"tests": [
+{
+"wild_level": 57
+}
+],
+"encrypted": [
+"06F84E22 833CC1F1"
+]
+},
+{
+"id": "wild_level_58",
+"title": "Wild Pok\u00e9mon at level 58",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 58. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+58
+]
+],
+"tests": [
+{
+"wild_level": 58
+}
+],
+"encrypted": [
+"F7503B2F 6481CAD7"
+]
+},
+{
+"id": "wild_level_59",
+"title": "Wild Pok\u00e9mon at level 59",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 59. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+59
+]
+],
+"tests": [
+{
+"wild_level": 59
+}
+],
+"encrypted": [
+"DAC5A494 F20312CD"
+]
+},
+{
+"id": "wild_level_60",
+"title": "Wild Pok\u00e9mon at level 60",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 60. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+60
+]
+],
+"tests": [
+{
+"wild_level": 60
+}
+],
+"encrypted": [
+"9B96A548 FC6BDEF8"
+]
+},
+{
+"id": "wild_level_61",
+"title": "Wild Pok\u00e9mon at level 61",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 61. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+61
+]
+],
+"tests": [
+{
+"wild_level": 61
+}
+],
+"encrypted": [
+"A81962BA EA98B8D5"
+]
+},
+{
+"id": "wild_level_62",
+"title": "Wild Pok\u00e9mon at level 62",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 62. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+62
+]
+],
+"tests": [
+{
+"wild_level": 62
+}
+],
+"encrypted": [
+"42A11A06 BFA9A866"
+]
+},
+{
+"id": "wild_level_63",
+"title": "Wild Pok\u00e9mon at level 63",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 63. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+63
+]
+],
+"tests": [
+{
+"wild_level": 63
+}
+],
+"encrypted": [
+"E9681BC1 6F8839C3"
+]
+},
+{
+"id": "wild_level_64",
+"title": "Wild Pok\u00e9mon at level 64",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 64. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+64
+]
+],
+"tests": [
+{
+"wild_level": 64
+}
+],
+"encrypted": [
+"6310815F 4890EAB8"
+]
+},
+{
+"id": "wild_level_65",
+"title": "Wild Pok\u00e9mon at level 65",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 65. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+65
+]
+],
+"tests": [
+{
+"wild_level": 65
+}
+],
+"encrypted": [
+"C2ACED85 878CBAEA"
+]
+},
+{
+"id": "wild_level_66",
+"title": "Wild Pok\u00e9mon at level 66",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 66. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+66
+]
+],
+"tests": [
+{
+"wild_level": 66
+}
+],
+"encrypted": [
+"EC997ADC 4D78B881"
+]
+},
+{
+"id": "wild_level_67",
+"title": "Wild Pok\u00e9mon at level 67",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 67. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+67
+]
+],
+"tests": [
+{
+"wild_level": 67
+}
+],
+"encrypted": [
+"55149812 50A4CD21"
+]
+},
+{
+"id": "wild_level_68",
+"title": "Wild Pok\u00e9mon at level 68",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 68. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+68
+]
+],
+"tests": [
+{
+"wild_level": 68
+}
+],
+"encrypted": [
+"BAEE7273 E708BFA6"
+]
+},
+{
+"id": "wild_level_69",
+"title": "Wild Pok\u00e9mon at level 69",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 69. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+69
+]
+],
+"tests": [
+{
+"wild_level": 69
+}
+],
+"encrypted": [
+"BAC64E2F D1147153"
+]
+},
+{
+"id": "wild_level_70",
+"title": "Wild Pok\u00e9mon at level 70",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 70. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+70
+]
+],
+"tests": [
+{
+"wild_level": 70
+}
+],
+"encrypted": [
+"92CEFA5B 8F95C77D"
+]
+},
+{
+"id": "wild_level_71",
+"title": "Wild Pok\u00e9mon at level 71",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 71. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+71
+]
+],
+"tests": [
+{
+"wild_level": 71
+}
+],
+"encrypted": [
+"64AA1C21 0FBF4CC8"
+]
+},
+{
+"id": "wild_level_72",
+"title": "Wild Pok\u00e9mon at level 72",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 72. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+72
+]
+],
+"tests": [
+{
+"wild_level": 72
+}
+],
+"encrypted": [
+"175BA46E 035419E1"
+]
+},
+{
+"id": "wild_level_73",
+"title": "Wild Pok\u00e9mon at level 73",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 73. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+73
+]
+],
+"tests": [
+{
+"wild_level": 73
+}
+],
+"encrypted": [
+"CB688E20 CC46D8CF"
+]
+},
+{
+"id": "wild_level_74",
+"title": "Wild Pok\u00e9mon at level 74",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 74. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+74
+]
+],
+"tests": [
+{
+"wild_level": 74
+}
+],
+"encrypted": [
+"7602A075 72B4D087"
+]
+},
+{
+"id": "wild_level_75",
+"title": "Wild Pok\u00e9mon at level 75",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 75. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+75
+]
+],
+"tests": [
+{
+"wild_level": 75
+}
+],
+"encrypted": [
+"8457FCFF 96956D3E"
+]
+},
+{
+"id": "wild_level_76",
+"title": "Wild Pok\u00e9mon at level 76",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 76. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+76
+]
+],
+"tests": [
+{
+"wild_level": 76
+}
+],
+"encrypted": [
+"7775D0C5 B930F262"
+]
+},
+{
+"id": "wild_level_77",
+"title": "Wild Pok\u00e9mon at level 77",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 77. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+77
+]
+],
+"tests": [
+{
+"wild_level": 77
+}
+],
+"encrypted": [
+"B3CC9F71 DDB7ACAD"
+]
+},
+{
+"id": "wild_level_78",
+"title": "Wild Pok\u00e9mon at level 78",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 78. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+78
+]
+],
+"tests": [
+{
+"wild_level": 78
+}
+],
+"encrypted": [
+"0850AF9F 31D9D9A1"
+]
+},
+{
+"id": "wild_level_79",
+"title": "Wild Pok\u00e9mon at level 79",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 79. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+79
+]
+],
+"tests": [
+{
+"wild_level": 79
+}
+],
+"encrypted": [
+"0BB7C094 5CDC5554"
+]
+},
+{
+"id": "wild_level_80",
+"title": "Wild Pok\u00e9mon at level 80",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 80. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+80
+]
+],
+"tests": [
+{
+"wild_level": 80
+}
+],
+"encrypted": [
+"E5114176 8B9F8080"
+]
+},
+{
+"id": "wild_level_81",
+"title": "Wild Pok\u00e9mon at level 81",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 81. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+81
+]
+],
+"tests": [
+{
+"wild_level": 81
+}
+],
+"encrypted": [
+"45D3BD95 F1377F94"
+]
+},
+{
+"id": "wild_level_82",
+"title": "Wild Pok\u00e9mon at level 82",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 82. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+82
+]
+],
+"tests": [
+{
+"wild_level": 82
+}
+],
+"encrypted": [
+"8BAF13F3 34CF7392"
+]
+},
+{
+"id": "wild_level_83",
+"title": "Wild Pok\u00e9mon at level 83",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 83. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+83
+]
+],
+"tests": [
+{
+"wild_level": 83
+}
+],
+"encrypted": [
+"5DA165FA 4525BB59"
+]
+},
+{
+"id": "wild_level_84",
+"title": "Wild Pok\u00e9mon at level 84",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 84. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+84
+]
+],
+"tests": [
+{
+"wild_level": 84
+}
+],
+"encrypted": [
+"1ADA323F DED65B38"
+]
+},
+{
+"id": "wild_level_85",
+"title": "Wild Pok\u00e9mon at level 85",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 85. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+85
+]
+],
+"tests": [
+{
+"wild_level": 85
+}
+],
+"encrypted": [
+"5F443F91 FE6F4146"
+]
+},
+{
+"id": "wild_level_86",
+"title": "Wild Pok\u00e9mon at level 86",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 86. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+86
+]
+],
+"tests": [
+{
+"wild_level": 86
+}
+],
+"encrypted": [
+"E2C9E71B AA334D46"
+]
+},
+{
+"id": "wild_level_87",
+"title": "Wild Pok\u00e9mon at level 87",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 87. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+87
+]
+],
+"tests": [
+{
+"wild_level": 87
+}
+],
+"encrypted": [
+"B345CB03 F2C1D3AD"
+]
+},
+{
+"id": "wild_level_88",
+"title": "Wild Pok\u00e9mon at level 88",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 88. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+88
+]
+],
+"tests": [
+{
+"wild_level": 88
+}
+],
+"encrypted": [
+"2A8ECD89 717B74BA"
+]
+},
+{
+"id": "wild_level_89",
+"title": "Wild Pok\u00e9mon at level 89",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 89. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+89
+]
+],
+"tests": [
+{
+"wild_level": 89
+}
+],
+"encrypted": [
+"2F01B8D7 4C7A2A4D"
+]
+},
+{
+"id": "wild_level_90",
+"title": "Wild Pok\u00e9mon at level 90",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 90. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+90
+]
+],
+"tests": [
+{
+"wild_level": 90
+}
+],
+"encrypted": [
+"C6D0207B 40494F80"
+]
+},
+{
+"id": "wild_level_91",
+"title": "Wild Pok\u00e9mon at level 91",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 91. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+91
+]
+],
+"tests": [
+{
+"wild_level": 91
+}
+],
+"encrypted": [
+"C273D55A EDAA426E"
+]
+},
+{
+"id": "wild_level_92",
+"title": "Wild Pok\u00e9mon at level 92",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 92. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+92
+]
+],
+"tests": [
+{
+"wild_level": 92
+}
+],
+"encrypted": [
+"A9ACF54E 19FDC0F3"
+]
+},
+{
+"id": "wild_level_93",
+"title": "Wild Pok\u00e9mon at level 93",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 93. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+93
+]
+],
+"tests": [
+{
+"wild_level": 93
+}
+],
+"encrypted": [
+"0D59D962 9B361B64"
+]
+},
+{
+"id": "wild_level_94",
+"title": "Wild Pok\u00e9mon at level 94",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 94. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+94
+]
+],
+"tests": [
+{
+"wild_level": 94
+}
+],
+"encrypted": [
+"1F7214E8 96ECA8E0"
+]
+},
+{
+"id": "wild_level_95",
+"title": "Wild Pok\u00e9mon at level 95",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 95. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+95
+]
+],
+"tests": [
+{
+"wild_level": 95
+}
+],
+"encrypted": [
+"A6A1B407 393CE546"
+]
+},
+{
+"id": "wild_level_96",
+"title": "Wild Pok\u00e9mon at level 96",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 96. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+96
+]
+],
+"tests": [
+{
+"wild_level": 96
+}
+],
+"encrypted": [
+"A4B46892 A6FD7E0B"
+]
+},
+{
+"id": "wild_level_97",
+"title": "Wild Pok\u00e9mon at level 97",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 97. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+97
+]
+],
+"tests": [
+{
+"wild_level": 97
+}
+],
+"encrypted": [
+"5BCCF641 1F14428F"
+]
+},
+{
+"id": "wild_level_98",
+"title": "Wild Pok\u00e9mon at level 98",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 98. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+98
+]
+],
+"tests": [
+{
+"wild_level": 98
+}
+],
+"encrypted": [
+"9C45DC79 486E2DAE"
+]
+},
+{
+"id": "wild_level_99",
+"title": "Wild Pok\u00e9mon at level 99",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 99. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+99
+]
+],
+"tests": [
+{
+"wild_level": 99
+}
+],
+"encrypted": [
+"3F175042 05B8A08D"
+]
+},
+{
+"id": "wild_level_100",
+"title": "Wild Pok\u00e9mon at level 100",
+"category": "Wild Pok\u00e9mon (level)",
+"summary": "Every wild Pok\u00e9mon is level 100. Use it with a species code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."
+],
+"raw": [
+[
+3177720,
+100
+]
+],
+"tests": [
+{
+"wild_level": 100
+}
+],
+"encrypted": [
+"68770050 678B8139"
+]
 }
 ]
 }
