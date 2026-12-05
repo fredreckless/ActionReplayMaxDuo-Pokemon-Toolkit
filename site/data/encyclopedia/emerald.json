@@ -12065,6 +12065,8905 @@
 "encrypted": [
 "205E8E46 4BC12737"
 ]
+},
+{
+"id": "wild_master",
+"title": "Wild Pok\u00e9mon modifier: its own master code",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Use this master code instead of the usual one, with one species code below. Then walk in tall grass, surf or fish: every wild Pok\u00e9mon is that species.",
+"notes": [
+"Don't switch on the usual master code or other codes with it.",
+"It works where the game makes every Pok\u00e9mon, so while it's on, trainers' Pok\u00e9mon and gifts become that species too. Switch it off when you've caught what you wanted.",
+"Credit: this method (a master code hooked inside the wild-encounter routine) was published by the Action Replay community in 2004-05, for example on SuperCheats; the codes here follow it for every species."
+],
+"raw": [
+[
+3288759262,
+33793
+]
+],
+"tests": [],
+"encrypted": [
+"B749822B CE9BFAC1"
+]
+},
+{
+"id": "wild_1",
+"title": "Wild Pok\u00e9mon: Bulbasaur",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Bulbasaur, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+1
+]
+],
+"tests": [
+{
+"wild": 1
+}
+],
+"encrypted": [
+"4427AB7E FA5ACF46"
+]
+},
+{
+"id": "wild_2",
+"title": "Wild Pok\u00e9mon: Ivysaur",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ivysaur, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+2
+]
+],
+"tests": [
+{
+"wild": 2
+}
+],
+"encrypted": [
+"AA167F67 3FA554EE"
+]
+},
+{
+"id": "wild_3",
+"title": "Wild Pok\u00e9mon: Venusaur",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Venusaur, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+3
+]
+],
+"tests": [
+{
+"wild": 3
+}
+],
+"encrypted": [
+"857D757A 1DEDAC02"
+]
+},
+{
+"id": "wild_4",
+"title": "Wild Pok\u00e9mon: Charmander",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Charmander, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+4
+]
+],
+"tests": [
+{
+"wild": 4
+}
+],
+"encrypted": [
+"28302DAD BF3BEFBA"
+]
+},
+{
+"id": "wild_5",
+"title": "Wild Pok\u00e9mon: Charmeleon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Charmeleon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+5
+]
+],
+"tests": [
+{
+"wild": 5
+}
+],
+"encrypted": [
+"A7E65BC2 5B3D7499"
+]
+},
+{
+"id": "wild_6",
+"title": "Wild Pok\u00e9mon: Charizard",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Charizard, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+6
+]
+],
+"tests": [
+{
+"wild": 6
+}
+],
+"encrypted": [
+"A72AB10A 7F70076E"
+]
+},
+{
+"id": "wild_7",
+"title": "Wild Pok\u00e9mon: Squirtle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Squirtle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+7
+]
+],
+"tests": [
+{
+"wild": 7
+}
+],
+"encrypted": [
+"2C5BA800 A658112C"
+]
+},
+{
+"id": "wild_8",
+"title": "Wild Pok\u00e9mon: Wartortle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wartortle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+8
+]
+],
+"tests": [
+{
+"wild": 8
+}
+],
+"encrypted": [
+"102DEF81 1038C83C"
+]
+},
+{
+"id": "wild_9",
+"title": "Wild Pok\u00e9mon: Blastoise",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Blastoise, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+9
+]
+],
+"tests": [
+{
+"wild": 9
+}
+],
+"encrypted": [
+"4BC96C58 13D850B7"
+]
+},
+{
+"id": "wild_10",
+"title": "Wild Pok\u00e9mon: Caterpie",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Caterpie, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+10
+]
+],
+"tests": [
+{
+"wild": 10
+}
+],
+"encrypted": [
+"D6A12164 59E44843"
+]
+},
+{
+"id": "wild_11",
+"title": "Wild Pok\u00e9mon: Metapod",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Metapod, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+11
+]
+],
+"tests": [
+{
+"wild": 11
+}
+],
+"encrypted": [
+"AC3DE157 27A8425D"
+]
+},
+{
+"id": "wild_12",
+"title": "Wild Pok\u00e9mon: Butterfree",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Butterfree, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+12
+]
+],
+"tests": [
+{
+"wild": 12
+}
+],
+"encrypted": [
+"A10E9887 FB410811"
+]
+},
+{
+"id": "wild_13",
+"title": "Wild Pok\u00e9mon: Weedle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Weedle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+13
+]
+],
+"tests": [
+{
+"wild": 13
+}
+],
+"encrypted": [
+"679B4BFB 6836C51A"
+]
+},
+{
+"id": "wild_14",
+"title": "Wild Pok\u00e9mon: Kakuna",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kakuna, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+14
+]
+],
+"tests": [
+{
+"wild": 14
+}
+],
+"encrypted": [
+"3BA18E12 0CB4F7F5"
+]
+},
+{
+"id": "wild_15",
+"title": "Wild Pok\u00e9mon: Beedrill",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Beedrill, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+15
+]
+],
+"tests": [
+{
+"wild": 15
+}
+],
+"encrypted": [
+"B8C067BB F23B2DEA"
+]
+},
+{
+"id": "wild_16",
+"title": "Wild Pok\u00e9mon: Pidgey",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pidgey, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+16
+]
+],
+"tests": [
+{
+"wild": 16
+}
+],
+"encrypted": [
+"707B971C 3FB4B9F9"
+]
+},
+{
+"id": "wild_17",
+"title": "Wild Pok\u00e9mon: Pidgeotto",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pidgeotto, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+17
+]
+],
+"tests": [
+{
+"wild": 17
+}
+],
+"encrypted": [
+"4C251EEB 9065D439"
+]
+},
+{
+"id": "wild_18",
+"title": "Wild Pok\u00e9mon: Pidgeot",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pidgeot, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+18
+]
+],
+"tests": [
+{
+"wild": 18
+}
+],
+"encrypted": [
+"C260879B ABED8D71"
+]
+},
+{
+"id": "wild_19",
+"title": "Wild Pok\u00e9mon: Rattata",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Rattata, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+19
+]
+],
+"tests": [
+{
+"wild": 19
+}
+],
+"encrypted": [
+"BB096A58 2DAD8895"
+]
+},
+{
+"id": "wild_20",
+"title": "Wild Pok\u00e9mon: Raticate",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Raticate, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+20
+]
+],
+"tests": [
+{
+"wild": 20
+}
+],
+"encrypted": [
+"47339D70 143C58FC"
+]
+},
+{
+"id": "wild_21",
+"title": "Wild Pok\u00e9mon: Spearow",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Spearow, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+21
+]
+],
+"tests": [
+{
+"wild": 21
+}
+],
+"encrypted": [
+"AC249938 BBEFF672"
+]
+},
+{
+"id": "wild_22",
+"title": "Wild Pok\u00e9mon: Fearow",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Fearow, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+22
+]
+],
+"tests": [
+{
+"wild": 22
+}
+],
+"encrypted": [
+"D791B4A0 F405D45E"
+]
+},
+{
+"id": "wild_23",
+"title": "Wild Pok\u00e9mon: Ekans",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ekans, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+23
+]
+],
+"tests": [
+{
+"wild": 23
+}
+],
+"encrypted": [
+"BC8F7EEE D64D4663"
+]
+},
+{
+"id": "wild_24",
+"title": "Wild Pok\u00e9mon: Arbok",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Arbok, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+24
+]
+],
+"tests": [
+{
+"wild": 24
+}
+],
+"encrypted": [
+"37CD473B DFD74E2E"
+]
+},
+{
+"id": "wild_25",
+"title": "Wild Pok\u00e9mon: Pikachu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pikachu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+25
+]
+],
+"tests": [
+{
+"wild": 25
+}
+],
+"encrypted": [
+"BC7EC610 A4B1CCA6"
+]
+},
+{
+"id": "wild_26",
+"title": "Wild Pok\u00e9mon: Raichu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Raichu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+26
+]
+],
+"tests": [
+{
+"wild": 26
+}
+],
+"encrypted": [
+"A748CAD9 79553E9F"
+]
+},
+{
+"id": "wild_27",
+"title": "Wild Pok\u00e9mon: Sandshrew",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sandshrew, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+27
+]
+],
+"tests": [
+{
+"wild": 27
+}
+],
+"encrypted": [
+"246F2DD3 C3C522BB"
+]
+},
+{
+"id": "wild_28",
+"title": "Wild Pok\u00e9mon: Sandslash",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sandslash, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+28
+]
+],
+"tests": [
+{
+"wild": 28
+}
+],
+"encrypted": [
+"01620F0B CCB4D7EE"
+]
+},
+{
+"id": "wild_29",
+"title": "Wild Pok\u00e9mon: Nidoran\u2640",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidoran\u2640, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+29
+]
+],
+"tests": [
+{
+"wild": 29
+}
+],
+"encrypted": [
+"356E8BD0 C4571EA0"
+]
+},
+{
+"id": "wild_30",
+"title": "Wild Pok\u00e9mon: Nidorina",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidorina, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+30
+]
+],
+"tests": [
+{
+"wild": 30
+}
+],
+"encrypted": [
+"B21F170C 43FB67BF"
+]
+},
+{
+"id": "wild_31",
+"title": "Wild Pok\u00e9mon: Nidoqueen",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidoqueen, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+31
+]
+],
+"tests": [
+{
+"wild": 31
+}
+],
+"encrypted": [
+"5C8F0D3E 5E28AEAC"
+]
+},
+{
+"id": "wild_32",
+"title": "Wild Pok\u00e9mon: Nidoran\u2642",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidoran\u2642, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+32
+]
+],
+"tests": [
+{
+"wild": 32
+}
+],
+"encrypted": [
+"BACE5D15 EDC08E8A"
+]
+},
+{
+"id": "wild_33",
+"title": "Wild Pok\u00e9mon: Nidorino",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidorino, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+33
+]
+],
+"tests": [
+{
+"wild": 33
+}
+],
+"encrypted": [
+"92DD99CC E2370993"
+]
+},
+{
+"id": "wild_34",
+"title": "Wild Pok\u00e9mon: Nidoking",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nidoking, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+34
+]
+],
+"tests": [
+{
+"wild": 34
+}
+],
+"encrypted": [
+"AFBFFFF7 78CA684D"
+]
+},
+{
+"id": "wild_35",
+"title": "Wild Pok\u00e9mon: Clefairy",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Clefairy, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+35
+]
+],
+"tests": [
+{
+"wild": 35
+}
+],
+"encrypted": [
+"26735E09 B555FFE3"
+]
+},
+{
+"id": "wild_36",
+"title": "Wild Pok\u00e9mon: Clefable",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Clefable, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+36
+]
+],
+"tests": [
+{
+"wild": 36
+}
+],
+"encrypted": [
+"A40A03F5 83FDB48D"
+]
+},
+{
+"id": "wild_37",
+"title": "Wild Pok\u00e9mon: Vulpix",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Vulpix, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+37
+]
+],
+"tests": [
+{
+"wild": 37
+}
+],
+"encrypted": [
+"944B57E2 8FFA5ACF"
+]
+},
+{
+"id": "wild_38",
+"title": "Wild Pok\u00e9mon: Ninetales",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ninetales, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+38
+]
+],
+"tests": [
+{
+"wild": 38
+}
+],
+"encrypted": [
+"B277C34C ED5AC538"
+]
+},
+{
+"id": "wild_39",
+"title": "Wild Pok\u00e9mon: Jigglypuff",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Jigglypuff, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+39
+]
+],
+"tests": [
+{
+"wild": 39
+}
+],
+"encrypted": [
+"D81C8D31 EF38BB4C"
+]
+},
+{
+"id": "wild_40",
+"title": "Wild Pok\u00e9mon: Wigglytuff",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wigglytuff, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+40
+]
+],
+"tests": [
+{
+"wild": 40
+}
+],
+"encrypted": [
+"4F5EDB59 DAA40D06"
+]
+},
+{
+"id": "wild_41",
+"title": "Wild Pok\u00e9mon: Zubat",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Zubat, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+41
+]
+],
+"tests": [
+{
+"wild": 41
+}
+],
+"encrypted": [
+"4B3CCCBE 90256961"
+]
+},
+{
+"id": "wild_42",
+"title": "Wild Pok\u00e9mon: Golbat",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Golbat, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+42
+]
+],
+"tests": [
+{
+"wild": 42
+}
+],
+"encrypted": [
+"DAFD1E1F 4E30EF72"
+]
+},
+{
+"id": "wild_43",
+"title": "Wild Pok\u00e9mon: Oddish",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Oddish, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+43
+]
+],
+"tests": [
+{
+"wild": 43
+}
+],
+"encrypted": [
+"486CEDFC DA502DEF"
+]
+},
+{
+"id": "wild_44",
+"title": "Wild Pok\u00e9mon: Gloom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gloom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+44
+]
+],
+"tests": [
+{
+"wild": 44
+}
+],
+"encrypted": [
+"4D0108B5 FE43E13C"
+]
+},
+{
+"id": "wild_45",
+"title": "Wild Pok\u00e9mon: Vileplume",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Vileplume, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+45
+]
+],
+"tests": [
+{
+"wild": 45
+}
+],
+"encrypted": [
+"94084A5F FFC8B6C6"
+]
+},
+{
+"id": "wild_46",
+"title": "Wild Pok\u00e9mon: Paras",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Paras, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+46
+]
+],
+"tests": [
+{
+"wild": 46
+}
+],
+"encrypted": [
+"8DF9CDC9 BAF75B6C"
+]
+},
+{
+"id": "wild_47",
+"title": "Wild Pok\u00e9mon: Parasect",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Parasect, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+47
+]
+],
+"tests": [
+{
+"wild": 47
+}
+],
+"encrypted": [
+"295B5FAF F9E07273"
+]
+},
+{
+"id": "wild_48",
+"title": "Wild Pok\u00e9mon: Venonat",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Venonat, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+48
+]
+],
+"tests": [
+{
+"wild": 48
+}
+],
+"encrypted": [
+"DAB26F3E A896CE69"
+]
+},
+{
+"id": "wild_49",
+"title": "Wild Pok\u00e9mon: Venomoth",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Venomoth, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+49
+]
+],
+"tests": [
+{
+"wild": 49
+}
+],
+"encrypted": [
+"1125D0A6 F8CF12B8"
+]
+},
+{
+"id": "wild_50",
+"title": "Wild Pok\u00e9mon: Diglett",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Diglett, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+50
+]
+],
+"tests": [
+{
+"wild": 50
+}
+],
+"encrypted": [
+"E5427AA0 D2BF48F0"
+]
+},
+{
+"id": "wild_51",
+"title": "Wild Pok\u00e9mon: Dugtrio",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dugtrio, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+51
+]
+],
+"tests": [
+{
+"wild": 51
+}
+],
+"encrypted": [
+"C435905B 24FE0BA2"
+]
+},
+{
+"id": "wild_52",
+"title": "Wild Pok\u00e9mon: Meowth",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Meowth, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+52
+]
+],
+"tests": [
+{
+"wild": 52
+}
+],
+"encrypted": [
+"9BFCABC4 A55ACBDE"
+]
+},
+{
+"id": "wild_53",
+"title": "Wild Pok\u00e9mon: Persian",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Persian, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+53
+]
+],
+"tests": [
+{
+"wild": 53
+}
+],
+"encrypted": [
+"A5E31DA3 36A86BAF"
+]
+},
+{
+"id": "wild_54",
+"title": "Wild Pok\u00e9mon: Psyduck",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Psyduck, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+54
+]
+],
+"tests": [
+{
+"wild": 54
+}
+],
+"encrypted": [
+"A39039E4 CEC62784"
+]
+},
+{
+"id": "wild_55",
+"title": "Wild Pok\u00e9mon: Golduck",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Golduck, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+55
+]
+],
+"tests": [
+{
+"wild": 55
+}
+],
+"encrypted": [
+"D447B923 8898A009"
+]
+},
+{
+"id": "wild_56",
+"title": "Wild Pok\u00e9mon: Mankey",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mankey, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+56
+]
+],
+"tests": [
+{
+"wild": 56
+}
+],
+"encrypted": [
+"663CE412 6D77DBAF"
+]
+},
+{
+"id": "wild_57",
+"title": "Wild Pok\u00e9mon: Primeape",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Primeape, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+57
+]
+],
+"tests": [
+{
+"wild": 57
+}
+],
+"encrypted": [
+"DC7B7B86 AC3965D9"
+]
+},
+{
+"id": "wild_58",
+"title": "Wild Pok\u00e9mon: Growlithe",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Growlithe, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+58
+]
+],
+"tests": [
+{
+"wild": 58
+}
+],
+"encrypted": [
+"986B4E99 063F66B5"
+]
+},
+{
+"id": "wild_59",
+"title": "Wild Pok\u00e9mon: Arcanine",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Arcanine, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+59
+]
+],
+"tests": [
+{
+"wild": 59
+}
+],
+"encrypted": [
+"6A893361 91DF3429"
+]
+},
+{
+"id": "wild_60",
+"title": "Wild Pok\u00e9mon: Poliwag",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Poliwag, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+60
+]
+],
+"tests": [
+{
+"wild": 60
+}
+],
+"encrypted": [
+"77C9DD43 29DA3C7D"
+]
+},
+{
+"id": "wild_61",
+"title": "Wild Pok\u00e9mon: Poliwhirl",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Poliwhirl, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+61
+]
+],
+"tests": [
+{
+"wild": 61
+}
+],
+"encrypted": [
+"87B35DA7 173E3303"
+]
+},
+{
+"id": "wild_62",
+"title": "Wild Pok\u00e9mon: Poliwrath",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Poliwrath, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+62
+]
+],
+"tests": [
+{
+"wild": 62
+}
+],
+"encrypted": [
+"61027771 FE9FA7CB"
+]
+},
+{
+"id": "wild_63",
+"title": "Wild Pok\u00e9mon: Abra",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Abra, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+63
+]
+],
+"tests": [
+{
+"wild": 63
+}
+],
+"encrypted": [
+"9397DE33 28823AD1"
+]
+},
+{
+"id": "wild_64",
+"title": "Wild Pok\u00e9mon: Kadabra",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kadabra, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+64
+]
+],
+"tests": [
+{
+"wild": 64
+}
+],
+"encrypted": [
+"A9E04060 0B3020D9"
+]
+},
+{
+"id": "wild_65",
+"title": "Wild Pok\u00e9mon: Alakazam",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Alakazam, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+65
+]
+],
+"tests": [
+{
+"wild": 65
+}
+],
+"encrypted": [
+"2274AA48 9795F8F6"
+]
+},
+{
+"id": "wild_66",
+"title": "Wild Pok\u00e9mon: Machop",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Machop, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+66
+]
+],
+"tests": [
+{
+"wild": 66
+}
+],
+"encrypted": [
+"AAD9F21C 82E01593"
+]
+},
+{
+"id": "wild_67",
+"title": "Wild Pok\u00e9mon: Machoke",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Machoke, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+67
+]
+],
+"tests": [
+{
+"wild": 67
+}
+],
+"encrypted": [
+"C536D1D1 C9068F22"
+]
+},
+{
+"id": "wild_68",
+"title": "Wild Pok\u00e9mon: Machamp",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Machamp, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+68
+]
+],
+"tests": [
+{
+"wild": 68
+}
+],
+"encrypted": [
+"162FE3C8 F17D5573"
+]
+},
+{
+"id": "wild_69",
+"title": "Wild Pok\u00e9mon: Bellsprout",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Bellsprout, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+69
+]
+],
+"tests": [
+{
+"wild": 69
+}
+],
+"encrypted": [
+"4A6BC974 7F348BA4"
+]
+},
+{
+"id": "wild_70",
+"title": "Wild Pok\u00e9mon: Weepinbell",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Weepinbell, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+70
+]
+],
+"tests": [
+{
+"wild": 70
+}
+],
+"encrypted": [
+"D68A5605 B8935359"
+]
+},
+{
+"id": "wild_71",
+"title": "Wild Pok\u00e9mon: Victreebel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Victreebel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+71
+]
+],
+"tests": [
+{
+"wild": 71
+}
+],
+"encrypted": [
+"BBCFECB2 A3488BB0"
+]
+},
+{
+"id": "wild_72",
+"title": "Wild Pok\u00e9mon: Tentacool",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tentacool, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+72
+]
+],
+"tests": [
+{
+"wild": 72
+}
+],
+"encrypted": [
+"F8DC5D04 EA2E9E4B"
+]
+},
+{
+"id": "wild_73",
+"title": "Wild Pok\u00e9mon: Tentacruel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tentacruel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+73
+]
+],
+"tests": [
+{
+"wild": 73
+}
+],
+"encrypted": [
+"AE4867BB 5ECD3191"
+]
+},
+{
+"id": "wild_74",
+"title": "Wild Pok\u00e9mon: Geodude",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Geodude, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+74
+]
+],
+"tests": [
+{
+"wild": 74
+}
+],
+"encrypted": [
+"3B2D3B62 D7811753"
+]
+},
+{
+"id": "wild_75",
+"title": "Wild Pok\u00e9mon: Graveler",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Graveler, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+75
+]
+],
+"tests": [
+{
+"wild": 75
+}
+],
+"encrypted": [
+"4A7B7674 BBC2E8A4"
+]
+},
+{
+"id": "wild_76",
+"title": "Wild Pok\u00e9mon: Golem",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Golem, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+76
+]
+],
+"tests": [
+{
+"wild": 76
+}
+],
+"encrypted": [
+"AA59F73B 6AD42521"
+]
+},
+{
+"id": "wild_77",
+"title": "Wild Pok\u00e9mon: Ponyta",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ponyta, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+77
+]
+],
+"tests": [
+{
+"wild": 77
+}
+],
+"encrypted": [
+"93724F28 6389D5DD"
+]
+},
+{
+"id": "wild_78",
+"title": "Wild Pok\u00e9mon: Rapidash",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Rapidash, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+78
+]
+],
+"tests": [
+{
+"wild": 78
+}
+],
+"encrypted": [
+"0F7561A3 9B3E1FAD"
+]
+},
+{
+"id": "wild_79",
+"title": "Wild Pok\u00e9mon: Slowpoke",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slowpoke, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+79
+]
+],
+"tests": [
+{
+"wild": 79
+}
+],
+"encrypted": [
+"C88B7EDE 1D9331FD"
+]
+},
+{
+"id": "wild_80",
+"title": "Wild Pok\u00e9mon: Slowbro",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slowbro, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+80
+]
+],
+"tests": [
+{
+"wild": 80
+}
+],
+"encrypted": [
+"0A0F8651 5430A3F7"
+]
+},
+{
+"id": "wild_81",
+"title": "Wild Pok\u00e9mon: Magnemite",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magnemite, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+81
+]
+],
+"tests": [
+{
+"wild": 81
+}
+],
+"encrypted": [
+"6B4FFEEC 4A611D77"
+]
+},
+{
+"id": "wild_82",
+"title": "Wild Pok\u00e9mon: Magneton",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magneton, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+82
+]
+],
+"tests": [
+{
+"wild": 82
+}
+],
+"encrypted": [
+"D0B39CBB 60CE780D"
+]
+},
+{
+"id": "wild_83",
+"title": "Wild Pok\u00e9mon: Farfetch'D",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Farfetch'D, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+83
+]
+],
+"tests": [
+{
+"wild": 83
+}
+],
+"encrypted": [
+"03B327A3 6F4B5B36"
+]
+},
+{
+"id": "wild_84",
+"title": "Wild Pok\u00e9mon: Doduo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Doduo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+84
+]
+],
+"tests": [
+{
+"wild": 84
+}
+],
+"encrypted": [
+"DCD61127 0E31173A"
+]
+},
+{
+"id": "wild_85",
+"title": "Wild Pok\u00e9mon: Dodrio",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dodrio, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+85
+]
+],
+"tests": [
+{
+"wild": 85
+}
+],
+"encrypted": [
+"E0311FBE D65B0811"
+]
+},
+{
+"id": "wild_86",
+"title": "Wild Pok\u00e9mon: Seel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Seel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+86
+]
+],
+"tests": [
+{
+"wild": 86
+}
+],
+"encrypted": [
+"725C73C0 F22F72CD"
+]
+},
+{
+"id": "wild_87",
+"title": "Wild Pok\u00e9mon: Dewgong",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dewgong, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+87
+]
+],
+"tests": [
+{
+"wild": 87
+}
+],
+"encrypted": [
+"FBC71C55 47060F69"
+]
+},
+{
+"id": "wild_88",
+"title": "Wild Pok\u00e9mon: Grimer",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Grimer, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+88
+]
+],
+"tests": [
+{
+"wild": 88
+}
+],
+"encrypted": [
+"12623B85 D9989E56"
+]
+},
+{
+"id": "wild_89",
+"title": "Wild Pok\u00e9mon: Muk",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Muk, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+89
+]
+],
+"tests": [
+{
+"wild": 89
+}
+],
+"encrypted": [
+"221E2673 D0FED278"
+]
+},
+{
+"id": "wild_90",
+"title": "Wild Pok\u00e9mon: Shellder",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shellder, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+90
+]
+],
+"tests": [
+{
+"wild": 90
+}
+],
+"encrypted": [
+"2D82CC92 32DF7BF4"
+]
+},
+{
+"id": "wild_91",
+"title": "Wild Pok\u00e9mon: Cloyster",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cloyster, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+91
+]
+],
+"tests": [
+{
+"wild": 91
+}
+],
+"encrypted": [
+"D3EC85EE F8B59CA1"
+]
+},
+{
+"id": "wild_92",
+"title": "Wild Pok\u00e9mon: Gastly",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gastly, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+92
+]
+],
+"tests": [
+{
+"wild": 92
+}
+],
+"encrypted": [
+"3B4FA1A7 B0D15289"
+]
+},
+{
+"id": "wild_93",
+"title": "Wild Pok\u00e9mon: Haunter",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Haunter, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+93
+]
+],
+"tests": [
+{
+"wild": 93
+}
+],
+"encrypted": [
+"79C749D1 82CBDD21"
+]
+},
+{
+"id": "wild_94",
+"title": "Wild Pok\u00e9mon: Gengar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gengar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+94
+]
+],
+"tests": [
+{
+"wild": 94
+}
+],
+"encrypted": [
+"313043A9 B8B0FC6D"
+]
+},
+{
+"id": "wild_95",
+"title": "Wild Pok\u00e9mon: Onix",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Onix, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+95
+]
+],
+"tests": [
+{
+"wild": 95
+}
+],
+"encrypted": [
+"7D7BF4E2 6B6BB84F"
+]
+},
+{
+"id": "wild_96",
+"title": "Wild Pok\u00e9mon: Drowzee",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Drowzee, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+96
+]
+],
+"tests": [
+{
+"wild": 96
+}
+],
+"encrypted": [
+"F4DB61ED 5448FE49"
+]
+},
+{
+"id": "wild_97",
+"title": "Wild Pok\u00e9mon: Hypno",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hypno, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+97
+]
+],
+"tests": [
+{
+"wild": 97
+}
+],
+"encrypted": [
+"1C170539 8F71079F"
+]
+},
+{
+"id": "wild_98",
+"title": "Wild Pok\u00e9mon: Krabby",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Krabby, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+98
+]
+],
+"tests": [
+{
+"wild": 98
+}
+],
+"encrypted": [
+"58DF6D8C 8ABED137"
+]
+},
+{
+"id": "wild_99",
+"title": "Wild Pok\u00e9mon: Kingler",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kingler, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+99
+]
+],
+"tests": [
+{
+"wild": 99
+}
+],
+"encrypted": [
+"315B2EDA 52315E40"
+]
+},
+{
+"id": "wild_100",
+"title": "Wild Pok\u00e9mon: Voltorb",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Voltorb, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+100
+]
+],
+"tests": [
+{
+"wild": 100
+}
+],
+"encrypted": [
+"43841B46 3AD300DF"
+]
+},
+{
+"id": "wild_101",
+"title": "Wild Pok\u00e9mon: Electrode",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Electrode, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+101
+]
+],
+"tests": [
+{
+"wild": 101
+}
+],
+"encrypted": [
+"0CA28299 795DA4B7"
+]
+},
+{
+"id": "wild_102",
+"title": "Wild Pok\u00e9mon: Exeggcute",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Exeggcute, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+102
+]
+],
+"tests": [
+{
+"wild": 102
+}
+],
+"encrypted": [
+"A4C1E2B0 F8FED951"
+]
+},
+{
+"id": "wild_103",
+"title": "Wild Pok\u00e9mon: Exeggutor",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Exeggutor, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+103
+]
+],
+"tests": [
+{
+"wild": 103
+}
+],
+"encrypted": [
+"5B9C6473 D5DD7F72"
+]
+},
+{
+"id": "wild_104",
+"title": "Wild Pok\u00e9mon: Cubone",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cubone, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+104
+]
+],
+"tests": [
+{
+"wild": 104
+}
+],
+"encrypted": [
+"5993E9BC 25410DFA"
+]
+},
+{
+"id": "wild_105",
+"title": "Wild Pok\u00e9mon: Marowak",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Marowak, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+105
+]
+],
+"tests": [
+{
+"wild": 105
+}
+],
+"encrypted": [
+"EA2A4044 3B36BA35"
+]
+},
+{
+"id": "wild_106",
+"title": "Wild Pok\u00e9mon: Hitmonlee",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hitmonlee, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+106
+]
+],
+"tests": [
+{
+"wild": 106
+}
+],
+"encrypted": [
+"387E50E3 CF59AE1C"
+]
+},
+{
+"id": "wild_107",
+"title": "Wild Pok\u00e9mon: Hitmonchan",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hitmonchan, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+107
+]
+],
+"tests": [
+{
+"wild": 107
+}
+],
+"encrypted": [
+"E09C266D D2599B85"
+]
+},
+{
+"id": "wild_108",
+"title": "Wild Pok\u00e9mon: Lickitung",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lickitung, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+108
+]
+],
+"tests": [
+{
+"wild": 108
+}
+],
+"encrypted": [
+"2FE26DCB 33C1E814"
+]
+},
+{
+"id": "wild_109",
+"title": "Wild Pok\u00e9mon: Koffing",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Koffing, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+109
+]
+],
+"tests": [
+{
+"wild": 109
+}
+],
+"encrypted": [
+"3145316D 1A323413"
+]
+},
+{
+"id": "wild_110",
+"title": "Wild Pok\u00e9mon: Weezing",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Weezing, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+110
+]
+],
+"tests": [
+{
+"wild": 110
+}
+],
+"encrypted": [
+"D7E4FABF 0179C2D6"
+]
+},
+{
+"id": "wild_111",
+"title": "Wild Pok\u00e9mon: Rhyhorn",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Rhyhorn, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+111
+]
+],
+"tests": [
+{
+"wild": 111
+}
+],
+"encrypted": [
+"304950DE 49B834F2"
+]
+},
+{
+"id": "wild_112",
+"title": "Wild Pok\u00e9mon: Rhydon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Rhydon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+112
+]
+],
+"tests": [
+{
+"wild": 112
+}
+],
+"encrypted": [
+"CF3B8427 5A71059E"
+]
+},
+{
+"id": "wild_113",
+"title": "Wild Pok\u00e9mon: Chansey",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Chansey, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+113
+]
+],
+"tests": [
+{
+"wild": 113
+}
+],
+"encrypted": [
+"F001D440 7FF7A035"
+]
+},
+{
+"id": "wild_114",
+"title": "Wild Pok\u00e9mon: Tangela",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tangela, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+114
+]
+],
+"tests": [
+{
+"wild": 114
+}
+],
+"encrypted": [
+"7D4419C3 8A64D0E7"
+]
+},
+{
+"id": "wild_115",
+"title": "Wild Pok\u00e9mon: Kangaskhan",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kangaskhan, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+115
+]
+],
+"tests": [
+{
+"wild": 115
+}
+],
+"encrypted": [
+"0693B11C 591DD8C1"
+]
+},
+{
+"id": "wild_116",
+"title": "Wild Pok\u00e9mon: Horsea",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Horsea, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+116
+]
+],
+"tests": [
+{
+"wild": 116
+}
+],
+"encrypted": [
+"5354B43A 91FC48A0"
+]
+},
+{
+"id": "wild_117",
+"title": "Wild Pok\u00e9mon: Seadra",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Seadra, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+117
+]
+],
+"tests": [
+{
+"wild": 117
+}
+],
+"encrypted": [
+"422353E4 2772003C"
+]
+},
+{
+"id": "wild_118",
+"title": "Wild Pok\u00e9mon: Goldeen",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Goldeen, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+118
+]
+],
+"tests": [
+{
+"wild": 118
+}
+],
+"encrypted": [
+"6928741F 3E9531EC"
+]
+},
+{
+"id": "wild_119",
+"title": "Wild Pok\u00e9mon: Seaking",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Seaking, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+119
+]
+],
+"tests": [
+{
+"wild": 119
+}
+],
+"encrypted": [
+"F0573D9D 957874F0"
+]
+},
+{
+"id": "wild_120",
+"title": "Wild Pok\u00e9mon: Staryu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Staryu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+120
+]
+],
+"tests": [
+{
+"wild": 120
+}
+],
+"encrypted": [
+"CC4230C9 EB10FD83"
+]
+},
+{
+"id": "wild_121",
+"title": "Wild Pok\u00e9mon: Starmie",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Starmie, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+121
+]
+],
+"tests": [
+{
+"wild": 121
+}
+],
+"encrypted": [
+"55F2385B C3DF20BD"
+]
+},
+{
+"id": "wild_122",
+"title": "Wild Pok\u00e9mon: Mr. Mime",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mr. Mime, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+122
+]
+],
+"tests": [
+{
+"wild": 122
+}
+],
+"encrypted": [
+"13B4F8EB 664D2874"
+]
+},
+{
+"id": "wild_123",
+"title": "Wild Pok\u00e9mon: Scyther",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Scyther, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+123
+]
+],
+"tests": [
+{
+"wild": 123
+}
+],
+"encrypted": [
+"C2653E7F AF664146"
+]
+},
+{
+"id": "wild_124",
+"title": "Wild Pok\u00e9mon: Jynx",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Jynx, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+124
+]
+],
+"tests": [
+{
+"wild": 124
+}
+],
+"encrypted": [
+"5FED2BA0 49040D8B"
+]
+},
+{
+"id": "wild_125",
+"title": "Wild Pok\u00e9mon: Electabuzz",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Electabuzz, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+125
+]
+],
+"tests": [
+{
+"wild": 125
+}
+],
+"encrypted": [
+"E3FF3208 2D7BBAF6"
+]
+},
+{
+"id": "wild_126",
+"title": "Wild Pok\u00e9mon: Magmar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magmar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+126
+]
+],
+"tests": [
+{
+"wild": 126
+}
+],
+"encrypted": [
+"89638523 2372DB91"
+]
+},
+{
+"id": "wild_127",
+"title": "Wild Pok\u00e9mon: Pinsir",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pinsir, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+127
+]
+],
+"tests": [
+{
+"wild": 127
+}
+],
+"encrypted": [
+"5F8A224D 6B73DF07"
+]
+},
+{
+"id": "wild_128",
+"title": "Wild Pok\u00e9mon: Tauros",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tauros, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+128
+]
+],
+"tests": [
+{
+"wild": 128
+}
+],
+"encrypted": [
+"35CC763B 08908F53"
+]
+},
+{
+"id": "wild_129",
+"title": "Wild Pok\u00e9mon: Magikarp",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magikarp, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+129
+]
+],
+"tests": [
+{
+"wild": 129
+}
+],
+"encrypted": [
+"57C2628B BA1E2148"
+]
+},
+{
+"id": "wild_130",
+"title": "Wild Pok\u00e9mon: Gyarados",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gyarados, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+130
+]
+],
+"tests": [
+{
+"wild": 130
+}
+],
+"encrypted": [
+"2ED650AA FFD825C9"
+]
+},
+{
+"id": "wild_131",
+"title": "Wild Pok\u00e9mon: Lapras",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lapras, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+131
+]
+],
+"tests": [
+{
+"wild": 131
+}
+],
+"encrypted": [
+"D2A37CE0 6754E1E0"
+]
+},
+{
+"id": "wild_132",
+"title": "Wild Pok\u00e9mon: Ditto",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ditto, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+132
+]
+],
+"tests": [
+{
+"wild": 132
+}
+],
+"encrypted": [
+"C912A345 3CF2A263"
+]
+},
+{
+"id": "wild_133",
+"title": "Wild Pok\u00e9mon: Eevee",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Eevee, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+133
+]
+],
+"tests": [
+{
+"wild": 133
+}
+],
+"encrypted": [
+"3F63F9C8 5DCC780C"
+]
+},
+{
+"id": "wild_134",
+"title": "Wild Pok\u00e9mon: Vaporeon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Vaporeon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+134
+]
+],
+"tests": [
+{
+"wild": 134
+}
+],
+"encrypted": [
+"6F5228DE CE885258"
+]
+},
+{
+"id": "wild_135",
+"title": "Wild Pok\u00e9mon: Jolteon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Jolteon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+135
+]
+],
+"tests": [
+{
+"wild": 135
+}
+],
+"encrypted": [
+"AD350696 FB8B5998"
+]
+},
+{
+"id": "wild_136",
+"title": "Wild Pok\u00e9mon: Flareon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Flareon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+136
+]
+],
+"tests": [
+{
+"wild": 136
+}
+],
+"encrypted": [
+"A24F5071 4BAA26ED"
+]
+},
+{
+"id": "wild_137",
+"title": "Wild Pok\u00e9mon: Porygon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Porygon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+137
+]
+],
+"tests": [
+{
+"wild": 137
+}
+],
+"encrypted": [
+"DB21B7E0 F61D905C"
+]
+},
+{
+"id": "wild_138",
+"title": "Wild Pok\u00e9mon: Omanyte",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Omanyte, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+138
+]
+],
+"tests": [
+{
+"wild": 138
+}
+],
+"encrypted": [
+"DA4E0120 D389235F"
+]
+},
+{
+"id": "wild_139",
+"title": "Wild Pok\u00e9mon: Omastar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Omastar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+139
+]
+],
+"tests": [
+{
+"wild": 139
+}
+],
+"encrypted": [
+"2508E54A 51B084EF"
+]
+},
+{
+"id": "wild_140",
+"title": "Wild Pok\u00e9mon: Kabuto",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kabuto, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+140
+]
+],
+"tests": [
+{
+"wild": 140
+}
+],
+"encrypted": [
+"4C58440B 22E030CD"
+]
+},
+{
+"id": "wild_141",
+"title": "Wild Pok\u00e9mon: Kabutops",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kabutops, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+141
+]
+],
+"tests": [
+{
+"wild": 141
+}
+],
+"encrypted": [
+"945A5912 E9B3944A"
+]
+},
+{
+"id": "wild_142",
+"title": "Wild Pok\u00e9mon: Aerodactyl",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Aerodactyl, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+142
+]
+],
+"tests": [
+{
+"wild": 142
+}
+],
+"encrypted": [
+"790FFF23 07E9CD51"
+]
+},
+{
+"id": "wild_143",
+"title": "Wild Pok\u00e9mon: Snorlax",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Snorlax, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+143
+]
+],
+"tests": [
+{
+"wild": 143
+}
+],
+"encrypted": [
+"A7F57799 9B22FEF4"
+]
+},
+{
+"id": "wild_144",
+"title": "Wild Pok\u00e9mon: Articuno",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Articuno, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+144
+]
+],
+"tests": [
+{
+"wild": 144
+}
+],
+"encrypted": [
+"060EEC16 4916C3A0"
+]
+},
+{
+"id": "wild_145",
+"title": "Wild Pok\u00e9mon: Zapdos",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Zapdos, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+145
+]
+],
+"tests": [
+{
+"wild": 145
+}
+],
+"encrypted": [
+"44AA97E5 A8441994"
+]
+},
+{
+"id": "wild_146",
+"title": "Wild Pok\u00e9mon: Moltres",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Moltres, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+146
+]
+],
+"tests": [
+{
+"wild": 146
+}
+],
+"encrypted": [
+"E19374E5 A9D68366"
+]
+},
+{
+"id": "wild_147",
+"title": "Wild Pok\u00e9mon: Dratini",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dratini, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+147
+]
+],
+"tests": [
+{
+"wild": 147
+}
+],
+"encrypted": [
+"FAC7E909 AA2643D9"
+]
+},
+{
+"id": "wild_148",
+"title": "Wild Pok\u00e9mon: Dragonair",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dragonair, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+148
+]
+],
+"tests": [
+{
+"wild": 148
+}
+],
+"encrypted": [
+"4598F499 A44B5063"
+]
+},
+{
+"id": "wild_149",
+"title": "Wild Pok\u00e9mon: Dragonite",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dragonite, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+149
+]
+],
+"tests": [
+{
+"wild": 149
+}
+],
+"encrypted": [
+"62A2F039 3A4ABE58"
+]
+},
+{
+"id": "wild_150",
+"title": "Wild Pok\u00e9mon: Mewtwo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mewtwo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+150
+]
+],
+"tests": [
+{
+"wild": 150
+}
+],
+"encrypted": [
+"D027D341 E184CF59"
+]
+},
+{
+"id": "wild_151",
+"title": "Wild Pok\u00e9mon: Mew",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mew, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+151
+]
+],
+"tests": [
+{
+"wild": 151
+}
+],
+"encrypted": [
+"401245E0 7D57E544"
+]
+},
+{
+"id": "wild_152",
+"title": "Wild Pok\u00e9mon: Chikorita",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Chikorita, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+152
+]
+],
+"tests": [
+{
+"wild": 152
+}
+],
+"encrypted": [
+"02F783F6 2979B272"
+]
+},
+{
+"id": "wild_153",
+"title": "Wild Pok\u00e9mon: Bayleef",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Bayleef, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+153
+]
+],
+"tests": [
+{
+"wild": 153
+}
+],
+"encrypted": [
+"0C5E7323 B11D357C"
+]
+},
+{
+"id": "wild_154",
+"title": "Wild Pok\u00e9mon: Meganium",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Meganium, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+154
+]
+],
+"tests": [
+{
+"wild": 154
+}
+],
+"encrypted": [
+"6BE758E1 57DADF6E"
+]
+},
+{
+"id": "wild_155",
+"title": "Wild Pok\u00e9mon: Cyndaquil",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cyndaquil, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+155
+]
+],
+"tests": [
+{
+"wild": 155
+}
+],
+"encrypted": [
+"CD3D995B 40231BAD"
+]
+},
+{
+"id": "wild_156",
+"title": "Wild Pok\u00e9mon: Quilava",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Quilava, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+156
+]
+],
+"tests": [
+{
+"wild": 156
+}
+],
+"encrypted": [
+"8BF10FC4 CB5E1926"
+]
+},
+{
+"id": "wild_157",
+"title": "Wild Pok\u00e9mon: Typhlosion",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Typhlosion, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+157
+]
+],
+"tests": [
+{
+"wild": 157
+}
+],
+"encrypted": [
+"AC5840D2 93BA73C7"
+]
+},
+{
+"id": "wild_158",
+"title": "Wild Pok\u00e9mon: Totodile",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Totodile, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+158
+]
+],
+"tests": [
+{
+"wild": 158
+}
+],
+"encrypted": [
+"BA157150 E9CE0D76"
+]
+},
+{
+"id": "wild_159",
+"title": "Wild Pok\u00e9mon: Croconaw",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Croconaw, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+159
+]
+],
+"tests": [
+{
+"wild": 159
+}
+],
+"encrypted": [
+"D33896A6 9AB30C28"
+]
+},
+{
+"id": "wild_160",
+"title": "Wild Pok\u00e9mon: Feraligatr",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Feraligatr, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+160
+]
+],
+"tests": [
+{
+"wild": 160
+}
+],
+"encrypted": [
+"7B1132CA 57C29D2E"
+]
+},
+{
+"id": "wild_161",
+"title": "Wild Pok\u00e9mon: Sentret",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sentret, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+161
+]
+],
+"tests": [
+{
+"wild": 161
+}
+],
+"encrypted": [
+"730ACD04 70A72878"
+]
+},
+{
+"id": "wild_162",
+"title": "Wild Pok\u00e9mon: Furret",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Furret, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+162
+]
+],
+"tests": [
+{
+"wild": 162
+}
+],
+"encrypted": [
+"C286AC0B 0D79C321"
+]
+},
+{
+"id": "wild_163",
+"title": "Wild Pok\u00e9mon: Hoothoot",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hoothoot, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+163
+]
+],
+"tests": [
+{
+"wild": 163
+}
+],
+"encrypted": [
+"AA4D8C9E CE819327"
+]
+},
+{
+"id": "wild_164",
+"title": "Wild Pok\u00e9mon: Noctowl",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Noctowl, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+164
+]
+],
+"tests": [
+{
+"wild": 164
+}
+],
+"encrypted": [
+"47E992EA ECFD9DAB"
+]
+},
+{
+"id": "wild_165",
+"title": "Wild Pok\u00e9mon: Ledyba",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ledyba, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+165
+]
+],
+"tests": [
+{
+"wild": 165
+}
+],
+"encrypted": [
+"C5D6ED1A AA8FF6BC"
+]
+},
+{
+"id": "wild_166",
+"title": "Wild Pok\u00e9mon: Ledian",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ledian, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+166
+]
+],
+"tests": [
+{
+"wild": 166
+}
+],
+"encrypted": [
+"EC0F57B1 E66EDFBD"
+]
+},
+{
+"id": "wild_167",
+"title": "Wild Pok\u00e9mon: Spinarak",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Spinarak, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+167
+]
+],
+"tests": [
+{
+"wild": 167
+}
+],
+"encrypted": [
+"51D608DA 410583E6"
+]
+},
+{
+"id": "wild_168",
+"title": "Wild Pok\u00e9mon: Ariados",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ariados, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+168
+]
+],
+"tests": [
+{
+"wild": 168
+}
+],
+"encrypted": [
+"2EE692FA 038A59BD"
+]
+},
+{
+"id": "wild_169",
+"title": "Wild Pok\u00e9mon: Crobat",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Crobat, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+169
+]
+],
+"tests": [
+{
+"wild": 169
+}
+],
+"encrypted": [
+"97ADB0E5 F82054B1"
+]
+},
+{
+"id": "wild_170",
+"title": "Wild Pok\u00e9mon: Chinchou",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Chinchou, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+170
+]
+],
+"tests": [
+{
+"wild": 170
+}
+],
+"encrypted": [
+"466C1A28 2DA13009"
+]
+},
+{
+"id": "wild_171",
+"title": "Wild Pok\u00e9mon: Lanturn",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lanturn, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+171
+]
+],
+"tests": [
+{
+"wild": 171
+}
+],
+"encrypted": [
+"A899C07E 2EDC151C"
+]
+},
+{
+"id": "wild_172",
+"title": "Wild Pok\u00e9mon: Pichu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pichu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+172
+]
+],
+"tests": [
+{
+"wild": 172
+}
+],
+"encrypted": [
+"8FECA9EC 2570AE86"
+]
+},
+{
+"id": "wild_173",
+"title": "Wild Pok\u00e9mon: Cleffa",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cleffa, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+173
+]
+],
+"tests": [
+{
+"wild": 173
+}
+],
+"encrypted": [
+"7102B388 A8F71E4E"
+]
+},
+{
+"id": "wild_174",
+"title": "Wild Pok\u00e9mon: Igglybuff",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Igglybuff, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+174
+]
+],
+"tests": [
+{
+"wild": 174
+}
+],
+"encrypted": [
+"5F0F5247 9AFA1197"
+]
+},
+{
+"id": "wild_175",
+"title": "Wild Pok\u00e9mon: Togepi",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Togepi, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+175
+]
+],
+"tests": [
+{
+"wild": 175
+}
+],
+"encrypted": [
+"1F671962 48E57FAF"
+]
+},
+{
+"id": "wild_176",
+"title": "Wild Pok\u00e9mon: Togetic",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Togetic, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+176
+]
+],
+"tests": [
+{
+"wild": 176
+}
+],
+"encrypted": [
+"22CE820A AA23B829"
+]
+},
+{
+"id": "wild_177",
+"title": "Wild Pok\u00e9mon: Natu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Natu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+177
+]
+],
+"tests": [
+{
+"wild": 177
+}
+],
+"encrypted": [
+"BE694CE6 EEC31FFC"
+]
+},
+{
+"id": "wild_178",
+"title": "Wild Pok\u00e9mon: Xatu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Xatu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+178
+]
+],
+"tests": [
+{
+"wild": 178
+}
+],
+"encrypted": [
+"74594028 64CAA082"
+]
+},
+{
+"id": "wild_179",
+"title": "Wild Pok\u00e9mon: Mareep",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mareep, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+179
+]
+],
+"tests": [
+{
+"wild": 179
+}
+],
+"encrypted": [
+"487E49C8 720FC13E"
+]
+},
+{
+"id": "wild_180",
+"title": "Wild Pok\u00e9mon: Flaaffy",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Flaaffy, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+180
+]
+],
+"tests": [
+{
+"wild": 180
+}
+],
+"encrypted": [
+"65328AEE D2EA8765"
+]
+},
+{
+"id": "wild_181",
+"title": "Wild Pok\u00e9mon: Ampharos",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ampharos, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+181
+]
+],
+"tests": [
+{
+"wild": 181
+}
+],
+"encrypted": [
+"F6B3D449 20523234"
+]
+},
+{
+"id": "wild_182",
+"title": "Wild Pok\u00e9mon: Bellossom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Bellossom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+182
+]
+],
+"tests": [
+{
+"wild": 182
+}
+],
+"encrypted": [
+"39CFE553 EF0DB5CB"
+]
+},
+{
+"id": "wild_183",
+"title": "Wild Pok\u00e9mon: Marill",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Marill, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+183
+]
+],
+"tests": [
+{
+"wild": 183
+}
+],
+"encrypted": [
+"BE5427F1 1246B785"
+]
+},
+{
+"id": "wild_184",
+"title": "Wild Pok\u00e9mon: Azumarill",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Azumarill, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+184
+]
+],
+"tests": [
+{
+"wild": 184
+}
+],
+"encrypted": [
+"87D3C83F 7AFDD140"
+]
+},
+{
+"id": "wild_185",
+"title": "Wild Pok\u00e9mon: Sudowoodo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sudowoodo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+185
+]
+],
+"tests": [
+{
+"wild": 185
+}
+],
+"encrypted": [
+"E6E063CA C60B6F22"
+]
+},
+{
+"id": "wild_186",
+"title": "Wild Pok\u00e9mon: Politoed",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Politoed, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+186
+]
+],
+"tests": [
+{
+"wild": 186
+}
+],
+"encrypted": [
+"50B38FBE B2DDC595"
+]
+},
+{
+"id": "wild_187",
+"title": "Wild Pok\u00e9mon: Hoppip",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hoppip, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+187
+]
+],
+"tests": [
+{
+"wild": 187
+}
+],
+"encrypted": [
+"C9C56B0F 0B40658A"
+]
+},
+{
+"id": "wild_188",
+"title": "Wild Pok\u00e9mon: Skiploom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Skiploom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+188
+]
+],
+"tests": [
+{
+"wild": 188
+}
+],
+"encrypted": [
+"A84CB405 2BD9D829"
+]
+},
+{
+"id": "wild_189",
+"title": "Wild Pok\u00e9mon: Jumpluff",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Jumpluff, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+189
+]
+],
+"tests": [
+{
+"wild": 189
+}
+],
+"encrypted": [
+"A410BC3F 04D4361A"
+]
+},
+{
+"id": "wild_190",
+"title": "Wild Pok\u00e9mon: Aipom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Aipom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+190
+]
+],
+"tests": [
+{
+"wild": 190
+}
+],
+"encrypted": [
+"0725634E 0BF412D9"
+]
+},
+{
+"id": "wild_191",
+"title": "Wild Pok\u00e9mon: Sunkern",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sunkern, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+191
+]
+],
+"tests": [
+{
+"wild": 191
+}
+],
+"encrypted": [
+"EE70285B 683D9CA2"
+]
+},
+{
+"id": "wild_192",
+"title": "Wild Pok\u00e9mon: Sunflora",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sunflora, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+192
+]
+],
+"tests": [
+{
+"wild": 192
+}
+],
+"encrypted": [
+"F58A3F68 EA18777A"
+]
+},
+{
+"id": "wild_193",
+"title": "Wild Pok\u00e9mon: Yanma",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Yanma, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+193
+]
+],
+"tests": [
+{
+"wild": 193
+}
+],
+"encrypted": [
+"BC7A56DB 19D82B2C"
+]
+},
+{
+"id": "wild_194",
+"title": "Wild Pok\u00e9mon: Wooper",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wooper, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+194
+]
+],
+"tests": [
+{
+"wild": 194
+}
+],
+"encrypted": [
+"905C36F0 28830C68"
+]
+},
+{
+"id": "wild_195",
+"title": "Wild Pok\u00e9mon: Quagsire",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Quagsire, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+195
+]
+],
+"tests": [
+{
+"wild": 195
+}
+],
+"encrypted": [
+"90363AAB 814A756F"
+]
+},
+{
+"id": "wild_196",
+"title": "Wild Pok\u00e9mon: Espeon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Espeon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+196
+]
+],
+"tests": [
+{
+"wild": 196
+}
+],
+"encrypted": [
+"33952D02 E2529BDA"
+]
+},
+{
+"id": "wild_197",
+"title": "Wild Pok\u00e9mon: Umbreon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Umbreon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+197
+]
+],
+"tests": [
+{
+"wild": 197
+}
+],
+"encrypted": [
+"8EBC6C40 C1890AE1"
+]
+},
+{
+"id": "wild_198",
+"title": "Wild Pok\u00e9mon: Murkrow",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Murkrow, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+198
+]
+],
+"tests": [
+{
+"wild": 198
+}
+],
+"encrypted": [
+"D9338E00 411DD8CA"
+]
+},
+{
+"id": "wild_199",
+"title": "Wild Pok\u00e9mon: Slowking",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slowking, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+199
+]
+],
+"tests": [
+{
+"wild": 199
+}
+],
+"encrypted": [
+"C1B3A4D1 E5BACA0C"
+]
+},
+{
+"id": "wild_200",
+"title": "Wild Pok\u00e9mon: Misdreavus",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Misdreavus, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+200
+]
+],
+"tests": [
+{
+"wild": 200
+}
+],
+"encrypted": [
+"28D1617C 346C04D9"
+]
+},
+{
+"id": "wild_201",
+"title": "Wild Pok\u00e9mon: Unown",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Unown, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+201
+]
+],
+"tests": [
+{
+"wild": 201
+}
+],
+"encrypted": [
+"BFF83623 C9467D36"
+]
+},
+{
+"id": "wild_202",
+"title": "Wild Pok\u00e9mon: Wobbuffet",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wobbuffet, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+202
+]
+],
+"tests": [
+{
+"wild": 202
+}
+],
+"encrypted": [
+"D1739872 0FFAE780"
+]
+},
+{
+"id": "wild_203",
+"title": "Wild Pok\u00e9mon: Girafarig",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Girafarig, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+203
+]
+],
+"tests": [
+{
+"wild": 203
+}
+],
+"encrypted": [
+"2A37B2FC 852DA1AE"
+]
+},
+{
+"id": "wild_204",
+"title": "Wild Pok\u00e9mon: Pineco",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pineco, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+204
+]
+],
+"tests": [
+{
+"wild": 204
+}
+],
+"encrypted": [
+"4C762A4D D0E3CED5"
+]
+},
+{
+"id": "wild_205",
+"title": "Wild Pok\u00e9mon: Forretress",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Forretress, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+205
+]
+],
+"tests": [
+{
+"wild": 205
+}
+],
+"encrypted": [
+"138E5BFD 3E57AF07"
+]
+},
+{
+"id": "wild_206",
+"title": "Wild Pok\u00e9mon: Dunsparce",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dunsparce, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+206
+]
+],
+"tests": [
+{
+"wild": 206
+}
+],
+"encrypted": [
+"A444DB2E 9ACD74AE"
+]
+},
+{
+"id": "wild_207",
+"title": "Wild Pok\u00e9mon: Gligar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gligar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+207
+]
+],
+"tests": [
+{
+"wild": 207
+}
+],
+"encrypted": [
+"B264B9E7 A472EB23"
+]
+},
+{
+"id": "wild_208",
+"title": "Wild Pok\u00e9mon: Steelix",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Steelix, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+208
+]
+],
+"tests": [
+{
+"wild": 208
+}
+],
+"encrypted": [
+"ADFBAB2C 655EB9C6"
+]
+},
+{
+"id": "wild_209",
+"title": "Wild Pok\u00e9mon: Snubbull",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Snubbull, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+209
+]
+],
+"tests": [
+{
+"wild": 209
+}
+],
+"encrypted": [
+"99682440 31D2C082"
+]
+},
+{
+"id": "wild_210",
+"title": "Wild Pok\u00e9mon: Granbull",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Granbull, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+210
+]
+],
+"tests": [
+{
+"wild": 210
+}
+],
+"encrypted": [
+"E79868B8 EF1DDF38"
+]
+},
+{
+"id": "wild_211",
+"title": "Wild Pok\u00e9mon: Qwilfish",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Qwilfish, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+211
+]
+],
+"tests": [
+{
+"wild": 211
+}
+],
+"encrypted": [
+"6BDF82AC 0767F118"
+]
+},
+{
+"id": "wild_212",
+"title": "Wild Pok\u00e9mon: Scizor",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Scizor, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+212
+]
+],
+"tests": [
+{
+"wild": 212
+}
+],
+"encrypted": [
+"655AAB1A 7D729D24"
+]
+},
+{
+"id": "wild_213",
+"title": "Wild Pok\u00e9mon: Shuckle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shuckle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+213
+]
+],
+"tests": [
+{
+"wild": 213
+}
+],
+"encrypted": [
+"4E7FB6F0 5D64E2CA"
+]
+},
+{
+"id": "wild_214",
+"title": "Wild Pok\u00e9mon: Heracross",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Heracross, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+214
+]
+],
+"tests": [
+{
+"wild": 214
+}
+],
+"encrypted": [
+"DC548D73 9D04392B"
+]
+},
+{
+"id": "wild_215",
+"title": "Wild Pok\u00e9mon: Sneasel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sneasel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+215
+]
+],
+"tests": [
+{
+"wild": 215
+}
+],
+"encrypted": [
+"A04A7C30 4BBE40FE"
+]
+},
+{
+"id": "wild_216",
+"title": "Wild Pok\u00e9mon: Teddiursa",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Teddiursa, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+216
+]
+],
+"tests": [
+{
+"wild": 216
+}
+],
+"encrypted": [
+"ED32B35D E3FB0DD1"
+]
+},
+{
+"id": "wild_217",
+"title": "Wild Pok\u00e9mon: Ursaring",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ursaring, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+217
+]
+],
+"tests": [
+{
+"wild": 217
+}
+],
+"encrypted": [
+"92695520 F6598533"
+]
+},
+{
+"id": "wild_218",
+"title": "Wild Pok\u00e9mon: Slugma",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slugma, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+218
+]
+],
+"tests": [
+{
+"wild": 218
+}
+],
+"encrypted": [
+"8F977BBA C0BD96B5"
+]
+},
+{
+"id": "wild_219",
+"title": "Wild Pok\u00e9mon: Magcargo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magcargo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+219
+]
+],
+"tests": [
+{
+"wild": 219
+}
+],
+"encrypted": [
+"57692608 E0A5F930"
+]
+},
+{
+"id": "wild_220",
+"title": "Wild Pok\u00e9mon: Swinub",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Swinub, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+220
+]
+],
+"tests": [
+{
+"wild": 220
+}
+],
+"encrypted": [
+"B0ECF54F 158051C4"
+]
+},
+{
+"id": "wild_221",
+"title": "Wild Pok\u00e9mon: Piloswine",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Piloswine, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+221
+]
+],
+"tests": [
+{
+"wild": 221
+}
+],
+"encrypted": [
+"975311C0 088345E0"
+]
+},
+{
+"id": "wild_222",
+"title": "Wild Pok\u00e9mon: Corsola",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Corsola, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+222
+]
+],
+"tests": [
+{
+"wild": 222
+}
+],
+"encrypted": [
+"89DEBF6E BB2C127B"
+]
+},
+{
+"id": "wild_223",
+"title": "Wild Pok\u00e9mon: Remoraid",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Remoraid, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+223
+]
+],
+"tests": [
+{
+"wild": 223
+}
+],
+"encrypted": [
+"0932344E 86298ADF"
+]
+},
+{
+"id": "wild_224",
+"title": "Wild Pok\u00e9mon: Octillery",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Octillery, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+224
+]
+],
+"tests": [
+{
+"wild": 224
+}
+],
+"encrypted": [
+"A3631362 A63C92E2"
+]
+},
+{
+"id": "wild_225",
+"title": "Wild Pok\u00e9mon: Delibird",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Delibird, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+225
+]
+],
+"tests": [
+{
+"wild": 225
+}
+],
+"encrypted": [
+"A3068F94 A1B0FDF9"
+]
+},
+{
+"id": "wild_226",
+"title": "Wild Pok\u00e9mon: Mantine",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mantine, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+226
+]
+],
+"tests": [
+{
+"wild": 226
+}
+],
+"encrypted": [
+"E464332F 62F4E2EF"
+]
+},
+{
+"id": "wild_227",
+"title": "Wild Pok\u00e9mon: Skarmory",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Skarmory, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+227
+]
+],
+"tests": [
+{
+"wild": 227
+}
+],
+"encrypted": [
+"2B5B757E 063EDA4C"
+]
+},
+{
+"id": "wild_228",
+"title": "Wild Pok\u00e9mon: Houndour",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Houndour, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+228
+]
+],
+"tests": [
+{
+"wild": 228
+}
+],
+"encrypted": [
+"BA549A78 706D4E94"
+]
+},
+{
+"id": "wild_229",
+"title": "Wild Pok\u00e9mon: Houndoom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Houndoom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+229
+]
+],
+"tests": [
+{
+"wild": 229
+}
+],
+"encrypted": [
+"F8351C72 AF7D29C3"
+]
+},
+{
+"id": "wild_230",
+"title": "Wild Pok\u00e9mon: Kingdra",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kingdra, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+230
+]
+],
+"tests": [
+{
+"wild": 230
+}
+],
+"encrypted": [
+"50000019 E348C423"
+]
+},
+{
+"id": "wild_231",
+"title": "Wild Pok\u00e9mon: Phanpy",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Phanpy, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+231
+]
+],
+"tests": [
+{
+"wild": 231
+}
+],
+"encrypted": [
+"E1D7DDAB 6F750F30"
+]
+},
+{
+"id": "wild_232",
+"title": "Wild Pok\u00e9mon: Donphan",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Donphan, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+232
+]
+],
+"tests": [
+{
+"wild": 232
+}
+],
+"encrypted": [
+"29473C45 528244CA"
+]
+},
+{
+"id": "wild_233",
+"title": "Wild Pok\u00e9mon: Porygon2",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Porygon2, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+233
+]
+],
+"tests": [
+{
+"wild": 233
+}
+],
+"encrypted": [
+"FE63D4D6 BF353A1B"
+]
+},
+{
+"id": "wild_234",
+"title": "Wild Pok\u00e9mon: Stantler",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Stantler, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+234
+]
+],
+"tests": [
+{
+"wild": 234
+}
+],
+"encrypted": [
+"5B9278C9 349A8EBB"
+]
+},
+{
+"id": "wild_235",
+"title": "Wild Pok\u00e9mon: Smeargle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Smeargle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+235
+]
+],
+"tests": [
+{
+"wild": 235
+}
+],
+"encrypted": [
+"1ADEED72 27E60E4F"
+]
+},
+{
+"id": "wild_236",
+"title": "Wild Pok\u00e9mon: Tyrogue",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tyrogue, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+236
+]
+],
+"tests": [
+{
+"wild": 236
+}
+],
+"encrypted": [
+"1A534B83 BF741D93"
+]
+},
+{
+"id": "wild_237",
+"title": "Wild Pok\u00e9mon: Hitmontop",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hitmontop, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+237
+]
+],
+"tests": [
+{
+"wild": 237
+}
+],
+"encrypted": [
+"DF03F797 D0524B9E"
+]
+},
+{
+"id": "wild_238",
+"title": "Wild Pok\u00e9mon: Smoochum",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Smoochum, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+238
+]
+],
+"tests": [
+{
+"wild": 238
+}
+],
+"encrypted": [
+"02B65A0E 369E5106"
+]
+},
+{
+"id": "wild_239",
+"title": "Wild Pok\u00e9mon: Elekid",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Elekid, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+239
+]
+],
+"tests": [
+{
+"wild": 239
+}
+],
+"encrypted": [
+"A3624C37 B84D618B"
+]
+},
+{
+"id": "wild_240",
+"title": "Wild Pok\u00e9mon: Magby",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Magby, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+240
+]
+],
+"tests": [
+{
+"wild": 240
+}
+],
+"encrypted": [
+"C6B7093A CD6D3063"
+]
+},
+{
+"id": "wild_241",
+"title": "Wild Pok\u00e9mon: Miltank",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Miltank, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+241
+]
+],
+"tests": [
+{
+"wild": 241
+}
+],
+"encrypted": [
+"26A65A2B ACB8E4DE"
+]
+},
+{
+"id": "wild_242",
+"title": "Wild Pok\u00e9mon: Blissey",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Blissey, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+242
+]
+],
+"tests": [
+{
+"wild": 242
+}
+],
+"encrypted": [
+"FC1D1639 D97C0879"
+]
+},
+{
+"id": "wild_243",
+"title": "Wild Pok\u00e9mon: Raikou",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Raikou, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+243
+]
+],
+"tests": [
+{
+"wild": 243
+}
+],
+"encrypted": [
+"062E3C09 E0221DDD"
+]
+},
+{
+"id": "wild_244",
+"title": "Wild Pok\u00e9mon: Entei",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Entei, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+244
+]
+],
+"tests": [
+{
+"wild": 244
+}
+],
+"encrypted": [
+"EF460FBA 18A8BA67"
+]
+},
+{
+"id": "wild_245",
+"title": "Wild Pok\u00e9mon: Suicune",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Suicune, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+245
+]
+],
+"tests": [
+{
+"wild": 245
+}
+],
+"encrypted": [
+"D7645936 7D7326D0"
+]
+},
+{
+"id": "wild_246",
+"title": "Wild Pok\u00e9mon: Larvitar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Larvitar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+246
+]
+],
+"tests": [
+{
+"wild": 246
+}
+],
+"encrypted": [
+"F52457DD E969C1D9"
+]
+},
+{
+"id": "wild_247",
+"title": "Wild Pok\u00e9mon: Pupitar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pupitar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+247
+]
+],
+"tests": [
+{
+"wild": 247
+}
+],
+"encrypted": [
+"DBA4E969 BF8CD9C3"
+]
+},
+{
+"id": "wild_248",
+"title": "Wild Pok\u00e9mon: Tyranitar",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tyranitar, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+248
+]
+],
+"tests": [
+{
+"wild": 248
+}
+],
+"encrypted": [
+"1C4FBD2D E28C5034"
+]
+},
+{
+"id": "wild_249",
+"title": "Wild Pok\u00e9mon: Lugia",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lugia, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+249
+]
+],
+"tests": [
+{
+"wild": 249
+}
+],
+"encrypted": [
+"1CA7B8D8 B774D7CE"
+]
+},
+{
+"id": "wild_250",
+"title": "Wild Pok\u00e9mon: Ho-Oh",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ho-Oh, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+250
+]
+],
+"tests": [
+{
+"wild": 250
+}
+],
+"encrypted": [
+"E9EF5CA7 0B0030CF"
+]
+},
+{
+"id": "wild_251",
+"title": "Wild Pok\u00e9mon: Celebi",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Celebi, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+251
+]
+],
+"tests": [
+{
+"wild": 251
+}
+],
+"encrypted": [
+"6AC40667 8D0908BC"
+]
+},
+{
+"id": "wild_277",
+"title": "Wild Pok\u00e9mon: Treecko",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Treecko, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+277
+]
+],
+"tests": [
+{
+"wild": 277
+}
+],
+"encrypted": [
+"A8AF08CF 3BEC2145"
+]
+},
+{
+"id": "wild_278",
+"title": "Wild Pok\u00e9mon: Grovyle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Grovyle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+278
+]
+],
+"tests": [
+{
+"wild": 278
+}
+],
+"encrypted": [
+"891ECEE7 0ECD3691"
+]
+},
+{
+"id": "wild_279",
+"title": "Wild Pok\u00e9mon: Sceptile",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sceptile, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+279
+]
+],
+"tests": [
+{
+"wild": 279
+}
+],
+"encrypted": [
+"21F65027 74CBC388"
+]
+},
+{
+"id": "wild_280",
+"title": "Wild Pok\u00e9mon: Torchic",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Torchic, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+280
+]
+],
+"tests": [
+{
+"wild": 280
+}
+],
+"encrypted": [
+"BF2729CF FF00080C"
+]
+},
+{
+"id": "wild_281",
+"title": "Wild Pok\u00e9mon: Combusken",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Combusken, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+281
+]
+],
+"tests": [
+{
+"wild": 281
+}
+],
+"encrypted": [
+"4C97E69F 13A0A08D"
+]
+},
+{
+"id": "wild_282",
+"title": "Wild Pok\u00e9mon: Blaziken",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Blaziken, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+282
+]
+],
+"tests": [
+{
+"wild": 282
+}
+],
+"encrypted": [
+"E6F605BF B26785D9"
+]
+},
+{
+"id": "wild_283",
+"title": "Wild Pok\u00e9mon: Mudkip",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mudkip, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+283
+]
+],
+"tests": [
+{
+"wild": 283
+}
+],
+"encrypted": [
+"7F8B0FE4 BA84BEB4"
+]
+},
+{
+"id": "wild_284",
+"title": "Wild Pok\u00e9mon: Marshtomp",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Marshtomp, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+284
+]
+],
+"tests": [
+{
+"wild": 284
+}
+],
+"encrypted": [
+"511046C9 B749A3F2"
+]
+},
+{
+"id": "wild_285",
+"title": "Wild Pok\u00e9mon: Swampert",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Swampert, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+285
+]
+],
+"tests": [
+{
+"wild": 285
+}
+],
+"encrypted": [
+"2109DF21 F03CECF0"
+]
+},
+{
+"id": "wild_286",
+"title": "Wild Pok\u00e9mon: Poochyena",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Poochyena, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+286
+]
+],
+"tests": [
+{
+"wild": 286
+}
+],
+"encrypted": [
+"BE02CDD8 745926DE"
+]
+},
+{
+"id": "wild_287",
+"title": "Wild Pok\u00e9mon: Mightyena",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mightyena, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+287
+]
+],
+"tests": [
+{
+"wild": 287
+}
+],
+"encrypted": [
+"416D07ED E1165504"
+]
+},
+{
+"id": "wild_288",
+"title": "Wild Pok\u00e9mon: Zigzagoon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Zigzagoon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+288
+]
+],
+"tests": [
+{
+"wild": 288
+}
+],
+"encrypted": [
+"6282153F E3FE045A"
+]
+},
+{
+"id": "wild_289",
+"title": "Wild Pok\u00e9mon: Linoone",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Linoone, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+289
+]
+],
+"tests": [
+{
+"wild": 289
+}
+],
+"encrypted": [
+"42B405C4 F3AA05B6"
+]
+},
+{
+"id": "wild_290",
+"title": "Wild Pok\u00e9mon: Wurmple",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wurmple, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+290
+]
+],
+"tests": [
+{
+"wild": 290
+}
+],
+"encrypted": [
+"8118E1F2 ECF0B597"
+]
+},
+{
+"id": "wild_291",
+"title": "Wild Pok\u00e9mon: Silcoon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Silcoon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+291
+]
+],
+"tests": [
+{
+"wild": 291
+}
+],
+"encrypted": [
+"EBB83DE2 0D00706B"
+]
+},
+{
+"id": "wild_292",
+"title": "Wild Pok\u00e9mon: Beautifly",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Beautifly, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+292
+]
+],
+"tests": [
+{
+"wild": 292
+}
+],
+"encrypted": [
+"FAD7EF32 642267B5"
+]
+},
+{
+"id": "wild_293",
+"title": "Wild Pok\u00e9mon: Cascoon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cascoon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+293
+]
+],
+"tests": [
+{
+"wild": 293
+}
+],
+"encrypted": [
+"53FA3400 A5D440D2"
+]
+},
+{
+"id": "wild_294",
+"title": "Wild Pok\u00e9mon: Dustox",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dustox, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+294
+]
+],
+"tests": [
+{
+"wild": 294
+}
+],
+"encrypted": [
+"B55B9061 EDA61C99"
+]
+},
+{
+"id": "wild_295",
+"title": "Wild Pok\u00e9mon: Lotad",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lotad, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+295
+]
+],
+"tests": [
+{
+"wild": 295
+}
+],
+"encrypted": [
+"2DD91FBF 74B9D00A"
+]
+},
+{
+"id": "wild_296",
+"title": "Wild Pok\u00e9mon: Lombre",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lombre, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+296
+]
+],
+"tests": [
+{
+"wild": 296
+}
+],
+"encrypted": [
+"64876841 ED1E0724"
+]
+},
+{
+"id": "wild_297",
+"title": "Wild Pok\u00e9mon: Ludicolo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ludicolo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+297
+]
+],
+"tests": [
+{
+"wild": 297
+}
+],
+"encrypted": [
+"F9BF4D21 9838F988"
+]
+},
+{
+"id": "wild_298",
+"title": "Wild Pok\u00e9mon: Seedot",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Seedot, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+298
+]
+],
+"tests": [
+{
+"wild": 298
+}
+],
+"encrypted": [
+"D5640BA2 1039B12F"
+]
+},
+{
+"id": "wild_299",
+"title": "Wild Pok\u00e9mon: Nuzleaf",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nuzleaf, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+299
+]
+],
+"tests": [
+{
+"wild": 299
+}
+],
+"encrypted": [
+"E6B97CDC AC897E29"
+]
+},
+{
+"id": "wild_300",
+"title": "Wild Pok\u00e9mon: Shiftry",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shiftry, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+300
+]
+],
+"tests": [
+{
+"wild": 300
+}
+],
+"encrypted": [
+"FF2045A6 C33A8A5A"
+]
+},
+{
+"id": "wild_301",
+"title": "Wild Pok\u00e9mon: Nincada",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nincada, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+301
+]
+],
+"tests": [
+{
+"wild": 301
+}
+],
+"encrypted": [
+"DA8A6B45 37694831"
+]
+},
+{
+"id": "wild_302",
+"title": "Wild Pok\u00e9mon: Ninjask",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ninjask, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+302
+]
+],
+"tests": [
+{
+"wild": 302
+}
+],
+"encrypted": [
+"F3813A6F AAA4F313"
+]
+},
+{
+"id": "wild_303",
+"title": "Wild Pok\u00e9mon: Shedinja",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shedinja, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+303
+]
+],
+"tests": [
+{
+"wild": 303
+}
+],
+"encrypted": [
+"0E304CEC FA969B48"
+]
+},
+{
+"id": "wild_304",
+"title": "Wild Pok\u00e9mon: Taillow",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Taillow, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+304
+]
+],
+"tests": [
+{
+"wild": 304
+}
+],
+"encrypted": [
+"A52F5C3E C404FDF7"
+]
+},
+{
+"id": "wild_305",
+"title": "Wild Pok\u00e9mon: Swellow",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Swellow, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+305
+]
+],
+"tests": [
+{
+"wild": 305
+}
+],
+"encrypted": [
+"BBC8C5DB 3F4A6753"
+]
+},
+{
+"id": "wild_306",
+"title": "Wild Pok\u00e9mon: Shroomish",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shroomish, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+306
+]
+],
+"tests": [
+{
+"wild": 306
+}
+],
+"encrypted": [
+"9C525A7E 03CA77C7"
+]
+},
+{
+"id": "wild_307",
+"title": "Wild Pok\u00e9mon: Breloom",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Breloom, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+307
+]
+],
+"tests": [
+{
+"wild": 307
+}
+],
+"encrypted": [
+"996A1447 A51AA090"
+]
+},
+{
+"id": "wild_308",
+"title": "Wild Pok\u00e9mon: Spinda",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Spinda, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+308
+]
+],
+"tests": [
+{
+"wild": 308
+}
+],
+"encrypted": [
+"64CA36A4 961E592E"
+]
+},
+{
+"id": "wild_309",
+"title": "Wild Pok\u00e9mon: Wingull",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wingull, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+309
+]
+],
+"tests": [
+{
+"wild": 309
+}
+],
+"encrypted": [
+"6960A80D 21E94121"
+]
+},
+{
+"id": "wild_310",
+"title": "Wild Pok\u00e9mon: Pelipper",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Pelipper, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+310
+]
+],
+"tests": [
+{
+"wild": 310
+}
+],
+"encrypted": [
+"F5A76E53 647EF34F"
+]
+},
+{
+"id": "wild_311",
+"title": "Wild Pok\u00e9mon: Surskit",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Surskit, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+311
+]
+],
+"tests": [
+{
+"wild": 311
+}
+],
+"encrypted": [
+"DB5DEE01 233D7E56"
+]
+},
+{
+"id": "wild_312",
+"title": "Wild Pok\u00e9mon: Masquerain",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Masquerain, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+312
+]
+],
+"tests": [
+{
+"wild": 312
+}
+],
+"encrypted": [
+"A7D4AEDD E83BAF36"
+]
+},
+{
+"id": "wild_313",
+"title": "Wild Pok\u00e9mon: Wailmer",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wailmer, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+313
+]
+],
+"tests": [
+{
+"wild": 313
+}
+],
+"encrypted": [
+"4749977F 3279D0EC"
+]
+},
+{
+"id": "wild_314",
+"title": "Wild Pok\u00e9mon: Wailord",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wailord, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+314
+]
+],
+"tests": [
+{
+"wild": 314
+}
+],
+"encrypted": [
+"E02F9DB7 5FEEA4DA"
+]
+},
+{
+"id": "wild_315",
+"title": "Wild Pok\u00e9mon: Skitty",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Skitty, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+315
+]
+],
+"tests": [
+{
+"wild": 315
+}
+],
+"encrypted": [
+"939D0957 C35CB42A"
+]
+},
+{
+"id": "wild_316",
+"title": "Wild Pok\u00e9mon: Delcatty",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Delcatty, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+316
+]
+],
+"tests": [
+{
+"wild": 316
+}
+],
+"encrypted": [
+"EAA47DCA D1D7307A"
+]
+},
+{
+"id": "wild_317",
+"title": "Wild Pok\u00e9mon: Kecleon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kecleon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+317
+]
+],
+"tests": [
+{
+"wild": 317
+}
+],
+"encrypted": [
+"A57A888A 92328ED0"
+]
+},
+{
+"id": "wild_318",
+"title": "Wild Pok\u00e9mon: Baltoy",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Baltoy, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+318
+]
+],
+"tests": [
+{
+"wild": 318
+}
+],
+"encrypted": [
+"E05F8EF7 1A47FF6D"
+]
+},
+{
+"id": "wild_319",
+"title": "Wild Pok\u00e9mon: Claydol",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Claydol, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+319
+]
+],
+"tests": [
+{
+"wild": 319
+}
+],
+"encrypted": [
+"999B0113 6D5F0E08"
+]
+},
+{
+"id": "wild_320",
+"title": "Wild Pok\u00e9mon: Nosepass",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Nosepass, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+320
+]
+],
+"tests": [
+{
+"wild": 320
+}
+],
+"encrypted": [
+"2C4B2478 A42B7208"
+]
+},
+{
+"id": "wild_321",
+"title": "Wild Pok\u00e9mon: Torkoal",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Torkoal, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+321
+]
+],
+"tests": [
+{
+"wild": 321
+}
+],
+"encrypted": [
+"0827F459 2D659DF2"
+]
+},
+{
+"id": "wild_322",
+"title": "Wild Pok\u00e9mon: Sableye",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sableye, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+322
+]
+],
+"tests": [
+{
+"wild": 322
+}
+],
+"encrypted": [
+"7A85D188 0B01285D"
+]
+},
+{
+"id": "wild_323",
+"title": "Wild Pok\u00e9mon: Barboach",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Barboach, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+323
+]
+],
+"tests": [
+{
+"wild": 323
+}
+],
+"encrypted": [
+"39160ADA D22AF7CF"
+]
+},
+{
+"id": "wild_324",
+"title": "Wild Pok\u00e9mon: Whiscash",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Whiscash, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+324
+]
+],
+"tests": [
+{
+"wild": 324
+}
+],
+"encrypted": [
+"AA3DCD01 CC9A2FE2"
+]
+},
+{
+"id": "wild_325",
+"title": "Wild Pok\u00e9mon: Luvdisc",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Luvdisc, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+325
+]
+],
+"tests": [
+{
+"wild": 325
+}
+],
+"encrypted": [
+"136D3BA0 1355FA13"
+]
+},
+{
+"id": "wild_326",
+"title": "Wild Pok\u00e9mon: Corphish",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Corphish, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+326
+]
+],
+"tests": [
+{
+"wild": 326
+}
+],
+"encrypted": [
+"AF066F60 1FD1BC78"
+]
+},
+{
+"id": "wild_327",
+"title": "Wild Pok\u00e9mon: Crawdaunt",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Crawdaunt, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+327
+]
+],
+"tests": [
+{
+"wild": 327
+}
+],
+"encrypted": [
+"BFE7EB73 E969C8CB"
+]
+},
+{
+"id": "wild_328",
+"title": "Wild Pok\u00e9mon: Feebas",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Feebas, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+328
+]
+],
+"tests": [
+{
+"wild": 328
+}
+],
+"encrypted": [
+"ED8143BE E336103D"
+]
+},
+{
+"id": "wild_329",
+"title": "Wild Pok\u00e9mon: Milotic",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Milotic, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+329
+]
+],
+"tests": [
+{
+"wild": 329
+}
+],
+"encrypted": [
+"7FA8B708 D6B0813F"
+]
+},
+{
+"id": "wild_330",
+"title": "Wild Pok\u00e9mon: Carvanha",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Carvanha, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+330
+]
+],
+"tests": [
+{
+"wild": 330
+}
+],
+"encrypted": [
+"591F81F2 8EA5F5D3"
+]
+},
+{
+"id": "wild_331",
+"title": "Wild Pok\u00e9mon: Sharpedo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sharpedo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+331
+]
+],
+"tests": [
+{
+"wild": 331
+}
+],
+"encrypted": [
+"3559D35A 78AC20DD"
+]
+},
+{
+"id": "wild_332",
+"title": "Wild Pok\u00e9mon: Trapinch",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Trapinch, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+332
+]
+],
+"tests": [
+{
+"wild": 332
+}
+],
+"encrypted": [
+"E3F01278 4A26A70E"
+]
+},
+{
+"id": "wild_333",
+"title": "Wild Pok\u00e9mon: Vibrava",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Vibrava, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+333
+]
+],
+"tests": [
+{
+"wild": 333
+}
+],
+"encrypted": [
+"AC4D42AC BE58869F"
+]
+},
+{
+"id": "wild_334",
+"title": "Wild Pok\u00e9mon: Flygon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Flygon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+334
+]
+],
+"tests": [
+{
+"wild": 334
+}
+],
+"encrypted": [
+"3A0A5904 5C31C1B4"
+]
+},
+{
+"id": "wild_335",
+"title": "Wild Pok\u00e9mon: Makuhita",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Makuhita, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+335
+]
+],
+"tests": [
+{
+"wild": 335
+}
+],
+"encrypted": [
+"7416CB5D 3FAEC784"
+]
+},
+{
+"id": "wild_336",
+"title": "Wild Pok\u00e9mon: Hariyama",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Hariyama, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+336
+]
+],
+"tests": [
+{
+"wild": 336
+}
+],
+"encrypted": [
+"F4EF03FA D83226D0"
+]
+},
+{
+"id": "wild_337",
+"title": "Wild Pok\u00e9mon: Electrike",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Electrike, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+337
+]
+],
+"tests": [
+{
+"wild": 337
+}
+],
+"encrypted": [
+"118A6FA7 2585E663"
+]
+},
+{
+"id": "wild_338",
+"title": "Wild Pok\u00e9mon: Manectric",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Manectric, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+338
+]
+],
+"tests": [
+{
+"wild": 338
+}
+],
+"encrypted": [
+"616888AE 77A50E6D"
+]
+},
+{
+"id": "wild_339",
+"title": "Wild Pok\u00e9mon: Numel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Numel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+339
+]
+],
+"tests": [
+{
+"wild": 339
+}
+],
+"encrypted": [
+"7E7C5178 D253EC33"
+]
+},
+{
+"id": "wild_340",
+"title": "Wild Pok\u00e9mon: Camerupt",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Camerupt, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+340
+]
+],
+"tests": [
+{
+"wild": 340
+}
+],
+"encrypted": [
+"7DAF0D69 2DC5D130"
+]
+},
+{
+"id": "wild_341",
+"title": "Wild Pok\u00e9mon: Spheal",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Spheal, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+341
+]
+],
+"tests": [
+{
+"wild": 341
+}
+],
+"encrypted": [
+"49904B7C 4F618CEE"
+]
+},
+{
+"id": "wild_342",
+"title": "Wild Pok\u00e9mon: Sealeo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Sealeo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+342
+]
+],
+"tests": [
+{
+"wild": 342
+}
+],
+"encrypted": [
+"4C99895C A5313E0C"
+]
+},
+{
+"id": "wild_343",
+"title": "Wild Pok\u00e9mon: Walrein",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Walrein, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+343
+]
+],
+"tests": [
+{
+"wild": 343
+}
+],
+"encrypted": [
+"98AFA653 EC9A8180"
+]
+},
+{
+"id": "wild_344",
+"title": "Wild Pok\u00e9mon: Cacnea",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cacnea, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+344
+]
+],
+"tests": [
+{
+"wild": 344
+}
+],
+"encrypted": [
+"3F629E20 C179BE6F"
+]
+},
+{
+"id": "wild_345",
+"title": "Wild Pok\u00e9mon: Cacturne",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cacturne, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+345
+]
+],
+"tests": [
+{
+"wild": 345
+}
+],
+"encrypted": [
+"E6E8E286 1788C0BE"
+]
+},
+{
+"id": "wild_346",
+"title": "Wild Pok\u00e9mon: Snorunt",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Snorunt, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+346
+]
+],
+"tests": [
+{
+"wild": 346
+}
+],
+"encrypted": [
+"DB0AC0F8 F101CC3F"
+]
+},
+{
+"id": "wild_347",
+"title": "Wild Pok\u00e9mon: Glalie",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Glalie, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+347
+]
+],
+"tests": [
+{
+"wild": 347
+}
+],
+"encrypted": [
+"16BCD2B1 4E3BAF29"
+]
+},
+{
+"id": "wild_348",
+"title": "Wild Pok\u00e9mon: Lunatone",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lunatone, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+348
+]
+],
+"tests": [
+{
+"wild": 348
+}
+],
+"encrypted": [
+"50AA621D 75C81E7C"
+]
+},
+{
+"id": "wild_349",
+"title": "Wild Pok\u00e9mon: Solrock",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Solrock, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+349
+]
+],
+"tests": [
+{
+"wild": 349
+}
+],
+"encrypted": [
+"5BAB8818 CBF9BCBE"
+]
+},
+{
+"id": "wild_350",
+"title": "Wild Pok\u00e9mon: Azurill",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Azurill, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+350
+]
+],
+"tests": [
+{
+"wild": 350
+}
+],
+"encrypted": [
+"74839459 EBCE5B04"
+]
+},
+{
+"id": "wild_351",
+"title": "Wild Pok\u00e9mon: Spoink",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Spoink, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+351
+]
+],
+"tests": [
+{
+"wild": 351
+}
+],
+"encrypted": [
+"28A85D3A 16CD5EB3"
+]
+},
+{
+"id": "wild_352",
+"title": "Wild Pok\u00e9mon: Grumpig",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Grumpig, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+352
+]
+],
+"tests": [
+{
+"wild": 352
+}
+],
+"encrypted": [
+"9BF0BA0D 830606A8"
+]
+},
+{
+"id": "wild_353",
+"title": "Wild Pok\u00e9mon: Plusle",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Plusle, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+353
+]
+],
+"tests": [
+{
+"wild": 353
+}
+],
+"encrypted": [
+"F181FAEC 93B54877"
+]
+},
+{
+"id": "wild_354",
+"title": "Wild Pok\u00e9mon: Minun",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Minun, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+354
+]
+],
+"tests": [
+{
+"wild": 354
+}
+],
+"encrypted": [
+"20425363 6A0D138D"
+]
+},
+{
+"id": "wild_355",
+"title": "Wild Pok\u00e9mon: Mawile",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Mawile, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+355
+]
+],
+"tests": [
+{
+"wild": 355
+}
+],
+"encrypted": [
+"DF9F938A 5AB25B86"
+]
+},
+{
+"id": "wild_356",
+"title": "Wild Pok\u00e9mon: Meditite",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Meditite, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+356
+]
+],
+"tests": [
+{
+"wild": 356
+}
+],
+"encrypted": [
+"9ABCFB3A 4EBEE3CD"
+]
+},
+{
+"id": "wild_357",
+"title": "Wild Pok\u00e9mon: Medicham",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Medicham, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+357
+]
+],
+"tests": [
+{
+"wild": 357
+}
+],
+"encrypted": [
+"64032051 92BDFC80"
+]
+},
+{
+"id": "wild_358",
+"title": "Wild Pok\u00e9mon: Swablu",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Swablu, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+358
+]
+],
+"tests": [
+{
+"wild": 358
+}
+],
+"encrypted": [
+"530A874C 78F119B4"
+]
+},
+{
+"id": "wild_359",
+"title": "Wild Pok\u00e9mon: Altaria",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Altaria, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+359
+]
+],
+"tests": [
+{
+"wild": 359
+}
+],
+"encrypted": [
+"85DF79A7 58DF4016"
+]
+},
+{
+"id": "wild_360",
+"title": "Wild Pok\u00e9mon: Wynaut",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Wynaut, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+360
+]
+],
+"tests": [
+{
+"wild": 360
+}
+],
+"encrypted": [
+"296CF1CD CB93207D"
+]
+},
+{
+"id": "wild_361",
+"title": "Wild Pok\u00e9mon: Duskull",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Duskull, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+361
+]
+],
+"tests": [
+{
+"wild": 361
+}
+],
+"encrypted": [
+"2F071690 023A852A"
+]
+},
+{
+"id": "wild_362",
+"title": "Wild Pok\u00e9mon: Dusclops",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Dusclops, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+362
+]
+],
+"tests": [
+{
+"wild": 362
+}
+],
+"encrypted": [
+"4A7EF675 CF59EAB9"
+]
+},
+{
+"id": "wild_363",
+"title": "Wild Pok\u00e9mon: Roselia",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Roselia, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+363
+]
+],
+"tests": [
+{
+"wild": 363
+}
+],
+"encrypted": [
+"731BBD52 448117D2"
+]
+},
+{
+"id": "wild_364",
+"title": "Wild Pok\u00e9mon: Slakoth",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slakoth, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+364
+]
+],
+"tests": [
+{
+"wild": 364
+}
+],
+"encrypted": [
+"CE90B5C3 35966650"
+]
+},
+{
+"id": "wild_365",
+"title": "Wild Pok\u00e9mon: Vigoroth",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Vigoroth, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+365
+]
+],
+"tests": [
+{
+"wild": 365
+}
+],
+"encrypted": [
+"9F4E3C65 CE84A1F3"
+]
+},
+{
+"id": "wild_366",
+"title": "Wild Pok\u00e9mon: Slaking",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Slaking, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+366
+]
+],
+"tests": [
+{
+"wild": 366
+}
+],
+"encrypted": [
+"4A0A8AD8 6FD7167B"
+]
+},
+{
+"id": "wild_367",
+"title": "Wild Pok\u00e9mon: Gulpin",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gulpin, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+367
+]
+],
+"tests": [
+{
+"wild": 367
+}
+],
+"encrypted": [
+"E244770F 3CA43D3F"
+]
+},
+{
+"id": "wild_368",
+"title": "Wild Pok\u00e9mon: Swalot",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Swalot, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+368
+]
+],
+"tests": [
+{
+"wild": 368
+}
+],
+"encrypted": [
+"C9985269 DFBB4056"
+]
+},
+{
+"id": "wild_369",
+"title": "Wild Pok\u00e9mon: Tropius",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Tropius, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+369
+]
+],
+"tests": [
+{
+"wild": 369
+}
+],
+"encrypted": [
+"22E4AE66 3D210DE7"
+]
+},
+{
+"id": "wild_370",
+"title": "Wild Pok\u00e9mon: Whismur",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Whismur, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+370
+]
+],
+"tests": [
+{
+"wild": 370
+}
+],
+"encrypted": [
+"2ABC1EAC 7DE253D9"
+]
+},
+{
+"id": "wild_371",
+"title": "Wild Pok\u00e9mon: Loudred",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Loudred, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+371
+]
+],
+"tests": [
+{
+"wild": 371
+}
+],
+"encrypted": [
+"50DF8A97 E3F378E0"
+]
+},
+{
+"id": "wild_372",
+"title": "Wild Pok\u00e9mon: Exploud",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Exploud, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+372
+]
+],
+"tests": [
+{
+"wild": 372
+}
+],
+"encrypted": [
+"9CC7182E 4CF782FE"
+]
+},
+{
+"id": "wild_373",
+"title": "Wild Pok\u00e9mon: Clamperl",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Clamperl, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+373
+]
+],
+"tests": [
+{
+"wild": 373
+}
+],
+"encrypted": [
+"293308A2 5F703C4B"
+]
+},
+{
+"id": "wild_374",
+"title": "Wild Pok\u00e9mon: Huntail",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Huntail, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+374
+]
+],
+"tests": [
+{
+"wild": 374
+}
+],
+"encrypted": [
+"5CC9DE12 310E5374"
+]
+},
+{
+"id": "wild_375",
+"title": "Wild Pok\u00e9mon: Gorebyss",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gorebyss, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+375
+]
+],
+"tests": [
+{
+"wild": 375
+}
+],
+"encrypted": [
+"07AC671D 0A6A67F2"
+]
+},
+{
+"id": "wild_376",
+"title": "Wild Pok\u00e9mon: Absol",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Absol, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+376
+]
+],
+"tests": [
+{
+"wild": 376
+}
+],
+"encrypted": [
+"CD58902B B960EACA"
+]
+},
+{
+"id": "wild_377",
+"title": "Wild Pok\u00e9mon: Shuppet",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shuppet, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+377
+]
+],
+"tests": [
+{
+"wild": 377
+}
+],
+"encrypted": [
+"2AEA1E71 B140FB48"
+]
+},
+{
+"id": "wild_378",
+"title": "Wild Pok\u00e9mon: Banette",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Banette, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+378
+]
+],
+"tests": [
+{
+"wild": 378
+}
+],
+"encrypted": [
+"4344B2CC 9740E730"
+]
+},
+{
+"id": "wild_379",
+"title": "Wild Pok\u00e9mon: Seviper",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Seviper, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+379
+]
+],
+"tests": [
+{
+"wild": 379
+}
+],
+"encrypted": [
+"9917CDB2 7056B2BA"
+]
+},
+{
+"id": "wild_380",
+"title": "Wild Pok\u00e9mon: Zangoose",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Zangoose, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+380
+]
+],
+"tests": [
+{
+"wild": 380
+}
+],
+"encrypted": [
+"B76F859F EFC5E795"
+]
+},
+{
+"id": "wild_381",
+"title": "Wild Pok\u00e9mon: Relicanth",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Relicanth, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+381
+]
+],
+"tests": [
+{
+"wild": 381
+}
+],
+"encrypted": [
+"74F229CD 33D699AD"
+]
+},
+{
+"id": "wild_382",
+"title": "Wild Pok\u00e9mon: Aron",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Aron, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+382
+]
+],
+"tests": [
+{
+"wild": 382
+}
+],
+"encrypted": [
+"21B28B6D F42B11B3"
+]
+},
+{
+"id": "wild_383",
+"title": "Wild Pok\u00e9mon: Lairon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lairon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+383
+]
+],
+"tests": [
+{
+"wild": 383
+}
+],
+"encrypted": [
+"DC6C27E8 ECD295DD"
+]
+},
+{
+"id": "wild_384",
+"title": "Wild Pok\u00e9mon: Aggron",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Aggron, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+384
+]
+],
+"tests": [
+{
+"wild": 384
+}
+],
+"encrypted": [
+"7B42B012 AE524E18"
+]
+},
+{
+"id": "wild_385",
+"title": "Wild Pok\u00e9mon: Castform",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Castform, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+385
+]
+],
+"tests": [
+{
+"wild": 385
+}
+],
+"encrypted": [
+"840FBC11 2ADA1D0F"
+]
+},
+{
+"id": "wild_386",
+"title": "Wild Pok\u00e9mon: Volbeat",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Volbeat, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+386
+]
+],
+"tests": [
+{
+"wild": 386
+}
+],
+"encrypted": [
+"137DE49C DC63E010"
+]
+},
+{
+"id": "wild_387",
+"title": "Wild Pok\u00e9mon: Illumise",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Illumise, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+387
+]
+],
+"tests": [
+{
+"wild": 387
+}
+],
+"encrypted": [
+"4AE52063 614E3C6F"
+]
+},
+{
+"id": "wild_388",
+"title": "Wild Pok\u00e9mon: Lileep",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Lileep, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+388
+]
+],
+"tests": [
+{
+"wild": 388
+}
+],
+"encrypted": [
+"149AB11B 8CBCF051"
+]
+},
+{
+"id": "wild_389",
+"title": "Wild Pok\u00e9mon: Cradily",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Cradily, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+389
+]
+],
+"tests": [
+{
+"wild": 389
+}
+],
+"encrypted": [
+"93FC87C7 EE1E1F46"
+]
+},
+{
+"id": "wild_390",
+"title": "Wild Pok\u00e9mon: Anorith",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Anorith, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+390
+]
+],
+"tests": [
+{
+"wild": 390
+}
+],
+"encrypted": [
+"39FE66A7 63343AC3"
+]
+},
+{
+"id": "wild_391",
+"title": "Wild Pok\u00e9mon: Armaldo",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Armaldo, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+391
+]
+],
+"tests": [
+{
+"wild": 391
+}
+],
+"encrypted": [
+"C8C6D5BE AB273399"
+]
+},
+{
+"id": "wild_392",
+"title": "Wild Pok\u00e9mon: Ralts",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Ralts, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+392
+]
+],
+"tests": [
+{
+"wild": 392
+}
+],
+"encrypted": [
+"CA0D0347 D3D45D15"
+]
+},
+{
+"id": "wild_393",
+"title": "Wild Pok\u00e9mon: Kirlia",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kirlia, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+393
+]
+],
+"tests": [
+{
+"wild": 393
+}
+],
+"encrypted": [
+"481219D6 D7DF0A59"
+]
+},
+{
+"id": "wild_394",
+"title": "Wild Pok\u00e9mon: Gardevoir",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Gardevoir, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+394
+]
+],
+"tests": [
+{
+"wild": 394
+}
+],
+"encrypted": [
+"FE4F93EB 0F425E47"
+]
+},
+{
+"id": "wild_395",
+"title": "Wild Pok\u00e9mon: Bagon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Bagon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+395
+]
+],
+"tests": [
+{
+"wild": 395
+}
+],
+"encrypted": [
+"DB369FBF 9CFA3C7B"
+]
+},
+{
+"id": "wild_396",
+"title": "Wild Pok\u00e9mon: Shelgon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Shelgon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+396
+]
+],
+"tests": [
+{
+"wild": 396
+}
+],
+"encrypted": [
+"1773AB66 1CC51CBA"
+]
+},
+{
+"id": "wild_397",
+"title": "Wild Pok\u00e9mon: Salamence",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Salamence, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+397
+]
+],
+"tests": [
+{
+"wild": 397
+}
+],
+"encrypted": [
+"01A9F4E2 A75400A9"
+]
+},
+{
+"id": "wild_398",
+"title": "Wild Pok\u00e9mon: Beldum",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Beldum, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+398
+]
+],
+"tests": [
+{
+"wild": 398
+}
+],
+"encrypted": [
+"A8763726 59020D67"
+]
+},
+{
+"id": "wild_399",
+"title": "Wild Pok\u00e9mon: Metang",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Metang, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+399
+]
+],
+"tests": [
+{
+"wild": 399
+}
+],
+"encrypted": [
+"88388EF0 329F8635"
+]
+},
+{
+"id": "wild_400",
+"title": "Wild Pok\u00e9mon: Metagross",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Metagross, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+400
+]
+],
+"tests": [
+{
+"wild": 400
+}
+],
+"encrypted": [
+"B9A0B03A A1054FF4"
+]
+},
+{
+"id": "wild_401",
+"title": "Wild Pok\u00e9mon: Regirock",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Regirock, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+401
+]
+],
+"tests": [
+{
+"wild": 401
+}
+],
+"encrypted": [
+"7C7C1496 7E6BB02D"
+]
+},
+{
+"id": "wild_402",
+"title": "Wild Pok\u00e9mon: Regice",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Regice, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+402
+]
+],
+"tests": [
+{
+"wild": 402
+}
+],
+"encrypted": [
+"1E78B119 A3ECF1F4"
+]
+},
+{
+"id": "wild_403",
+"title": "Wild Pok\u00e9mon: Registeel",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Registeel, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+403
+]
+],
+"tests": [
+{
+"wild": 403
+}
+],
+"encrypted": [
+"A452C892 CE4E0111"
+]
+},
+{
+"id": "wild_404",
+"title": "Wild Pok\u00e9mon: Kyogre",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Kyogre, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+404
+]
+],
+"tests": [
+{
+"wild": 404
+}
+],
+"encrypted": [
+"C8E17608 4386D1C3"
+]
+},
+{
+"id": "wild_405",
+"title": "Wild Pok\u00e9mon: Groudon",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Groudon, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+405
+]
+],
+"tests": [
+{
+"wild": 405
+}
+],
+"encrypted": [
+"39C78907 3814C2E0"
+]
+},
+{
+"id": "wild_406",
+"title": "Wild Pok\u00e9mon: Rayquaza",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Rayquaza, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+406
+]
+],
+"tests": [
+{
+"wild": 406
+}
+],
+"encrypted": [
+"F5E36E5E CFCDF0F0"
+]
+},
+{
+"id": "wild_407",
+"title": "Wild Pok\u00e9mon: Latias",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Latias, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+407
+]
+],
+"tests": [
+{
+"wild": 407
+}
+],
+"encrypted": [
+"DE293378 1BEE391D"
+]
+},
+{
+"id": "wild_408",
+"title": "Wild Pok\u00e9mon: Latios",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Latios, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+408
+]
+],
+"tests": [
+{
+"wild": 408
+}
+],
+"encrypted": [
+"AB8A705F 3A30F6D8"
+]
+},
+{
+"id": "wild_409",
+"title": "Wild Pok\u00e9mon: Jirachi",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Jirachi, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+409
+]
+],
+"tests": [
+{
+"wild": 409
+}
+],
+"encrypted": [
+"D701BCFD B7D4FD1C"
+]
+},
+{
+"id": "wild_410",
+"title": "Wild Pok\u00e9mon: Deoxys",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Deoxys, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+410
+]
+],
+"tests": [
+{
+"wild": 410
+}
+],
+"encrypted": [
+"921B908A 24D8CB83"
+]
+},
+{
+"id": "wild_411",
+"title": "Wild Pok\u00e9mon: Chimecho",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "Every wild Pok\u00e9mon is Chimecho, at the level the place gives.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code (above), on its own."
+],
+"raw": [
+[
+36732150,
+411
+]
+],
+"tests": [
+{
+"wild": 411
+}
+],
+"encrypted": [
+"D0ED151F 60B2ADE0"
+]
 }
 ]
 }

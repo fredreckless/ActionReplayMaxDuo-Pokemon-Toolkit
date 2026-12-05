@@ -46,6 +46,10 @@ def entries(game):
         status = "tested" if r.get("ok") else "untested"
         if c["id"] == "master":
             status = "master"
+        if c["id"] == "wild_master":                 # (every wild modifier test ran with it)
+            wins = [v for k, v in res.items() if k.startswith("wild_") and v.get("ok")]
+            if wins:
+                status, r = "tested", dict(how=f"every wild modifier test ran with it ({len(wins)} species met)", when=wins[0]["when"])
         out.append(dict(id=c["id"], title=c["title"], category=c["category"], summary=c["summary"],
                         notes=c["notes"], encrypted=c["encrypted"], status=status,
                         how=f"{r.get('how', '')}, {r.get('when', '')}" if r else ""))
@@ -153,6 +157,12 @@ summary: {total} Action Replay codes for the five Gen 3 Pokémon games, {tested}
 {rows}
 
 ## How the codes are made
+
+## Wild Pokémon modifiers
+
+Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For LeafGreen v1.1 the routine sits 0x14 bytes later than in FireRed, so its master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
+
+## How the other codes are made
 
 Most are generated from the games' own layout, as pret's decompilations show it: where each game keeps its PC items, its flags, its Pokédex and the rest. Ruby and Sapphire keep their save data at fixed addresses, so their codes are plain writes. Emerald, FireRed and LeafGreen move their save data around while you play, so their codes write through the game's own pointer to it (Datel's pointer codes), and work wherever it is. Money and coins in those three are encrypted with a key that changes for every save, which no code can know, so they aren't here.
 

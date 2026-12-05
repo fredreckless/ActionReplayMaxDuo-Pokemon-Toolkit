@@ -126,6 +126,22 @@ def build(game):
         W.w16(1, f["vars"] + 2 * (f["repel_var"] - 0x4000), 250), [expect(1, f["vars"] + 2 * (f["repel_var"] - 0x4000), 2, 250)],
         summary="Use one Repel and it lasts as long as the code is on: no weaker wild Pokémon.",
         notes=["Use a Repel first: the code keeps its step count topped up."])
+    # wild Pokemon modifiers: their own master code, hooked where the game makes the wild Pokemon, and the
+    # species written to the stack slot it reads (the community's method: see the page's credits)
+    from wildtest import wild_for, species_list
+    w = wild_for(game)
+    add("wild_master", "Wild Pokémon modifier: its own master code", "Wild Pokémon (modifier)",
+        [(0xC4000000 | (w["hook"] & 0x1FFFFFF), C.MASTER_VALUE)], [],
+        summary="Use this master code instead of the usual one, with one species code below. Then walk in tall grass, "
+                "surf or fish: every wild Pokémon is that species.",
+        notes=["Don't switch on the usual master code or other codes with it.",
+               "It works where the game makes every Pokémon, so while it's on, trainers' Pokémon and gifts become that species too. Switch it off when you've caught what you wanted.",
+               "Credit: this method (a master code hooked inside the wild-encounter routine) was published by the "
+               "Action Replay community in 2004-05, for example on SuperCheats; the codes here follow it for every species."])
+    for sid, name in species_list():
+        add(f"wild_{sid}", f"Wild Pokémon: {name.title()}", "Wild Pokémon (modifier)", [C.write_code(w["stack"], 1, sid)],
+            [dict(wild=sid)], summary=f"Every wild Pokémon is {name.title()}, at the level the place gives.",
+            notes=["Needs the wild Pokémon modifier's own master code (above), on its own."])
     if not f["encrypted_money"]:
         add("money_max", "Money: ¥999,999", "Money and coins", W.w32(1, f["money"], 999999), [expect(1, f["money"], 4, 999999)])
         add("coins_max", "Coins: 9,999", "Money and coins", W.w16(1, f["coins"], 9999), [expect(1, f["coins"], 2, 9999)])
