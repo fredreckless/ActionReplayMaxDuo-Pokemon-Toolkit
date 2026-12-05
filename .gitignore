@@ -50,3 +50,6 @@ site/content/lab-*.md
 virtual/third_party/
 virtual/mgba/build/
 virtual/runner/build/
+*.mb
+lobby.elf
+lobby_rehearsal/

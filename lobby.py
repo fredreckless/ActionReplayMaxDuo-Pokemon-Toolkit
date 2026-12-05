@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""lobby.py - the Pokemon Centre lobby: a multiboot program for a GBA with no cartridge (docs/LOBBY.md).
+
+You're inside a Pokemon Centre you can't leave, with the team you choose here, and the Cable Club's Trade
+Center links to English Ruby or Sapphire on another GBA. The DUO sends the program over the link cable;
+the same cable then joins the two GBAs.
+
+    python lobby.py --pk3 A.pk3 [B.pk3 ... up to 6] --logo-from RUBY.gba         (builds lobby.mb)
+    python lobby.py --pk3 A.pk3 ... --logo-from RUBY.gba --send                  (and sends it with the DUO)
+
+--logo-from: your own cartridge's ROM file (a dump made with duo_rom.py --whole will do). Every multiboot
+program's header must carry Nintendo's logo, which isn't kept in this project, so it's copied from yours
+into the program you build. The .mb file stays on your PC.
+
+Needs LLVM (clang, ld.lld, llvm-objcopy, llvm-nm), as the toolkit's other GBA programs do.
+"""
+import argparse, os, subprocess, sys, tempfile, zlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROGRAMS = os.path.join(HERE, "firmware", "programs")
+sys.path.insert(0, os.path.join(HERE, "firmware"))
+sys.path.insert(0, HERE)
+
+LOAD_AT = 0x02000000
+NINTENDO_LOGO_CRC = 0xD0BEB55E
+MAX_IMAGE = 0x3FF40 + 0xC0
+
+
+def _tool(name):
+    import programs
+    return programs._tool(name)
+
+
+def compile_lobby(keep_elf=None):
+    """The program (bytes, loaded at 0x02000000) and its symbols."""
+    import programs, thumbcheck
+    with tempfile.TemporaryDirectory() as work:
+        o1, o2, elf, binf = (os.path.join(work, f) for f in ("lobby.o", "crt0.o", "lobby.elf", "lobby.bin"))
+        flags = ["--target=armv4t-none-eabi", "-mthumb", "-Os", "-ffreestanding", "-fno-builtin", "-nostdlib",
+                 "-fno-pic", "-Wall", "-Werror", "-I", PROGRAMS]
+        subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "lobby.c"), "-o", o1], check=True)
+        subprocess.run([_tool("clang"), "--target=armv4t-none-eabi", "-c", os.path.join(PROGRAMS, "lobby_crt0.s"),
+                        "-o", o2], check=True)
+        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby.ld"), o2, o1, "-o", elf], check=True)
+        subprocess.run([_tool("llvm-objcopy"), "-O", "binary", elf, binf], check=True)
+        nm = subprocess.run([_tool("llvm-nm"), elf], capture_output=True, text=True, check=True).stdout
+        dis = subprocess.run([_tool("llvm-objdump"), "-d", "--triple=thumbv4t-none-eabi", "--section=.image", elf],
+                             capture_output=True, text=True, check=True).stdout
+        image = open(binf, "rb").read()
+        if keep_elf:
+            import shutil; shutil.copy(elf, keep_elf)
+    syms = {p[2]: int(p[0], 16) for p in (l.split() for l in nm.splitlines()) if len(p) == 3}
+    # ARM7TDMI: Thumb-1 only (the header's few ARM instructions are checked by eye: b, mov, msr, ldr, add, bx)
+    import re
+    bad = []
+    start, end = syms["lobby_main"] & ~1, syms["__snap_start"]
+    for line in dis.splitlines():
+        m = re.match(r"\s*([0-9a-f]+):\s+((?:[0-9a-f]{4} ?)+)\s+(\S+)", line)
+        if not m or m.group(3).startswith(".") or int(m.group(1), 16) < syms.get("_start_arm", 0) + 0x40:
+            continue
+        mnem, size = m.group(3).split(".")[0], len(m.group(2).replace(" ", "")) // 2
+        if mnem not in thumbcheck.THUMB1 | {"adcs"} or (size == 4 and mnem != "bl"):
+            bad.append(line.strip())
+    if bad:
+        raise SystemExit("lobby: not ARM7TDMI-compatible:\n  " + "\n  ".join(bad[:20]))
+    return bytearray(image), syms
+
+
+def build(pk3_paths, logo_from, keep_elf=None):
+    import duo_events as E
+    raws = [open(p, "rb").read() for p in pk3_paths]
+    if not 1 <= len(raws) <= 6:
+        raise SystemExit("The lobby's team is 1 to 6 Pokemon: give one to six .pk3 files.")
+    for p, raw in zip(pk3_paths, raws):
+        f, problems = E.parse_pk3(raw)
+        if problems:
+            raise SystemExit(f"{os.path.basename(p)}: " + "; ".join(problems))
+        E.uprint(f"  {os.path.basename(p)}: {E.describe_pk3(f)}")
+    image, syms = compile_lobby(keep_elf)
+    blob = E.build_trade_blob(raws, 0)
+    at = syms["blob_words"] - LOAD_AT
+    image[at:at + len(blob)] = blob
+    rom = open(logo_from, "rb").read(0xC0)
+    logo = rom[4:4 + 156]
+    if zlib.crc32(logo) != NINTENDO_LOGO_CRC:
+        raise SystemExit(f"{os.path.basename(logo_from)} doesn't start with a GBA cartridge header (no logo found).")
+    image[4:4 + 156] = logo
+    image[0xBD] = (-(sum(image[0xA0:0xBD]) + 0x19)) & 0xFF
+    image += bytes(-len(image) % 16)
+    if len(image) > MAX_IMAGE:
+        raise SystemExit(f"The lobby is {len(image)} bytes: more than a multiboot program can be.")
+    return bytes(image)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 epilog="\n".join(__doc__.splitlines()[2:]))
+    ap.add_argument("--pk3", nargs="+", required=True, help="the team: 1 to 6 .pk3 files (the first is shown as the trainer)")
+    ap.add_argument("--logo-from", required=True, help="your own GBA ROM file, for the header's logo")
+    ap.add_argument("--out", default=os.path.join(HERE, "lobby.mb"), help="where to write the program (default lobby.mb)")
+    ap.add_argument("--elf", help=argparse.SUPPRESS)          # (tests: keep the linked program, for its symbols)
+    ap.add_argument("--send", action="store_true", help="then send it with the DUO (python duo_events.py multiboot FILE --send)")
+    a = ap.parse_args(argv)
+    image = build(a.pk3, a.logo_from, a.elf)
+    open(a.out, "wb").write(image)
+    print(f"Built {a.out}: {len(image):,} bytes ({len(image) / 1024:.1f} KB of the 256 KB a multiboot program may use).")
+    if a.send:
+        print("Sending it with the DUO: link cable from the DUO's GBA (purple plug) to the other GBA, which has no cartridge.")
+        return subprocess.call([sys.executable, os.path.join(HERE, "duo_events.py"), "multiboot", a.out, "--send"])
+    print("Send it with:  python duo_events.py multiboot " + os.path.basename(a.out) + " --send")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

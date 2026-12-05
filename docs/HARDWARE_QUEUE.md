@@ -43,6 +43,12 @@ When a test has been done, move it to "Done" with the date and what was seen (or
 | Berry Blender, the DUO leading, two blends (Japanese Emerald) | **fail** | The second blend stuck at the berries: the berries crossed, then the game waited | **Likely cause (simulator):** a game with one more "ready" barrier round its save than English Emerald (the source we have) leaves the DUO asking for the berries before the game's blend has begun; the game then clears them and waits - the same record as yours, down to the game sending its previous berry. The DUO now asks again if no blend starts 15 s after the berries cross. **Retest** `blender --blends 2` with the DUO leading |
 | Record Mixing, Japanese Emerald | **no base** | Mixed and saved, no error; the base didn't appear | **Explained:** Japanese Emerald mixes with international Emerald but not international Ruby (Bulbapedia's table); to Emerald the DUO is a Ruby player with an English-layout record. **Built, 19 November:** `mix --base FILE.sb3 --layout emerald` makes the DUO an Emerald player sending Emerald's own record (simulator: 26 rounds, the base filed, the save in step). **Retest** with Japanese Emerald; the workshop's whole-record tab now has a Layout choice too |
 
+**New to try (5 December):**
+
+| Test | Command | What to look for |
+|---|---|---|
+| The Pokémon Centre lobby (docs/LOBBY.md): send it to a GBA with no cartridge (the DUO's GBA on the purple end), then start Ruby from the DUO's menu and trade at the Trade Center. Back up Ruby's save first | `python lobby.py --pk3 A.pk3 B.pk3 --logo-from RUBY.gba --send` | The empty GBA shows the Pokémon Centre; the doors send you back; the clerk waits for the other GBA; Ruby's attendant links; both sit; the lobby shows both Pokémon and asks; A trades, B cancels ("The trade has been canceled." in Ruby); after each visit both leave the room and the lobby says what it received |
+
 **New to try (19 November, night):**
 
 | Test | Command | What to look for |

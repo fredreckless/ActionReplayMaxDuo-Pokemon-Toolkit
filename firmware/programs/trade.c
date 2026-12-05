@@ -21,7 +21,10 @@
  *   - back in the room (0x1111) after the trade screen: we walk back to the door and leave (23),
  *     or follow the player out, so the game warps out and closes the link cleanly;
  *   - 0x5FFF answered, as always.
- * The PC loads: party count, our pick, trainer name and ID, 6 x 100-byte party, 220-byte mail. */
+ * The PC loads: party count, our pick, trainer name and ID, 6 x 100-byte party, 220-byte mail.
+ *
+ * Built with -DLOBBY it is the link engine of lobby.c (the Pokemon Centre multiboot program): no PC
+ * and no firmware, the blob baked in, one trade a visit, and the player says yes or no. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -107,6 +110,9 @@ static u8 game_player[60];
 /* the trade's own story */
 static u32 traded, declined, partner_pick, have_partner_pick, room_keys_seen, walk_frame;   /* traded: how many */
 static u32 cur_pick;
+#ifdef LOBBY
+static u32 lobby_answer, lobby_cancel, master_wait_yes;     /* lobby.c: the player's yes (1) or no (2) */
+#endif
 static u32 requests_answered, blocks_from_game, barriers, scene_ready_seen, said_ready;
 static u32 menu_timer, sent_choice, sent_yes, master_sent_dddd, game_choice, game_choice_seen;
 static u32 game_said, game_said_seen;     /* the game's last menu message (as master we decide) */
@@ -312,7 +318,11 @@ static void game_block(u32 size)          /* a whole block from the game has arr
         player_pending = 0;
         if (game_lp_type == LT_ROOM && state < ST_ROOM) state = ST_ROOM;
         if (game_lp_type == LT_TRADE) {                          /* the trade screen: another, or out */
+#ifdef LOBBY
+            state = (traded || declined || lobby_cancel) ? ST_LEAVING : ST_PARTIES;
+#else
             state = (cur_pick >= PARTY_COUNT || declined) ? ST_LEAVING : ST_PARTIES;
+#endif
             if (state == ST_PARTIES) have_partner_pick = 0;
         }
         if (game_lp_type == LT_SCENE) state = ST_SCENE;
@@ -379,7 +389,9 @@ static void process_command(void)
         if (state == ST_SAVING) {                                /* the trade is saved: swap our copy too */
             state = ST_TRADED; traded++;
             memcpy(PARTY + 100 * OUR_PICK, game_party + 100 * partner_pick, 100);
+#ifndef LOBBY
             cur_pick++;                                          /* next time, the next event Pokemon */
+#endif
         }
         break;
     }
@@ -405,15 +417,25 @@ static void each_cycle(void)              /* once a command cycle (a frame): the
     if (game_lp_type == LT_TRADE && game_blocks_total >= 5 && state >= ST_PARTIES && state <= ST_DECLINED) {
         if (state == ST_PARTIES) { state = ST_MENU; menu_timer = 0; }
         menu_timer++;
+#ifdef LOBBY
+        int leaving = traded || declined || lobby_cancel;    /* (the lobby: one trade a visit) */
+#else
         int leaving = cur_pick >= PARTY_COUNT || declined;
+#endif
         if (!is_master) {
             if (!sent_choice && menu_timer > 60) {
                 send_msg(leaving ? 0xEEAA : 0xAABB, OUR_PICK);
                 sent_choice = 1;
                 if (!leaving) state = ST_CHOSEN;
+#ifdef LOBBY
+            } else if (have_partner_pick && !sent_yes && !leaving && menu_timer > 150 && lobby_answer) {
+                send_msg(lobby_answer == 1 ? 0xBBBB : 0xBBCC, 0);   /* the player's own yes or no */
+                sent_yes = 1;
+#else
             } else if (have_partner_pick && !sent_yes && !leaving && menu_timer > 150) {
                 send_msg(0xBBBB, 0);
                 sent_yes = 1;
+#endif
             }
         } else {
             /* as master: the game proposes, we decide */
@@ -427,12 +449,24 @@ static void each_cycle(void)              /* once a command cycle (a frame): the
                     send_msg(0xEECC, 0);                         /* we've chosen CANCEL */
                 } else if (game_said == 0xEEAA) {
                     send_msg(0xEEBB, 0); leave_agreed = 1;
+#ifdef LOBBY
+                } else if (game_said == 0xBBBB && master_sent_dddd) {
+                    master_wait_yes = 1;                         /* the player decides (below) */
+#else
                 } else if (game_said == 0xBBBB && master_sent_dddd) {
                     send_msg(0xCCDD, 0); state = ST_AGREED;
+#endif
                 } else if (game_said == 0xBBCC) {
                     send_msg(0xDDEE, 0); declined = 1; state = ST_DECLINED;
                 }
             }
+#ifdef LOBBY
+            if (master_wait_yes && lobby_answer && !tx_on) {
+                master_wait_yes = 0;
+                if (lobby_answer == 1) { send_msg(0xCCDD, 0); state = ST_AGREED; }
+                else { send_msg(0xDDEE, 0); declined = 1; state = ST_DECLINED; }
+            }
+#endif
         }
     }
     if (game_lp_type == LT_SCENE && state == ST_SCENE) {
@@ -528,6 +562,7 @@ static void on_transfer(void)
     SIOMLT_SEND = loaded;
 }
 
+#ifndef LOBBY
 /* ------------------------------------------------------------------ the DUO's screen */
 /* A log line costs the GBA over a frame (the firmware redraws, then waits for the next frame), and
  * a link session can't spare one: the game would read stale words. So each line waits for a moment
@@ -670,3 +705,4 @@ u32 start(api_t *api)
     REG_IE = saved_ie;
     return state | transfers << 8;
 }
+#endif /* LOBBY */

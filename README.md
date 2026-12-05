@@ -215,6 +215,16 @@ A trade is one for one. **Whatever you give is kept** as a `.pk3` in a `received
 
 **On the DUO's own screen** you'll see short lines about what it's playing and how far it has got ("Playing: trade partner", "Offering JIRACHI", "Traded and saved"…). They appear between the link's stages, never during one, because drawing a line costs the GBA over a frame, which a link can't spare. Mystery Gift is stricter still, as the wireless link must never wait: its lines ("Playing: Wireless Adapter", "Wonder Card loaded", "Waiting for the game", "Card sent: the game saves") appear only before the game has said a word, and after the tool has stopped the program.
 
+## A Pokémon Centre you can't leave
+
+`lobby.py` builds a small program of our own for a GBA with **no cartridge**: the DUO sends it over the link cable, and that GBA wakes up in a Pokémon Centre whose doors won't open. Its nurse heals your team, and its Cable Club takes you to the Trade Center to trade with English Ruby or Sapphire on the other GBA, over the same cable. The team is the `.pk3` files you choose when you build it.
+
+```
+python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --send
+```
+
+`--logo-from` is your own ROM file: every multiboot program needs Nintendo's logo in its header, and this project doesn't keep a copy. How to set up the two GBAs, and how it was tested: [docs/LOBBY.md](docs/LOBBY.md). **Status:** tested end to end in the Virtual DUO with Ruby (trades both ways, a "no", three visits in a row); hardware next.
+
 ## The GameCube discs' Jirachi, without a GameCube
 
 The Colosseum Bonus Disc's WISHMKR Jirachi, two unused Jirachi on the same disc (METEOR, and Japan's
