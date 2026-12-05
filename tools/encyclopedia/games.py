@@ -32,3 +32,27 @@ FAMILY = {
 }
 
 DEX_BYTES = 52           # (386 + 1 bits, rounded up to whole bytes: pret's DEX_FLAGS_NO / NUM_DEX_FLAG_BYTES)
+
+
+# Each revision's hooks: the usual master code's (where the game reads the keys) and the wild Pokémon
+# modifier's (inside CreateBoxMon). Found by rebuilding every English revision from pret's source (the
+# rebuilt v1.1 Ruby and Sapphire, v1.0 FireRed and v1.1 LeafGreen match our cartridge copies byte for byte)
+# and comparing: Ruby and Sapphire have both hooks, and every memory address, the same in all three
+# revisions; FireRed and LeafGreen have every memory address the same in both, but v1.1's code sits 0x14
+# bytes later, so both hooks move. Emerald had one English release.
+_RS = {r: dict(hook=0x08000430, wild=0x0803A82A) for r in (0, 1, 2)}
+_FRLG = {0: dict(hook=0x080005F0, wild=0x0803DAE6), 1: dict(hook=0x08000604, wild=0x0803DAFA)}
+REVISIONS = {"ruby": _RS, "sapphire": _RS, "emerald": {0: dict(hook=0x080005EC, wild=0x08067BDE)},
+             "firered": _FRLG, "leafgreen": _FRLG}
+TESTED_REV = {g: v["rev"] for g, v in GAMES.items()}       # the revision of our own copy of each game
+VNAME = lambda rev: f"v1.{rev}"
+
+import os as _os
+for _g in GAMES:                                            # ENCYC_REV_<GAME>=n: test another revision
+    _r = _os.environ.get(f"ENCYC_REV_{_g.upper()}")
+    if _r is not None and int(_r) != GAMES[_g]["rev"]:
+        GAMES[_g] = dict(GAMES[_g], rev=int(_r), hook=REVISIONS[_g][int(_r)]["hook"])
+
+def results_name(game):
+    rev = GAMES[game]["rev"]
+    return f"{game}.results.json" if rev == TESTED_REV[game] else f"{game}.rev{rev}.results.json"

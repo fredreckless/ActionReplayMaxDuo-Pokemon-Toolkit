@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import validate as V, wildtest as W
 import duo_codes as C, savegen
-from games import GAMES, FAMILY
+from games import GAMES, FAMILY, REVISIONS, TESTED_REV, VNAME, results_name
 
 ORIG_HOOK = {k: v["hook"] for k, v in GAMES.items()}     # (WildGame swaps in the wild modifier's hook)
 SC, PC, RD = "SuperCheats", "PokemonCoders", "Retro Dodo"
@@ -87,6 +87,19 @@ def put_on(g, lines):
     g.run(10)
 
 def test_one(game, cid, lines, t, ours):
+    rev = GAMES[game]["rev"]
+    if "same_as" in t and rev != TESTED_REV[game]:          # another revision: the same code, tested there?
+        theirs = [x for x in raw(lines) if x[1] != C.ID_VALUE]
+        if t["same_as"] in ("master", "wild_master"):
+            want = REVISIONS[game][rev]["hook" if t["same_as"] == "master" else "wild"]
+            ok = C.master_hook(theirs[0][0]) == want
+            return ok, (f"its hook is {VNAME(rev)}'s" if ok else
+                        f"it hooks {C.master_hook(theirs[0][0]):#x}; {VNAME(rev)} needs {want:#x}")
+        mine = [tuple(x) for x in ours[t["same_as"]]["raw"]]
+        res = json.load(open(os.path.join(V.DATA, results_name(game)))).get(t["same_as"], {})
+        ok = theirs == mine and res.get("ok", False)
+        return ok, (f"decodes to exactly our code '{t['same_as']}', which passed on {VNAME(rev)}" if ok else
+                    f"our matching code hasn't passed on {VNAME(rev)}")
     if "same_as" in t:
         mine = [tuple(x) for x in ours[t["same_as"]]["raw"]]
         theirs = [x for x in raw(lines) if x[1] != C.ID_VALUE]
@@ -119,8 +132,7 @@ def test_one(game, cid, lines, t, ours):
             got = int.from_bytes(g.read(a, 2), "little")
             ok = got == 250
             return ok, ("with it as the master code, a test code ran" if ok else
-                        "with it as the master code, no code ran on our LeafGreen (v1.1): it hooks 0x080005F0, "
-                        "which suits v1.0; v1.1 needs 0x08000604")
+                        f"with it as the master code, no code ran on {VNAME(GAMES[game]['rev'])}")
         if "wtw" in t:
             grp, num, x, y = t["wtw"]
             for _ in range(3000):
@@ -180,9 +192,11 @@ def main(argv):
             ok, how = test_one(game, cid, lines, t, ours)
         except Exception as e:
             ok, how = False, f"test error: {e}"
-        done[f"{game}:{cid}"] = dict(game=game, id=cid, title=title, lines=lines, source=src, url=url, ok=ok, how=how,
-                                     when=time.strftime("%Y-%m-%d"))
-        print(f"{'PASS' if ok else 'FAIL'} {game} {title}: {how}", flush=True)
+        rev = GAMES[game]["rev"]
+        key = f"{game}:{cid}" if rev == TESTED_REV[game] else f"{game}@{rev}:{cid}"
+        done[key] = dict(game=game, rev=rev, id=cid, title=title, lines=lines, source=src, url=url, ok=ok, how=how,
+                         when=time.strftime("%Y-%m-%d"))
+        print(f"{'PASS' if ok else 'FAIL'} {game} {VNAME(rev)} {title}: {how}", flush=True)
         json.dump(done, open(out, "w"), indent=0)
 
 if __name__ == "__main__":

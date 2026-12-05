@@ -8,9 +8,9 @@
 "codes": [
 {
 "id": "master",
-"title": "Master code (must be on)",
+"title": "Master code for v1.1 (must be on)",
 "category": "Master code",
-"summary": "Every other code needs this one switched on with it.",
+"summary": "For LeafGreen v1.1. Every other code needs your version's master code switched on with it.",
 "notes": [],
 "raw": [
 [
@@ -21,6 +21,23 @@
 "tests": [],
 "encrypted": [
 "E6A003D6 8110DDD5"
+]
+},
+{
+"id": "master_rev0",
+"title": "Master code for v1.0 (must be on)",
+"category": "Master code",
+"summary": "For LeafGreen v1.0. Every other code needs your version's master code switched on with it.",
+"notes": [],
+"raw": [
+[
+3288335856,
+33793
+]
+],
+"tests": [],
+"encrypted": [
+"72BC6DFB E9CA5465"
 ]
 },
 {
@@ -11993,8 +12010,28 @@
 ]
 },
 {
+"id": "wild_master_rev0",
+"title": "Wild Pok\u00e9mon modifier: its own master code, for v1.0",
+"category": "Wild Pok\u00e9mon (modifier)",
+"summary": "For LeafGreen v1.0: use it instead of the usual master code, with one species or level code.",
+"notes": [
+"Don't switch on the usual master code or other codes with it.",
+"Trainers' Pok\u00e9mon and gifts become that species too while it's on."
+],
+"raw": [
+[
+3288586982,
+33793
+]
+],
+"tests": [],
+"encrypted": [
+"99E7EAF8 8C6931C9"
+]
+},
+{
 "id": "wild_master",
-"title": "Wild Pok\u00e9mon modifier: its own master code",
+"title": "Wild Pok\u00e9mon modifier: its own master code, for v1.1",
 "category": "Wild Pok\u00e9mon (modifier)",
 "summary": "Use this master code instead of the usual one, with one species code below. Then walk in tall grass, surf or fish: every wild Pok\u00e9mon is that species.",
 "notes": [

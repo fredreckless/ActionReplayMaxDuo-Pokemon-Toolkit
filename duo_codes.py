@@ -48,7 +48,9 @@ FW_T1, FW_T2 = 0x0800EF4C, 0x0802E354 + (0x03002138 - 0x03002088)
 HOOKS = {("BPEE", None): 0x080005EC, ("BPEJ", None): 0x080005EC, ("BPED", None): 0x080005EC,
          ("BPEF", None): 0x080005EC, ("BPES", None): 0x080005EC, ("BPEI", None): 0x080005EC,
          ("BPRE", 0): 0x080005F0, ("BPGE", 1): 0x08000604,
-         ("AXVE", 1): 0x08000430, ("AXVE", 2): 0x08000430, ("AXPE", 1): 0x08000430, ("AXVJ", None): 0x08000434,
+         ("BPRE", 1): 0x08000604, ("BPGE", 0): 0x080005F0,           # (from pret rebuilds, Dec 2026)
+         ("AXVE", 0): 0x08000430, ("AXVE", 1): 0x08000430, ("AXVE", 2): 0x08000430,
+         ("AXPE", 0): 0x08000430, ("AXPE", 1): 0x08000430, ("AXPE", 2): 0x08000430, ("AXVJ", None): 0x08000434,
          ("AXVS", None): 0x08000564, ("AXVD", None): 0x08000564, ("AXVF", None): 0x08000564,
          ("AXVI", None): 0x08000564}
 HOOK_PATTERN = re.compile(rb"\x00\xb5.\x48\x01\x88.\x4a\x10\x1c\x03\x1c\x4b\x40", re.S)

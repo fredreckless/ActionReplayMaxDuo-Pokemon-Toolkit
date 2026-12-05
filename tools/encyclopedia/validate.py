@@ -15,7 +15,7 @@ os.environ.setdefault("VDUO_PAUSED", "1")
 os.environ.setdefault("ACTIONREPLAY_NO_LOG", "1")
 import maxduo_saves as M, duo_codes as C, savegen, profiles
 from vduo import Runner
-from games import GAMES, FAMILY
+from games import GAMES, FAMILY, results_name
 
 BLOCK_LIST = 0x20000 + 0x9C0                     # the code list in the DUO's flash (docs/AR_ENGINE.md)
 DATA = os.path.join(ROOT, "site", "data", "encyclopedia")
@@ -26,6 +26,21 @@ def path(kind, game):
         raise SystemExit(f"set ENCYC_{kind}_{game.upper()} to your {GAMES[game]['title']} {kind.lower()}")
     return v
 
+def map_profile(game, mapfile):
+    """A rebuilt revision's profile: our own copy's, with every address in its pret build's .elf (ENCYC_MAP_<GAME>)."""
+    import re
+    base = {"AXVE": profiles.RubyEnglish11, "AXPE": profiles.derived("AXPE", 1), "BPRE": profiles.derived("BPRE", 0),
+            "BPGE": profiles.LeafGreenEnglish11}[GAMES[game]["code"]]
+    import subprocess
+    syms = {}
+    for line in subprocess.run(["arm-none-eabi-nm", mapfile], capture_output=True, text=True, check=True).stdout.split("\n"):
+        parts = line.split()
+        if len(parts) == 3:
+            syms.setdefault(parts[2], int(parts[0], 16))
+    sym = {k: (syms.get(k, v) if v is not None else None) for k, v in base.sym.items()}
+    attrs = {k: syms[k] for k in dir(base) if k in syms and isinstance(getattr(base, k), int)}
+    return type(f"{base.__name__}_rebuilt", (base,), dict(attrs, sym=sym))
+
 class Game:
     def __init__(self, game, log=print):
         self.game, self.log = game, log
@@ -33,7 +48,8 @@ class Game:
         rom, sav = path("ROM", game), path("SAV", game)
         tmp = f"/tmp/encyc_{game}_{os.getpid()}.sav"
         open(tmp, "wb").write(open(sav, "rb").read())
-        self.p = profiles.for_rom(rom)
+        mp = os.environ.get(f"ENCYC_MAP_{game.upper()}")
+        self.p = map_profile(game, mp) if mp else profiles.for_rom(rom)
         self.v = Runner(duo_fw=os.environ["VDUO_FW"], slot=rom, slot_save=tmp,
                         slot_type=os.environ.get("ENCYC_SAVETYPE", "sanyo"), wait_for_hello=True)
         threading.Thread(target=lambda: [None for _ in self.v.p.stderr], daemon=True).start()
@@ -121,7 +137,7 @@ class Game:
 def main(argv):
     game, only = argv[0], set(argv[1:])
     data = json.load(open(os.path.join(DATA, f"{game}.json")))
-    out_path = os.path.join(DATA, f"{game}.results.json")
+    out_path = os.path.join(DATA, results_name(game))
     results = json.load(open(out_path)) if os.path.exists(out_path) else {}
     g = Game(game)
     try:

@@ -10,17 +10,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import validate as V
 import duo_codes as C, duo_events as E, savegen
-from games import GAMES
+from games import GAMES, REVISIONS, results_name
 
 WILD = {"rs": dict(hook=0x0803A82A, stack=0x03007D22, enemy=0x030045C0, grass=(0, 16, 5, 15)),
         "e": dict(hook=0x08067BDE, stack=0x03007CF6, enemy=0x02024744, grass=(0, 16, 5, 15)),
         "frlg": dict(hook=0x0803DAE6, stack=0x03007CEE, enemy=0x0202402C, grass=(3, 19, 12, 8))}
 
-HOOK_OVERRIDE = {"leafgreen": 0x0803DAFA}       # LeafGreen v1.1: the same code as FireRed's, 0x14 bytes later
+HOOK_OVERRIDE = {}          # (a hook to use instead of the revision's own: harvest.py's tests)
 
 def wild_for(game):
     w = dict(WILD[GAMES[game]["family"]])
-    w["hook"] = HOOK_OVERRIDE.get(game, w["hook"])
+    w["hook"] = HOOK_OVERRIDE.get(game, REVISIONS[game][GAMES[game]["rev"]]["wild"])
     return w
 
 class WildGame(V.Game):
@@ -92,7 +92,7 @@ def main(argv):
         return levels(argv[1:])
     game, only = argv[0], set(argv[1:])
     fam = GAMES[game]["family"]
-    out_path = os.path.join(V.DATA, f"{game}.results.json")
+    out_path = os.path.join(V.DATA, results_name(game))
     results = json.load(open(out_path)) if os.path.exists(out_path) else {}
     g = WildGame(game)
     w = g.w
@@ -123,7 +123,7 @@ def main(argv):
 def levels(argv):
     """The wild level modifiers: the level written next to the species (the same routine's next argument)."""
     game, only = argv[0], set(argv[1:])
-    out_path = os.path.join(V.DATA, f"{game}.results.json")
+    out_path = os.path.join(V.DATA, results_name(game))
     results = json.load(open(out_path)) if os.path.exists(out_path) else {}
     g = WildGame(game); w = g.w
     passed = failed = 0

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "tools", "codes"), HERE]
 import duo_codes as C
-from games import GAMES, FAMILY, DEX_BYTES
+from games import REVISIONS, VNAME, GAMES, FAMILY, DEX_BYTES
 
 PRET = os.environ.get("PRET_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "pret")
 REPO = {"rs": "pokeruby", "e": "pokeemerald", "frlg": "pokefirered"}
@@ -103,8 +103,19 @@ def build(game):
         codes.append(dict(id=cid, title=title, category=category, summary=summary, notes=list(notes),
                           raw=[[a, v] for a, v in lines], tests=tests))
     hook = g["hook"]
-    add("master", "Master code (must be on)", "Master code", [(0xC4000000 | (hook & 0x1FFFFFF), C.MASTER_VALUE)], [],
-        summary="Every other code needs this one switched on with it.")
+    revs = REVISIONS[game]
+    split = len({r["hook"] for r in revs.values()}) > 1       # (FireRed and LeafGreen: one master code per version)
+    vs = [VNAME(r) for r in revs]
+    allv = vs[0] if len(vs) == 1 else ", ".join(vs[:-1]) + " and " + vs[-1]
+    add("master", f"Master code for {VNAME(g['rev'])} (must be on)" if split else "Master code (must be on)", "Master code",
+        [(0xC4000000 | (hook & 0x1FFFFFF), C.MASTER_VALUE)], [],
+        summary=(f"For {g['title']} {VNAME(g['rev'])}. Every other code needs your version's master code switched on with it."
+                 if split else f"Every other code needs this one switched on with it. The same for every version ({allv})."))
+    for r, h in revs.items():
+        if split and r != g["rev"]:
+            add(f"master_rev{r}", f"Master code for {VNAME(r)} (must be on)", "Master code",
+                [(0xC4000000 | (h["hook"] & 0x1FFFFFF), C.MASTER_VALUE)], [],
+                summary=f"For {g['title']} {VNAME(r)}. Every other code needs your version's master code switched on with it.")
     # every item, 999 of it, in the PC's first slot
     for iid, name, pocket in items(fam):
         lines = W.w32(1, f["pc_items"], iid | 999 << 16)
@@ -130,7 +141,15 @@ def build(game):
     # species written to the stack slot it reads (the community's method: see the page's credits)
     from wildtest import wild_for, species_list
     w = wild_for(game)
-    add("wild_master", "Wild Pokémon modifier: its own master code", "Wild Pokémon (modifier)",
+    wsplit = len({r["wild"] for r in revs.values()}) > 1
+    for r, h in revs.items():
+        if wsplit and r != g["rev"]:
+            add(f"wild_master_rev{r}", f"Wild Pokémon modifier: its own master code, for {VNAME(r)}", "Wild Pokémon (modifier)",
+                [(0xC4000000 | (h["wild"] & 0x1FFFFFF), C.MASTER_VALUE)], [],
+                summary=f"For {g['title']} {VNAME(r)}: use it instead of the usual master code, with one species or level code.",
+                notes=["Don't switch on the usual master code or other codes with it.",
+                       "Trainers' Pokémon and gifts become that species too while it's on."])
+    add("wild_master", f"Wild Pokémon modifier: its own master code{', for ' + VNAME(g['rev']) if wsplit else ''}", "Wild Pokémon (modifier)",
         [(0xC4000000 | (w["hook"] & 0x1FFFFFF), C.MASTER_VALUE)], [],
         summary="Use this master code instead of the usual one, with one species code below. Then walk in tall grass, "
                 "surf or fish: every wild Pokémon is that species.",

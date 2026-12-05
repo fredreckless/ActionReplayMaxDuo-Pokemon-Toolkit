@@ -3,27 +3,35 @@ title: Code encyclopedia
 section: Features
 order: 29
 nav: Code encyclopedia
-summary: 4059 Action Replay codes for the five Gen 3 Pokémon games, 4059 of them tested in the real game by Datel's own code engine on the Virtual DUO.
+summary: 4064 Action Replay codes for the five Gen 3 Pokémon games, 4064 of them tested in the real game by Datel's own code engine on the Virtual DUO.
 ---
-**4059 Action Replay codes** for the five English Gen 3 Pokémon games, **4059 of them tested** in the real game. Ordinary AR MAX / AR V3 codes: they work on any Action Replay for the GBA, not only the MAX DUO.
+**4064 Action Replay codes** for the five English Gen 3 Pokémon games, **4064 of them tested** in the real game. Ordinary AR MAX / AR V3 codes: they work on any Action Replay for the GBA, not only the MAX DUO.
 
-| Game | Version | Codes | Tested |
+| Game | Versions tested | Codes | Tested |
 |---|---|---|---|
-| [Ruby](codes-ruby.html) | AXVE rev 1 | 816 | 816 |
-| [Sapphire](codes-sapphire.html) | AXPE rev 1 | 813 | 813 |
-| [Emerald](codes-emerald.html) | BPEE rev 0 | 835 | 835 |
-| [FireRed](codes-firered.html) | BPRE rev 0 | 799 | 799 |
-| [LeafGreen](codes-leafgreen.html) | BPGE rev 1 | 796 | 796 |
+| [Ruby](codes-ruby.html) | v1.0, v1.1, v1.2 | 818 | 818 |
+| [Sapphire](codes-sapphire.html) | v1.0, v1.1, v1.2 | 813 | 813 |
+| [Emerald](codes-emerald.html) | v1.0 | 835 | 835 |
+| [FireRed](codes-firered.html) | v1.0, v1.1 | 800 | 800 |
+| [LeafGreen](codes-leafgreen.html) | v1.0, v1.1 | 798 | 798 |
+
+## Which version of the game?
+
+Some games came out in more than one version: Ruby and Sapphire as v1.0, v1.1 and v1.2, FireRed and LeafGreen as v1.0 and v1.1 (Emerald only once, in English). The versions fix small bugs, and the fixes can move the game's program around in the cartridge. An Action Replay code that touches the program (every master code, and the codes that patch the game) is tied to where things are, so we checked each version.
+
+To do it, we rebuilt every English version from [pret](https://github.com/pret)'s source: their builds of our own cartridges' versions match them byte for byte, which shows the rebuilds are faithful. Comparing them: **Ruby and Sapphire** keep everything in the same place in all three versions, so one set of codes, master code included, serves every version. **FireRed and LeafGreen** keep the game's memory in the same place in both versions, so every code works on both, but v1.1's program sits 0x14 bytes later, so **each version needs its own master code** (and its own wild-modifier master code). Each game page has both, and a version picker.
+
+Then we tested: every generated code again on every other version, in the rebuilt game on the Virtual DUO, the same way as on our own copies. As a check of the test, v1.0's master code on FireRed v1.1 makes nothing happen, as it should. Each code says which versions it passed on. The rebuilt games are only used for testing and are never published.
 
 ## Wild Pokémon modifiers
 
-Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For LeafGreen v1.1 the routine sits 0x14 bytes later than in FireRed, so its master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
+Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For FireRed and LeafGreen v1.1 the routine sits 0x14 bytes later, so their v1.1 master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
 
 The wild **level** modifiers (levels 1 to 100) work the same way, writing the level beside the species, as the community's 2005 Emerald level codes do. All 500 were tested in wild battles too, and they combine with a species code.
 
 ## Community codes
 
-Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead, and a few ROM-patch codes seem to be written for a different revision of the game.
+Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead. Codes that patch the game's program are tied to one version: Ruby's Gen 1 and level ROM patches work on v1.0 only, FireRed's Walk Through Walls and No Wild Encounters on v1.0 only, and each says so.
 
 ## How the other codes are made
 

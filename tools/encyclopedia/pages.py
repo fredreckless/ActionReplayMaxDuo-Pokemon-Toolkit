@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "tools", "codes"), HERE]
 import duo_codes as C
-from games import GAMES
+from games import GAMES, REVISIONS, TESTED_REV, VNAME
 DATA = os.path.join(ROOT, "site", "data", "encyclopedia")
 CONTENT = os.path.join(ROOT, "site", "content")
 
@@ -33,53 +33,90 @@ def handmade(game):
                             title=c["title"] + (f": {label}" if label else ""), category="Special (hand-made)",
                             summary=c["summary"], notes=c.get("notes", []),
                             encrypted=["%08X %08X" % C.encrypt_pair(a, v) for a, v in raw],
-                            status=status, how=how, page=f"{'ruby' if book == 'ruby' else 'emerald'}-codes.html#{c['id']}"))
+                            status=status, how=how, revs=[VNAME(1 if book == "ruby" else 0)] if status != "untested" else [],
+                            page=f"{'ruby' if book == 'ruby' else 'emerald'}-codes.html#{c['id']}"))
+    return out
+
+def rev_results(game):
+    """Each revision's test results: our own copy's, and the pret rebuilds' (<game>.rev<n>.results.json)."""
+    out = {}
+    for r in REVISIONS[game]:
+        name = f"{game}.results.json" if r == TESTED_REV[game] else f"{game}.rev{r}.results.json"
+        p = os.path.join(DATA, name)
+        out[r] = json.load(open(p)) if os.path.exists(p) else {}
     return out
 
 def entries(game):
     d = json.load(open(os.path.join(DATA, f"{game}.json")))
-    rp = os.path.join(DATA, f"{game}.results.json")
-    res = json.load(open(rp)) if os.path.exists(rp) else {}
+    byrev = rev_results(game)
+    res = byrev[TESTED_REV[game]]
+    memory_ok = {r: any(v.get("ok") and v.get("how", "").startswith("memory") for v in rr.values()) for r, rr in byrev.items()}
+    wild_ok = {r: [v for k, v in rr.items() if k.startswith("wild_") and v.get("ok")] for r, rr in byrev.items()}
     out = []
     for c in d["codes"]:
-        r = res.get(c["id"], {})
-        status = "tested" if r.get("ok") else "untested"
-        if c["id"] == "master":
-            status = "master"
-        if c["id"] == "wild_master":                 # (every wild modifier test ran with it)
-            wins = [v for k, v in res.items() if k.startswith("wild_") and v.get("ok")]
-            if wins:
-                status, r = "tested", dict(how=f"every wild modifier test ran with it ({len(wins)} species met)", when=wins[0]["when"])
-        out.append(dict(id=c["id"], title=c["title"], category=c["category"], summary=c["summary"],
-                        notes=c["notes"], encrypted=c["encrypted"], status=status,
-                        how=f"{r.get('how', '')}, {r.get('when', '')}" if r else ""))
-    master = out[0]
-    return [master] + handmade(game) + community(game) + out[1:]
+        cid = c["id"]
+        hook = C.master_hook(c["raw"][0][0]) if C.is_master(c["raw"][0][0]) else None
+        r = res.get(cid, {})
+        if cid == "master" or cid.startswith("master_rev"):
+            revs = [v for v in REVISIONS[game] if REVISIONS[game][v]["hook"] == hook and memory_ok[v]]
+            status, how = "master", ""
+        elif cid == "wild_master" or cid.startswith("wild_master_rev"):
+            revs = [v for v in REVISIONS[game] if REVISIONS[game][v]["wild"] == hook and wild_ok[v]]
+            n = max((len(wild_ok[v]) for v in revs), default=0)
+            status = "tested" if revs else "untested"
+            how = f"every wild modifier test ran with it ({n} species and levels met)" if revs else ""
+        else:
+            revs = [v for v, rr in byrev.items() if rr.get(cid, {}).get("ok")]
+            status = "tested" if r.get("ok") or revs else "untested"
+            how = f"{r.get('how', '')}, {r.get('when', '')}" if r else ""
+        out.append(dict(id=cid, title=c["title"], category=c["category"], summary=c["summary"],
+                        notes=c["notes"], encrypted=c["encrypted"], status=status, how=how,
+                        revs=[VNAME(v) for v in revs]))
+    masters = [e for e in out if e["status"] == "master"]
+    rest = [e for e in out if e["status"] != "master"]
+    return masters + handmade(game) + community(game) + rest
 
 def community(game):
-    """Codes the community published, as published, with credit: only those that passed our test."""
+    """Codes the community published, as published, with credit: only those that passed our test, with the
+    versions they passed on."""
     hp = os.path.join(DATA, "harvested.json")
-    out = []
+    byid = {}
     for k, h in (json.load(open(hp)) if os.path.exists(hp) else {}).items():
-        if h["game"] != game or not h["ok"]:
+        if h["game"] == game:
+            byid.setdefault(h["id"], []).append(h)
+    out = []
+    for cid, hs in byid.items():
+        good = sorted((h for h in hs if h["ok"]), key=lambda h: h["rev"])
+        if not good:
             continue
-        out.append(dict(id=h["id"], title=h["title"], category="Community codes (credited)",
-                        summary=f"As published on {h['source']}, line for line.", notes=[],
+        h = good[0]
+        bad = " and ".join(VNAME(x["rev"]) for x in sorted(hs, key=lambda x: x["rev"]) if not x["ok"])
+        good_v = " and ".join(VNAME(x["rev"]) for x in good)
+        master = any(C.is_master(C.decrypt_pair(*[int(w, 16) for w in l.split()])[0]) for l in h["lines"])
+        notes = ([f"Not for {bad}: tested there too, and it didn't work. {bad} needs its own master code (at the top of the page)."
+                  if master else f"Not for {bad}: tested there too, and it didn't work. It's written for {good_v}'s program."]
+                 if bad else [])
+        out.append(dict(id=f"community_{cid}", title=h["title"], category="Community codes (credited)",
+                        summary=f"As published on {h['source']}, line for line.", notes=notes,
                         encrypted=h["lines"], status="tested", how=f"{h['how']}, {h['when']}",
-                        source=h["source"], url=h["url"]))
+                        revs=[VNAME(x["rev"]) for x in good], source=h["source"], url=h["url"]))
     return out
 
 PAGE_JS = r"""
 <div class="encyc-tools">
 <input id="encyc-q" type="search" placeholder="Search: an item, a Pokémon, a word…" aria-label="Search the codes">
 <select id="encyc-cat" aria-label="Category"><option value="">Every category</option></select>
+<select id="encyc-ver" aria-label="Your version"><option value="">Any version</option></select>
 <span id="encyc-count"></span>
 </div>
 <div id="encyc-list"></div>
 <script>
 (function(){
 var D = window.ENCYC, list = document.getElementById("encyc-list"), q = document.getElementById("encyc-q"),
-    cat = document.getElementById("encyc-cat"), count = document.getElementById("encyc-count");
+    cat = document.getElementById("encyc-cat"), count = document.getElementById("encyc-count"),
+    ver = document.getElementById("encyc-ver");
+D.revs.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = "My game is " + v; ver.appendChild(o); });
+if (D.revs.length < 2) ver.style.display = "none";
 var LABEL = {master: "", tested: "tested", screenshot: "tested · screenshot", hardware: "real hardware", untested: "not yet tested"};
 var cats = []; D.codes.forEach(function(c){ if (cats.indexOf(c.category) < 0) cats.push(c.category); });
 cats.forEach(function(c){ var o = document.createElement("option"); o.value = o.textContent = c; cat.appendChild(o); });
@@ -89,16 +126,18 @@ function card(c){
       (c.how ? ' title="' + esc(c.how) + '"' : "") + ">" + LABEL[c.status] + "</span>";
   var notes = (c.notes || []).map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("");
   var more = c.page ? ' <a href="' + c.page + '">More, with a screenshot</a>' : "";
+  var vers = (c.revs && c.revs.length && D.revs.length > 1) ? '<p class="vers">Tested on ' + (c.revs.length === D.revs.length && D.revs.length > 1 ? "every version: " : "") + c.revs.join(", ") + "</p>" : "";
   if (c.url) more += ' <a href="' + esc(c.url) + '" rel="noopener">Source: ' + esc(c.source) + "</a>";
   return '<div class="codecard" id="' + esc(c.id) + '"><div><h3>' + esc(c.title) + badge + "</h3>" +
     (c.summary ? '<p class="sum">' + esc(c.summary) + more + "</p>" : "") +
     '<div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">' +
     esc(c.encrypted.join("\n")) + '</pre><div class="count">' + c.encrypted.length + " line" + (c.encrypted.length > 1 ? "s" : "") +
-    "</div></div>" + (notes ? "<ul>" + notes + "</ul>" : "") + "</div></div>";
+    "</div></div>" + vers + (notes ? "<ul>" + notes + "</ul>" : "") + "</div></div>";
 }
 function show(){
-  var t = q.value.trim().toLowerCase(), k = cat.value, n = 0, shown = [];
+  var t = q.value.trim().toLowerCase(), k = cat.value, v = ver.value, n = 0, shown = [];
   D.codes.forEach(function(c){
+    if (v && (c.revs || []).indexOf(v) < 0) return;
     if (k && c.category !== k && c.status !== "master") return;
     if (t && (c.title + " " + c.summary + " " + c.category).toLowerCase().indexOf(t) < 0 && c.status !== "master") return;
     n += c.status === "master" ? 0 : 1;
@@ -115,21 +154,54 @@ list.addEventListener("click", function(e){
   else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
          try { document.execCommand("copy"); done(); } catch (x) { b.textContent = "Select and copy"; } }
 });
-q.addEventListener("input", show); cat.addEventListener("change", show);
+q.addEventListener("input", show); cat.addEventListener("change", show); ver.addEventListener("change", show);
 if (location.hash) { var id = location.hash.slice(1); D.codes.forEach(function(c){ if (c.id === id) q.value = c.title; }); }
 show();
 })();
 </script>
 """
 
+def version_box(game):
+    g = GAMES[game]; revs = list(REVISIONS[game])
+    names = ", ".join(VNAME(r) for r in revs)
+    check = ("**Which one have you got?** The label on the cartridge doesn't say. With the MAX DUO, put the cartridge "
+             "in and run `python maxduo_saves.py --cart-report`: \"revision 0\" is v1.0, \"revision 1\" is v1.1"
+             + (", \"revision 2\" is v1.2" if 2 in revs else "") + ". For a backup of your own cartridge, "
+             "`python duo_codes.py hook yourgame.gba` says the same.")
+    if len(revs) == 1:
+        what = (f"English {g['title']} came out in one version ({VNAME(revs[0])}), so every code here is for your game.")
+        check = ""
+    elif len({r["hook"] for r in REVISIONS[game].values()}) == 1:
+        what = (f"English {g['title']} came out in three versions ({names}). They keep everything our codes "
+                f"touch in the same places, and they share one master code, so our codes are the same for all of them. "
+                f"We tested on each: our own cartridge copy is {VNAME(g['rev'])}, and the others were rebuilt from "
+                f"[pret](https://github.com/pret)'s source for the test. Each code says which versions it passed on "
+                f"(a few community codes only work on one), and you can pick your version below.")
+    else:
+        what = (f"English {g['title']} came out in two versions ({names}). Our codes work on both, **but each "
+                f"version has its own master code** (and its own master code for the wild Pokémon modifiers): v1.1's "
+                f"program sits slightly later in the cartridge. Use the master code for your version, or nothing will "
+                f"happen. Each code says which versions it passed on (a few community codes only work on one), and if you "
+                f"pick your version below, the page shows only what was tested on it. Our own cartridge copy "
+                f"is {VNAME(g['rev'])}; the other was rebuilt from [pret](https://github.com/pret)'s source for the test.")
+    import re
+    def h(t):              # (the page's markdown isn't read inside a block of HTML)
+        t = html.escape(t, quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+        return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
+    return f'<div class="versionbox"><p>{h(what)}</p>' + (f"<p>{h(check)}</p>" if check else "") + "</div>"
+
 def game_page(game, order):
     g = GAMES[game]; es = entries(game)
-    n = len(es) - 1
+    n = sum(e["status"] != "master" for e in es)
     tested = sum(e["status"] in ("tested", "screenshot", "hardware") for e in es)
     cats = {}
-    for e in es[1:]:
+    for e in es:
+        if e["status"] == "master": continue
         cats[e["category"]] = cats.get(e["category"], 0) + 1
-    data = json.dumps(dict(game=game, codes=es), separators=(",", ":")).replace("</", "<\\/")
+    revs = [VNAME(r) for r in REVISIONS[game]]
+    data = json.dumps(dict(game=game, codes=es, revs=revs), separators=(",", ":")).replace("</", "<\\/")
     body = f"""---
 title: Code encyclopedia: {g['title']}
 section: Features
@@ -137,10 +209,12 @@ order: {order}
 nav: Codes: {g['title']}
 summary: {n} Action Replay codes for Pokémon {g['title']} ({g['code']}, English), {tested} of them tested in the real game on the Virtual DUO.
 ---
-**{n} Action Replay codes for Pokémon {g['title']}** (English, game code {g['code']}, revision {g['rev']}). Search them, copy them, and see how each was tested. ([All five games](codes.html).)
+**{n} Action Replay codes for Pokémon {g['title']}** (English, game code {g['code']}). Search them, copy them, and see how each was tested. ([All five games](codes.html).)
+
+{version_box(game)}
 
 <div class="codes-intro">
-<div class="step"><b>1. The master code</b>Make it its own cheat and keep it on. It's the first card below.</div>
+<div class="step"><b>1. The master code</b>Make it its own cheat and keep it on. It's at the top: if there's one for each version, take yours.</div>
 <div class="step"><b>2. Find a code</b>Search, or pick a category. Each code is one cheat: Copy and paste it.</div>
 <div class="step"><b>3. Check the badge</b><i>tested</i>: run in the real game by Datel's own code engine, its effect checked. Hover for when.</div>
 </div>
@@ -154,7 +228,7 @@ summary: {n} Action Replay codes for Pokémon {g['title']} ({g['code']}, English
     return n, tested, cats
 
 def index_page(stats):
-    rows = "\n".join(f"| [{GAMES[g]['title']}](codes-{g}.html) | {GAMES[g]['code']} rev {GAMES[g]['rev']} | {n} | {t} |"
+    rows = "\n".join(f"| [{GAMES[g]['title']}](codes-{g}.html) | {', '.join(VNAME(r) for r in REVISIONS[g])} | {n} | {t} |"
                      for g, (n, t, _) in stats.items())
     total, tested = sum(s[0] for s in stats.values()), sum(s[1] for s in stats.values())
     body = f"""---
@@ -166,19 +240,27 @@ summary: {total} Action Replay codes for the five Gen 3 Pokémon games, {tested}
 ---
 **{total} Action Replay codes** for the five English Gen 3 Pokémon games, **{tested} of them tested** in the real game. Ordinary AR MAX / AR V3 codes: they work on any Action Replay for the GBA, not only the MAX DUO.
 
-| Game | Version | Codes | Tested |
+| Game | Versions tested | Codes | Tested |
 |---|---|---|---|
 {rows}
 
+## Which version of the game?
+
+Some games came out in more than one version: Ruby and Sapphire as v1.0, v1.1 and v1.2, FireRed and LeafGreen as v1.0 and v1.1 (Emerald only once, in English). The versions fix small bugs, and the fixes can move the game's program around in the cartridge. An Action Replay code that touches the program (every master code, and the codes that patch the game) is tied to where things are, so we checked each version.
+
+To do it, we rebuilt every English version from [pret](https://github.com/pret)'s source: their builds of our own cartridges' versions match them byte for byte, which shows the rebuilds are faithful. Comparing them: **Ruby and Sapphire** keep everything in the same place in all three versions, so one set of codes, master code included, serves every version. **FireRed and LeafGreen** keep the game's memory in the same place in both versions, so every code works on both, but v1.1's program sits 0x14 bytes later, so **each version needs its own master code** (and its own wild-modifier master code). Each game page has both, and a version picker.
+
+Then we tested: every generated code again on every other version, in the rebuilt game on the Virtual DUO, the same way as on our own copies. As a check of the test, v1.0's master code on FireRed v1.1 makes nothing happen, as it should. Each code says which versions it passed on. The rebuilt games are only used for testing and are never published.
+
 ## Wild Pokémon modifiers
 
-Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For LeafGreen v1.1 the routine sits 0x14 bytes later than in FireRed, so its master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
+Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For FireRed and LeafGreen v1.1 the routine sits 0x14 bytes later, so their v1.1 master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
 
 The wild **level** modifiers (levels 1 to 100) work the same way, writing the level beside the species, as the community's 2005 Emerald level codes do. All 500 were tested in wild battles too, and they combine with a species code.
 
 ## Community codes
 
-Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead, and a few ROM-patch codes seem to be written for a different revision of the game.
+Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead. Codes that patch the game's program are tied to one version: Ruby's Gen 1 and level ROM patches work on v1.0 only, FireRed's Walk Through Walls and No Wild Encounters on v1.0 only, and each says so.
 
 ## How the other codes are made
 
