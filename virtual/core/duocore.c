@@ -697,3 +697,6 @@ int duo_cmd_len(const duo_t *d) { return d->ncmd; }
 uint32_t duo_flash_programs(const duo_t *d) { return d->flash_programs; }
 uint32_t duo_flash_erases(const duo_t *d) { return d->flash_erases; }
 void duo_flash_copy(const duo_t *d, uint8_t *out) { memcpy(out, d->flash, FLASH_SIZE); }
+void duo_flash_poke(duo_t *d, uint32_t off, const uint8_t *data, uint32_t n) {   /* test fixture: set flash bytes directly */
+    for (uint32_t i = 0; i < n && off + i < FLASH_SIZE; ++i) d->flash[off + i] = data[i];
+}

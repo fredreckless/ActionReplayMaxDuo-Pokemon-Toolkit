@@ -131,7 +131,8 @@ DUO_API void duo_save_copy(const duo_t *d, uint8_t *out);   /* the save chip's c
 DUO_API int duo_cmd_len(const duo_t *d);                     /* a Flash command in progress */
 DUO_API uint32_t duo_flash_programs(const duo_t *d);         /* the DUO's flash: words programmed */
 DUO_API uint32_t duo_flash_erases(const duo_t *d);           /* ... and erases */
-DUO_API void duo_flash_copy(const duo_t *d, uint8_t *out);  /* its 512 KB as they stand */
+DUO_API void duo_flash_copy(const duo_t *d, uint8_t *out);
+DUO_API void duo_flash_poke(duo_t *d, uint32_t off, const uint8_t *data, uint32_t n);  /* its 512 KB as they stand */
 DUO_API const char *duo_version(void);
 
 #endif

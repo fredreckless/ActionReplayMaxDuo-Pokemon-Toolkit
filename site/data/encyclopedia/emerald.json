@@ -1,0 +1,12070 @@
+{
+"game": "emerald",
+"title": "Emerald",
+"code": "BPEE",
+"rev": 0,
+"hook": 134219244,
+"family": "e",
+"codes": [
+{
+"id": "master",
+"title": "Master code (must be on)",
+"category": "Master code",
+"summary": "Every other code needs this one switched on with it.",
+"notes": [],
+"raw": [
+[
+3288335852,
+33793
+]
+],
+"tests": [],
+"encrypted": [
+"D8BAE4D9 4864DCE5"
+]
+},
+{
+"id": "pc_item_1",
+"title": "MASTER BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MASTER BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535169
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 1
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3577EEB0 0E15AAF3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_2",
+"title": "ULTRA BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ULTRA BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535170
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 2
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B7571E26 74F0B112",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_3",
+"title": "GREAT BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GREAT BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535171
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 3
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DA05EF56 288551E1",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_4",
+"title": "POK\u00e9 BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POK\u00e9 BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535172
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 4
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BC7CA127 8F6D1175",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_5",
+"title": "SAFARI BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SAFARI BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535173
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 5
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"335C9C12 DC30B895",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_6",
+"title": "NET BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NET BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535174
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 6
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5FFD432E E3F88B27",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_7",
+"title": "DIVE BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DIVE BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535175
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 7
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"34B25CE2 7F74C91A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_8",
+"title": "NEST BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NEST BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535176
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 8
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A0CB1CBF 4870AA84",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_9",
+"title": "REPEAT BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 REPEAT BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535177
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 9
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"599EF7C2 F9900385",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_10",
+"title": "TIMER BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TIMER BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535178
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 10
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"468570B2 A2A3CFEE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_11",
+"title": "LUXURY BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LUXURY BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535179
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 11
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"01B36EF1 B65B3A47",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_12",
+"title": "PREMIER BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PREMIER BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535180
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 12
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BD6C03D0 018A2D63",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_13",
+"title": "POTION \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POTION. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535181
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 13
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7EFCF1E7 0AE0AEC3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_14",
+"title": "ANTIDOTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ANTIDOTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535182
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 14
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4E4D4420 B93642AA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_15",
+"title": "BURN HEAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BURN HEAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535183
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 15
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"57DAFE07 0BF257B4",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_16",
+"title": "ICE HEAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ICE HEAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535184
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 16
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"19F4A26F 89C4F2D3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_17",
+"title": "AWAKENING \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 AWAKENING. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535185
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 17
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"59B52D44 099BB3C4",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_18",
+"title": "PARLYZ HEAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PARLYZ HEAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535186
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 18
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"48689534 791DB5DC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_19",
+"title": "FULL RESTORE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FULL RESTORE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535187
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 19
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F9FA6F93 AD657CC8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_20",
+"title": "MAX POTION \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAX POTION. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535188
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 20
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E8BAEFCB ECB9934C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_21",
+"title": "HYPER POTION \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HYPER POTION. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535189
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 21
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"ADC0F687 EBF8A0BE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_22",
+"title": "SUPER POTION \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SUPER POTION. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535190
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 22
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2F3D383E 68F74376",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_23",
+"title": "FULL HEAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FULL HEAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535191
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 23
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5154231A 72838332",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_24",
+"title": "REVIVE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 REVIVE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535192
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 24
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7994DF91 D377148C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_25",
+"title": "MAX REVIVE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAX REVIVE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535193
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 25
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"19CFC54C 41601262",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_26",
+"title": "FRESH WATER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FRESH WATER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535194
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 26
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0525469B 52596591",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_27",
+"title": "SODA POP \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SODA POP. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535195
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 27
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4E786754 996802A3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_28",
+"title": "LEMONADE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LEMONADE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535196
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 28
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"89F950A9 FED11C35",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_29",
+"title": "MOOMOO MILK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MOOMOO MILK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535197
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 29
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2AE35E55 866953E9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_30",
+"title": "ENERGYPOWDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ENERGYPOWDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535198
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 30
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6F2E2D17 F63EBEC7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_31",
+"title": "ENERGY ROOT \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ENERGY ROOT. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535199
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 31
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0E95CF85 ED37D7BD",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_32",
+"title": "HEAL POWDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HEAL POWDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535200
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 32
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BEFB4B53 22C50CD6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_33",
+"title": "REVIVAL HERB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 REVIVAL HERB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535201
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 33
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F0E57F58 09614BD6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_34",
+"title": "ETHER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ETHER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535202
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 34
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5C89BE13 00DB68F1",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_35",
+"title": "MAX ETHER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAX ETHER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535203
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 35
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"417D9567 71EC8E0B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_36",
+"title": "ELIXIR \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ELIXIR. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535204
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 36
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3E414122 C59CE7E3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_37",
+"title": "MAX ELIXIR \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAX ELIXIR. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535205
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 37
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7166D5DB C980C9A6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_38",
+"title": "LAVA COOKIE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LAVA COOKIE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535206
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 38
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"58CCCAEB 946727FA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_39",
+"title": "BLUE FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLUE FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535207
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 39
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"08E611C4 C5712044",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_40",
+"title": "YELLOW FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 YELLOW FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535208
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 40
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"80DF7772 757FC931",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_41",
+"title": "RED FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RED FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535209
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 41
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"004A385F F06379CD",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_42",
+"title": "BLACK FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLACK FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535210
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 42
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E0F4C090 7132773E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_43",
+"title": "WHITE FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WHITE FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535211
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 43
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CC017626 FB94A1F5",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_44",
+"title": "BERRY JUICE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BERRY JUICE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535212
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 44
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7B9117B6 A728930A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_45",
+"title": "SACRED ASH \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SACRED ASH. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535213
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 45
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"13D2678A 44938DEE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_46",
+"title": "SHOAL SALT \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SHOAL SALT. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535214
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 46
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"02A2E76A EA2D5852",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_47",
+"title": "SHOAL SHELL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SHOAL SHELL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535215
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 47
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"44986D58 D59743CE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_48",
+"title": "RED SHARD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RED SHARD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535216
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 48
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DB42D4D2 BCFA233A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_49",
+"title": "BLUE SHARD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLUE SHARD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535217
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 49
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AF878235 C186DE1F",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_50",
+"title": "YELLOW SHARD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 YELLOW SHARD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535218
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 50
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"66C4E3B8 17F29D32",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_51",
+"title": "GREEN SHARD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GREEN SHARD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535219
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 51
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0A089CA3 DB70A222",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_63",
+"title": "HP UP \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HP UP. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535231
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 63
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2EA6CB9A E0755F3B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_64",
+"title": "PROTEIN \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PROTEIN. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535232
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 64
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"55A4C9FD 6097CD3A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_65",
+"title": "IRON \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 IRON. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535233
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 65
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"42A453B1 F572582C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_66",
+"title": "CARBOS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CARBOS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535234
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 66
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BB183966 AB11130B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_67",
+"title": "CALCIUM \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CALCIUM. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535235
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 67
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"25CFC14C 77FDFDAA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_68",
+"title": "RARE CANDY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RARE CANDY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535236
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 68
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D6BEA91D 252D3110",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_69",
+"title": "PP UP \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PP UP. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535237
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 69
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"702956BF A1E16E5C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_70",
+"title": "ZINC \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ZINC. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535238
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 70
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C475D6E5 7C4D16AC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_71",
+"title": "PP MAX \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PP MAX. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535239
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 71
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B67E8751 56FDE45C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_73",
+"title": "GUARD SPEC. \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GUARD SPEC.. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535241
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 73
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3B313B78 99AD6FAE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_74",
+"title": "DIRE HIT \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DIRE HIT. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535242
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 74
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D3076086 1F1A1B99",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_75",
+"title": "X ATTACK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 X ATTACK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535243
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 75
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"00B4B744 9684DF11",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_76",
+"title": "X DEFEND \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 X DEFEND. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535244
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 76
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0535BBEE FBE344C2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_77",
+"title": "X SPEED \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 X SPEED. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535245
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 77
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AE5A96CA B750500E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_78",
+"title": "X ACCURACY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 X ACCURACY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535246
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 78
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D32D21FF 46DF6DDE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_79",
+"title": "X SPECIAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 X SPECIAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535247
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 79
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"80E80467 D26198EE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_80",
+"title": "POK\u00e9 DOLL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POK\u00e9 DOLL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535248
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 80
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"37602E5D 1498A570",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_81",
+"title": "FLUFFY TAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FLUFFY TAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535249
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 81
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E509517A 2B3DE861",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_83",
+"title": "SUPER REPEL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SUPER REPEL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535251
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 83
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4758C107 DF77D194",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_84",
+"title": "MAX REPEL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAX REPEL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535252
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 84
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"99961243 C1D33085",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_85",
+"title": "ESCAPE ROPE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ESCAPE ROPE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535253
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 85
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0C4E2007 BF2A49F5",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_86",
+"title": "REPEL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 REPEL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535254
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 86
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B802EAF5 A00E2B92",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_93",
+"title": "SUN STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SUN STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535261
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 93
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DFFB7F21 436FC13C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_94",
+"title": "MOON STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MOON STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535262
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 94
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F694914D 13E351DC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_95",
+"title": "FIRE STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FIRE STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535263
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 95
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B99FDD0F A53FE24A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_96",
+"title": "THUNDERSTONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 THUNDERSTONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535264
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 96
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2F24F9C8 B62B9A33",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_97",
+"title": "WATER STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WATER STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535265
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 97
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FB396470 B048EAB5",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_98",
+"title": "LEAF STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LEAF STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535266
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 98
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8A8E5665 495D2CBA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_103",
+"title": "TINYMUSHROOM \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TINYMUSHROOM. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535271
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 103
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C5CCA633 F398B831",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_104",
+"title": "BIG MUSHROOM \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BIG MUSHROOM. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535272
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 104
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B320564C 3D862360",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_106",
+"title": "PEARL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PEARL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535274
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 106
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"337774C3 73D2AD74",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_107",
+"title": "BIG PEARL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BIG PEARL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535275
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 107
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"715E5816 8184223F",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_108",
+"title": "STARDUST \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 STARDUST. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535276
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 108
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D249654F B085DD77",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_109",
+"title": "STAR PIECE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 STAR PIECE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535277
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 109
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3AF987A9 7FA92359",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_110",
+"title": "NUGGET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NUGGET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535278
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 110
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AEB5A368 A402207E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_111",
+"title": "HEART SCALE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HEART SCALE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535279
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 111
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A79DF3C3 BC8A297B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_121",
+"title": "ORANGE MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ORANGE MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535289
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 121
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"71E60C65 5B9A2B7E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_122",
+"title": "HARBOR MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HARBOR MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535290
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 122
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"91F1EE76 DDD56E17",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_123",
+"title": "GLITTER MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GLITTER MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535291
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 123
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EF8879D2 596FDE08",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_124",
+"title": "MECH MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MECH MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535292
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 124
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1FB57353 30E09507",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_125",
+"title": "WOOD MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WOOD MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535293
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 125
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EB285B9C 0EF81A8B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_126",
+"title": "WAVE MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WAVE MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535294
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 126
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6EDD9D24 C537FE49",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_127",
+"title": "BEAD MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BEAD MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535295
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 127
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F3B88070 8A2BEC1E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_128",
+"title": "SHADOW MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SHADOW MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535296
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 128
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"857DFA59 D4E9938D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_129",
+"title": "TROPIC MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TROPIC MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535297
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 129
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5A4DA322 789FE4AA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_130",
+"title": "DREAM MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DREAM MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535298
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 130
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4F27389D 393DB4E0",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_131",
+"title": "FAB MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FAB MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535299
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 131
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B05E015E A9AF2590",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_132",
+"title": "RETRO MAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RETRO MAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535300
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 132
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0B23E67B EDAC30E7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_133",
+"title": "CHERI BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CHERI BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535301
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 133
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8B53FA14 5B565AE9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_134",
+"title": "CHESTO BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CHESTO BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535302
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 134
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9C7D5DD4 10EC3309",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_135",
+"title": "PECHA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PECHA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535303
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 135
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"36EE76B6 2D2CEA3C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_136",
+"title": "RAWST BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RAWST BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535304
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 136
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CFE5F3D6 F192CE18",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_137",
+"title": "ASPEAR BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ASPEAR BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535305
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 137
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D86F38DA B9C55353",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_138",
+"title": "LEPPA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LEPPA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535306
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 138
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8B06338F 2AEB694F",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_139",
+"title": "ORAN BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ORAN BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535307
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 139
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3363A7D9 7A498FBE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_140",
+"title": "PERSIM BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PERSIM BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535308
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 140
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"372A2613 DF177AFB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_141",
+"title": "LUM BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LUM BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535309
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 141
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A7E95435 158E5BB1",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_142",
+"title": "SITRUS BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SITRUS BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535310
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 142
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EF643DC4 71D39B60",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_143",
+"title": "FIGY BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FIGY BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535311
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 143
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3E7EEF29 36EE36B9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_144",
+"title": "WIKI BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WIKI BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535312
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 144
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E061BBF1 E9FF9E9C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_145",
+"title": "MAGO BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAGO BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535313
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 145
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1247154C 48E6782E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_146",
+"title": "AGUAV BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 AGUAV BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535314
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 146
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7A93C3DD 58EFB56E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_147",
+"title": "IAPAPA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 IAPAPA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535315
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 147
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A5EA6E9F C8A60D0C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_148",
+"title": "RAZZ BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RAZZ BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535316
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 148
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7160C8D7 D78CAC6F",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_149",
+"title": "BLUK BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLUK BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535317
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 149
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9602CE57 1E5A7E87",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_150",
+"title": "NANAB BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NANAB BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535318
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 150
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BA2D72E5 394A23F6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_151",
+"title": "WEPEAR BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WEPEAR BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535319
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 151
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C2B953F2 D4B32407",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_152",
+"title": "PINAP BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PINAP BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535320
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 152
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"24DFE2C3 CD983398",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_153",
+"title": "POMEG BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POMEG BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535321
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 153
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9DB551E4 6AA0EF93",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_154",
+"title": "KELPSY BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 KELPSY BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535322
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 154
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CE19356B BC0772B4",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_155",
+"title": "QUALOT BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 QUALOT BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535323
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 155
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"29CCA1C6 877C845A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_156",
+"title": "HONDEW BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HONDEW BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535324
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 156
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E48132A4 0557C896",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_157",
+"title": "GREPA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GREPA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535325
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 157
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AD422119 FCF6D203",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_158",
+"title": "TAMATO BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TAMATO BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535326
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 158
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"04773996 61837D22",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_159",
+"title": "CORNN BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CORNN BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535327
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 159
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"39E8E20D 8E7F045B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_160",
+"title": "MAGOST BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAGOST BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535328
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 160
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EE1EEA70 0619B0C1",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_161",
+"title": "RABUTA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RABUTA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535329
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 161
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B3FC9124 654E0BC8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_162",
+"title": "NOMEL BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NOMEL BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535330
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 162
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9DC47052 F3FB8624",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_163",
+"title": "SPELON BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SPELON BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535331
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 163
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AEBF9B78 8829CF47",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_164",
+"title": "PAMTRE BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PAMTRE BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535332
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 164
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A74A9BC6 EEB91AFC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_165",
+"title": "WATMEL BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WATMEL BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535333
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 165
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0AAFD859 307D157D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_166",
+"title": "DURIN BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DURIN BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535334
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 166
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D6919210 18FFEBB2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_167",
+"title": "BELUE BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BELUE BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535335
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 167
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D668129D FECEFA63",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_168",
+"title": "LIECHI BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LIECHI BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535336
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 168
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"98DED50F E837D986",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_169",
+"title": "GANLON BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GANLON BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535337
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 169
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1114EAC8 CA975C1A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_170",
+"title": "SALAC BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SALAC BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535338
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 170
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"89601C1E 564906C6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_171",
+"title": "PETAYA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PETAYA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535339
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 171
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"69D088D3 996E670D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_172",
+"title": "APICOT BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 APICOT BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535340
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 172
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FE4F7FD0 44349118",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_173",
+"title": "LANSAT BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LANSAT BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535341
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 173
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AA313B93 5197BF11",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_174",
+"title": "STARF BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 STARF BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535342
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 174
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5C936D57 732D7DCF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_175",
+"title": "ENIGMA BERRY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ENIGMA BERRY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535343
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 175
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"119DFF49 EE944732",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_179",
+"title": "BRIGHTPOWDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BRIGHTPOWDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535347
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 179
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F8D71D84 55CD4714",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_180",
+"title": "WHITE HERB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WHITE HERB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535348
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 180
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"071D5282 2E81888A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_181",
+"title": "MACHO BRACE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MACHO BRACE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535349
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 181
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D5911059 6D7F4635",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_182",
+"title": "EXP. SHARE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 EXP. SHARE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535350
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 182
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"93640C35 8FCE778B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_183",
+"title": "QUICK CLAW \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 QUICK CLAW. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535351
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 183
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"352B5D23 BEAC67B8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_184",
+"title": "SOOTHE BELL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SOOTHE BELL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535352
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 184
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CA75E21D D06CF566",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_185",
+"title": "MENTAL HERB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MENTAL HERB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535353
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 185
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EC29869F 99C7AAFB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_186",
+"title": "CHOICE BAND \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CHOICE BAND. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535354
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 186
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"43AD2B1C 4C707E3D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_187",
+"title": "KING'S ROCK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 KING'S ROCK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535355
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 187
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"ED3F5DD3 C15D1F01",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_188",
+"title": "SILVERPOWDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SILVERPOWDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535356
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 188
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8E1A0040 7A8B8FDF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_189",
+"title": "AMULET COIN \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 AMULET COIN. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535357
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 189
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9D84ED49 911335BF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_190",
+"title": "CLEANSE TAG \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CLEANSE TAG. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535358
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 190
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B370EF78 C8EDA0D8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_191",
+"title": "SOUL DEW \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SOUL DEW. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535359
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 191
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D02B5BB1 505BADA7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_192",
+"title": "DEEPSEATOOTH \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DEEPSEATOOTH. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535360
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 192
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"57784471 4782E2B9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_193",
+"title": "DEEPSEASCALE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DEEPSEASCALE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535361
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 193
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DBA3AB8F 3F193F77",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_194",
+"title": "SMOKE BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SMOKE BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535362
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 194
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CAA3420B 9F733A44",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_195",
+"title": "EVERSTONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 EVERSTONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535363
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 195
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B94FCA37 946039A2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_196",
+"title": "FOCUS BAND \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FOCUS BAND. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535364
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 196
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BE0D9C2E AEC4E929",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_197",
+"title": "LUCKY EGG \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LUCKY EGG. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535365
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 197
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BD217DAC EFF9F480",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_198",
+"title": "SCOPE LENS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SCOPE LENS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535366
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 198
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2CD08B90 55E7FA55",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_199",
+"title": "METAL COAT \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 METAL COAT. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535367
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 199
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FC6700D2 6B15501C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_200",
+"title": "LEFTOVERS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LEFTOVERS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535368
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 200
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C8BCE31A 968CF31A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_201",
+"title": "DRAGON SCALE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DRAGON SCALE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535369
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 201
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FFC11C0B CF131641",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_202",
+"title": "LIGHT BALL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LIGHT BALL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535370
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 202
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C4F5DA0A 3EDA95D3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_203",
+"title": "SOFT SAND \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SOFT SAND. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535371
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 203
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D48638F4 509B1797",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_204",
+"title": "HARD STONE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HARD STONE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535372
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 204
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A6F7E3EF 32FE3F03",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_205",
+"title": "MIRACLE SEED \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MIRACLE SEED. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535373
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 205
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DF6FB9A6 4A2E4D22",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_206",
+"title": "BLACKGLASSES \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLACKGLASSES. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535374
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 206
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7B01E732 7B08C605",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_207",
+"title": "BLACK BELT \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLACK BELT. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535375
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 207
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FA15F9E1 27777035",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_208",
+"title": "MAGNET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAGNET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535376
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 208
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D518EA7E 86EFABF2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_209",
+"title": "MYSTIC WATER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MYSTIC WATER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535377
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 209
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8D5E93D5 5727410E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_210",
+"title": "SHARP BEAK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SHARP BEAK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535378
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 210
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"ECC533C6 51F8C910",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_211",
+"title": "POISON BARB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POISON BARB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535379
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 211
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E6A6C14E 3BC498F3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_212",
+"title": "NEVERMELTICE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 NEVERMELTICE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535380
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 212
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C5681549 01CAAFF0",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_213",
+"title": "SPELL TAG \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SPELL TAG. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535381
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 213
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C1FF5A37 0B020B0E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_214",
+"title": "TWISTEDSPOON \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TWISTEDSPOON. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535382
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 214
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"099AEF05 73BFBD9B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_215",
+"title": "CHARCOAL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CHARCOAL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535383
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 215
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D78C01DF 2580EC13",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_216",
+"title": "DRAGON FANG \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DRAGON FANG. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535384
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 216
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5827E394 8AC09ACF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_217",
+"title": "SILK SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SILK SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535385
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 217
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1A8C22E0 D1F957BF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_218",
+"title": "UP-GRADE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 UP-GRADE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535386
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 218
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BEE9BC9C 47960748",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_219",
+"title": "SHELL BELL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SHELL BELL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535387
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 219
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EB2FFCCC 999196F0",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_220",
+"title": "SEA INCENSE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SEA INCENSE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535388
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 220
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"32287E6A 74A62915",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_221",
+"title": "LAX INCENSE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LAX INCENSE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535389
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 221
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F309F9F3 BDBB4F6A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_222",
+"title": "LUCKY PUNCH \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LUCKY PUNCH. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535390
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 222
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"9977B1EF FD06BCFB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_223",
+"title": "METAL POWDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 METAL POWDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535391
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 223
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C71F0D86 7E3587A8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_224",
+"title": "THICK CLUB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 THICK CLUB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535392
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 224
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"970D25E0 2E2E3478",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_225",
+"title": "STICK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 STICK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535393
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 225
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D83E2509 4365FB07",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_254",
+"title": "RED SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RED SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535422
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 254
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3962412E 7EF79116",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_255",
+"title": "BLUE SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLUE SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535423
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 255
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CEB61E8D 3EF88F14",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_256",
+"title": "PINK SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 PINK SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535424
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 256
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6B98E3A4 549EC656",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_257",
+"title": "GREEN SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GREEN SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535425
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 257
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"126923EE 604144DA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_258",
+"title": "YELLOW SCARF \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 YELLOW SCARF. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535426
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 258
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C9A6EBEA 5A302C92",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_259",
+"title": "MACH BIKE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MACH BIKE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535427
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 259
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5CD47B09 0DB9D2DE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_260",
+"title": "COIN CASE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 COIN CASE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535428
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 260
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"693A0805 13C8E6BB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_261",
+"title": "ITEMFINDER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ITEMFINDER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535429
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 261
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"27E056AD 86294202",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_262",
+"title": "OLD ROD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 OLD ROD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535430
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 262
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"53F29680 721BD6D2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_263",
+"title": "GOOD ROD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GOOD ROD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535431
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 263
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FD8F1268 06766DE1",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_264",
+"title": "SUPER ROD \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SUPER ROD. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535432
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 264
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"AEAC4437 B345AAE8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_265",
+"title": "S.S. TICKET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 S.S. TICKET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535433
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 265
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F5E2FBCF 02BBAF13",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_266",
+"title": "CONTEST PASS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CONTEST PASS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535434
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 266
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BD8D2A29 941CFB2E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_268",
+"title": "WAILMER PAIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 WAILMER PAIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535436
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 268
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8BA7361F 1AE06C89",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_269",
+"title": "DEVON GOODS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DEVON GOODS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535437
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 269
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3C08C0EF 76A52047",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_270",
+"title": "SOOT SACK \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SOOT SACK. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535438
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 270
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CADEBEE0 642A2F7B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_271",
+"title": "BASEMENT KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BASEMENT KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535439
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 271
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D7F69F91 29DE1FA2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_272",
+"title": "ACRO BIKE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ACRO BIKE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535440
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 272
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B3A689DF A2BF6DF5",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_273",
+"title": "{POKEBLOCK} CASE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 {POKEBLOCK} CASE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535441
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 273
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1A3EB0B2 1F23430E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_274",
+"title": "LETTER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LETTER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535442
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 274
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DFDC3386 4AE1700F",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_275",
+"title": "EON TICKET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 EON TICKET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535443
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 275
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8B67C799 B0A89CA6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_276",
+"title": "RED ORB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RED ORB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535444
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 276
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"38942A15 98054654",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_277",
+"title": "BLUE ORB \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BLUE ORB. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535445
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 277
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A67157DF 030E0681",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_278",
+"title": "SCANNER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SCANNER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535446
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 278
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"021BF7EA 369AC965",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_279",
+"title": "GO-GOGGLES \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GO-GOGGLES. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535447
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 279
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"45C9BDCD F03C2253",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_280",
+"title": "METEORITE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 METEORITE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535448
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 280
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D7DA61AB 480CEE01",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_281",
+"title": "RM. 1 KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RM. 1 KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535449
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 281
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EA5E4CD0 A4EAD483",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_282",
+"title": "RM. 2 KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RM. 2 KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535450
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 282
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C52B8AE6 17A8F7BB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_283",
+"title": "RM. 4 KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RM. 4 KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535451
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 283
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E6349A05 524061FD",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_284",
+"title": "RM. 6 KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RM. 6 KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535452
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 284
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4DD18B24 A596A6EB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_285",
+"title": "STORAGE KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 STORAGE KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535453
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 285
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"255B6CD0 4933F749",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_286",
+"title": "ROOT FOSSIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 ROOT FOSSIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535454
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 286
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"68E87A93 A65401E3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_287",
+"title": "CLAW FOSSIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CLAW FOSSIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535455
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 287
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F42758BD 87BDA6BD",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_288",
+"title": "DEVON SCOPE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DEVON SCOPE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535456
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 288
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5629710A 4DF3BACE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_289",
+"title": "TM01 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM01. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535457
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 289
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D7DDD6DC A6564D46",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_290",
+"title": "TM02 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM02. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535458
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 290
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1DB51977 506C3DBF",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_291",
+"title": "TM03 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM03. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535459
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 291
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F9406F6B 2F48F231",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_292",
+"title": "TM04 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM04. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535460
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 292
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C80A7799 CDCB7CEB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_293",
+"title": "TM05 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM05. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535461
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 293
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"01BBE5E3 6C1A7828",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_294",
+"title": "TM06 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM06. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535462
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 294
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CC27D350 4EFCC927",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_295",
+"title": "TM07 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM07. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535463
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 295
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C2B7DEE4 013F375E",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_296",
+"title": "TM08 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM08. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535464
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 296
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"921EBBD8 FD619F04",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_297",
+"title": "TM09 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM09. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535465
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 297
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FC30CC71 DB6A43F0",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_298",
+"title": "TM10 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM10. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535466
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 298
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C5CE3D2B 04B8033D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_299",
+"title": "TM11 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM11. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535467
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 299
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1203C143 29F93A88",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_300",
+"title": "TM12 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM12. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535468
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 300
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"43AC6FD5 1DB1D05C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_301",
+"title": "TM13 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM13. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535469
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 301
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0036A3A2 823D840B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_302",
+"title": "TM14 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM14. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535470
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 302
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"02E1A13C 2770985D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_303",
+"title": "TM15 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM15. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535471
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 303
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"361F2F1B 66457ABA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_304",
+"title": "TM16 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM16. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535472
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 304
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"60C564F3 A549448B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_305",
+"title": "TM17 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM17. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535473
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 305
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1DC35726 57A3EA5D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_306",
+"title": "TM18 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM18. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535474
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 306
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"367E4F83 8C17DCDC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_307",
+"title": "TM19 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM19. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535475
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 307
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1476245F 3FA5635D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_308",
+"title": "TM20 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM20. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535476
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 308
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7F145FA0 A31C293C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_309",
+"title": "TM21 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM21. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535477
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 309
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"85B3F1DE 7C84D6BB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_310",
+"title": "TM22 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM22. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535478
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 310
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"33A7F729 EEB1CEE4",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_311",
+"title": "TM23 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM23. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535479
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 311
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1317B54D 988E309A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_312",
+"title": "TM24 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM24. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535480
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 312
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EF6BEA95 EC59B389",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_313",
+"title": "TM25 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM25. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535481
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 313
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"19F7A38F 92DFBF34",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_314",
+"title": "TM26 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM26. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535482
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 314
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"314FE375 23D0E31C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_315",
+"title": "TM27 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM27. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535483
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 315
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"D13F4627 E9E60918",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_316",
+"title": "TM28 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM28. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535484
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 316
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"EC29B8FF FDD8C742",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_317",
+"title": "TM29 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM29. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535485
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 317
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0F124B1D FF7DD342",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_318",
+"title": "TM30 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM30. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535486
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 318
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3A4F2337 A38E19DB",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_319",
+"title": "TM31 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM31. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535487
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 319
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6C37778A AA57D558",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_320",
+"title": "TM32 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM32. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535488
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 320
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5135B52A FECB1656",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_321",
+"title": "TM33 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM33. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535489
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 321
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"763B647F FE5F38C7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_322",
+"title": "TM34 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM34. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535490
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 322
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5796CC57 D3EE716A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_323",
+"title": "TM35 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM35. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535491
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 323
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"C2EA6A37 B72D4B02",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_324",
+"title": "TM36 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM36. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535492
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 324
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0EA71FFA 56C404FE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_325",
+"title": "TM37 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM37. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535493
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 325
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"57BC0AE2 61D08BB7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_326",
+"title": "TM38 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM38. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535494
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 326
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"10B85ED1 82261783",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_327",
+"title": "TM39 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM39. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535495
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 327
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"37601974 F131644A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_328",
+"title": "TM40 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM40. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535496
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 328
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A3EEDD2E 525EEC03",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_329",
+"title": "TM41 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM41. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535497
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 329
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BF06688B E93D7C8C",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_330",
+"title": "TM42 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM42. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535498
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 330
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E8A4D316 614CC941",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_331",
+"title": "TM43 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM43. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535499
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 331
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"758612F7 21D39CE9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_332",
+"title": "TM44 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM44. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535500
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 332
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0A4E9D50 D7711229",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_333",
+"title": "TM45 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM45. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535501
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 333
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"A0966C8E 4FC6D6E3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_334",
+"title": "TM46 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM46. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535502
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 334
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"91438B9D 031AC657",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_335",
+"title": "TM47 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM47. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535503
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 335
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0E43A27A E0ED2D4B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_336",
+"title": "TM48 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM48. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535504
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 336
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"690DE1BE DFA9E48B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_337",
+"title": "TM49 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM49. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535505
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 337
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"91F84BCD D311F2DA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_338",
+"title": "TM50 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM50. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535506
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 338
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2AD654B2 145AE281",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_339",
+"title": "HM01 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM01. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535507
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 339
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"E47DB10B 97CE19D6",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_340",
+"title": "HM02 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM02. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535508
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 340
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BB9E3E63 91659DEA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_341",
+"title": "HM03 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM03. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535509
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 341
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3924AAA5 475E6821",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_342",
+"title": "HM04 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM04. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535510
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 342
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FE5857A7 E8209550",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_343",
+"title": "HM05 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM05. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535511
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 343
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6B005792 725AA57D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_344",
+"title": "HM06 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM06. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535512
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 344
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"201E582E 2C02B5B5",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_345",
+"title": "HM07 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM07. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535513
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 345
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"0DCE2409 C7D38F7B",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_346",
+"title": "HM08 \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HM08. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535514
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 346
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6505010F 425678D2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_349",
+"title": "OAK'S PARCEL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 OAK'S PARCEL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535517
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 349
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F089D657 1F5B9082",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_350",
+"title": "POK\u00e9 FLUTE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POK\u00e9 FLUTE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535518
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 350
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"85274812 2D0A43FA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_351",
+"title": "SECRET KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SECRET KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535519
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 351
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3953E4E5 F6410D32",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_352",
+"title": "BIKE VOUCHER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BIKE VOUCHER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535520
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 352
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7255CFB3 095C8236",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_353",
+"title": "GOLD TEETH \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 GOLD TEETH. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535521
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 353
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"6F8B9048 C2D83136",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_354",
+"title": "OLD AMBER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 OLD AMBER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535522
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 354
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"DC5B2C3A 9CF1E2BE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_355",
+"title": "CARD KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 CARD KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535523
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 355
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4AF31039 F9C5A7BA",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_356",
+"title": "LIFT KEY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 LIFT KEY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535524
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 356
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"06A7F1E6 B16495BC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_357",
+"title": "HELIX FOSSIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 HELIX FOSSIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535525
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 357
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"26649096 97D438C9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_358",
+"title": "DOME FOSSIL \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 DOME FOSSIL. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535526
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 358
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4EDACC12 1D82C4C9",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_359",
+"title": "SILPH SCOPE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SILPH SCOPE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535527
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 359
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B7CF9743 FD8B340D",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_360",
+"title": "BICYCLE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BICYCLE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535528
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 360
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"4DF29771 ADEE0345",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_361",
+"title": "TOWN MAP \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TOWN MAP. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535529
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 361
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"2FBCA1FD 0E6587D8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_362",
+"title": "VS SEEKER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 VS SEEKER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535530
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 362
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"484E7E00 AF0A5928",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_363",
+"title": "FAME CHECKER \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 FAME CHECKER. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535531
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 363
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FB64AFC4 CF91E2D7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_364",
+"title": "TM CASE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TM CASE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535532
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 364
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F87D8D9A 514E1945",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_365",
+"title": "BERRY POUCH \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 BERRY POUCH. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535533
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 365
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"1A11C60D 33060653",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_366",
+"title": "TEACHY TV \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TEACHY TV. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535534
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 366
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8154767C 7D1126C2",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_367",
+"title": "TRI-PASS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TRI-PASS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535535
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 367
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"3EA28409 3E82FECE",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_368",
+"title": "RAINBOW PASS \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RAINBOW PASS. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535536
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 368
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"7308FC7E D19BC8DC",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_369",
+"title": "TEA \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 TEA. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535537
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 369
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CCA411CF 0E39C810",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_370",
+"title": "MYSTICTICKET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MYSTICTICKET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535538
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 370
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"371EE6E1 9C36670A",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_371",
+"title": "AURORATICKET \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 AURORATICKET. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535539
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 371
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BDDD327D D56B2711",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_372",
+"title": "POWDER JAR \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 POWDER JAR. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535540
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 372
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"90476BAA 772E9FC3",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_373",
+"title": "RUBY \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 RUBY. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535541
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 373
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"F5B42612 C4FB9365",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_374",
+"title": "SAPPHIRE \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 SAPPHIRE. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535542
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 374
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"FE570D34 78ECEDC8",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_375",
+"title": "MAGMA EMBLEM \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 MAGMA EMBLEM. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535543
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 375
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"BF2217D5 870E7B61",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "pc_item_376",
+"title": "OLD SEA MAP \u00d7999 in your PC",
+"category": "Items (in your PC)",
+"summary": "The PC's first item slot holds 999 OLD SEA MAP. Withdraw them at any PC.",
+"notes": [
+"It replaces whatever is in the PC's first slot while it's on."
+],
+"raw": [
+[
+1110465932,
+38535544
+],
+[
+1110465932,
+38601703
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 1176,
+"size": 2,
+"value": 376
+},
+{
+"block": 1,
+"off": 1178,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"96FA8EDC 3CDB1DB7",
+"3E82AADE 2CB6281C"
+]
+},
+{
+"id": "dex_complete",
+"title": "Pok\u00e9dex: every Pok\u00e9mon seen and caught",
+"category": "Pok\u00e9dex",
+"summary": "Every entry in the Pok\u00e9dex is marked seen and caught (all 386 in the National mode).",
+"notes": [
+"It's a long code: add it as one cheat.",
+"Turn it off and the Pok\u00e9dex stays complete once you've saved."
+],
+"raw": [
+[
+1110465936,
+1376255
+],
+[
+1110465936,
+1441791
+],
+[
+1110465936,
+1507327
+],
+[
+1110465936,
+1572863
+],
+[
+1110465936,
+1638399
+],
+[
+1110465936,
+1703935
+],
+[
+1110465936,
+1769471
+],
+[
+1110465936,
+1835007
+],
+[
+1110465936,
+1900543
+],
+[
+1110465936,
+1966079
+],
+[
+1110465936,
+2031615
+],
+[
+1110465936,
+2097151
+],
+[
+1110465936,
+2162687
+],
+[
+1110465936,
+2228223
+],
+[
+1110465936,
+2293759
+],
+[
+1110465936,
+2359295
+],
+[
+1110465936,
+2424831
+],
+[
+1110465936,
+2490367
+],
+[
+1110465936,
+2555903
+],
+[
+1110465936,
+2621439
+],
+[
+1110465936,
+2686975
+],
+[
+1110465936,
+2752511
+],
+[
+1110465936,
+2818047
+],
+[
+1110465936,
+2883583
+],
+[
+1110465936,
+2949119
+],
+[
+1110465936,
+3014655
+],
+[
+1110465936,
+3080191
+],
+[
+1110465936,
+3145727
+],
+[
+1110465936,
+3211263
+],
+[
+1110465936,
+3276799
+],
+[
+1110465936,
+3342335
+],
+[
+1110465936,
+3407871
+],
+[
+1110465936,
+3473407
+],
+[
+1110465936,
+3538943
+],
+[
+1110465936,
+3604479
+],
+[
+1110465936,
+3670015
+],
+[
+1110465936,
+3735551
+],
+[
+1110465936,
+3801087
+],
+[
+1110465936,
+3866623
+],
+[
+1110465936,
+3932159
+],
+[
+1110465936,
+3997695
+],
+[
+1110465936,
+4063231
+],
+[
+1110465936,
+4128767
+],
+[
+1110465936,
+4194303
+],
+[
+1110465936,
+4259839
+],
+[
+1110465936,
+4325375
+],
+[
+1110465936,
+4390911
+],
+[
+1110465936,
+4456447
+],
+[
+1110465936,
+4521983
+],
+[
+1110465936,
+4587519
+],
+[
+1110465936,
+4653055
+],
+[
+1110465936,
+4718591
+],
+[
+1110465932,
+80019455
+],
+[
+1110465932,
+80084991
+],
+[
+1110465932,
+80150527
+],
+[
+1110465932,
+80216063
+],
+[
+1110465932,
+80281599
+],
+[
+1110465932,
+80347135
+],
+[
+1110465932,
+80412671
+],
+[
+1110465932,
+80478207
+],
+[
+1110465932,
+80543743
+],
+[
+1110465932,
+80609279
+],
+[
+1110465932,
+80674815
+],
+[
+1110465932,
+80740351
+],
+[
+1110465932,
+80805887
+],
+[
+1110465932,
+80871423
+],
+[
+1110465932,
+80936959
+],
+[
+1110465932,
+81002495
+],
+[
+1110465932,
+81068031
+],
+[
+1110465932,
+81133567
+],
+[
+1110465932,
+81199103
+],
+[
+1110465932,
+81264639
+],
+[
+1110465932,
+81330175
+],
+[
+1110465932,
+81395711
+],
+[
+1110465932,
+81461247
+],
+[
+1110465932,
+81526783
+],
+[
+1110465932,
+81592319
+],
+[
+1110465932,
+81657855
+],
+[
+1110465932,
+496173055
+],
+[
+1110465932,
+496238591
+],
+[
+1110465932,
+496304127
+],
+[
+1110465932,
+496369663
+],
+[
+1110465932,
+496435199
+],
+[
+1110465932,
+496500735
+],
+[
+1110465932,
+496566271
+],
+[
+1110465932,
+496631807
+],
+[
+1110465932,
+496697343
+],
+[
+1110465932,
+496762879
+],
+[
+1110465932,
+496828415
+],
+[
+1110465932,
+496893951
+],
+[
+1110465932,
+496959487
+],
+[
+1110465932,
+497025023
+],
+[
+1110465932,
+497090559
+],
+[
+1110465932,
+497156095
+],
+[
+1110465932,
+497221631
+],
+[
+1110465932,
+497287167
+],
+[
+1110465932,
+497352703
+],
+[
+1110465932,
+497418239
+],
+[
+1110465932,
+497483775
+],
+[
+1110465932,
+497549311
+],
+[
+1110465932,
+497614847
+],
+[
+1110465932,
+497680383
+],
+[
+1110465932,
+497745919
+],
+[
+1110465932,
+497811455
+]
+],
+"tests": [
+{
+"block": 2,
+"off": 40,
+"size": 2,
+"value": 65535
+},
+{
+"block": 2,
+"off": 90,
+"size": 2,
+"value": 65535
+},
+{
+"block": 2,
+"off": 92,
+"size": 2,
+"value": 65535
+},
+{
+"block": 2,
+"off": 142,
+"size": 2,
+"value": 65535
+},
+{
+"block": 1,
+"off": 2440,
+"size": 2,
+"value": 65535
+},
+{
+"block": 1,
+"off": 2490,
+"size": 2,
+"value": 65535
+},
+{
+"block": 1,
+"off": 15140,
+"size": 2,
+"value": 65535
+},
+{
+"block": 1,
+"off": 15190,
+"size": 2,
+"value": 65535
+}
+],
+"encrypted": [
+"85031681 F9E60246",
+"ED1C5955 829FC932",
+"C3B420C8 58BD9313",
+"C81C0F5D 4A3B3B96",
+"05E549CC 7BE506B6",
+"12819A00 6016F0A1",
+"AB9EE6D6 EC061D1F",
+"851C4DEC 3A335F57",
+"881859B2 1E1217CC",
+"CFCD4A81 4DCF75EA",
+"3BFCECCA 224AD699",
+"ADA45BD5 E9F56EB1",
+"E8F519EE 69B0ACDE",
+"5B2E6CCE DDE08439",
+"2C6CE81E F78D518F",
+"E8CA2836 B6212D6E",
+"F68B75FE C1CEA641",
+"F742A2FA D7491263",
+"0476A2E7 CBB4995F",
+"DC7FDB3D 6DB7DD42",
+"A9D0F7A7 B514201E",
+"BD9F2554 33D8BB27",
+"EF8D73E7 F6C6E580",
+"87DBE9B7 2387C0CC",
+"825A3126 DBE6C9D2",
+"1D8932B0 4D0762FD",
+"B64E2C15 AD184F36",
+"FEC94232 A3799A47",
+"40285BF4 6EA857E3",
+"E59EAC47 E74FBE3A",
+"A6043DE9 D89F3A2E",
+"217AB751 49DFEB20",
+"C0E4FB53 A7A7282B",
+"89624A07 868E5339",
+"8754D92C 18A0B772",
+"B4F07B11 D059F25F",
+"B3688EC4 4646A8A0",
+"F979BC6A 1256A3C9",
+"3E6DB86C 65E3E3A9",
+"479407EE B5D1B80B",
+"F5C6CB2A 20511F7D",
+"173E00F2 8D878729",
+"97DF8E21 437D2801",
+"FF01A2B1 6D96EF78",
+"737EAEB7 60DD6EA3",
+"8F8F64AB 1323D371",
+"3C8E61BD D93A1384",
+"8217E769 574DC57D",
+"5F068B3D 1FAA0E38",
+"73E35955 FCB74BF2",
+"5FE3DD48 92E1E46D",
+"360CEC82 2DB0BDDE",
+"28FDE1D0 BA1F39E2",
+"CB1DE471 DE57AD7D",
+"7BDF74BC 0D4936C5",
+"0FD430BA 703A3AD8",
+"7D78BD3A CF015B6C",
+"4286966A 5CB1A011",
+"BC031D5A 0E1D2027",
+"29B5B9DE B5346529",
+"831D186E 21A9E457",
+"F18E9C27 A5E09AFF",
+"27EFEFA9 F6B715C6",
+"F4E23610 F65A6AC5",
+"969D6FCA AAC38A66",
+"87139821 2A5157F2",
+"AA520BA4 C088596B",
+"E98C5934 717895BB",
+"3BFC76F9 5F27842F",
+"F6E80FB1 5BD94FD1",
+"0A4C7501 0BE80FA9",
+"0750242A 6B0F1978",
+"43B79DB7 D85CC4DF",
+"0997B1AB E9894396",
+"5A5241FA 33214829",
+"90C9CAAF 3100BEAA",
+"6E00B8C7 A9AFC977",
+"F8BD4A31 6CED190E",
+"BD9B15EA 12993482",
+"51664999 0BFE5111",
+"E9167D80 F2737026",
+"E91CAD56 6BB23B71",
+"8BE4F636 390E18E4",
+"C01CC9A9 CC1245F5",
+"8A9DE426 8A402716",
+"9C24554D 41EFD671",
+"4962695C 922E3FEB",
+"49EC8E71 015A4BCC",
+"84949D7C 86507D04",
+"6D3E446A 043045AF",
+"A78CED74 56AC6309",
+"BCE30CD3 EB231122",
+"CD6637C8 68A05AB1",
+"5CD88AB3 1721109E",
+"98020963 AC3092BE",
+"8F926031 4B59BE1B",
+"D6AA5316 FFAF20C5",
+"9742A0E1 AB39E698",
+"829B501A 80555D71",
+"35B74E3F 8A3938C2",
+"45F41E62 5D5448D1",
+"CDB4A4D0 B4B4E3C2",
+"C5026DFB 8E7BB7C8",
+"16AECEF0 A6E708E0"
+]
+},
+{
+"id": "repel_forever",
+"title": "Repel that never runs out",
+"category": "Field",
+"summary": "Use one Repel and it lasts as long as the code is on: no weaker wild Pok\u00e9mon.",
+"notes": [
+"Use a Repel first: the code keeps its step count topped up."
+],
+"raw": [
+[
+1110465932,
+166658298
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 5086,
+"size": 2,
+"value": 250
+}
+],
+"encrypted": [
+"205E8E46 4BC12737"
+]
+}
+]
+}

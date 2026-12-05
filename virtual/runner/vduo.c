@@ -16,6 +16,9 @@
  *   keys PLAYER HEXMASK            buttons held from now on (GBA KEYINPUT bits, 1 = held)
  *   read PLAYER ADDR LEN           memory, as hex (no side effects on the cartridge)
  *   write PLAYER ADDR HEX          poke RAM (not the cartridge)
+ *   flashpoke duo OFF HEX          set bytes of the DUO's flash directly (tests: the code list Datel's engine reads)
+ * Environment: VDUO_PAUSED=1 runs the GBAs only inside run_frames (every run repeatable);
+ * VDUO_FAKE_EPOCH=SECONDS gives the partner's cartridge clock that start time, running with the emulation.
  *   state_save PLAYER PATH         an mGBA save state (the DUO's GBA: the core's state too)
  *   state_load PLAYER PATH
  *   screenshot PLAYER PATH         a PNG of the current frame
@@ -804,6 +807,14 @@ static void command(char* line) {
 		hex[2 * n] = 0;
 		reply("ok %s", hex);
 		free(hex);
+	} else if (!strcmp(c, "flashpoke") && argc == 4) {     /* flashpoke duo OFF HEX: the DUO's flash, directly (tests) */
+		uint32_t off = strtoul(argv[2], NULL, 0);
+		size_t n = strlen(argv[3]) / 2;
+		uint8_t *buf = malloc(n ? n : 1);
+		for (size_t i = 0; i < n; ++i) { unsigned b; sscanf(argv[3] + 2 * i, "%2x", &b); buf[i] = (uint8_t) b; }
+		duo_flash_poke(duo.core, off, buf, (uint32_t) n);
+		free(buf);
+		reply("ok");
 	} else if (!strcmp(c, "write") && argc == 4) {
 		uint32_t a = strtoul(argv[2], NULL, 0);
 		size_t n = strlen(argv[3]) / 2;
@@ -1052,6 +1063,10 @@ int main(int argc, char** argv) {
 		size_t n;
 		uint8_t* rom = slurp(partner, &n);
 		partnerPlayer->core->loadROM(partnerPlayer->core, memCopy(rom, n));
+		if (getenv("VDUO_FAKE_EPOCH")) {         /* a clock that runs with the emulation: the same run every time */
+			partnerPlayer->core->rtc.override = RTC_FAKE_EPOCH;
+			partnerPlayer->core->rtc.value = (int64_t) atoll(getenv("VDUO_FAKE_EPOCH")) * 1000;
+		}
 		free(rom);
 		if (partnerSave) {
 			uint8_t* s = slurp(partnerSave, &n);
@@ -1094,6 +1109,13 @@ int main(int argc, char** argv) {
 			}
 		}
 		int ran = 0;
+		static int pausedMode = -1;
+		if (pausedMode < 0) {
+			pausedMode = getenv("VDUO_PAUSED") != NULL;    /* only ever run inside a run_frames: exact, repeatable */
+		}
+		if (pausedMode && !waitPlayer) {
+			next = NULL;
+		}
 		if (next) {
 			/* in normal mode (the Wireless Adapter's conversation) the two GBAs answer each other
 			 * within microseconds on the SO/SI lines: run a few instructions at a time, not a slice */

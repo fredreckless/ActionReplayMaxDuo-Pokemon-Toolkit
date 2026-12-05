@@ -109,3 +109,9 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 
 .codes-duo{margin:1em 0;padding:.8em 1em;border:1px solid var(--line);border-left:3px solid var(--accent2);background:var(--panel);border-radius:6px}
 .codes-duo code{white-space:nowrap}
+/* the code encyclopedia */
+.encyc-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+.encyc-tools input{flex:1 1 280px;padding:9px 12px;border:1px solid var(--line, #ccc);border-radius:8px;font:inherit;background:var(--bg, #fff);color:inherit}
+.encyc-tools select{padding:8px 10px;border:1px solid var(--line, #ccc);border-radius:8px;font:inherit;background:var(--bg, #fff);color:inherit}
+#encyc-count{opacity:.75;font-size:.9rem}
+.tested.untested{color:#9a8f6a}
