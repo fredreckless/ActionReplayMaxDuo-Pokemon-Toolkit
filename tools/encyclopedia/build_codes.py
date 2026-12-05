@@ -116,6 +116,89 @@ def build(game):
             add(f"master_rev{r}", f"Master code for {VNAME(r)} (must be on)", "Master code",
                 [(0xC4000000 | (h["hook"] & 0x1FFFFFF), C.MASTER_VALUE)], [],
                 summary=f"For {g['title']} {VNAME(r)}. Every other code needs your version's master code switched on with it.")
+    # walk through walls: a ROM patch (one per version where the program moved), MapGridGetCollisionAt
+    # answering 'no collision' everywhere
+    by_addr = {}
+    for r, h in revs.items():
+        by_addr.setdefault(h["wtw"], []).append(r)
+    for addr, rs in by_addr.items():
+        cid = "wtw" if g["rev"] in rs else f"wtw_rev{rs[0]}"
+        add(cid, "Walk through walls", "Field",
+            [(0, 0x18000000 | ((addr - 0x08000000) >> 1)), (0x2100, 0)], [dict(patch="wtw", addr=addr)],
+            summary="Walk through walls, trees and buildings: the game finds nothing solid in your way."
+                    + (f" For {' and '.join(VNAME(x) for x in rs)}." if len(by_addr) > 1 else ""),
+            notes=["Turn it off before you save, and don't stop inside a wall or a building's edge when you do.",
+                   "It patches the game's program, so it's tied to the version: pick yours.",
+                   "Credit: the community's FireRed v1.0 Walk Through Walls patches the same instruction; these do it for every game and version."])
+    # battles: gBattleMons, fixed in RAM (struct BattlePokemon: statStages 0x18, pp 0x24, hp 0x28; 0x58 each)
+    bm = f["battle_mons"]
+    add("battle_pp", "Infinite PP in battle", "Battle", [C.write_code(bm + 0x24, 2, 0x63636363)],
+        [dict(battle=0x24, size=4, value=0x63636363)],
+        summary="Your Pokémon's moves never run out of PP in battle (each shows 99).",
+        notes=["It's for the Pokémon you have out (in a double battle, the left one). PP after the battle are as they were."])
+    add("battle_foe_1hp", "Opponents have 1 HP", "Battle",
+        [C.write_code(bm + 0x58 + 0x28, 1, 1), C.write_code(bm + 3 * 0x58 + 0x28, 1, 1)],
+        [dict(battle=0x58 + 0x28, size=2, value=1)],
+        summary="Every opposing Pokémon is down to 1 HP: any hit knocks it out. Handy for catching too, but use a move that can't faint it, like False Swipe, or a status move.",
+        notes=["Both opponents in a double battle."])
+    add("battle_max_stages", "Your stats raised to the maximum in battle", "Battle",
+        [C.write_code(bm + 0x18, 2, 0x0C0C0C06), C.write_code(bm + 0x1C, 2, 0x0C0C0C0C)],
+        [dict(battle=0x18, size=8, value=0x0C0C0C0C0C0C0C06)],
+        summary="Your Pokémon's Attack, Defence, Speed, Sp. Atk, Sp. Def, accuracy and evasion are all raised six stages, as far as they go.",
+        notes=["For the Pokémon you have out (in a double battle, the left one)."])
+    # Safari Zone: balls and steps (in RAM while you're in the Safari Zone)
+    if f.get("safari_balls"):
+        sb = f["safari_balls"]
+        add("safari_balls", "Safari Balls never run out", "Safari Zone", [C.write_code(sb, 0, 30)],
+            [dict(abs=sb, size=1, value=30)], summary="In the Safari Zone you always have 30 Safari Balls.")
+        add("safari_steps", "Safari Zone steps never run out", "Safari Zone", [C.write_code(sb + 2, 1, 500)],
+            [dict(abs=sb + 2, size=2, value=500)], summary="In the Safari Zone you always have 500 steps left, so you can stay as long as you like.")
+    if f.get("battle_points"):
+        add("battle_points", "Battle Points: 9,999", "Battle Frontier", W.w16(2, f["battle_points"], 9999),
+            [expect(2, f["battle_points"], 2, 9999)],
+            summary="9,999 Battle Points, the most the Frontier allows: spend them at the Exchange Service Corner.",
+            notes=["Turn it off once you've saved, or every purchase is topped up again."])
+    # party Pokemon: battle stats at 999 (the party copy the game keeps; not encrypted)
+    pt = f["party"]
+    for n in range(6):
+        base = pt + 100 * n
+        add(f"party_stats_{n + 1}", f"Party Pokémon {n + 1}: HP and stats 999", "Party Pokémon",
+            [C.write_code(base + o, 1, 999) for o in range(0x56, 0x64, 2)],
+            [dict(abs=base + 0x58, size=2, value=999), dict(abs=base + 0x62, size=2, value=999)],
+            summary=f"The {['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][n]} Pokémon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+            notes=["The game works the stats out again when the Pokémon levels up or goes into the PC: keep the code on to keep them."])
+    # every TM and HM (Ruby and Sapphire: bag quantities aren't encrypted)
+    if f.get("bag_tmhm"):
+        lines = W.w32(1, f["bag_tmhm"], 289 | 99 << 16)[:0]
+        for k, iid in enumerate(range(289, 347)):
+            lines += W.w32(1, f["bag_tmhm"] + 4 * k, iid | (99 if iid < 339 else 1) << 16)
+        add("tmhm_all", "Every TM and HM in your bag", "Items (in your bag)", lines,
+            [expect(1, f["bag_tmhm"], 4, 289 | 99 << 16), expect(1, f["bag_tmhm"] + 4 * 57, 4, 346 | 1 << 16)],
+            summary="All 50 TMs (99 of each) and all 8 HMs fill your bag's TM Case.",
+            notes=["It's a long code (58 lines): add it as one cheat.", "It replaces what's in the TM Case while it's on; turn it off once you've saved."])
+    # the Soot Sack's ash (Ruby, Sapphire, Emerald)
+    if fam in ("rs", "e"):
+        off = f["vars"] + 2 * (0x4048 - 0x4000)            # VAR_ASH_GATHER_COUNT
+        add("ash_max", "Soot Sack: 9,999 ash", "Field", W.w16(1, off, 9999), [expect(1, off, 2, 9999)],
+            summary="The Soot Sack is full: 9,999 steps' worth of ash, enough for every glass item at the Glass Workshop on Route 113.",
+            notes=["You need the Soot Sack (from the Glass Workshop) for the game to show it."])
+    # fly anywhere: every town's 'visited' flag (the Fly list)
+    if fam == "frlg":                                     # FLAG_WORLD_MAP_PALLET_TOWN 0x890 to 0x8A7: all world-map flags
+        add("fly_all", "Fly to every town (and every place on the Town Map)", "Field",
+            W.w16(1, f["flags"] + 0x112, 0xFFFF) + W.w8(1, f["flags"] + 0x114, 0xFF),
+            [expect(1, f["flags"] + 0x112, 2, 0xFFFF), expect(1, f["flags"] + 0x114, 1, 0xFF)],
+            summary="Every town and island, Pallet to Seven Island, is on your Fly list, and the Town Map shows the places as visited.",
+            notes=["You still need a Pokémon with Fly and the Thunder Badge to use it."])
+    if fam == "rs":                                       # FLAG_VISITED_LITTLEROOT_TOWN 0x80F to EVER_GRANDE 0x81E
+        base = f["sb1"] + f["flags"]
+        lines, tests, masks = [plain(base + 0x102, 0, 0xFF)], [dict(abs=base + 0x102, size=1, value=0xFF)], {}
+        for flag in [0x80F] + list(range(0x818, 0x81F)):
+            a, mask = base + flag // 8, 1 << (flag % 8)
+            lines += set_bit_plain(a, mask); masks[a] = masks.get(a, 0) | mask
+        tests += [dict(abs=a, size=1, mask=m) for a, m in masks.items()]     # (each byte: its bits clear, the rest set)
+        add("fly_all", "Fly to every town", "Field", lines, tests,
+            summary="Every town and city in Hoenn, Littleroot to Ever Grande, is on your Fly list.",
+            notes=["You still need a Pokémon with Fly and the Feather Badge to use it.", "Turn it off once you've saved: the towns stay."])
     # every item, 999 of it, in the PC's first slot
     for iid, name, pocket in items(fam):
         lines = W.w32(1, f["pc_items"], iid | 999 << 16)
@@ -166,6 +249,13 @@ def build(game):
             [dict(wild_level=lv)], summary=f"Every wild Pokémon is level {lv}. Use it with a species code, or alone.",
             notes=["Needs the wild Pokémon modifier's own master code, as the species codes do.",
                    "Credit: the community's Emerald level codes (2005) write the same place; these follow them for every level and game."])
+    for iv in range(32):
+        add(f"wild_iv_{iv}", f"Wild Pokémon with every IV {iv}" + (" (perfect)" if iv == 31 else ""), "Wild Pokémon (IVs)",
+            [C.write_code(w["stack"] + 3, 0, iv)], [dict(wild_iv=iv)],
+            summary=f"Every wild Pokémon has all six IVs at {iv}" + (", the best there is" if iv == 31 else "") +
+                    ". Use it with a species or level code, or alone.",
+            notes=["Needs the wild Pokémon modifier's own master code, as the species codes do.",
+                   "It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pokémon."])
     if not f["encrypted_money"]:
         add("money_max", "Money: ¥999,999", "Money and coins", W.w32(1, f["money"], 999999), [expect(1, f["money"], 4, 999999)])
         add("coins_max", "Coins: 9,999", "Money and coins", W.w16(1, f["coins"], 9999), [expect(1, f["coins"], 2, 9999)])

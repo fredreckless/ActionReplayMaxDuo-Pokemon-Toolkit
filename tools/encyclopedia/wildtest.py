@@ -90,6 +90,8 @@ def species_list():
 def main(argv):
     if argv and argv[0] == "--levels":
         return levels(argv[1:])
+    if argv and argv[0] == "--ivs":
+        return ivs(argv[1:])
     game, only = argv[0], set(argv[1:])
     fam = GAMES[game]["family"]
     out_path = os.path.join(V.DATA, results_name(game))
@@ -147,6 +149,35 @@ def levels(argv):
         g.close()
         json.dump(results, open(out_path, "w"), indent=0)
 
+
+def ivs(argv):
+    """The wild IV modifiers: CreateBoxMon's fixedIV argument (kept on the stack beside the level: 0-31 gives every
+    IV that value, 32 or more random). A pass: the wild Pokemon's six IVs, read from its data, are all that value."""
+    game, only = argv[0], set(argv[1:])
+    out_path = os.path.join(V.DATA, results_name(game))
+    results = json.load(open(out_path)) if os.path.exists(out_path) else {}
+    g = WildGame(game); w = g.w
+    passed = failed = 0
+    try:
+        g.continue_in_grass()
+        for iv in range(32):
+            if only and str(iv) not in only:
+                continue
+            g.set_list([C.write_code(w["stack"] + 3, 0, iv)])
+            got = g.encounter()
+            f, problems = E.parse_pk3(g.read(w["enemy"], 100)) if got is not None else ({}, ["no battle"])
+            seen = f.get("ivs")
+            ok = not problems and seen == [iv] * 6
+            passed += ok; failed += not ok
+            results[f"wild_iv_{iv}"] = dict(ok=ok, how="wild battle (Datel's engine, Virtual DUO)", seen=[seen], when=time.strftime("%Y-%m-%d"))
+            if not ok:
+                print(f"  FAIL IVs {iv}: met {seen} {problems}", flush=True)
+            if got is not None and not g.run_away():
+                print(f"  could not get back to the map after IVs {iv}", flush=True); break
+        print(f"{game}: IV modifiers {passed} passed, {failed} failed", flush=True)
+    finally:
+        g.close()
+        json.dump(results, open(out_path, "w"), indent=0)
 
 if __name__ == "__main__":
     main(sys.argv[1:])

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code encyclopedia · MAX DUO Pokémon Toolkit</title>
-<meta name="description" content="4064 Action Replay codes for the five Gen 3 Pokémon games, 4064 of them tested in the real game by Datel&#x27;s own code engine on the Virtual DUO.">
+<meta name="description" content="4298 Action Replay codes for the five Gen 3 Pokémon games, 4298 of them tested in the real game by Datel&#x27;s own code engine on the Virtual DUO.">
 <link rel="canonical" href="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/codes.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAX DUO Pokémon Toolkit">
 <meta property="og:title" content="Code encyclopedia">
-<meta property="og:description" content="4064 Action Replay codes for the five Gen 3 Pokémon games, 4064 of them tested in the real game by Datel&#x27;s own code engine on the Virtual DUO.">
+<meta property="og:description" content="4298 Action Replay codes for the five Gen 3 Pokémon games, 4298 of them tested in the real game by Datel&#x27;s own code engine on the Virtual DUO.">
 <meta property="og:url" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/codes.html">
 <meta property="og:image" content="https://fredreckless.github.io/ActionReplayMaxDuo-Pokemon-Toolkit/media/social-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,13 +37,14 @@
 <ul>
 <li><a href="#which-version-of-the-game">Which version of the game?</a></li>
 <li><a href="#wild-pokemon-modifiers">Wild Pokémon modifiers</a></li>
+<li><a href="#field-battle-and-frontier-codes">Field, battle and Frontier codes</a></li>
 <li><a href="#community-codes">Community codes</a></li>
 <li><a href="#how-the-other-codes-are-made">How the other codes are made</a></li>
 <li><a href="#how-theyre-tested">How they're tested</a></li>
 </ul>
 </div>
 </div>
-    <article><p><strong>4064 Action Replay codes</strong> for the five English Gen 3 Pokémon games, <strong>4064 of them tested</strong> in the real game. Ordinary AR MAX / AR V3 codes: they work on any Action Replay for the GBA, not only the MAX DUO.</p>
+    <article><p><strong>4298 Action Replay codes</strong> for the five English Gen 3 Pokémon games, <strong>4298 of them tested</strong> in the real game. Ordinary AR MAX / AR V3 codes: they work on any Action Replay for the GBA, not only the MAX DUO.</p>
 <table>
 <thead>
 <tr>
@@ -57,32 +58,32 @@
 <tr>
 <td><a href="codes-ruby.html">Ruby</a></td>
 <td>v1.0, v1.1, v1.2</td>
-<td>818</td>
-<td>818</td>
+<td>866</td>
+<td>866</td>
 </tr>
 <tr>
 <td><a href="codes-sapphire.html">Sapphire</a></td>
 <td>v1.0, v1.1, v1.2</td>
-<td>813</td>
-<td>813</td>
+<td>861</td>
+<td>861</td>
 </tr>
 <tr>
 <td><a href="codes-emerald.html">Emerald</a></td>
 <td>v1.0</td>
-<td>835</td>
-<td>835</td>
+<td>881</td>
+<td>881</td>
 </tr>
 <tr>
 <td><a href="codes-firered.html">FireRed</a></td>
 <td>v1.0, v1.1</td>
-<td>800</td>
-<td>800</td>
+<td>846</td>
+<td>846</td>
 </tr>
 <tr>
 <td><a href="codes-leafgreen.html">LeafGreen</a></td>
 <td>v1.0, v1.1</td>
-<td>798</td>
-<td>798</td>
+<td>844</td>
+<td>844</td>
 </tr>
 </tbody>
 </table>
@@ -93,6 +94,9 @@
 <h2 id="wild-pokemon-modifiers">Wild Pokémon modifiers</h2>
 <p>Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For FireRed and LeafGreen v1.1 the routine sits 0x14 bytes later, so their v1.1 master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes <em>every</em> Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.</p>
 <p>The wild <strong>level</strong> modifiers (levels 1 to 100) work the same way, writing the level beside the species, as the community's 2005 Emerald level codes do. All 500 were tested in wild battles too, and they combine with a species code.</p>
+<p>The wild <strong>IV</strong> modifiers (0 to 31, so 31 is perfect) set the game's own "fixed IVs" argument in the same routine, the one it uses for some gift Pokémon. Each was tested by reading the six IVs of the Pokémon met.</p>
+<h2 id="field-battle-and-frontier-codes">Field, battle and Frontier codes</h2>
+<p><strong>Walk through walls</strong> patches one instruction in the routine that asks "is this tile solid?", so the answer is always no. The instruction sits in a slightly different place in some versions (Ruby and Sapphire v1.0, FireRed and LeafGreen v1.1), so those get their own code; each was tested by standing the player under a wall, checking they can't step up without it, and that they walk through with it. <strong>Battle codes</strong> (infinite PP, opponents at 1 HP, your stats raised to the maximum) were tested in a wild battle by reading the battlers' data. <strong>Fly to every town</strong>, <strong>Safari Zone</strong>, <strong>ash</strong>, <strong>Battle Points</strong>, <strong>party stats</strong> and <strong>every TM and HM</strong> were tested in memory like the rest. Emerald has no "fly to every town" code: its town flags share a byte with the Champion flag, and a code that follows Emerald's moving save data can't set single bits, so it would make you Champion too.</p>
 <h2 id="community-codes">Community codes</h2>
 <p>Well-known codes from SuperCheats, PokemonCoders and similar sites, each tested on the Virtual DUO by what it should do: walking into a wall, walking through tall grass, meeting wild Pokémon, or reading the game's memory. A code is listed (as published, with a link to where it came from) only if it passed. Some well-known ones didn't pass on our copies of the games: Emerald's fixed-address "item in the PC" codes only hit the PC while the save data happens to sit at its starting place, which is why this encyclopedia uses pointer codes instead. Codes that patch the game's program are tied to one version: Ruby's Gen 1 and level ROM patches work on v1.0 only, FireRed's Walk Through Walls and No Wild Encounters on v1.0 only, and each says so.</p>
 <h2 id="how-the-other-codes-are-made">How the other codes are made</h2>

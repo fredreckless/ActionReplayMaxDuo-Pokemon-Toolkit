@@ -143,13 +143,13 @@ def test_one(game, cid, lines, t, ours):
                 if g.in_overworld(): break
                 g.run(10)
             g.run(200)
-            pos = lambda: tuple(g.read(0x02036E38 + 0x10, 4)[i] for i in (0, 2))
-            before = g.read(0x02036E38 + 0x10, 4)
+            pos = lambda: tuple(g.read(g.p.gObjectEvents + 0x10, 4)[i] for i in (0, 2))
+            before = g.read(g.p.gObjectEvents + 0x10, 4)
             g.tap("UP", hold=16, gap=10); g.tap("UP", hold=16, gap=10); g.run(30)
-            control = g.read(0x02036E38 + 0x10, 4) == before
+            control = g.read(g.p.gObjectEvents + 0x10, 4) == before
             put_on(g, lines)
             g.tap("UP", hold=16, gap=10); g.tap("UP", hold=16, gap=10); g.run(30)
-            moved = g.read(0x02036E38 + 0x10, 4) != before
+            moved = g.read(g.p.gObjectEvents + 0x10, 4) != before
             return control and moved, f"against a wall: without the code the player stayed put ({control}); with it, walked through ({moved})"
         g.continue_in_grass()
         if "no_encounter" in t:                    # the control first: a ROM patch can't be taken off again

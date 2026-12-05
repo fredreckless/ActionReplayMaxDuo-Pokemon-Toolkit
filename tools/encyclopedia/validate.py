@@ -156,7 +156,7 @@ def main(argv):
                 continue
             enc_ok = all(C.decrypt_pair(*[int(x, 16) for x in e.split()]) == tuple(r)
                          for e, r in zip(code["encrypted"], code["raw"]))
-            if code["tests"] and ("wild" in code["tests"][0] or "wild_level" in code["tests"][0]):
+            if code["tests"] and any(k.startswith("wild") or k in ("patch", "battle") for k in code["tests"][0]):
                 continue                                  # (wildtest.py tests these in a real wild battle)
             if not code["tests"]:
                 results[code["id"]] = dict(ok=enc_ok, how="encryption round trip only", when=time.strftime("%Y-%m-%d"))

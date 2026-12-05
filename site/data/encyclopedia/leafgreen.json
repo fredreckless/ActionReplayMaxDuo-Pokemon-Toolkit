@@ -41,6 +41,596 @@
 ]
 },
 {
+"id": "wtw_rev0",
+"title": "Walk through walls",
+"category": "Field",
+"summary": "Walk through walls, trees and buildings: the game finds nothing solid in your way. For v1.0.",
+"notes": [
+"Turn it off before you save, and don't stop inside a wall or a building's edge when you do.",
+"It patches the game's program, so it's tied to the version: pick yours.",
+"Credit: the community's FireRed v1.0 Walk Through Walls patches the same instruction; these do it for every game and version."
+],
+"raw": [
+[
+0,
+402835223
+],
+[
+8448,
+0
+]
+],
+"tests": [
+{
+"patch": "wtw",
+"addr": 134581806
+}
+],
+"encrypted": [
+"509197D3 542975F4",
+"78DA95DF 44018CB4"
+]
+},
+{
+"id": "wtw",
+"title": "Walk through walls",
+"category": "Field",
+"summary": "Walk through walls, trees and buildings: the game finds nothing solid in your way. For v1.1.",
+"notes": [
+"Turn it off before you save, and don't stop inside a wall or a building's edge when you do.",
+"It patches the game's program, so it's tied to the version: pick yours.",
+"Credit: the community's FireRed v1.0 Walk Through Walls patches the same instruction; these do it for every game and version."
+],
+"raw": [
+[
+0,
+402835233
+],
+[
+8448,
+0
+]
+],
+"tests": [
+{
+"patch": "wtw",
+"addr": 134581826
+}
+],
+"encrypted": [
+"167DCBA7 F604FFD2",
+"78DA95DF 44018CB4"
+]
+},
+{
+"id": "battle_pp",
+"title": "Infinite PP in battle",
+"category": "Battle",
+"summary": "Your Pok\u00e9mon's moves never run out of PP in battle (each shows 99).",
+"notes": [
+"It's for the Pok\u00e9mon you have out (in a double battle, the left one). PP after the battle are as they were."
+],
+"raw": [
+[
+69352456,
+1667457891
+]
+],
+"tests": [
+{
+"battle": 36,
+"size": 4,
+"value": 1667457891
+}
+],
+"encrypted": [
+"9F780DE2 B6523A90"
+]
+},
+{
+"id": "battle_foe_1hp",
+"title": "Opponents have 1 HP",
+"category": "Battle",
+"summary": "Every opposing Pok\u00e9mon is down to 1 HP: any hit knocks it out. Handy for catching too, but use a move that can't faint it, like False Swipe, or a status move.",
+"notes": [
+"Both opponents in a double battle."
+],
+"raw": [
+[
+35798116,
+1
+],
+[
+35798292,
+1
+]
+],
+"tests": [
+{
+"battle": 128,
+"size": 2,
+"value": 1
+}
+],
+"encrypted": [
+"2DCD57BD DAD750A4",
+"0B02C0DD 0699CBA9"
+]
+},
+{
+"id": "battle_max_stages",
+"title": "Your stats raised to the maximum in battle",
+"category": "Battle",
+"summary": "Your Pok\u00e9mon's Attack, Defence, Speed, Sp. Atk, Sp. Def, accuracy and evasion are all raised six stages, as far as they go.",
+"notes": [
+"For the Pok\u00e9mon you have out (in a double battle, the left one)."
+],
+"raw": [
+[
+69352444,
+202116102
+],
+[
+69352448,
+202116108
+]
+],
+"tests": [
+{
+"battle": 24,
+"size": 8,
+"value": 868082074056920070
+}
+],
+"encrypted": [
+"8C82F1CD CC65C1DE",
+"6084A17B 54700C4E"
+]
+},
+{
+"id": "safari_balls",
+"title": "Safari Balls never run out",
+"category": "Safari Zone",
+"summary": "In the Safari Zone you always have 30 Safari Balls.",
+"notes": [],
+"raw": [
+[
+2333076,
+30
+]
+],
+"tests": [
+{
+"abs": 33790356,
+"size": 1,
+"value": 30
+}
+],
+"encrypted": [
+"8CC18CA6 8126BD99"
+]
+},
+{
+"id": "safari_steps",
+"title": "Safari Zone steps never run out",
+"category": "Safari Zone",
+"summary": "In the Safari Zone you always have 500 steps left, so you can stay as long as you like.",
+"notes": [],
+"raw": [
+[
+35887510,
+500
+]
+],
+"tests": [
+{
+"abs": 33790358,
+"size": 2,
+"value": 500
+}
+],
+"encrypted": [
+"13EF5FE6 9704C722"
+]
+},
+{
+"id": "party_stats_1",
+"title": "Party Pok\u00e9mon 1: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The first Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35799770,
+999
+],
+[
+35799772,
+999
+],
+[
+35799774,
+999
+],
+[
+35799776,
+999
+],
+[
+35799778,
+999
+],
+[
+35799780,
+999
+],
+[
+35799782,
+999
+]
+],
+"tests": [
+{
+"abs": 33702620,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33702630,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"CBCBCCF2 79EF56D1",
+"9B9F5C51 766F1BC2",
+"D889D9F2 0A1C4435",
+"1BA51312 2F894ED1",
+"1CA82A10 CB05A073",
+"D0F7273E FDAC33AE",
+"18F33CEF BBB41B1A"
+]
+},
+{
+"id": "party_stats_2",
+"title": "Party Pok\u00e9mon 2: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The second Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35799870,
+999
+],
+[
+35799872,
+999
+],
+[
+35799874,
+999
+],
+[
+35799876,
+999
+],
+[
+35799878,
+999
+],
+[
+35799880,
+999
+],
+[
+35799882,
+999
+]
+],
+"tests": [
+{
+"abs": 33702720,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33702730,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"788AD4DC E430851A",
+"44D3E6DE 61C81BB8",
+"46610ADA B38E48EA",
+"20E6BDDC 04E64D13",
+"827CF65D 09AF1789",
+"18D583F2 3F2ABC70",
+"86A3F289 C64F4088"
+]
+},
+{
+"id": "party_stats_3",
+"title": "Party Pok\u00e9mon 3: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The third Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35799970,
+999
+],
+[
+35799972,
+999
+],
+[
+35799974,
+999
+],
+[
+35799976,
+999
+],
+[
+35799978,
+999
+],
+[
+35799980,
+999
+],
+[
+35799982,
+999
+]
+],
+"tests": [
+{
+"abs": 33702820,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33702830,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"8A2414D3 D34F2D40",
+"B5474064 CF0564B2",
+"7017AC89 17BAD0C2",
+"68315129 9FEE9549",
+"5651D285 B2F72333",
+"BE48DB60 36472E44",
+"B1E1B661 3FF9728A"
+]
+},
+{
+"id": "party_stats_4",
+"title": "Party Pok\u00e9mon 4: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The fourth Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35800070,
+999
+],
+[
+35800072,
+999
+],
+[
+35800074,
+999
+],
+[
+35800076,
+999
+],
+[
+35800078,
+999
+],
+[
+35800080,
+999
+],
+[
+35800082,
+999
+]
+],
+"tests": [
+{
+"abs": 33702920,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33702930,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"5F653687 4739CFE2",
+"D9E45996 EE68C22B",
+"2B727C7B 4612AB9B",
+"23098C6F 835C3E94",
+"7AE3E3CA AAD7DB69",
+"7C6BF448 F1B9A1EF",
+"6716FE16 8CE9543C"
+]
+},
+{
+"id": "party_stats_5",
+"title": "Party Pok\u00e9mon 5: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The fifth Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35800170,
+999
+],
+[
+35800172,
+999
+],
+[
+35800174,
+999
+],
+[
+35800176,
+999
+],
+[
+35800178,
+999
+],
+[
+35800180,
+999
+],
+[
+35800182,
+999
+]
+],
+"tests": [
+{
+"abs": 33703020,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33703030,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"B12E0AF3 5C7247FD",
+"882B9AAC 2774C370",
+"0E60DD67 3CED5698",
+"AE93E1A3 65202060",
+"C2C6249C DE8304B2",
+"D3523D26 4AAF4D64",
+"7550F1F6 990D0DCB"
+]
+},
+{
+"id": "party_stats_6",
+"title": "Party Pok\u00e9mon 6: HP and stats 999",
+"category": "Party Pok\u00e9mon",
+"summary": "The sixth Pok\u00e9mon in your party has 999 HP, Attack, Defence, Speed, Sp. Atk and Sp. Def.",
+"notes": [
+"The game works the stats out again when the Pok\u00e9mon levels up or goes into the PC: keep the code on to keep them."
+],
+"raw": [
+[
+35800270,
+999
+],
+[
+35800272,
+999
+],
+[
+35800274,
+999
+],
+[
+35800276,
+999
+],
+[
+35800278,
+999
+],
+[
+35800280,
+999
+],
+[
+35800282,
+999
+]
+],
+"tests": [
+{
+"abs": 33703120,
+"size": 2,
+"value": 999
+},
+{
+"abs": 33703130,
+"size": 2,
+"value": 999
+}
+],
+"encrypted": [
+"25BCB906 5FC3E470",
+"EC96B0ED 047D56FD",
+"5BFE8D6B BD8E0859",
+"D96F0311 B60C0CEE",
+"1DBCD412 DB48ACCE",
+"9765DB19 8C54C68A",
+"5741367C 3DCC4EDC"
+]
+},
+{
+"id": "fly_all",
+"title": "Fly to every town (and every place on the Town Map)",
+"category": "Field",
+"summary": "Every town and island, Pallet to Seven Island, is on your Fly list, and the Town Map shows the places as visited.",
+"notes": [
+"You still need a Pok\u00e9mon with Fly and the Thunder Badge to use it."
+],
+"raw": [
+[
+1110462472,
+133824511
+],
+[
+1076908040,
+1045759
+]
+],
+"tests": [
+{
+"block": 1,
+"off": 4082,
+"size": 2,
+"value": 65535
+},
+{
+"block": 1,
+"off": 4084,
+"size": 1,
+"value": 255
+}
+],
+"encrypted": [
+"C0C9E0CA E2A06EB5",
+"F44DD2C3 A8119E6C"
+]
+},
+{
 "id": "pc_item_1",
 "title": "MASTER BALL \u00d7999 in your PC",
 "category": "Items (in your PC)",
@@ -23326,6 +23916,774 @@
 ],
 "encrypted": [
 "4DBD53DC 06B9C027"
+]
+},
+{
+"id": "wild_iv_0",
+"title": "Wild Pok\u00e9mon with every IV 0",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 0. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+0
+]
+],
+"tests": [
+{
+"wild_iv": 0
+}
+],
+"encrypted": [
+"374D3CA6 9514BA2D"
+]
+},
+{
+"id": "wild_iv_1",
+"title": "Wild Pok\u00e9mon with every IV 1",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 1. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+1
+]
+],
+"tests": [
+{
+"wild_iv": 1
+}
+],
+"encrypted": [
+"7AFDD8FB 42974ACB"
+]
+},
+{
+"id": "wild_iv_2",
+"title": "Wild Pok\u00e9mon with every IV 2",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 2. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+2
+]
+],
+"tests": [
+{
+"wild_iv": 2
+}
+],
+"encrypted": [
+"3FEAC7CC 6F5E6A12"
+]
+},
+{
+"id": "wild_iv_3",
+"title": "Wild Pok\u00e9mon with every IV 3",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 3. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+3
+]
+],
+"tests": [
+{
+"wild_iv": 3
+}
+],
+"encrypted": [
+"340EB985 E75B6262"
+]
+},
+{
+"id": "wild_iv_4",
+"title": "Wild Pok\u00e9mon with every IV 4",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 4. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+4
+]
+],
+"tests": [
+{
+"wild_iv": 4
+}
+],
+"encrypted": [
+"295FA295 041854BE"
+]
+},
+{
+"id": "wild_iv_5",
+"title": "Wild Pok\u00e9mon with every IV 5",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 5. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+5
+]
+],
+"tests": [
+{
+"wild_iv": 5
+}
+],
+"encrypted": [
+"967CEEA0 B047B05E"
+]
+},
+{
+"id": "wild_iv_6",
+"title": "Wild Pok\u00e9mon with every IV 6",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 6. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+6
+]
+],
+"tests": [
+{
+"wild_iv": 6
+}
+],
+"encrypted": [
+"035CEFA6 D459786E"
+]
+},
+{
+"id": "wild_iv_7",
+"title": "Wild Pok\u00e9mon with every IV 7",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 7. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+7
+]
+],
+"tests": [
+{
+"wild_iv": 7
+}
+],
+"encrypted": [
+"7EB9D7FF 49A4B1BC"
+]
+},
+{
+"id": "wild_iv_8",
+"title": "Wild Pok\u00e9mon with every IV 8",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 8. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+8
+]
+],
+"tests": [
+{
+"wild_iv": 8
+}
+],
+"encrypted": [
+"4F5EB6E2 057DF3B8"
+]
+},
+{
+"id": "wild_iv_9",
+"title": "Wild Pok\u00e9mon with every IV 9",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 9. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+9
+]
+],
+"tests": [
+{
+"wild_iv": 9
+}
+],
+"encrypted": [
+"65D15E0B 04520F04"
+]
+},
+{
+"id": "wild_iv_10",
+"title": "Wild Pok\u00e9mon with every IV 10",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 10. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+10
+]
+],
+"tests": [
+{
+"wild_iv": 10
+}
+],
+"encrypted": [
+"79A1EEA6 8164B4F9"
+]
+},
+{
+"id": "wild_iv_11",
+"title": "Wild Pok\u00e9mon with every IV 11",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 11. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+11
+]
+],
+"tests": [
+{
+"wild_iv": 11
+}
+],
+"encrypted": [
+"A567F3B9 DED334CF"
+]
+},
+{
+"id": "wild_iv_12",
+"title": "Wild Pok\u00e9mon with every IV 12",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 12. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+12
+]
+],
+"tests": [
+{
+"wild_iv": 12
+}
+],
+"encrypted": [
+"831826C1 FB4A360E"
+]
+},
+{
+"id": "wild_iv_13",
+"title": "Wild Pok\u00e9mon with every IV 13",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 13. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+13
+]
+],
+"tests": [
+{
+"wild_iv": 13
+}
+],
+"encrypted": [
+"DD9B0175 0B58D1D0"
+]
+},
+{
+"id": "wild_iv_14",
+"title": "Wild Pok\u00e9mon with every IV 14",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 14. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+14
+]
+],
+"tests": [
+{
+"wild_iv": 14
+}
+],
+"encrypted": [
+"05618922 73DA9E0F"
+]
+},
+{
+"id": "wild_iv_15",
+"title": "Wild Pok\u00e9mon with every IV 15",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 15. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+15
+]
+],
+"tests": [
+{
+"wild_iv": 15
+}
+],
+"encrypted": [
+"0A6710A6 FB12A138"
+]
+},
+{
+"id": "wild_iv_16",
+"title": "Wild Pok\u00e9mon with every IV 16",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 16. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+16
+]
+],
+"tests": [
+{
+"wild_iv": 16
+}
+],
+"encrypted": [
+"DE3F5231 FBED203A"
+]
+},
+{
+"id": "wild_iv_17",
+"title": "Wild Pok\u00e9mon with every IV 17",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 17. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+17
+]
+],
+"tests": [
+{
+"wild_iv": 17
+}
+],
+"encrypted": [
+"D9C68726 23C8C3AE"
+]
+},
+{
+"id": "wild_iv_18",
+"title": "Wild Pok\u00e9mon with every IV 18",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 18. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+18
+]
+],
+"tests": [
+{
+"wild_iv": 18
+}
+],
+"encrypted": [
+"599CD6D1 D5F491E6"
+]
+},
+{
+"id": "wild_iv_19",
+"title": "Wild Pok\u00e9mon with every IV 19",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 19. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+19
+]
+],
+"tests": [
+{
+"wild_iv": 19
+}
+],
+"encrypted": [
+"A816B8B7 C22010AE"
+]
+},
+{
+"id": "wild_iv_20",
+"title": "Wild Pok\u00e9mon with every IV 20",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 20. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+20
+]
+],
+"tests": [
+{
+"wild_iv": 20
+}
+],
+"encrypted": [
+"A29CBD55 1EC00E60"
+]
+},
+{
+"id": "wild_iv_21",
+"title": "Wild Pok\u00e9mon with every IV 21",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 21. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+21
+]
+],
+"tests": [
+{
+"wild_iv": 21
+}
+],
+"encrypted": [
+"DB5280D7 730A340E"
+]
+},
+{
+"id": "wild_iv_22",
+"title": "Wild Pok\u00e9mon with every IV 22",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 22. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+22
+]
+],
+"tests": [
+{
+"wild_iv": 22
+}
+],
+"encrypted": [
+"C34004BA F9A16246"
+]
+},
+{
+"id": "wild_iv_23",
+"title": "Wild Pok\u00e9mon with every IV 23",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 23. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+23
+]
+],
+"tests": [
+{
+"wild_iv": 23
+}
+],
+"encrypted": [
+"508BBB93 58047CDC"
+]
+},
+{
+"id": "wild_iv_24",
+"title": "Wild Pok\u00e9mon with every IV 24",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 24. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+24
+]
+],
+"tests": [
+{
+"wild_iv": 24
+}
+],
+"encrypted": [
+"53D03EED 4DD549B8"
+]
+},
+{
+"id": "wild_iv_25",
+"title": "Wild Pok\u00e9mon with every IV 25",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 25. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+25
+]
+],
+"tests": [
+{
+"wild_iv": 25
+}
+],
+"encrypted": [
+"5C6D6981 BA275A07"
+]
+},
+{
+"id": "wild_iv_26",
+"title": "Wild Pok\u00e9mon with every IV 26",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 26. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+26
+]
+],
+"tests": [
+{
+"wild_iv": 26
+}
+],
+"encrypted": [
+"E8A5BCCE AAA04954"
+]
+},
+{
+"id": "wild_iv_27",
+"title": "Wild Pok\u00e9mon with every IV 27",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 27. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+27
+]
+],
+"tests": [
+{
+"wild_iv": 27
+}
+],
+"encrypted": [
+"7FAF6841 529FE967"
+]
+},
+{
+"id": "wild_iv_28",
+"title": "Wild Pok\u00e9mon with every IV 28",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 28. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+28
+]
+],
+"tests": [
+{
+"wild_iv": 28
+}
+],
+"encrypted": [
+"8271D689 4C22ABA9"
+]
+},
+{
+"id": "wild_iv_29",
+"title": "Wild Pok\u00e9mon with every IV 29",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 29. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+29
+]
+],
+"tests": [
+{
+"wild_iv": 29
+}
+],
+"encrypted": [
+"28A460F3 CAED2E20"
+]
+},
+{
+"id": "wild_iv_30",
+"title": "Wild Pok\u00e9mon with every IV 30",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 30. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+30
+]
+],
+"tests": [
+{
+"wild_iv": 30
+}
+],
+"encrypted": [
+"95FF7332 B796310E"
+]
+},
+{
+"id": "wild_iv_31",
+"title": "Wild Pok\u00e9mon with every IV 31 (perfect)",
+"category": "Wild Pok\u00e9mon (IVs)",
+"summary": "Every wild Pok\u00e9mon has all six IVs at 31, the best there is. Use it with a species or level code, or alone.",
+"notes": [
+"Needs the wild Pok\u00e9mon modifier's own master code, as the species codes do.",
+"It sets the game's own 'fixed IVs' argument, the one it uses for some gift Pok\u00e9mon."
+],
+"raw": [
+[
+3177713,
+31
+]
+],
+"tests": [
+{
+"wild_iv": 31
+}
+],
+"encrypted": [
+"1573C86B 6525D245"
 ]
 }
 ]

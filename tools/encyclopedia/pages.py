@@ -106,9 +106,12 @@ import re as _re
 GROUPS = [   # (id pattern, group id, card title, what the drop-down chooses, option label from the code's title)
     (r"master(_rev\d)?$", "master", "Master code (must be on)", "Version", None),
     (r"wild_master(_rev\d)?$", "wild_master", "Wild Pokémon modifier: its own master code", "Version", None),
+    (r"wtw(_rev\d)?$", "wtw", "Walk through walls", "Version", None),
     (r"pc_item_\d+$", "pc_item", "Any item ×999 in your PC", "Item", lambda t: t.replace(" ×999 in your PC", "")),
     (r"wild_\d+$", "wild_species", "Wild Pokémon: choose the species", "Species", lambda t: t.replace("Wild Pokémon: ", "")),
     (r"wild_level_\d+$", "wild_level", "Wild Pokémon: choose the level", "Level", lambda t: t.replace("Wild Pokémon at level ", "Level ")),
+    (r"wild_iv_\d+$", "wild_iv", "Wild Pokémon: choose the IVs", "IVs", lambda t: t.replace("Wild Pokémon with every IV ", "All ")),
+    (r"party_stats_\d$", "party_stats", "Party Pokémon: HP and stats 999", "Pokémon", lambda t: t.split(":")[0].replace("Party Pokémon", "Slot")),
     (r"badge(_\d|s_all)$", "badges", "Badges", "Badge", lambda t: t),
 ]
 ALPHA = {"pc_item", "wild_species"}         # (long lists read best in alphabetical order)
@@ -322,6 +325,12 @@ Then we tested: every generated code again on every other version, in the rebuil
 Every species, in every game: choose what the wild Pokémon are. These follow a method the Action Replay community published in 2004-05 (on SuperCheats and similar sites, for Ruby, Emerald and FireRed): a master code of its own, hooked inside the routine where the game makes a Pokémon, and the species written to the place on the stack where that routine keeps it. Our Emerald, Ruby and FireRed codes come out identical to the community's. For FireRed and LeafGreen v1.1 the routine sits 0x14 bytes later, so their v1.1 master code is new. Each of the 1,930 codes was tested by walking in tall grass until a wild battle started and reading which Pokémon the game made. Because the hook is where the game makes *every* Pokémon, a trainer's or a gift Pokémon becomes that species too while the code is on.
 
 The wild **level** modifiers (levels 1 to 100) work the same way, writing the level beside the species, as the community's 2005 Emerald level codes do. All 500 were tested in wild battles too, and they combine with a species code.
+
+The wild **IV** modifiers (0 to 31, so 31 is perfect) set the game's own "fixed IVs" argument in the same routine, the one it uses for some gift Pokémon. Each was tested by reading the six IVs of the Pokémon met.
+
+## Field, battle and Frontier codes
+
+**Walk through walls** patches one instruction in the routine that asks "is this tile solid?", so the answer is always no. The instruction sits in a slightly different place in some versions (Ruby and Sapphire v1.0, FireRed and LeafGreen v1.1), so those get their own code; each was tested by standing the player under a wall, checking they can't step up without it, and that they walk through with it. **Battle codes** (infinite PP, opponents at 1 HP, your stats raised to the maximum) were tested in a wild battle by reading the battlers' data. **Fly to every town**, **Safari Zone**, **ash**, **Battle Points**, **party stats** and **every TM and HM** were tested in memory like the rest. Emerald has no "fly to every town" code: its town flags share a byte with the Champion flag, and a code that follows Emerald's moving save data can't set single bits, so it would make you Champion too.
 
 ## Community codes
 
