@@ -117,3 +117,6 @@ figure.vid figcaption .muted{opacity:.7;font-size:.9em}
 .tested.untested{color:#9a8f6a}
 .versionbox{border:1px solid var(--line, #ccc);border-left:4px solid var(--proven);border-radius:8px;padding:2px 16px;margin:14px 0}
 .codecard .vers{font-size:.85rem;opacity:.8;margin:6px 0 0}
+.codecard .pick{display:inline-flex;gap:8px;align-items:center;margin:4px 0 10px;font-weight:600;font-size:.95rem}
+.codecard .pick select{padding:6px 8px;border:1px solid var(--line, #ccc);border-radius:8px;font:inherit;font-weight:400;background:var(--bg, #fff);color:inherit;max-width:260px}
+.codecard .hint{font-size:.85rem;opacity:.75}

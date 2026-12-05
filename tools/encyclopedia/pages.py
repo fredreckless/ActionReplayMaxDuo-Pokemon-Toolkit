@@ -33,7 +33,7 @@ def handmade(game):
                             title=c["title"] + (f": {label}" if label else ""), category="Special (hand-made)",
                             summary=c["summary"], notes=c.get("notes", []),
                             encrypted=["%08X %08X" % C.encrypt_pair(a, v) for a, v in raw],
-                            status=status, how=how, revs=[VNAME(1 if book == "ruby" else 0)] if status != "untested" else [],
+                            status=status, how=how, group=c["id"] if label else None, opt=label or None, revs=[VNAME(1 if book == "ruby" else 0)] if status != "untested" else [],
                             page=f"{'ruby' if book == 'ruby' else 'emerald'}-codes.html#{c['id']}"))
     return out
 
@@ -102,6 +102,48 @@ def community(game):
                         revs=[VNAME(x["rev"]) for x in good], source=h["source"], url=h["url"]))
     return out
 
+import re as _re
+GROUPS = [   # (id pattern, group id, card title, what the drop-down chooses, option label from the code's title)
+    (r"master(_rev\d)?$", "master", "Master code (must be on)", "Version", None),
+    (r"wild_master(_rev\d)?$", "wild_master", "Wild Pokémon modifier: its own master code", "Version", None),
+    (r"pc_item_\d+$", "pc_item", "Any item ×999 in your PC", "Item", lambda t: t.replace(" ×999 in your PC", "")),
+    (r"wild_\d+$", "wild_species", "Wild Pokémon: choose the species", "Species", lambda t: t.replace("Wild Pokémon: ", "")),
+    (r"wild_level_\d+$", "wild_level", "Wild Pokémon: choose the level", "Level", lambda t: t.replace("Wild Pokémon at level ", "Level ")),
+    (r"badge(_\d|s_all)$", "badges", "Badges", "Badge", lambda t: t),
+]
+ALPHA = {"pc_item", "wild_species"}         # (long lists read best in alphabetical order)
+
+def group(es):
+    """One card per kind of code, with a drop-down for its variants (an item, a species, a level, a version)."""
+    cards, where = [], {}
+    from collections import Counter
+    pref = Counter(e["title"].split(": ")[0] for e in es if e["category"].startswith("Special") and ": " in e["title"])
+    for e in es:
+        if not e.get("group") and e["category"].startswith("Special") and pref.get(e["title"].split(": ")[0], 0) > 1:
+            e = dict(e, group=e["title"].split(": ")[0], opt=e["title"].split(": ", 1)[1].capitalize())
+        key = label = None; title = e["title"]; choose = None
+        for pat, gid, gtitle, gchoose, lab in GROUPS:
+            if _re.match(pat, e["id"]) and not e["id"].startswith("community_"):
+                key, title, choose = gid, gtitle, gchoose
+                label = lab(e["title"]) if lab else ("For " + " and ".join(e.get("revs") or []) if e.get("revs") else e["title"])
+                break
+        if key is None and e.get("group"):
+            key, label, title, choose = "hand_" + _re.sub(r"\W+", "_", e["group"]).lower(), e["opt"], e["title"].split(": ")[0], "Choose"
+        if key is None:
+            cards.append(dict(id=e["id"], title=title, category=e["category"], choose=None, opts=[dict(e, label=e["title"])]))
+            continue
+        if key not in where:
+            where[key] = len(cards)
+            cards.append(dict(id=key, title=title, category=e["category"], choose=choose, opts=[]))
+        cards[where[key]]["opts"].append(dict(e, label=label))
+    for c in cards:
+        if c["id"] in ALPHA:
+            c["opts"].sort(key=lambda o: o["label"].lower())
+        if len(c["opts"]) == 1 and c["choose"] in ("Version",):
+            c["choose"] = None
+        c["master"] = all(o["status"] == "master" for o in c["opts"])
+    return cards
+
 PAGE_JS = r"""
 <div class="encyc-tools">
 <input id="encyc-q" type="search" placeholder="Search: an item, a Pokémon, a word…" aria-label="Search the codes">
@@ -118,34 +160,56 @@ var D = window.ENCYC, list = document.getElementById("encyc-list"), q = document
 D.revs.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = "My game is " + v; ver.appendChild(o); });
 if (D.revs.length < 2) ver.style.display = "none";
 var LABEL = {master: "", tested: "tested", screenshot: "tested · screenshot", hardware: "real hardware", untested: "not yet tested"};
-var cats = []; D.codes.forEach(function(c){ if (cats.indexOf(c.category) < 0) cats.push(c.category); });
-cats.forEach(function(c){ var o = document.createElement("option"); o.value = o.textContent = c; cat.appendChild(o); });
 function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
-function card(c){
-  var badge = c.status === "master" ? "" : '<span class="tested ' + (c.status === "untested" ? "untested" : "") + '"' +
-      (c.how ? ' title="' + esc(c.how) + '"' : "") + ">" + LABEL[c.status] + "</span>";
-  var notes = (c.notes || []).map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("");
-  var more = c.page ? ' <a href="' + c.page + '">More, with a screenshot</a>' : "";
-  var vers = (c.revs && c.revs.length && D.revs.length > 1) ? '<p class="vers">Tested on ' + (c.revs.length === D.revs.length && D.revs.length > 1 ? "every version: " : "") + c.revs.join(", ") + "</p>" : "";
-  if (c.url) more += ' <a href="' + esc(c.url) + '" rel="noopener">Source: ' + esc(c.source) + "</a>";
-  return '<div class="codecard" id="' + esc(c.id) + '"><div><h3>' + esc(c.title) + badge + "</h3>" +
-    (c.summary ? '<p class="sum">' + esc(c.summary) + more + "</p>" : "") +
+var cats = [];
+function opt(c){ return c.opts[c.sel || 0]; }
+function body(c){
+  var o = opt(c);
+  var badge = o.status === "master" ? "" : '<span class="tested ' + (o.status === "untested" ? "untested" : "") + '"' +
+      (o.how ? ' title="' + esc(o.how) + '"' : "") + ">" + LABEL[o.status] + "</span>";
+  var notes = (o.notes || []).map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("");
+  var more = o.page ? ' <a href="' + o.page + '">More, with a screenshot</a>' : "";
+  if (o.url) more += ' <a href="' + esc(o.url) + '" rel="noopener">Source: ' + esc(o.source) + "</a>";
+  var vers = (o.revs && o.revs.length && D.revs.length > 1) ? '<p class="vers">Tested on ' + (o.revs.length === D.revs.length ? "every version: " : "") + o.revs.join(", ") + "</p>" : "";
+  var pick = "";
+  if (c.view.length > 1 || (c.choose && c.opts.length > 1)) {
+    pick = '<label class="pick">' + esc(c.choose || "Choose") + ' <select data-card="' + esc(c.id) + '">' +
+      c.view.map(function(i){ return '<option value="' + i + '"' + (i === (c.sel || 0) ? " selected" : "") + ">" + esc(c.opts[i].label) + "</option>"; }).join("") +
+      "</select></label>" + (c.view.length < c.opts.length ? ' <span class="hint">' + c.view.length + " of " + c.opts.length + "</span>" : "");
+  }
+  return "<div><h3>" + esc(c.title) + badge + "</h3>" + pick +
+    (o.summary ? '<p class="sum">' + esc(o.summary) + more + "</p>" : "") +
     '<div class="codebox"><p class="label">Code</p><button class="copy" type="button">Copy</button><pre class="codes">' +
-    esc(c.encrypted.join("\n")) + '</pre><div class="count">' + c.encrypted.length + " line" + (c.encrypted.length > 1 ? "s" : "") +
-    "</div></div>" + vers + (notes ? "<ul>" + notes + "</ul>" : "") + "</div></div>";
+    esc(o.encrypted.join("\n")) + '</pre><div class="count">' + o.encrypted.length + " line" + (o.encrypted.length > 1 ? "s" : "") +
+    "</div></div>" + vers + (notes ? "<ul>" + notes + "</ul>" : "") + "</div>";
 }
+function card(c){ return '<div class="codecard" id="' + esc(c.id) + '">' + body(c) + "</div>"; }
+var byId = {}; D.cards.forEach(function(c){ byId[c.id] = c; if (cats.indexOf(c.category) < 0) cats.push(c.category); });
+cats.forEach(function(c){ var o = document.createElement("option"); o.value = o.textContent = c; cat.appendChild(o); });
 function show(){
-  var t = q.value.trim().toLowerCase(), k = cat.value, v = ver.value, n = 0, shown = [];
-  D.codes.forEach(function(c){
-    if (v && (c.revs || []).indexOf(v) < 0) return;
-    if (k && c.category !== k && c.status !== "master") return;
-    if (t && (c.title + " " + c.summary + " " + c.category).toLowerCase().indexOf(t) < 0 && c.status !== "master") return;
-    n += c.status === "master" ? 0 : 1;
+  var t = q.value.trim().toLowerCase(), k = cat.value, v = ver.value, n = 0, m = 0, shown = [];
+  D.cards.forEach(function(c){
+    if (k && c.category !== k && !c.master) return;
+    var whole = !t || c.master || (c.title + " " + c.category).toLowerCase().indexOf(t) >= 0;
+    c.view = [];
+    c.opts.forEach(function(o, i){
+      if (v && (o.revs || []).indexOf(v) < 0) return;
+      if (!whole && (o.label + " " + o.title + " " + (o.summary || "")).toLowerCase().indexOf(t) < 0) return;
+      c.view.push(i);
+    });
+    if (!c.view.length) return;
+    if (c.view.indexOf(c.sel || 0) < 0) c.sel = c.view[0];
+    if (!c.master) { n += 1; m += c.view.length; }
     if (shown.length < 150) shown.push(c);
   });
   list.innerHTML = shown.map(card).join("") + (n > 149 ? '<p class="hint">Showing the first 150 of ' + n + ': search or pick a category to narrow it.</p>' : "");
-  count.textContent = n + " code" + (n === 1 ? "" : "s");
+  count.textContent = n + " card" + (n === 1 ? "" : "s") + (m !== n ? " · " + m + " codes" : "");
 }
+list.addEventListener("change", function(e){
+  var s = e.target.closest("select[data-card]"); if (!s) return;
+  var c = byId[s.getAttribute("data-card")]; c.sel = +s.value;
+  document.getElementById(c.id).innerHTML = body(c);
+});
 list.addEventListener("click", function(e){
   var b = e.target.closest("button.copy"); if (!b) return;
   var pre = b.parentNode.querySelector("pre.codes"), text = pre.textContent;
@@ -155,7 +219,8 @@ list.addEventListener("click", function(e){
          try { document.execCommand("copy"); done(); } catch (x) { b.textContent = "Select and copy"; } }
 });
 q.addEventListener("input", show); cat.addEventListener("change", show); ver.addEventListener("change", show);
-if (location.hash) { var id = location.hash.slice(1); D.codes.forEach(function(c){ if (c.id === id) q.value = c.title; }); }
+if (location.hash) { var id = location.hash.slice(1);
+  D.cards.forEach(function(c){ c.opts.forEach(function(o, i){ if (o.id === id) { c.sel = i; q.value = c.opts.length > 1 ? o.label : c.title; } }); }); }
 show();
 })();
 </script>
@@ -201,7 +266,7 @@ def game_page(game, order):
         if e["status"] == "master": continue
         cats[e["category"]] = cats.get(e["category"], 0) + 1
     revs = [VNAME(r) for r in REVISIONS[game]]
-    data = json.dumps(dict(game=game, codes=es, revs=revs), separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(dict(game=game, cards=group(es), revs=revs), separators=(",", ":")).replace("</", "<\\/")
     body = f"""---
 title: Code encyclopedia: {g['title']}
 section: Features
@@ -215,7 +280,7 @@ summary: {n} Action Replay codes for Pokémon {g['title']} ({g['code']}, English
 
 <div class="codes-intro">
 <div class="step"><b>1. The master code</b>Make it its own cheat and keep it on. It's at the top: if there's one for each version, take yours.</div>
-<div class="step"><b>2. Find a code</b>Search, or pick a category. Each code is one cheat: Copy and paste it.</div>
+<div class="step"><b>2. Find a code</b>Search, or pick a category. Many cards hold a family of codes: choose the item, Pokémon or level from its drop-down, then Copy.</div>
 <div class="step"><b>3. Check the badge</b><i>tested</i>: run in the real game by Datel's own code engine, its effect checked. Hover for when.</div>
 </div>
 
