@@ -13,7 +13,8 @@ With the real look, the text is the game's too: its font (each letter as wide as
 
 - **Your team** is chosen when you build the program: one to six `.pk3` files, baked in. A Pokémon traded in stays until the GBA is switched off. Nothing is saved, because there is no cartridge to save to.
 - **The nurse** heals the team (HP and status). START shows the team. The visitors chat; the Colosseum and Record Corner attendants explain that only the Trade Center is open.
-- **The clerk** asks which Pokémon you'll offer, then waits for the other GBA. On the other GBA, talk to the Trade Center's attendant as usual. When the other player offers a Pokémon, the lobby shows both and asks **Trade? A: yes, B: no**. One trade a visit; talk to the clerk again for another.
+- **The Record Corner** (the right-hand attendant upstairs; in the lobby's own room, the clerk asks which room): mix records with the other GBA. You bring the Secret Bases you build it with (`--base FILE.sb3`, up to 20), and the lobby tells you whose base you saw. Nothing else in the other game changes: its own TV shows, news and so on go back to it as they were.
+- **The Trade Center's clerk** asks which Pokémon you'll offer, then waits for the other GBA. On the other GBA, talk to the Trade Center's attendant as usual. When the other player offers a Pokémon, the lobby shows both and asks **Trade? A: yes, B: no**. One trade a visit; talk to the clerk again for another.
 - **The doors** at the bottom won't let you out.
 
 What's committed is only this project's own: the drawings ([`lobby_assets.py`](../firmware/programs/lobby_assets.py)), the font (rendered from DejaVu Sans Mono, free to embed), and, for the real look, **where** pret's source puts the two maps, the people's pictures and their palettes in each English Ruby and Sapphire (v1.0 to v1.2; [`lobby_pack.py`](../firmware/programs/lobby_pack.py)). The pictures themselves are read from your ROM when you build. So is Nintendo's logo, which every multiboot program's header must carry. The built `.mb` stays on your PC (it's in `.gitignore`).
@@ -21,7 +22,7 @@ What's committed is only this project's own: the drawings ([`lobby_assets.py`](.
 ## Build and send
 
 ```
-python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba [--player may]
+python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba [--player may] [--base MINE.sb3]
 python duo_events.py multiboot lobby.mb --send
 ```
 
@@ -49,6 +50,8 @@ What it says on the wire is unchanged. Built without `-DLOBBY`, `trade.c` gives 
 
 The rooms and people are a "pack" appended after the program: palettes, tiles, the people's pictures, and per map its three background layers, which cells are solid, counters or the sealed doors, who stands where and does what, and the stairs. From a ROM, the build follows the two map headers to their layouts, tilesets (unpacking the LZ77-packed tiles), metatiles and object events, and draws each metatile into the game's three layers by its layer type, as `field_camera.c` does. Your character and the walking frames come from the game's object graphics table. The program shows whichever pack it's given.
 
+The Record Corner is [`mix.c`](../firmware/programs/mix.c), the program that plays the other player in the Record Corner from the DUO's GBA (docs/RECORD_MIXING.md), built with `-DLOBBY` as its own object file: the record baked in, no PC, and a loop that touches the screen only between link sessions (nothing needs the player once linked: our side walks itself to its seat). The normal build of `mix.c` is byte-identical.
+
 The text is drawn as the game draws it: a canvas of tiles that each letter is painted into, at its own width. Because painting text takes longer than the gap between two link transfers, the lobby answers the link in the serial interrupt (a small ARM handler in [`lobby_crt0.s`](../firmware/programs/lobby_crt0.s) that switches to the main stack), and does the rest of `trade.c`'s work in its loop with interrupts off, so the two never meet halfway through.
 
 The program runs from `0x02000000`, where the BIOS puts a multiboot program. Started from a cartridge slot instead (an emulator, a flash cart, or the Virtual DUO's slot), it first copies itself there.
@@ -64,6 +67,7 @@ On the Virtual DUO with English Ruby (a copy of a real save, kept in memory only
 | Three visits in one sitting: yes, no, yes | Traded; then "The trade has been canceled." in Ruby and nothing changed; then traded back. The link closed cleanly after each visit |
 | The real look, read from Ruby v1.1 | Round the visitors, up the stairs, to the middle attendant; the same three visits (yes, no, yes) as the slave, and a trade as the master: all passed |
 | The game's font and frames (both looks), the link answered in the interrupt | A trade and a "no" as the slave with each look, and a trade as the master: passed |
+| The Record Corner, with the WILLOW sample base (both looks; the lobby as slave and as master) | All 24 rounds each way, no bad checksums, the link closed, and WILLOW's base filed in Ruby's Secret Bases. (Ruby keeps bases it receives only once it has Secret Power, so the rehearsal gives the save, in memory, that flag first) |
 | The real look from Sapphire v1.1, as May | The rooms and May drawn and walking; not traded (the same program and pack format) |
 
 Not yet run: the lobby on real hardware, and the send through the GBA BIOS in simulation (`duo_events.py multiboot` accepts the file's header; the lobby itself was started from a cartridge slot in these runs). It's on [the hardware queue](HARDWARE_QUEUE.md).

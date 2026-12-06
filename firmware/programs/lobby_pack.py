@@ -19,7 +19,8 @@ The pack (all little-endian; offsets from the pack's start):
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
                   u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door); u32 people, off people (4 bytes:
-                  x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter);
+                  x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter,
+                  5 Record Corner clerk, 6 a clerk for every room);
                   u32 warps, off warps (8 bytes: x, y, to map, to x, to y, facing, 0, 0); u32 0
 """
 import struct
@@ -98,7 +99,7 @@ def own_pack():
                dict(tiles=spr([A.NURSE]), palette=0, frames=1, width=16, height=16),
                dict(tiles=spr([A.CLERK]), palette=0, frames=1, width=16, height=16)]
     room = dict(w=W, h=H, layers=(empty, empty, bottom), cells=cells,
-                people=[(5, 1, 1, 1), (12, 1, 2, 2)], warps=[])
+                people=[(5, 1, 1, 1), (12, 1, 2, 6)], warps=[])
     return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP), own_text())
 
 
@@ -286,7 +287,8 @@ def rom_pack(path, player="brendan"):
         for k in range(n_obj):
             o = objs + 24 * k
             gfx, x, y = u8(o + 1), s16(o + 4), s16(o + 6)
-            role = 1 if gfx == GFX_NURSE else (2 if (gfx == GFX_TEALA and x == 7) else 3) if gfx == GFX_TEALA else 4
+            # the attendants upstairs, left to right: the Colosseum, the Trade Center, the Record Corner
+            role = 1 if gfx == GFX_NURSE else ({7: 2, 10: 5}.get(x, 3) if gfx == GFX_TEALA else 4)
             people.append((x, y, sprite(gfx, 1), role))
         wl = []
         for k in range(n_warp):

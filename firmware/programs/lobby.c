@@ -55,7 +55,10 @@ struct warp { u8 x, y, to_map, to_x, to_y, face, pad[2]; };
 #define SPRITE(i) ((const struct sprite *)AT(PK->sprites) + (i))
 #define MAP(i) ((const struct map *)AT(PK->maps) + (i))
 enum { SOLID = 1, COUNTER = 2, DOOR = 4 };
-enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT };
+enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT, ROLE_RECORD, ROLE_CLUB };
+/* the Record Corner: mix.c built with -DLOBBY, its own object file */
+extern u32 mix_lobby_run(u32 (*pressed)(void), void (*status)(u32));
+extern const u8 *mix_received(void);
 
 enum { FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT };
 
@@ -486,6 +489,50 @@ static void link_run(void)          /* trade.c's start(), with the player instea
     REG_IE = saved_ie;
 }
 
+static void fresh_link_engines(void)   /* both link engines' variables as built; the team as it is now */
+{
+    memcpy(party_keep, PARTY, 600);
+    for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) __snap_start[i] = SNAP[i];
+    memcpy(PARTY, party_keep, 600);
+}
+
+static const char *const MIX_WORDS[] = {
+    "Waiting for the other GBA...", "Shaking hands...", "Linked!", "", "", "", "", "",
+    "", "Back in the room", "", "", "Link closed",
+};
+static u32 mix_shown;
+static void mix_status(u32 st)
+{
+    if (st == mix_shown) return;
+    mix_shown = st;
+    for (u32 x = 2; x < 28; x++) { paper_cell(x, 17); paper_cell(x, 18); }
+    if (st < sizeof MIX_WORDS / sizeof MIX_WORDS[0]) draw_str(18, 136, MIX_WORDS[st]);
+}
+
+static void record_corner(void)
+{
+    say("This is the RECORD CORNER. Mix your\nrecords with a friend's RUBY or SAPPHIRE.");
+    static const char opts[2][48] = { "Mix records", "Not now" };
+    if (choose("Shall we mix records?", opts, 2) != 0) { say("Come back any time."); return; }
+    fresh_link_engines();
+    mix_shown = 0xFF;
+    say_lines("On the other GBA, choose the RECORD\nCORNER.");
+    u32 st = mix_lobby_run(pressed, mix_status);
+    text_off();
+    if (st < 2) { say("The link was never made.\nCome back any time."); return; }
+    const u8 *r = mix_received();
+    u32 bases = 0, first = 0xFF;
+    for (u32 i = 0; i < 20; i++)
+        if (r[0xA0 * i]) { if (first == 0xFF) first = i; bases++; }
+    char msg[96], *o = cat(msg, "Records mixed! ");
+    if (bases) {
+        o = cat(o, "You saw ");
+        for (u32 k = 0; k < 7 && r[0xA0 * first + 2 + k] != 0xFF; k++) { *o++ = '\x01'; *o++ = r[0xA0 * first + 2 + k]; }
+        o = cat(o, "'s\nSECRET BASE and "); o = num(o, bases - 1); cat(o, bases == 2 ? " other." : " others.");
+    } else cat(o, "\nThe other player had no SECRET BASES.");
+    say(msg);
+}
+
 static void cable_club(void)
 {
     say("Welcome to the CABLE CLUB! Trade with\na friend's RUBY or SAPPHIRE here.");
@@ -493,10 +540,7 @@ static void cable_club(void)
     party_lines(lines);
     int pick = choose("Which POK@MON will you offer?", lines, PARTY_COUNT);
     if (pick < 0) { say("Come back any time."); return; }
-    /* the link engine's variables as they were built, the team as it is now */
-    memcpy(party_keep, PARTY, 600);
-    for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) __snap_start[i] = SNAP[i];
-    memcpy(PARTY, party_keep, 600);
+    fresh_link_engines();
     cur_pick = pick;
     shown_state = 0xFF;
     say_lines("On the other GBA, choose the TRADE CENTER.");
@@ -544,8 +588,15 @@ static void interact(void)
     switch (who->role) {
     case ROLE_NURSE: heal(); break;
     case ROLE_TRADE: cable_club(); break;
-    case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby. The TRADE CENTER is!"); break;
+    case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby yet."); break;
     case ROLE_CHAT: chat(); break;
+    case ROLE_RECORD: record_corner(); break;
+    case ROLE_CLUB: {                               /* (the lobby's own room: one clerk for every room) */
+        static const char rooms[2][48] = { "TRADE CENTER", "RECORD CORNER" };
+        int r = choose("Which room would you like?", rooms, 2);
+        if (r == 0) cable_club(); else if (r == 1) record_corner();
+        break;
+    }
     }
 }
 

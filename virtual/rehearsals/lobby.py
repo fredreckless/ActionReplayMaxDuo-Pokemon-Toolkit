@@ -21,10 +21,18 @@ for a in ("--lobby", "--elf", "--rom", "--sav", "--duo-flash"): ap.add_argument(
 ap.add_argument("--rounds", default="A", help="the lobby player's answer each round: A (yes) or B (no)")
 ap.add_argument("--duo-player", type=int, default=1, help="1: Ruby is the master (0: the lobby is)")
 ap.add_argument("--out", default="lobby_rehearsal")
+ap.add_argument("--base-check", nargs="*", default=[], help="(the Record Corner) the .sb3 files the lobby was built with: they must reach Ruby")
+ap.add_argument("--room", choices=("trade", "record"), default="trade", help="the Trade Center (default) or the Record Corner")
 args = ap.parse_args()
 MB, ELF, ROUNDS, DUO_PLAYER, OUT = args.lobby, args.elf, args.rounds.split(","), args.duo_player, args.out
+ROOM = args.room
+SECRET_POWER_FLAG = 0x60          # pokeruby include/constants/flags.h FLAG_RECEIVED_SECRET_POWER
+BASES = args.base_check
 os.makedirs(OUT, exist_ok=True)
-sym = {p[2]: int(p[0], 16) for p in (l.split() for l in subprocess.run([os.environ.get("LLVM_NM", "llvm-nm"), ELF], capture_output=True, text=True).stdout.splitlines()) if len(p) == 3}
+_nm = subprocess.run([os.environ.get("LLVM_NM", "llvm-nm"), ELF], capture_output=True, text=True).stdout.splitlines()
+sym_all = [(p[2], int(p[0], 16)) for p in (l.split() for l in _nm) if len(p) == 3]
+sym = {}
+for _n, _a in sym_all: sym.setdefault(_n, _a)
 img = open(MB, "rb").read(); slot = os.path.join(OUT, "lobby_as_cartridge.gba"); open(slot, "wb").write(img + bytes(64))
 hook = 0x08000000 + len(img) + 16                      # (padding the lobby never runs: Datel needs some hook)
 sav = os.path.join(OUT, "ruby_in_memory.sav"); open(sav, "wb").write(open(args.sav, "rb").read())   # (a copy: vduo never writes it)
@@ -49,13 +57,22 @@ def shot(tag):
     k[0] += 1
     v.screenshot("partner", f"{OUT}/{k[0]:02d}_{tag}_ruby.png"); v.screenshot("duo", f"{OUT}/{k[0]:02d}_{tag}_lobby.png")
 def run(n): v.run_frames("partner", n)
-def lob(name, n=4): return int.from_bytes(v.read("duo", sym[name], n), "little")
+MIXSYM = {}
+def lob(name, n=4, unit="lobby"):
+    """A variable of the lobby's: its own (lobby.c and trade.c) or the Record Corner's (mix.c, linked after
+    lobby.c: a second set of the same names, at the higher addresses)."""
+    if unit == "mix":
+        if name not in MIXSYM:
+            MIXSYM[name] = max(a for nm, a in sym_all if nm == name)
+        return int.from_bytes(v.read("duo", MIXSYM[name], n), "little")
+    return int.from_bytes(v.read("duo", sym[name], n), "little")
 def lpress(key, then=14): v.keys("duo", key); run(4); v.keys("duo"); run(then)
 # the way to the Trade Center's clerk: the lobby's own room (one map), or the real Pokemon Centre read from
 # a ROM (two maps: round the gentleman, up the stairs, to the middle counter)
 pk = sym["__image_end"] - 0x02000000
 TWO_FLOORS = struct.unpack_from("<I", img, pk + 36)[0] > 1
-ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + ["RIGHT"] * 6 + ["UP", "UP"]) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
+ACROSS = 9 if ROOM == "record" else 6          # (upstairs: the Trade Center's attendant at x 7, the Record Corner's at 10)
+ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + ["RIGHT"] * ACROSS + ["UP", "UP"]) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
 def rpress(key, then=20, hold=6): v.keys("partner", key); run(hold); v.keys("partner"); run(then)
 class G:                                    # what savegen.point_continue wants, on the partner
     def read(self, a, n): return v.read("partner", a, n)
@@ -63,17 +80,79 @@ class G:                                    # what savegen.point_continue wants,
     def sb1(self): return p.gSaveBlock1 if hasattr(p, "gSaveBlock1") else 0x02025734
     def sb2(self): return p.gSaveBlock2 if hasattr(p, "gSaveBlock2") else 0x02024EA4
 cb2 = lambda: struct.unpack("<I", v.read("partner", p.gMain + 4, 4))[0] & ~1
+def ruby_pos():                             # Ruby's own player, as the game keeps it (SaveBlock1.pos), + 7
+    x, y = struct.unpack("<hh", v.read("partner", G().sb1(), 4))
+    return (x + 7, y + 7)
 try:
     run(60); shot("start")
     print("lobby running:", v.read("duo", 0x02000000, 4).hex(), "state", lob("state"), flush=True)
     for _ in range(3000):
         if cb2() == p.sym["CB2_MainMenu"] & ~1: break
         rpress("A", 10, 3)
-    run(60); savegen.point_continue(G(), (2, 3, 7, 4)); rpress("A", 10, 3)
+    run(60); savegen.point_continue(G(), (2, 3, 10 if ROOM == "record" else 7, 4)); rpress("A", 10, 3)
     for _ in range(400):
         if cb2() == p.sym["CB2_Overworld"] & ~1: break
         run(10)
     run(200); rpress("UP", 30, 3)
+    if ROOM == "record":
+        # Ruby files bases it receives only once it has Secret Power (pokeruby ReceiveSecretBasesData):
+        # give this save, in memory only, the flag (FLAG_RECEIVED_SECRET_POWER), so our base can land
+        if BASES:
+            fl = 0x02025734 + 0x1220 + SECRET_POWER_FLAG // 8
+            v.write("partner", fl, bytes([v.read("partner", fl, 1)[0] | 1 << (SECRET_POWER_FLAG % 8)]))
+        lpress("A", 30)
+        for key in ROUTE: lpress(key)
+        lpress("A", 40)                                         # talk
+        if not TWO_FLOORS: lpress("DOWN", 20); lpress("A", 40)  # (the lobby's own clerk: RECORD CORNER)
+        lpress("A", 40); shot("record_clerk")                   # (the welcome)
+        lpress("A", 40); shot("record_waiting")                 # "Mix records"
+        for i in range(80):
+            rpress("A", 18, 12)
+            if lob("state", 4, "mix") >= 2:
+                print("linked after", i + 1, "presses", flush=True); break
+        else:
+            shot("nolink"); raise SystemExit("no link")
+        run(300); shot("corner")
+        run(200)
+        pos = ruby_pos
+        def to(x, y):
+            for _ in range(30):
+                c = pos()
+                if c == (x, y): return
+                d = "LEFT" if c[0] > x else "RIGHT" if c[0] < x else "UP" if c[1] > y else "DOWN"
+                v.keys("partner", d)
+                for _ in range(30):
+                    run(2)
+                    if pos() != c: break
+                v.keys("partner"); run(20)
+            raise SystemExit(f"stuck at {pos()} going to {(x, y)}")
+        print("Ruby's player at", pos(), flush=True)
+        seat = (13, 13) if not lob("is_master", 4, "mix") else (20, 13)      # (6,6) or (13,6), +7
+        to(pos()[0], seat[1] + 1); to(seat[0], seat[1] + 1); to(*seat)
+        shot("seated")
+        for _ in range(200):
+            if lob("state", 4, "mix") >= 12: break
+            rpress("A", 54, 6)                                  # (only clears the odd message)
+        run(200); shot("mixed")
+        st = lob("state", 4, "mix")
+        rec = v.read("duo", sym["mix_blob_store"] + 48, 0xA0 * 20)
+        got = sum(1 for k in range(20) if rec[0xA0 * k])
+        blocks = (lob("game_blocks", 4, "mix"), lob("our_blocks", 4, "mix"), lob("bad_checksums", 4, "mix"))
+        print("lobby (Record Corner) state", st, "; rounds (theirs, ours, bad checksums)", blocks, "; bases received", got, flush=True)
+        lpress("A", 40); shot("summary"); lpress("A", 40)
+        ok = st == 12 and blocks[0] >= 24 and blocks[1] >= 24 and blocks[2] == 0
+        brought = v.read("duo", sym["mix_blob_store"], 1)[0]
+        if brought:                                             # our first base's owner, in Ruby's memory now?
+            owner = bytes(v.read("duo", sym["mix_blob_store"] + 48 + 2, 7)).split(b"\xff")[0] if False else None
+            sb1 = 0x02025734
+            bases_in_ruby = v.read("partner", sb1 + 0x1A08, 0xA0 * 20)
+            names = [bytes(bases_in_ruby[0xA0 * k + 2:0xA0 * k + 9]).split(b"\xff")[0] for k in range(20) if bases_in_ruby[0xA0 * k]]
+            mine = bytes(open(BASES[0], "rb").read()[2:9]).split(b"\xff")[0] if BASES else b""
+            landed = mine in names
+            print("bases in Ruby now:", len(names), "; ours among them:", landed, flush=True)
+            ok &= landed
+        print("PASS" if ok else "FAIL: the Record Corner didn't mix all 24 rounds and close", flush=True)
+        v.close(); sys.exit(0 if ok else 1)
     for rnd, ANSWER in enumerate(ROUNDS):
         print('--- round', rnd + 1, 'answer', ANSWER, flush=True)
         if rnd > 0:
@@ -101,16 +180,8 @@ try:
             shot("nolink"); raise SystemExit("no link")
         run(500); shot("room")
         me = 1 if lob("is_master") else 0                      # Ruby's link player number
-        for _ in range(60):                                    # Ruby's own player: the one that comes in at the door
-            t = v.read("partner", p.gObjectEvents, 16 * 0x24)
-            at_door = [i for i in range(16) if t[i*0x24] & 1 and struct.unpack_from("<hh", t, i*0x24+0x10)[1] == 15]
-            if at_door: break
-            run(20)
-        else:
-            shot("no_door"); raise SystemExit("Ruby's player never came in at the door")
-        mine = at_door[0]
-        def pos():                                             # Ruby's own player: the one that came in at the door
-            return struct.unpack_from("<hh", v.read("partner", p.gObjectEvents + mine * 0x24 + 0x10, 4))
+        run(200)
+        pos = ruby_pos
         def to(x, y):
             for _ in range(30):
                 c = pos()

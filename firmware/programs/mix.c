@@ -24,7 +24,10 @@
  *     walk back to the door and leave (23), or follow the player out;
  *   - 0x5FFF answered, as always.
  * The PC loads: base count, our gender, trainer name and ID, our 4,656-byte record, which parts to
- * hand back, and a line for the screen. */
+ * hand back, and a line for the screen.
+ *
+ * Built with -DLOBBY it is the Record Corner of lobby.c (the Pokemon Centre multiboot program, its own
+ * object file): the blob baked in (mix_blob_store), no PC, and mix_lobby_run() in place of start(). */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -97,11 +100,16 @@ static u32 now(void)
 /* ------------------------------------------------------------------ what the PC loads
  * Our whole record is too big for the program's own area, so the PC's file lives in the
  * firmware's save-transfer buffer, which nothing uses while a program runs. */
-#define BLOB_AT     0x02010030          /* build_v4.py BUFFER */
 #define BLOB_MAX    (48 + EM_SIZE)      /* (a Ruby-layout record padded; the last round's filler zeroed here) */
 static u32 put_at, blob_ready, emerald_layout;
+#ifdef LOBBY
+u32 mix_blob_store[(48 + 26 * CHUNK) / 4];  /* (the build writes the blob here) */
+#define blob_words  mix_blob_store
+#else
+#define BLOB_AT     0x02010030          /* build_v4.py BUFFER */
 #define blob_words  ((u32 *)BLOB_AT)
-#define BLOB        ((u8 *)BLOB_AT)
+#endif
+#define BLOB        ((u8 *)blob_words)
 #define BASE_COUNT  BLOB[0]
 #define OUR_GENDER  BLOB[1]             /* our trainer: 0 boy, 1 girl */
 #define OUR_NAME    (BLOB + 4)          /* 8 bytes, game charset */
@@ -554,6 +562,7 @@ static void on_transfer(void)
     SIOMLT_SEND = loaded;
 }
 
+#ifndef LOBBY
 /* ------------------------------------------------------------------ the DUO's screen */
 /* A log line costs the GBA over a frame, and a link session can't spare one: each line waits for a
  * moment with no link session - before the first, between sessions, or once done. */
@@ -693,3 +702,70 @@ u32 start(api_t *api)
     REG_IE = saved_ie;
     return state | transfers << 8;
 }
+#else /* LOBBY */
+/* The Record Corner for the lobby: start()'s loop with the lobby's player in place of the PC. No input is
+ * needed once linked (our side walks itself to its seat), so the screen is touched only when no link
+ * session is running (status() is called then); `pressed` gives B to stop waiting. Returns the state;
+ * the game's record is then at mix_received(). */
+const u8 *mix_received(void) { return RECORD; }
+u32 mix_lobby_run(u32 (*pressed)(void), void (*status)(u32))
+{
+    (void)put_at; (void)stop_requested; (void)max_gap;       /* (the PC's; not here) */
+    u16 saved_ie = REG_IE;
+    REG_IE = saved_ie & ~IF_SERIAL;
+    RCNT = 0;
+    SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ;
+    REG_IF = IF_SERIAL;
+    loaded = SLAVE_HS;
+    SIOMLT_SEND = loaded;
+    emerald_layout = 0;
+    zero(RECORD + RS_SIZE, 26 * CHUNK - RS_SIZE);
+    blob_ready = 1;
+    last_vcount = VCOUNT & 0xFF;
+    u32 last_done = now(), next_cycle = last_done, in_flight = 0, started_at = 0;
+    while (state != ST_DONE) {
+        if (!role_known) {
+            si_low_run = SIOCNT & CNT_SI ? 0 : si_low_run < SI_LOW_NEEDED ? si_low_run + 1 : si_low_run;
+            is_master = si_low_run >= SI_LOW_NEEDED;
+        }
+        int linked = state >= ST_CONNECTED && hs_run != 0xFFFF;
+        if (REG_IF & IF_SERIAL) {
+            REG_IF = IF_SERIAL;
+            in_flight = 0;
+            int was = linked;
+            on_transfer();
+            last_done = now();
+            if (!was && state >= ST_CONNECTED && hs_run != 0xFFFF)
+                next_cycle = last_done + LINK_UP_WAIT;
+        } else if (in_flight && now() - started_at > 2 * LINES_PER_FRAME) {
+            in_flight = 0;
+        } else if (is_master && !in_flight && !(SIOCNT & CNT_START) && now() - last_done >= GAP_AFTER_DONE) {
+            int cycle_start = !linked || send_idx == 0;
+            if (!cycle_start || (int)(now() - next_cycle) >= 0) {
+                if (cycle_start)
+                    next_cycle = now() + LINES_PER_FRAME;
+                in_flight = 1; started_at = now();
+                SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ | CNT_START;
+            }
+        }
+        flush_copy();
+        if (rw_need && send_idx == 0 && recv_idx == 0 && !in_flight) {
+            rw_give_way = is_master;
+            rw_plan_run(is_master ? 0 : 1);
+        }
+        if (close_pending && !qcount && !tx_on && state != ST_DONE) {
+            if (!close_at) close_at = now() | 1;
+            else if (now() - close_at > 10 * LINES_PER_FRAME) state = ST_DONE;
+        }
+        if (in_flight || (REG_IF & IF_SERIAL)) continue;
+        if (!linked || state == ST_DONE) {
+            status(state);
+            if (state < ST_CONNECTED && (pressed() & 2)) break;      /* B: stop waiting */
+        }
+    }
+    SIOCNT = 0;
+    REG_IF = IF_SERIAL;
+    REG_IE = saved_ie;
+    return state;
+}
+#endif /* LOBBY */
