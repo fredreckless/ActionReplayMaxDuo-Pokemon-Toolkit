@@ -70,6 +70,70 @@ def compile_lobby(keep_elf=None):
     return bytearray(image), syms
 
 
+def _deflate(data):
+    """Raw DEFLATE, as small as we can make it: zopfli if it's installed (pip install zopfli: about 5%
+    smaller), otherwise zlib at level 9. Either way inflate.c reads it."""
+    try:
+        import zopfli.zopfli as Z
+        return Z.compress(bytes(data), numiterations=15, gzip_mode=0)[2:-4]     # (a zlib stream: header, Adler-32 off)
+    except ImportError:
+        c = zlib.compressobj(9, zlib.DEFLATED, -15, 9)
+        return c.compress(bytes(data)) + c.flush()
+
+
+def _in_place_safe(packed, out_len, region=0x40000, margin=16):
+    """After a multiboot send the packed program sits at the top of EWRAM and unpacks to its start: True
+    if no write ever reaches packed bytes not yet read (zlib replays it a byte of input at a time; the
+    output it gives after n bytes is the most inflate.c can have written by then)."""
+    gap = ((region - len(packed)) & ~3)
+    d, out = zlib.decompressobj(-15), 0
+    for i in range(len(packed)):
+        out += len(d.decompress(packed[i:i + 1]))
+        if out + margin > gap + i:
+            return False
+    out += len(d.flush())
+    return out == out_len
+
+
+def pack_for_sending(image):
+    """The lobby as it's sent: lobby_unpack.s's header and start, the unpacker (lobby_unpack.c with
+    inflate.c, for IWRAM, in ARM), then the program DEFLATE-packed. Unpacked, it's `image` byte for byte
+    (checked here). Returns None if packing wouldn't help or can't be made safe."""
+    with tempfile.TemporaryDirectory() as work:
+        hdr_o, hdr_elf, hdr_bin = (os.path.join(work, f) for f in ("h.o", "h.elf", "h.bin"))
+        subprocess.run([_tool("clang"), "--target=armv4t-none-eabi", "-c", os.path.join(PROGRAMS, "lobby_unpack.s"), "-o", hdr_o], check=True)
+        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby_unpack_hdr.ld"), hdr_o, "-o", hdr_elf], check=True)
+        subprocess.run([_tool("llvm-objcopy"), "-O", "binary", hdr_elf, hdr_bin], check=True)
+        flags = ["--target=armv4t-none-eabi", "-marm", "-O2", "-ffreestanding", "-fno-builtin", "-nostdlib",
+                 "-fno-pic", "-Wall", "-Werror", "-I", PROGRAMS]
+        objs = []
+        for src in ("lobby_unpack.c", "inflate.c"):
+            o = os.path.join(work, src + ".o")
+            subprocess.run([_tool("clang"), *flags, "-DINFLATE_FAST", "-c", os.path.join(PROGRAMS, src), "-o", o], check=True)
+            objs.append(o)
+        un_elf, un_bin = os.path.join(work, "u.elf"), os.path.join(work, "u.bin")
+        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby_unpack.ld"), *objs, "-o", un_elf], check=True)
+        subprocess.run([_tool("llvm-objcopy"), "-O", "binary", "-j", ".iwram", un_elf, un_bin], check=True)
+        head, unpacker = bytearray(open(hdr_bin, "rb").read()), open(un_bin, "rb").read()
+    unpacker += bytes(-len(unpacker) % 4)
+    packed = _deflate(image)
+    d = zlib.decompressobj(-15)
+    if d.decompress(packed) + d.flush() != bytes(image):
+        raise SystemExit("lobby: packing didn't give the program back exactly")
+    if not _in_place_safe(packed, len(image)):
+        print("  (sent unpacked: this program can't unpack in place after a multiboot send)")
+        return None
+    if head[0xDC:0xE0] != b"PACK" or head[0xC3] != 0xEA:
+        raise SystemExit("lobby: lobby_unpack.s's header isn't laid out as the BIOS expects")
+    head[4:0xC0] = image[4:0xC0]                      # (the program's own logo, title and checksum; our own branch at 0)
+    out = bytearray(head)
+    un_at = len(out); out += unpacker
+    pk_at = len(out); out += packed
+    out += bytes(-len(out) % 16)
+    struct.pack_into("<IIIII", out, 0xC8, len(out), un_at, len(unpacker), pk_at, len(packed))
+    return bytes(out)
+
+
 def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brendan", bases=(), box_paths=()):
     import duo_events as E
     raws = [open(p, "rb").read() for p in pk3_paths]
@@ -119,6 +183,11 @@ def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brend
     struct.pack_into("<I", image, 0xC8, len(image))
     if len(image) > MAX_IMAGE:
         raise SystemExit(f"The lobby is {len(image)} bytes: more than a multiboot program can be.")
+    # while it runs it also needs, above itself, its snapshot (lobby.ld: __snap_start..__snap_end) and the
+    # icons' buffer (8 KB, lobby.c ICONBUF): all of it inside the 256 KB of EWRAM
+    need = ((len(image) + 15) & ~15) + (syms["__snap_end"] - syms["__snap_start"]) + 8192
+    if need > 0x40000:
+        raise SystemExit(f"The lobby needs {need} bytes of EWRAM while it runs: more than the 262,144 there are.")
     return bytes(image)
 
 
@@ -138,10 +207,14 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(HERE, "lobby.mb"), help="where to write the program (default lobby.mb)")
     ap.add_argument("--elf", help=argparse.SUPPRESS)          # (tests: keep the linked program, for its symbols)
     ap.add_argument("--send", action="store_true", help="then send it with the DUO (python duo_events.py multiboot FILE --send)")
+    ap.add_argument("--unpacked", action="store_true", help="write the program as it runs, not packed for sending")
     a = ap.parse_args(argv)
     image = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player, a.base, a.box)
-    open(a.out, "wb").write(image)
+    sent = None if a.unpacked else pack_for_sending(image)
+    open(a.out, "wb").write(sent or image)
     print(f"Built {a.out}: {len(image):,} bytes ({len(image) / 1024:.1f} KB of the 256 KB a multiboot program may use).")
+    if sent:
+        print(f"  Packed for sending: {len(sent):,} bytes ({100 * len(sent) // len(image)}% of that); it unpacks itself on the GBA.")
     if a.send:
         print("Sending it with the DUO: link cable from the DUO's GBA (purple plug) to the other GBA, which has no cartridge.")
         return subprocess.call([sys.executable, os.path.join(HERE, "duo_events.py"), "multiboot", a.out, "--send"])

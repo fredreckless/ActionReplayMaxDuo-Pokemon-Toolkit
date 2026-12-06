@@ -6,7 +6,12 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct huff { u16 count[16]; u16 symbol[320]; };
+struct huff {
+    u16 count[16]; u16 symbol[320];
+#ifdef INFLATE_FAST
+    u16 fast[512];          /* the next 9 bits -> length << 9 | symbol, for codes of up to 9 bits (0: longer) */
+#endif
+};
 struct state {
     const u8 *in; u32 bitbuf, bitcnt;
     u8 *out; u32 outlen, outmax;
@@ -27,6 +32,13 @@ static u32 bits(struct state *s, u32 need)
 
 static int decode(struct state *s, const struct huff *h)
 {
+#ifdef INFLATE_FAST
+    /* (the unpacker that starts the lobby, lobby_unpack.c: a table for the common short codes; it may read
+     * a byte or two ahead of the code, which is never past the packed program's padding) */
+    while (s->bitcnt < 9) { s->bitbuf |= (u32)(*s->in++) << s->bitcnt; s->bitcnt += 8; }
+    u32 e = h->fast[s->bitbuf & 511];
+    if (e) { s->bitbuf >>= e >> 9; s->bitcnt -= e >> 9; return e & 511; }
+#endif
     int code = 0, first = 0, index = 0;
     for (int len = 1; len < 16; len++) {
         code |= bits(s, 1);
@@ -49,6 +61,18 @@ static void construct(struct huff *h, const u8 *length, int n)
     for (int len = 1; len < 15; len++) offs[len + 1] = offs[len] + h->count[len];
     for (int sym = 0; sym < n; sym++)
         if (length[sym]) h->symbol[offs[length[sym]]++] = sym;
+#ifdef INFLATE_FAST
+    for (int i = 0; i < 512; i++) h->fast[i] = 0;
+    int code = 0, index = 0;
+    for (int len = 1; len <= 9; len++) {
+        for (int k = 0; k < h->count[len]; k++, code++, index++) {
+            u32 rev = 0;                                   /* the code's bits as they arrive: first bit lowest */
+            for (int b = 0; b < len; b++) rev |= ((code >> b) & 1) << (len - 1 - b);
+            for (u32 i = rev; i < 512; i += 1u << len) h->fast[i] = len << 9 | h->symbol[index];
+        }
+        code <<= 1;
+    }
+#endif
 }
 
 static const u16 LBASE[29] = { 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83,

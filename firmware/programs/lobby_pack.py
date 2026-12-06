@@ -23,12 +23,18 @@ The pack (all little-endian; offsets from the pack's start):
   112 the PC: count, then 100 bytes each (party form)
   116 battle text: count (strings from id 12), then an offset each (0 if none); then 8 offsets: the stats'
   names   120 type names (7 each, 18)
+  124 the game's own words (GAME_TEXT below, in lobby.c's T_ order): count, then an offset each
+  128 the game's own screens' pictures (SCREEN_NAMES below, in lobby.c's S_ order): count, then an offset
+      each, every one LZ77-packed (GBA BIOS type 10h) for the BIOS to unpack straight into VRAM
+  132 each move's type
+  (the header is 160 bytes)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
                   u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door, 8 a PC); u32 people, off people (4 bytes:
                   x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter,
-                  5 Record Corner clerk, 6 a clerk for every room, 7 Colosseum clerk);
+                  5 Record Corner clerk, 6 a clerk for every room, 7 Colosseum clerk; bits 3-5: a chatter's
+                  lines; bits 6-7: facing, 0 down, 1 up, 2 left, 3 right);
                   u32 warps, off warps (8 bytes: x, y, to map, to x, to y, facing, 0, 0); u32 0
 """
 import struct
@@ -41,7 +47,7 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
     """bg_pals: 16 lists of 16 colours (15-bit); tiles: bytes (4bpp); obj_pals likewise; sprites: list of
     dict(tiles=bytes, palette, frames, width, height); maps: list of dict(w, h, layers=(top, mid, bottom)
     lists of u16, cells=bytes, people=[(x, y, sprite, role)], warps=[(x, y, to_map, to_x, to_y, facing)])."""
-    out = bytearray(128)
+    out = bytearray(160)
     def put(data):
         while len(out) % 4: out.append(0)
         at = len(out); out.extend(data); return at
@@ -97,6 +103,14 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
         o_bs = put(struct.pack("<I", len(strs)) + b"".join(struct.pack("<I", a) for a in offs + soffs))
         o_types = put(data["type_names"])
         struct.pack_into("<II", out, 116, o_bs, o_types)
+    if data and data.get("move_types"):
+        struct.pack_into("<I", out, 132, put(data["move_types"]))
+    if data and data.get("screens"):
+        offs = [put(x) for x in data["screens"]]
+        struct.pack_into("<I", out, 128, put(struct.pack("<I", len(offs)) + b"".join(struct.pack("<I", a) for a in offs)))
+    if data and data.get("game_text"):
+        offs = [put(x) for x in data["game_text"]]
+        struct.pack_into("<I", out, 124, put(struct.pack("<I", len(offs)) + b"".join(struct.pack("<I", a) for a in offs)))
     struct.pack_into("<4sIIIIIIIIIIBBBB", out, 0, b"LBPK", o_bgp, o_tiles, len(tiles) // 32, o_obp, o_objt,
                      len(objt) // 32, len(sprites), o_spr, len(maps), o_maps, *start)
     while len(out) % 16: out.append(0)
@@ -189,16 +203,22 @@ def own_text():
 
 # ---------------------------------------------------------------- the owner's own ROM
 # Where pret's source puts what we read, in each English revision (pokeruby built for each, byte-identical to
-# the cartridges): Oldale's Pokemon Centre 1F and 2F map headers, the object graphics table, the object
-# palettes. Addresses only; everything else is followed from there in the owner's ROM.
+# the cartridges): Mossdeep City's Pokemon Centre 1F and 2F map headers, the object graphics table, the
+# object palettes. Addresses only; everything else is followed from there in the owner's ROM.
 ROM_TABLES = {
-    ("AXVE", 0): (0x08305AF4, 0x08305B10, 0x0836DC58, 0x0837377C),
-    ("AXVE", 1): (0x08305B0C, 0x08305B28, 0x0836DC70, 0x08373794),
-    ("AXVE", 2): (0x08305B0C, 0x08305B28, 0x0836DC70, 0x08373794),
-    ("AXPE", 0): (0x08305A84, 0x08305AA0, 0x0836DBE8, 0x0837370C),
-    ("AXPE", 1): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
-    ("AXPE", 2): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
+    ("AXVE", 0): (0x08306814, 0x08306830, 0x0836DC58, 0x0837377C),
+    ("AXVE", 1): (0x0830682C, 0x08306848, 0x0836DC70, 0x08373794),
+    ("AXVE", 2): (0x0830682C, 0x08306848, 0x0836DC70, 0x08373794),
+    ("AXPE", 0): (0x083067A4, 0x083067C0, 0x0836DBE8, 0x0837370C),
+    ("AXPE", 1): (0x083067BC, 0x083067D8, 0x0836DC00, 0x08373724),
+    ("AXPE", 2): (0x083067BC, 0x083067D8, 0x0836DC00, 0x08373724),
 }
+# The storm: downstairs, the map's own visitors give way to ours, sheltering from it (pokeruby
+# include/constants/event_objects.h: the object graphics). (x, y, graphics, which lines in lobby.c's chat(),
+# facing: 0 down, 1 up, 2 left, 3 right). Upstairs, the map's own visitor gets lines 6.
+GFX_SAILOR, GFX_SCIENTIST, GFX_OLD_MAN, GFX_GIRL, GFX_WOMAN, GFX_FISHERMAN = 49, 46, 21, 8, 20, 50
+STORM_VISITORS = [(13, 5, GFX_SAILOR, 0, 2), (3, 4, GFX_SCIENTIST, 1, 3), (9, 7, GFX_OLD_MAN, 2, 1),
+                  (2, 7, GFX_GIRL, 3, 1), (10, 4, GFX_WOMAN, 4, 2), (4, 8, GFX_FISHERMAN, 5, 1)]
 GFX_BRENDAN, GFX_MAY, GFX_NURSE, GFX_TEALA = 0, 89, 58, 85
 # the game data for menus and the summary: gMonIconTable, gMonIconPaletteIndices, gMonIconPalettes, gSpeciesNames,
 # gMoveNames, gItems, gAbilityNames, gBaseStats, gNatureNames, gMonFrontPicTable, gMonPaletteTable, gBattleMoves
@@ -217,6 +237,102 @@ BATTLE_TABLES = {
     ("AXVE", 0): (0x08400F8C, 0x081F9870), ("AXVE", 1): (0x08400FA8, 0x081F9888), ("AXVE", 2): (0x08400FA8, 0x081F9888),
     ("AXPE", 0): (0x08400FE4, 0x081F9800), ("AXPE", 1): (0x08401004, 0x081F9818), ("AXPE", 2): (0x08401004, 0x081F9818),
 }
+
+
+# The game's own words that the lobby shows (the nurse, the Cable Club, menus, the PC, the battle menu):
+# where each is in every English revision (nm on pokeruby's builds). GAME_TEXT, in lobby.c's T_ order: (name,
+# strings after it): 1 is the one that follows (some have no label of their own).
+TEXT_NAMES = ['gText_NurseJoy_Welcome', 'gText_NurseJoy_OkayIllTakeYourPokemon', 'gText_NurseJoy_ThankYouForWaiting', 'gText_NurseJoy_WeHopeToSeeYouAgain', 'OldaleTown_PokemonCenter_2F_Text_1A4510', 'OldaleTown_PokemonCenter_2F_Text_1A457E', 'OldaleTown_PokemonCenter_2F_Text_1A45FE', 'OldaleTown_PokemonCenter_2F_Text_1A490C', 'OldaleTown_PokemonCenter_2F_Text_1A4A22', 'OldaleTown_PokemonCenter_2F_Text_1A4B59', 'OldaleTown_PokemonCenter_2F_Text_1A4A85', 'OldaleTown_PokemonCenter_2F_Text_1A48A3', 'OldaleTown_PokemonCenter_2F_Text_1A486A', 'OtherText_Yes', 'OtherText_No', 'SystemText_Pokemon', 'SystemText_Exit', 'OtherText_ChoosePoke', 'OtherText_DoWhat', 'OtherText_Summary', 'OtherText_Switch2', 'gOtherText_CancelNoTerminator', 'Text_WhichPCShouldBeAccessed', 'PCText_WithdrawPoke', 'PCText_DepositPoke', 'PCText_SeeYa', 'PCText_MovePokeToParty', 'PCText_StorePokeInBox', 'PCText_ReturnToPrevMenu', 'gPCText_OnlyOne', 'gPCText_PartyFull2', 'PCText_BoxIsFull', 'PCText_WhatYouDo', 'BattleText_PlayerMenu', 'BattleText_MenuOptions', 'BattleText_PP', 'gOtherText_Type2', 'PCText_LastPoke']
+TEXT_ADDRS = {
+    ('AXVE', 0): (0x081A0A7D, 0x081A1245, 0x081A0B14, 0x081A0AFA, 0x081A4510, 0x081A457E, 0x081A45FE, 0x081A490C, 0x081A4A22, 0x081A4B59, 0x081A4A85, 0x081A48A3, 0x081A486A, 0x084102E6, 0x084102EA, 0x0842C47A, 0x0842C49D, 0x0840F619, 0x0840F67C, 0x0840EF4B, 0x0840EF44, 0x0840E645, 0x081A0A01, 0x08410B46, 0x08410B57, 0x08410B74, 0x08410B7C, 0x08410BA8, 0x08410BFF, 0x08410C1C, 0x08410C40, 0x08410912, 0x08410880, 0x08400CBB, 0x08400CF3, 0x08400D38, 0x0840F7F3, 0x08410966),
+    ('AXVE', 1): (0x081A0A9D, 0x081A1265, 0x081A0B34, 0x081A0B1A, 0x081A4530, 0x081A459E, 0x081A461E, 0x081A492C, 0x081A4A42, 0x081A4B79, 0x081A4AA5, 0x081A48C3, 0x081A488A, 0x084102FD, 0x08410301, 0x0842C48E, 0x0842C4B1, 0x0840F630, 0x0840F693, 0x0840EF67, 0x0840EF60, 0x0840E661, 0x081A0A21, 0x08410B5D, 0x08410B6E, 0x08410B8B, 0x08410B93, 0x08410BBF, 0x08410C16, 0x08410C33, 0x08410C57, 0x08410929, 0x08410897, 0x08400CD7, 0x08400D0F, 0x08400D54, 0x0840F80A, 0x0841097D),
+    ('AXVE', 2): (0x081A0A9D, 0x081A1265, 0x081A0B34, 0x081A0B1A, 0x081A4530, 0x081A459E, 0x081A461E, 0x081A492C, 0x081A4A42, 0x081A4B79, 0x081A4AA5, 0x081A48C3, 0x081A488A, 0x084102FD, 0x08410301, 0x0842C48E, 0x0842C4B1, 0x0840F630, 0x0840F693, 0x0840EF67, 0x0840EF60, 0x0840E661, 0x081A0A21, 0x08410B5D, 0x08410B6E, 0x08410B8B, 0x08410B93, 0x08410BBF, 0x08410C16, 0x08410C33, 0x08410C57, 0x08410929, 0x08410897, 0x08400CD7, 0x08400D0F, 0x08400D54, 0x0840F80A, 0x0841097D),
+    ('AXPE', 0): (0x081A0A0D, 0x081A11D5, 0x081A0AA4, 0x081A0A8A, 0x081A44A0, 0x081A450E, 0x081A458E, 0x081A489C, 0x081A49B2, 0x081A4AE9, 0x081A4A15, 0x081A4833, 0x081A47FA, 0x08410342, 0x08410346, 0x0842C4D6, 0x0842C4F9, 0x0840F675, 0x0840F6D8, 0x0840EFA7, 0x0840EFA0, 0x0840E6A0, 0x081A0991, 0x08410BA2, 0x08410BB3, 0x08410BD0, 0x08410BD8, 0x08410C04, 0x08410C5B, 0x08410C78, 0x08410C9C, 0x0841096E, 0x084108DC, 0x08400D13, 0x08400D4B, 0x08400D90, 0x0840F84F, 0x084109C2),
+    ('AXPE', 1): (0x081A0A2D, 0x081A11F5, 0x081A0AC4, 0x081A0AAA, 0x081A44C0, 0x081A452E, 0x081A45AE, 0x081A48BC, 0x081A49D2, 0x081A4B09, 0x081A4A35, 0x081A4853, 0x081A481A, 0x0841035D, 0x08410361, 0x0842C4EE, 0x0842C511, 0x0840F690, 0x0840F6F3, 0x0840EFC7, 0x0840EFC0, 0x0840E6C0, 0x081A09B1, 0x08410BBD, 0x08410BCE, 0x08410BEB, 0x08410BF3, 0x08410C1F, 0x08410C76, 0x08410C93, 0x08410CB7, 0x08410989, 0x084108F7, 0x08400D33, 0x08400D6B, 0x08400DB0, 0x0840F86A, 0x084109DD),
+    ('AXPE', 2): (0x081A0A2D, 0x081A11F5, 0x081A0AC4, 0x081A0AAA, 0x081A44C0, 0x081A452E, 0x081A45AE, 0x081A48BC, 0x081A49D2, 0x081A4B09, 0x081A4A35, 0x081A4853, 0x081A481A, 0x0841035D, 0x08410361, 0x0842C4EE, 0x0842C511, 0x0840F690, 0x0840F6F3, 0x0840EFC7, 0x0840EFC0, 0x0840E6C0, 0x081A09B1, 0x08410BBD, 0x08410BCE, 0x08410BEB, 0x08410BF3, 0x08410C1F, 0x08410C76, 0x08410C93, 0x08410CB7, 0x08410989, 0x084108F7, 0x08400D33, 0x08400D6B, 0x08400DB0, 0x0840F86A, 0x084109DD),
+}
+GAME_TEXT = [("gText_NurseJoy_Welcome", 0), ("gText_NurseJoy_OkayIllTakeYourPokemon", 0),
+             ("gText_NurseJoy_ThankYouForWaiting", 0), ("gText_NurseJoy_WeHopeToSeeYouAgain", 0),
+             ("OldaleTown_PokemonCenter_2F_Text_1A4510", 0), ("OldaleTown_PokemonCenter_2F_Text_1A457E", 0),
+             ("OldaleTown_PokemonCenter_2F_Text_1A45FE", 0), ("OldaleTown_PokemonCenter_2F_Text_1A490C", 0),
+             ("OldaleTown_PokemonCenter_2F_Text_1A4A22", 0), ("OldaleTown_PokemonCenter_2F_Text_1A4B59", 0),
+             ("OldaleTown_PokemonCenter_2F_Text_1A4A85", 0), ("OldaleTown_PokemonCenter_2F_Text_1A48A3", 0),
+             ("OldaleTown_PokemonCenter_2F_Text_1A486A", 0), ("OtherText_Yes", 0), ("OtherText_No", 0),
+             ("SystemText_Pokemon", 0), ("SystemText_Exit", 0), ("OtherText_ChoosePoke", 0), ("OtherText_DoWhat", 0),
+             ("OtherText_Summary", 0), ("OtherText_Switch2", 0), ("gOtherText_CancelNoTerminator", 0),
+             ("Text_WhichPCShouldBeAccessed", 1), ("Text_WhichPCShouldBeAccessed", 2), ("PCText_WithdrawPoke", 0),
+             ("PCText_DepositPoke", 0), ("PCText_SeeYa", 0), ("PCText_MovePokeToParty", 0), ("PCText_StorePokeInBox", 0),
+             ("PCText_ReturnToPrevMenu", 0), ("gPCText_OnlyOne", 0), ("gPCText_PartyFull2", 0), ("PCText_BoxIsFull", 0),
+             ("PCText_WhatYouDo", 0), ("BattleText_PlayerMenu", 0), ("BattleText_MenuOptions", 0), ("BattleText_PP", 0),
+             ("gOtherText_Type2", 0), ("PCText_LastPoke", 0)]
+
+
+# The game's own screens (the party menu, the battle's text box and background, its health boxes, the
+# summary): where each picture, tilemap, palette and box layout is, in every English revision.
+SCREEN_NAMES = ['gPartyMenuMisc_Gfx', 'gPartyMenuMisc_Pal', 'gPartyMenuMisc_Tilemap', 'gPartyMenuHpBar_Gfx', 'gUnknown_083769D8', 'gUnknown_08376A25', 'gUnknown_08376A5E', 'gBattleTextboxTiles', 'gBattleTextboxTilemap', 'gBattleTextboxPalette', 'gBattleEnvironmentTiles_Building', 'gBattleEnvironmentTilemap_Building', 'gBattleEnvironmentPalette_BattleTower', 'gBattleWindowLargeGfx', 'gBattleWindowSmallGfx', 'gUnknown_08D1212C', 'gUnknown_08D1214C', 'gStatusScreen_Gfx', 'gStatusScreen_Tilemap', 'gStatusScreen_Pal']
+SCREEN_ADDRS = {
+    ('AXVE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769D8, 0x08376A25, 0x08376A5E, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXVE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXVE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXPE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376968, 0x083769B5, 0x083769EE, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXPE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXPE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+}
+# (the box layouts are plain bytes in the ROM, and the two health box palettes plain colours; the rest is
+# LZ77 there. Here each is unpacked, then packed again, all alike)
+SCREEN_RAW = {"gUnknown_083769D8": 77, "gUnknown_08376A25": 57, "gUnknown_08376A5E": 57, "gBattleTextboxTilemap": 0x1000,
+              "gUnknown_08D1212C": 32, "gUnknown_08D1214C": 32}
+
+
+def lz77_vram(data):
+    """GBA BIOS LZ77 (type 10h) that LZ77UnCompVram can unpack: VRAM takes 16 bits at a time, so a match
+    must reach back at least 2 bytes (GBATEK). Greedy, matches of 3-18 bytes up to 4 KB back."""
+    out = bytearray(struct.pack("<I", 0x10 | len(data) << 8))
+    i, n, index = 0, len(data), {}
+    while i < n:
+        flag_at = len(out); out.append(0); flags = 0
+        for bit in range(8):
+            if i >= n: break
+            best_len = best_d = 0
+            for j in reversed(index.get(data[i:i + 3], [])[-64:]):
+                d = i - j
+                if d > 4096: break
+                if d < 2: continue
+                ln = 0
+                while ln < 18 and i + ln < n and data[j + ln] == data[i + ln]: ln += 1
+                if ln > best_len:
+                    best_len, best_d = ln, d
+                    if ln == 18: break
+            if best_len >= 3:
+                flags |= 0x80 >> bit
+                x = (best_len - 3) << 12 | (best_d - 1)
+                out += bytes([x >> 8, x & 0xFF]); step = best_len
+            else:
+                out.append(data[i]); step = 1
+            for k in range(i, i + step): index.setdefault(data[k:k + 3], []).append(k)
+            i += step
+        out[flag_at] = flags
+    return bytes(out + bytes(-len(out) % 4))
+
+
+def screens(rom, code, rev):
+    out = []
+    for name, at in zip(SCREEN_NAMES, SCREEN_ADDRS[(code, rev)]):
+        o = at - 0x08000000
+        raw = rom[o:o + SCREEN_RAW[name]] if name in SCREEN_RAW else lz77(rom, o)
+        out.append(lz77_vram(raw + bytes(-len(raw) % 4)))
+    return out
+
+
+def game_texts(rom, code, rev):
+    addrs = dict(zip(TEXT_NAMES, TEXT_ADDRS[(code, rev)]))
+    out = []
+    for name, after in GAME_TEXT:
+        o = addrs[name] - 0x08000000
+        for _ in range(after):
+            o = rom.index(b"\xff", o) + 1
+        out.append(rom[o:rom.index(b"\xff", o) + 1])
+    return out
 
 
 def game_string(rom, at):
@@ -238,6 +354,7 @@ def rom_data(rom, code, rev, team_species):
     d["abilities"] = rom[o(abn_t):][:13 * N_ABILITIES]
     d["species_abilities"] = b"".join(rom[o(base_t) + 28 * i + 22:][:2] for i in range(N_SPECIES))
     d["move_pp"] = bytes(rom[o(moves_t) + 12 * i + 4] for i in range(N_MOVES))
+    d["move_types"] = bytes(rom[o(moves_t) + 12 * i + 2] for i in range(N_MOVES))
     nat = b""
     for k in range(25):
         a = o(u32(nat_t + 4 * k)); n = rom[a:a + 8]
@@ -267,6 +384,8 @@ def rom_data(rom, code, rev, team_species):
     d["battle_strings"] = strs
     d["stat_names"] = [game_string(rom, u32(bs_t - 0x34 + 4 * k)) for k in range(8)]
     d["type_names"] = rom[o(types_t):][:7 * 18]
+    d["game_text"] = game_texts(rom, code, rev)
+    d["screens"] = screens(rom, code, rev)
     return d
 # and the text: the font (gFont3LatinGlyphs, sFont3Widths), the dialogue frame, the text palette, the frames
 TEXT_TABLES = {
@@ -396,7 +515,13 @@ def rom_pack(path, player="brendan", team=(), box=()):
             gfx, x, y = u8(o + 1), s16(o + 4), s16(o + 6)
             # the attendants upstairs, left to right: the Colosseum, the Trade Center, the Record Corner
             role = 1 if gfx == GFX_NURSE else ({4: 7, 7: 2, 10: 5}.get(x, 3) if gfx == GFX_TEALA else 4)
-            people.append((x, y, sprite(gfx, 1), role))
+            if role == 4:
+                if mi == 0: continue                         # (downstairs: the storm's visitors instead, below)
+                role |= 6 << 3
+            people.append((x, y, sprite(gfx, 3 if role & 7 == 4 else 1), role))
+        if mi == 0:
+            for x, y, gfx, line, facing in STORM_VISITORS:
+                people.append((x, y, sprite(gfx, 3), 4 | line << 3 | facing << 6))
         wl = []
         for k in range(n_warp):
             a = warps + 8 * k

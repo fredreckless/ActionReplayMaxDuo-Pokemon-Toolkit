@@ -24,6 +24,9 @@ ap.add_argument("--out", default="lobby_rehearsal")
 ap.add_argument("--base-check", nargs="*", default=[], help="(the Record Corner) the .sb3 files the lobby was built with: they must reach Ruby")
 ap.add_argument("--room", choices=("trade", "record", "single", "double"), default="trade",
                 help="the Trade Center (default), the Record Corner, or the Colosseum (a single or double battle)")
+ap.add_argument("--as-multiboot", action="store_true",
+                help="start the lobby as a multiboot send leaves it: copied to 0x02000000 and started at 0x020000C0 "
+                     "(a few instructions at the end of the cartridge image do what the BIOS does), not from the slot")
 ap.add_argument("--minutes", type=float, default=20, help="(the Colosseum) how long the battle may take")
 args = ap.parse_args()
 MB, ELF, ROUNDS, DUO_PLAYER, OUT = args.lobby, args.elf, args.rounds.split(","), args.duo_player, args.out
@@ -35,8 +38,29 @@ _nm = subprocess.run([os.environ.get("LLVM_NM", "llvm-nm"), ELF], capture_output
 sym_all = [(p[2], int(p[0], 16)) for p in (l.split() for l in _nm) if len(p) == 3]
 sym = {}
 for _n, _a in sym_all: sym.setdefault(_n, _a)
-img = open(MB, "rb").read(); slot = os.path.join(OUT, "lobby_as_cartridge.gba"); open(slot, "wb").write(img + bytes(64))
-hook = 0x08000000 + len(img) + 16                      # (padding the lobby never runs: Datel needs some hook)
+sent = open(MB, "rb").read()
+img = sent
+if sent[0xDC:0xE0] == b"PACK":                 # packed for sending (lobby_unpack.s): the program inside, for its pack
+    import zlib
+    at, n = struct.unpack_from("<II", sent, 0xD4)
+    img = zlib.decompressobj(-15).decompress(sent[at:at + n])
+    print("packed for sending:", len(sent), "bytes; the program", len(img), flush=True)
+cart = bytearray(sent)
+if args.as_multiboot:
+    # what the BIOS does after a multiboot transfer: the file to 0x02000000, then a jump to 0x020000C0
+    import tempfile
+    cart += bytes(-len(cart) % 4)
+    launch_at = len(cart)
+    with tempfile.TemporaryDirectory() as w:
+        open(w + "/l.s", "w").write(".arm\nmov r0,#0x08000000\nmov r1,#0x02000000\nldr r2,[r0,#0xC8]\nadd r2,r1,r2\n"
+                                     "1: ldr r3,[r0],#4\nstr r3,[r1],#4\ncmp r1,r2\nblo 1b\nmov r0,#0x02000000\n"
+                                     "add r0,r0,#0xC0\nbx r0\n")
+        subprocess.run(["clang", "--target=armv4t-none-eabi", "-c", w + "/l.s", "-o", w + "/l.o"], check=True)
+        subprocess.run(["llvm-objcopy", "-O", "binary", "-j", ".text", w + "/l.o", w + "/l.bin"], check=True)
+        cart += open(w + "/l.bin", "rb").read()
+    struct.pack_into("<I", cart, 0, 0xEA000000 | ((launch_at - 8) >> 2))
+slot = os.path.join(OUT, "lobby_as_cartridge.gba"); open(slot, "wb").write(bytes(cart) + bytes(64))
+hook = 0x08000000 + len(cart) + 16                      # (padding the lobby never runs: Datel needs some hook)
 sav = os.path.join(OUT, "ruby_in_memory.sav"); open(sav, "wb").write(open(args.sav, "rb").read())   # (a copy: vduo never writes it)
 v = vduo.Runner(duo_fw=args.duo_flash, slot=slot, partner=args.rom,
                 partner_save=sav, duo_player=DUO_PLAYER, wait_for_hello=True)
@@ -70,13 +94,21 @@ def lob(name, n=4, unit="lobby"):
         return int.from_bytes(v.read("duo", MIXSYM[(unit, name)], n), "little")
     return int.from_bytes(v.read("duo", sym[name], n), "little")
 def lpress(key, then=14): v.keys("duo", key); run(4); v.keys("duo"); run(then)
+def until_waiting(most=20):                 # A through the attendant's words (the game's, in boxes) to "Please wait."
+    for _ in range(most):
+        if lob("lobby_phase"): return
+        lpress("A", 40)
+    shot("never_waiting"); raise SystemExit("the lobby never got to \"Please wait.\"")
 # the way to the Trade Center's clerk: the lobby's own room (one map), or the real Pokemon Centre read from
 # a ROM (two maps: round the gentleman, up the stairs, to the middle counter)
 pk = sym["__image_end"] - 0x02000000
 TWO_FLOORS = struct.unpack_from("<I", img, pk + 36)[0] > 1
 COLO_ROOM = ROOM in ("single", "double")
 ACROSS = 9 if ROOM == "record" else 3 if COLO_ROOM else 6   # (upstairs: the attendants at x 4 Colosseum, 7 Trade Center, 10 Record Corner)
-ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + ["RIGHT"] * ACROSS + ["UP", "UP"]) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
+UPSTAIRS = ["RIGHT"] * ACROSS + ["UP", "UP"]
+if ROOM == "record":                        # (Mossdeep's visitor upstairs stands at (10, 6): round him)
+    UPSTAIRS = ["RIGHT"] * (ACROSS - 1) + ["UP", "RIGHT", "UP"]
+ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + UPSTAIRS) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
 def rpress(key, then=20, hold=6): v.keys("partner", key); run(hold); v.keys("partner"); run(then)
 class G:                                    # what savegen.point_continue wants, on the partner
     def read(self, a, n): return v.read("partner", a, n)
@@ -101,13 +133,13 @@ try:
     if COLO_ROOM:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import ruby as R; R.set_game(args.rom)
-        lpress("A", 30)
+        lpress("A", 30); lpress("A", 30)                       # (the storm, then the CABLE CLUB)
         for key in ROUTE: lpress(key)
         lpress("A", 40)                                         # talk
         if not TWO_FLOORS: lpress("DOWN", 20); lpress("DOWN", 20); lpress("A", 40)   # (the own clerk: COLOSSEUM)
-        lpress("A", 40); shot("colo_clerk")                     # (the welcome)
-        lpress("A", 40)                                         # "Would you like to battle?" Battle
-        lpress("A", 60); shot("colo_waiting")                   # (healed: the nurse's words)
+        shot("colo_clerk")
+        until_waiting()
+        shot("colo_waiting")
         # Ruby (cable_club.inc 1A3EBC): BATTLE / CANCEL / INFO; the save; then SINGLE / DOUBLE / MULTI. A
         # until each menu (Task_HandleMultichoiceInput among gTasks) is up: closed loop, whatever the timing
         GTASKS, MENU_TASK = 0x03004B20, p.sym["Task_HandleMultichoiceInput"] & ~1
@@ -188,12 +220,11 @@ try:
         if BASES:
             fl = 0x02025734 + 0x1220 + SECRET_POWER_FLAG // 8
             v.write("partner", fl, bytes([v.read("partner", fl, 1)[0] | 1 << (SECRET_POWER_FLAG % 8)]))
-        lpress("A", 30)
+        lpress("A", 30); lpress("A", 30)                       # (the storm, then the CABLE CLUB)
         for key in ROUTE: lpress(key)
         lpress("A", 40)                                         # talk
         if not TWO_FLOORS: lpress("DOWN", 20); lpress("A", 40)  # (the lobby's own clerk: RECORD CORNER)
-        lpress("A", 40); shot("record_clerk")                   # (the welcome)
-        lpress("A", 40); shot("record_waiting")                 # "Mix records"
+        shot("record_clerk"); until_waiting(); shot("record_waiting")
         for i in range(80):
             rpress("A", 18, 12)
             if lob("state", 4, "mix") >= 2:
@@ -256,12 +287,11 @@ try:
             rpress("UP", 20, 3)
             print("Ruby's player back at", ppos(), flush=True)
         if rnd == 0:
-            lpress("A", 30)
+            lpress("A", 30); lpress("A", 30)
             for key in ROUTE: lpress(key)
         lpress("A", 40)
         if not TWO_FLOORS: lpress("A", 40)                  # (the lobby's own clerk asks which room: TRADE CENTER)
-        lpress("A", 40); shot("clerk")
-        lpress("A", 40); shot("waiting")
+        shot("clerk"); until_waiting(); shot("waiting")
         for i in range(80):
             rpress("A", 18, 12)
             if lob("state") >= 2:

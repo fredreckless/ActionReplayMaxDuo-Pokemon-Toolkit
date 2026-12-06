@@ -217,13 +217,13 @@ A trade is one for one. **Whatever you give is kept** as a `.pk3` in a `received
 
 ## A Pokémon Centre you can't leave
 
-`lobby.py` builds a small program of our own for a GBA with **no cartridge**: the DUO sends it over the link cable, and that GBA wakes up in a Pokémon Centre whose doors won't open. Its nurse heals your team, and upstairs its Cable Club has all three rooms (the Trade Center, the Record Corner and the Colosseum, single or double battles) to play with English Ruby or Sapphire on the other GBA, over the same cable. The team is the `.pk3` files you choose when you build it.
+`lobby.py` builds a small program of our own for a GBA with **no cartridge**: the DUO sends it over the link cable, and that GBA wakes up in Mossdeep's Pokémon Centre with a storm outside, so no one can leave. It speaks with Ruby's own words and draws Ruby's own menus, party screen and battle screen from your ROM. Its nurse heals your team, and upstairs its Cable Club has all three rooms (the Trade Center, the Record Corner and the Colosseum, single or double battles) to play with English Ruby or Sapphire on the other GBA, over the same cable. The team is the `.pk3` files you choose when you build it. It's sent packed (about 124 KB instead of 226) and unpacks itself on the GBA.
 
 ```
 python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba --send
 ```
 
-`--graphics-from` reads the real Pokémon Centre, Cable Club and people from your own Ruby or Sapphire ROM (leave it out for the lobby's own drawings). `--logo-from` is your ROM too: every multiboot program needs Nintendo's logo in its header. Neither goes anywhere but the program you build. How to set up the two GBAs, and how it was tested: [docs/LOBBY.md](docs/LOBBY.md). **Status:** tested end to end in the Virtual DUO with Ruby (trades both ways, a "no", three visits in a row, the Record Corner, single and double battles from either end of the cable); hardware next.
+`--graphics-from` reads the real Pokémon Centre, Cable Club and people from your own Ruby or Sapphire ROM (leave it out for the lobby's own drawings). `--logo-from` is your ROM too: every multiboot program needs Nintendo's logo in its header. Neither goes anywhere but the program you build. How to set up the two GBAs, and how it was tested: [docs/LOBBY.md](docs/LOBBY.md). **Status:** tested end to end in the Virtual DUO with Ruby (trades both ways, a "no", three visits in a row, the Record Corner, single and double battles from either end of the cable, the packed send); hardware next.
 
 ## The GameCube discs' Jirachi, without a GameCube
 

@@ -11,6 +11,7 @@
  * from the owner's own ROM. Nothing here touches a cartridge: there isn't one. */
 #define LOBBY 1
 #include "trade.c"
+static const u8 *player_name(void) { return (const u8 *)blob_words + 4; }   /* (the trade's trainer: ours) */
 
 #define REG32(a) (*(volatile u32 *)(a))
 #define DISPCNT  REG16(0x04000000)
@@ -56,6 +57,10 @@ struct warp { u8 x, y, to_map, to_x, to_y, face, pad[2]; };
 #define MAP(i) ((const struct map *)AT(PK->maps) + (i))
 enum { SOLID = 1, COUNTER = 2, DOOR = 4, PCELL = 8 };
 enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT, ROLE_RECORD, ROLE_CLUB, ROLE_COLO };
+/* a person's role byte: the role (bits 0-2), which visitor's lines (3-5), the way they face (6-7: down,
+ * up, left, right) */
+#define ROLE(p) ((p)->role & 7)
+static u8 npc_face[32];
 /* the Record Corner: mix.c built with -DLOBBY, its own object file */
 extern u32 mix_lobby_run(u32 (*pressed)(void), void (*status)(u32));
 extern const u8 *mix_received(void);
@@ -85,6 +90,24 @@ static void copy16(volatile u16 *d, const void *s, u32 bytes)
 }
 
 static PERSIST void (*idle_fn)(void);       /* the Colosseum's link work, while a menu waits for a key */
+/* the storm outside: now and then a flash of lightning (the whole screen brightened, BLDCNT/BLDY, twice) */
+#define BLDCNT REG16(0x04000050)
+#define BLDY   REG16(0x04000054)
+static PERSIST u32 storm_seed = 0x5EED, storm_wait = 400, storm_t;
+static u32 storm_on;
+static void storm(void)
+{
+    if (!storm_on || idle_fn) { if (storm_t) { BLDY = 0; BLDCNT = 0; storm_t = 0; } return; }
+    if (storm_t == 0) {
+        if (--storm_wait) return;
+        storm_seed = storm_seed * 1103515245 + 12345;
+        storm_wait = 500 + ((storm_seed >> 16) & 1023);        /* every 8 to 25 seconds */
+        storm_t = 1;
+    }
+    static const u8 flash[] = { 0, 12, 14, 6, 0, 0, 16, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
+    BLDCNT = 0x00BF; BLDY = flash[storm_t];
+    if (++storm_t >= sizeof flash) { storm_t = 0; BLDY = 0; BLDCNT = 0; }
+}
 static void wait_vblank(void)
 {
     if (idle_fn) {
@@ -95,6 +118,7 @@ static void wait_vblank(void)
         while ((VCOUNT & 0xFF) < 160) ;
     }
     frame_no++;
+    storm();
 }
 
 static u32 keys_now(void) { return ~KEYINPUT & 0x3FF; }
@@ -171,6 +195,7 @@ static u32 code_of(char c)                  /* ASCII to the game's character cod
     return 0x00;                            /* (a space) */
 }
 
+static u32 ink_c = INK, shade_c = SHADOW;   /* the colours glyphs are drawn in (the text palette's) */
 static void glyph(u32 x, u32 y, u32 code)   /* draw one glyph with its top left at pixel (x, y) */
 {
     const u8 *g = AT(PKF(48)) + 32 * code;
@@ -182,7 +207,7 @@ static void glyph(u32 x, u32 y, u32 code)   /* draw one glyph with its top left 
             if (!v || px >= 240 || py >= 160) continue;
             volatile u16 *t = CANVAS_PX(CANVAS + (py >> 3) * 30 + (px >> 3)) + (py & 7) * 2 + ((px & 7) >> 2);
             u32 sh = (px & 3) * 4;
-            *t = (*t & ~(15 << sh)) | (v == 1 ? INK : SHADOW) << sh;
+            *t = (*t & ~(15 << sh)) | (v == 1 ? ink_c : shade_c) << sh;
         }
     }
 }
@@ -196,6 +221,8 @@ static void draw_str(u32 x0, u32 y, const char *s)
         u32 c;
         if (*s == '\n') { x = x0; y += 16; continue; }
         if (*s == '\t') { u32 t = 48; while (x0 + t <= x) t += 48; x = x0 + t; continue; }   /* (no divide) */
+        if (*s == '\x02') { if (!*++s) break; x = x0 + (u8)*s; continue; }   /* (the game's CLEAR_TO) */
+        if (*s == '\x03') { if (!*++s) break; x += (u8)*s; continue; }        /* (its CLEAR and SKIP) */
         if (*s == '\x01') { c = (u8)*++s; if (!*s) break; }
         else c = code_of(*s);
         glyph(x, y, c);
@@ -203,7 +230,101 @@ static void draw_str(u32 x0, u32 y, const char *s)
     }
 }
 
+static u32 str_width(const char *s)             /* a line's width in pixels (to its end or a new line) */
+{
+    u32 x = 0;
+    for (; *s && *s != '\n' && *s != '\f'; s++) {
+        if (*s == '\x02') { if (!*++s) break; x = (u8)*s; continue; }
+        if (*s == '\x03') { if (!*++s) break; x += (u8)*s; continue; }
+        u32 c = *s == '\x01' ? (u8)*++s : code_of(*s);
+        if (!*s) break;
+        x += width_of(c);
+    }
+    return x;
+}
+
+static void pixel(u32 px, u32 py, u32 colour)  /* one pixel of the text layer's canvas */
+{
+    if (px >= 240 || py >= 160) return;
+    volatile u16 *t = CANVAS_PX(CANVAS + (py >> 3) * 30 + (px >> 3)) + (py & 7) * 2 + ((px & 7) >> 2);
+    u32 sh = (px & 3) * 4;
+    *t = (*t & ~(15 << sh)) | colour << sh;
+}
+
+#define RED 2                                   /* (the game's text palette: 2 is its red) */
+static void rect(u32 x0, u32 y0, u32 x1, u32 y1, u32 colour)   /* the game's menu cursor: a red outline */
+{
+    for (u32 x = x0; x <= x1; x++) { pixel(x, y0, colour); pixel(x, y1, colour); }
+    for (u32 y = y0; y <= y1; y++) { pixel(x0, y, colour); pixel(x1, y, colour); }
+}
+
+/* The game's menu cursor is a sprite (a red outline drawn over the window, its frame too): two 64 x 32
+ * sprites (OAM 0, 1), their tiles drawn here (OBJ tiles 960-1023, palette 11: 1 red) */
+#define CURSOR_TILE 960
+static void cursor_box(u32 x0, u32 y0, u32 x1, u32 y1)
+{
+    volatile u16 *t = VRAM16(0x10000 + 32 * CURSOR_TILE);
+    for (u32 i = 0; i < 64 * 16; i++) t[i] = 0;
+    PAL_OB_MEM[16 * 11 + 1] = 0x001F;
+    u32 w = x1 - x0 + 1, h = y1 - y0 + 1;
+    if (w > 128) w = 128;
+    if (h > 32) h = 32;
+    for (u32 y = 0; y < h; y++)
+        for (u32 x = 0; x < w; x++) {
+            if (y && y + 1 < h && x && x + 1 < w) continue;
+            u32 k = x >> 6, lx = x & 63, tile = k * 32 + (y >> 3) * 8 + (lx >> 3);
+            volatile u16 *px = t + 16 * tile + (y & 7) * 2 + ((lx & 7) >> 2);
+            *px |= 1 << ((lx & 3) * 4);
+        }
+    for (u32 k = 0; k < 2; k++) {
+        u32 slot = k;                    /* (first in OAM: a sprite earlier in OAM but further back would show through) */
+        OAM16[slot * 4 + 0] = (k * 64 < w ? (y0 & 0xFF) : 0x200) | 1 << 14;       /* wide */
+        OAM16[slot * 4 + 1] = ((x0 + 64 * k) & 0x1FF) | 3 << 14;                  /* 64 x 32 */
+        OAM16[slot * 4 + 2] = (CURSOR_TILE + 32 * k) | 0 << 10 | 11 << 12;
+    }
+}
+static void cursor_off(void) { OAM16[0] = 0x200; OAM16[4] = 0x200; }
+
+static void more_arrow(u32 x, u32 y)            /* the red arrow at the end of a box that waits for A */
+{
+    for (u32 r = 0; r < 4; r++)
+        for (u32 c = r; c < 7 - r; c++) pixel(x + c, y + r, RED);
+}
+
 static void say_lines(const char *s) { frame_dlg(); draw_str(18, 120, s); }
+static void wait_a(void);
+
+/* A message in the dialogue box as the game shows it: two lines at a time, scrolling a line at a time
+ * ('\n'), a fresh box at '\f', and the red arrow while it waits for A. With `last_waits` 0 the last two
+ * lines stay up (for a question). */
+static void say_pages(const char *s, int last_waits)
+{
+    const char *line[12];
+    while (*s) {
+        u32 n = 0;
+        line[n++] = s;
+        while (*s && *s != '\f') { if (*s == '\n' && n < 12) line[n++] = s + 1; s++; }
+        int more_boxes = *s == '\f';
+        if (*s) s++;
+        for (u32 i = 0; i < n; i += (i + 2 < n) ? 1 : 2) {
+            char two[160], *o = two;
+            for (u32 k = i; k < i + 2 && k < n; k++) {
+                const char *q = line[k];
+                while (*q && *q != '\n' && *q != '\f' && o < two + 150) { if (*q == '\x01' || *q == '\x02' || *q == '\x03') *o++ = *q++; *o++ = *q++; }
+                if (k + 1 < i + 2 && k + 1 < n) *o++ = '\n';
+            }
+            *o = 0;
+            say_lines(two);
+            u32 last = i + 2 >= n;
+            if (!last || more_boxes || last_waits) {
+                u32 k = (i + 1 < n) ? i + 1 : i;
+                more_arrow(18 + str_width(line[k]) + 2, 120 + 16 * (k - i) + 6);
+                wait_a();
+            }
+            if (last) break;
+        }
+    }
+}
 
 static void wait_a(void)
 {
@@ -211,6 +332,101 @@ static void wait_a(void)
 }
 
 static void say(const char *s) { say_lines(s); wait_a(); text_off(); }
+
+/* ---------------------------------------------------------------- the game's own words
+ * From the owner's ROM (lobby_pack.py GAME_TEXT, in this order). Without them (the lobby's own look) the
+ * lobby says its own lines instead. */
+enum { T_NURSE_WELCOME, T_NURSE_OKAY, T_NURSE_THANKS, T_NURSE_BYE, T_COLO_WELCOME, T_TRADE_WELCOME,
+       T_RECORD_WELCOME, T_PLEASE_WAIT, T_PLEASE_ENTER, T_COME_AGAIN, T_LINK_ERROR, T_TRADE_TWO, T_DOUBLE_TWO,
+       T_YES, T_NO, T_POKEMON, T_EXIT, T_CHOOSE_POKE, T_DO_WHAT, T_SUMMARY, T_SWITCH, T_CANCEL, T_PC_SOMEONES,
+       T_PC_OPENED, T_WITHDRAW, T_DEPOSIT, T_SEE_YA, T_WITHDRAW_HELP, T_DEPOSIT_HELP, T_SEE_YA_HELP, T_ONLY_ONE,
+       T_PARTY_FULL, T_BOX_FULL, T_WHAT_DO, T_BATTLE_WHAT_WILL, T_BATTLE_OPTIONS, T_BATTLE_PP, T_TYPE, T_LAST_POKE };
+static int have_data(void);
+static char *cat(char *o, const char *s);
+static const u8 *gtext(u32 id)
+{
+    if (!have_data() || !PKF(124)) return 0;
+    const u8 *t = AT(PKF(124));
+    return id < rd32(t) ? AT(rd32(t + 4 + 4 * id)) : 0;
+}
+
+static const u8 *player_name(void);
+/* a game string in the lobby's form: '\n' a new line (or a scroll), '\f' a new box, "\x02" n the game's
+ * CLEAR_TO, "\x03" n its CLEAR; {PLAYER} and {STR_VAR_1} filled in; colours and pauses left out */
+static char *gconv(char *o, char *end, const u8 *s, const char *var)
+{
+    static const u8 FC_ARGS[25] = { 0, 1, 1, 1, 3, 1, 1, 0, 1, 0, 0, 2, 1, 1, 1, 0, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
+    for (; *s != 0xFF && o < end - 3; s++) {
+        u32 c = *s;
+        if (c == 0xFE || c == 0xFA) { *o++ = '\n'; continue; }
+        if (c == 0xFB) { *o++ = '\f'; continue; }
+        if (c == 0xFC) {
+            u32 k = *++s;
+            if ((k == 0x13 || k == 0x11 || k == 0x12) && s[1]) { *o++ = k == 0x13 ? '\x02' : '\x03'; *o++ = s[1]; }
+            s += k < 25 ? FC_ARGS[k] : 0;
+            continue;
+        }
+        if (c == 0xFD) {
+            u32 k = *++s;
+            const u8 *n = k == 1 ? player_name() : 0;
+            if (n) for (u32 i = 0; i < 7 && n[i] != 0xFF && o < end - 3; i++) {
+                if (n[i]) { *o++ = '\x01'; *o++ = n[i]; } else *o++ = ' ';
+            }
+            if (k != 1 && var) while (*var && o < end - 3) *o++ = *var++;   /* (STR_VAR_1; in battle text, the Pokemon) */
+            continue;
+        }
+        if (!c) { *o++ = ' '; continue; }
+        *o++ = '\x01'; *o++ = c;
+    }
+    *o = 0;
+    return o;
+}
+
+static char *gword(char *o, u32 id, const char *fallback)       /* a menu word: the game's, or ours */
+{
+    const u8 *g = gtext(id);
+    if (g) return gconv(o, o + 47, g, 0);
+    return cat(o, fallback);
+}
+
+static void game_say(u32 id, const char *var, const char *fallback)
+{
+    static PERSIST char buf[400];
+    const u8 *g = gtext(id);
+    if (!g) { say(fallback); return; }
+    gconv(buf, buf + sizeof buf, g, var);
+    say_pages(buf, 1);
+    text_off();
+}
+
+/* YES / NO, where the game puts it (menu.c DisplayYesNoMenu(20, 8)): the red outline on the choice */
+static int yes_no(void)
+{
+    char y[48], n[48];
+    gword(y, T_YES, "YES"); gword(n, T_NO, "NO");
+    frame_std(20, 8, 26, 13);
+    draw_str(176, 72, y); draw_str(176, 88, n);
+    u32 sel = 0;
+    for (;;) {
+        cursor_box(164, 71 + 16 * sel, 210, 86 + 16 * sel);
+        wait_vblank();
+        u32 p = pressed();
+        if (p & (K_UP | K_DOWN)) sel ^= 1;
+        if (p & K_A) { cursor_off(); text_off(); return sel == 0; }
+        if (p & K_B) { cursor_off(); text_off(); return 0; }
+    }
+}
+
+/* a question in the game's words; its last box stays up for YES / NO */
+static int game_ask(u32 id, const char *var, const char *fallback)
+{
+    static PERSIST char buf[400];
+    const u8 *g = gtext(id);
+    if (g) gconv(buf, buf + sizeof buf, g, var);
+    else { char *o = buf; while (*fallback && o < buf + 390) *o++ = *fallback++; *o = 0; }
+    say_pages(buf, 0);
+    return yes_no();
+}
 
 /* number to text (no division: the ARM7 has none) */
 static char *num(char *out, u32 v)
@@ -274,11 +490,13 @@ static u32 player_frame(u32 walking)                             /* down, up, le
 
 static void draw_people_at(int pxl, int pyl, u32 walking)
 {
-    put_obj(0, 0, player_frame(walking), face == FACE_RIGHT ? 0x1000 : 0, pxl + ox, pyl + oy);
+    put_obj(2, 0, player_frame(walking), face == FACE_RIGHT ? 0x1000 : 0, pxl + ox, pyl + oy);
     u32 n = M()->npeople, i;
-    for (i = 0; i < n && i < 30; i++)
-        put_obj(1 + i, people()[i].sprite, 0, 0, people()[i].x * 16 + ox, people()[i].y * 16 + oy);
-    for (i = 1 + i; i < 128; i++) OAM16[i * 4] = 0x200;                  /* the rest hidden */
+    for (i = 0; i < n && i < 30; i++) {
+        u32 f = npc_face[i];
+        put_obj(3 + i, people()[i].sprite, f == 3 ? 2 : f, f == 3 ? 0x1000 : 0, people()[i].x * 16 + ox, people()[i].y * 16 + oy);
+    }
+    for (i = 3 + i; i < 128; i++) OAM16[i * 4] = 0x200;                  /* the rest hidden */
 }
 
 static void draw_people(void) { draw_people_at(px * 16, py * 16, 0); }
@@ -296,6 +514,7 @@ static void show_map(u32 n)
 {
     cur_map = n;
     const struct map *m = M();
+    for (u32 i = 0; i < m->npeople && i < 32; i++) npc_face[i] = ((const struct person *)AT(m->people))[i].role >> 6;
     DISPCNT |= 0x0080;
     for (u32 layer = 0; layer < 3; layer++) {
         volatile u16 *sb = VRAM16((28 + layer) * 0x800);
@@ -343,28 +562,15 @@ static int choose(const char *title, const char lines[][48], u32 n)
     draw_str(16, 8 + top, title);
     for (u32 i = 0; i < n; i++) draw_str(24, 24 + 16 * i + top, lines[i]);
     for (;;) {
-        for (u32 i = 0; i < n; i++) {                  /* the cursor: a column of its own */
-            paper_cell(1, 3 + 2 * i + r); paper_cell(1, 4 + 2 * i + r); paper_cell(2, 3 + 2 * i + r); paper_cell(2, 4 + 2 * i + r);
-            if (i == sel) glyph(10, 24 + 16 * i + top, code_of('>'));
-        }
+        rect(20, 23 + 16 * sel + top, 228, 38 + 16 * sel + top, RED);     /* (the game's red outline) */
         wait_vblank();
         u32 p = 0;
         while (!(p = pressed() & (K_UP | K_DOWN | K_A | K_B))) wait_vblank();
+        rect(20, 23 + 16 * sel + top, 228, 38 + 16 * sel + top, PAPER);
         if (p & K_UP) sel = sel ? sel - 1 : n - 1;
         if (p & K_DOWN) sel = sel + 1 < n ? sel + 1 : 0;
         if (p & K_A) { text_off(); return sel; }
         if (p & K_B) { text_off(); return -1; }
-    }
-}
-
-static void party_lines(char lines[][48])
-{
-    for (u32 i = 0; i < PARTY_COUNT; i++) {
-        const u8 *m = PARTY + 100 * i;
-        char *o = lines[i];
-        o = mon_name(o, m);
-        o = cat(o, "\t\tLv"); o = num(o, m[0x54]);
-        o = cat(o, "\tHP "); o = num(o, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58));
     }
 }
 
@@ -526,11 +732,202 @@ static void summary(const u8 *m)
 }
 
 /* ---------------------------------------------------------------- the party screen */
+/* ---------------------------------------------------------------- the game's own screens
+ * Pictures, tilemaps, palettes and box layouts from the owner's ROM (lobby_pack.py SCREEN_NAMES, in this
+ * order), LZ77-packed: the BIOS unpacks each straight into VRAM. While one of these screens is up the room
+ * isn't, so they borrow its tiles and maps; restore_room() puts the room back. */
+enum { S_PARTY_GFX, S_PARTY_PAL, S_PARTY_MAP, S_HPBAR, S_BOX_BIG, S_BOX_SMALL, S_BOX_EMPTY, S_TB_TILES, S_TB_MAP,
+       S_TB_PAL, S_BG_TILES, S_BG_MAP, S_BG_PAL, S_HB_LARGE, S_HB_SMALL, S_HB_PAL, S_HPBAR_PAL, S_STATUS_GFX,
+       S_STATUS_MAP, S_STATUS_PAL };
+static int have_screens(void) { return have_data() && PKF(128); }
+static const u8 *scr(u32 i) { const u8 *t = AT(PKF(128)); return AT(rd32(t + 4 + 4 * i)); }
+static void lz_vram(u32 i, volatile void *dst)       /* (BIOS LZ77UnCompVram: 16 bits at a time) */
+{
+    register const u8 *src asm("r0") = scr(i);
+    register volatile void *d asm("r1") = dst;
+    asm volatile("swi 0x12" : "+r"(src), "+r"(d) : : "r2", "r3", "memory");
+}
+static void lz_ram(u32 i, u8 *dst)                    /* (LZ77UnCompWram) */
+{
+    register const u8 *src asm("r0") = scr(i);
+    register u8 *d asm("r1") = dst;
+    asm volatile("swi 0x11" : "+r"(src), "+r"(d) : : "r2", "r3", "memory");
+}
+
+static void ink_cell(u32 x, u32 y, u32 pal)           /* a clear cell of the canvas (the screen shows through) */
+{
+    volatile u16 *t = CANVAS_PX(CANVAS + y * 30 + x);
+    for (u32 i = 0; i < 16; i++) t[i] = 0;
+    TEXTMAP[y * 32 + x] = (CANVAS + y * 30 + x) | pal << 12;
+}
+static void ink_area(u32 x0, u32 y0, u32 x1, u32 y1, u32 pal)
+{
+    for (u32 y = y0; y <= y1; y++) for (u32 x = x0; x <= x1; x++) ink_cell(x, y, pal);
+}
+
+static void blank_screen(void)
+{
+    DISPCNT = 0x0080;
+    for (u32 a = 0x04000010; a < 0x04000020; a += 2) REG16(a) = 0;    /* no scroll */
+    BLDCNT = 0; BLDY = 0;
+    hide_people(); hide_menu_objs(); text_off();
+}
+
+static void restore_room(void)                         /* back from a whole-screen menu: the room as it was */
+{
+    u8 faces[32];
+    for (u32 i = 0; i < 32; i++) faces[i] = npc_face[i];
+    blank_screen();
+    copy16(PAL_BG_MEM, AT(PK->bgpal), 512);
+    copy16(PAL_BG_MEM + 16 * 14, AT(PKF(60)), 64);
+    copy16(VRAM16(0), AT(PK->tiles), PK->ntiles * 32);
+    copy16(VRAM16(0x10000), AT(PK->objtiles), PK->nobjtiles * 32);     /* (the battle borrowed the people's) */
+    copy16(PAL_OB_MEM, AT(PK->objpal), 512);
+    BG0CNT = TEXT_CB << 2 | TEXT_SB << 8 | 0;
+    BG1CNT = 0 << 2 | 28 << 8 | 1; BG2CNT = 0 << 2 | 29 << 8 | 2; BG3CNT = 0 << 2 | 30 << 8 | 3;
+    show_map(cur_map);
+    for (u32 i = 0; i < 32; i++) npc_face[i] = faces[i];
+    draw_people();
+    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040;
+}
+
+/* the text palette for writing on the game's screens (13): white with a grey shadow, as the game's party
+ * and battle screens write; and for the health bars, their frame, green, yellow, red and highlight */
+#define WHITE_INK 1
+#define WHITE_SHADE 8
+static void screen_text_palette(void)
+{
+    volatile u16 *p = PAL_BG_MEM + 16 * 13;
+    p[1] = 0x7FFF; p[8] = 0x35AD; p[2] = 0x2108; p[3] = 0x2BEE; p[4] = 0x0B7F; p[5] = 0x10DF; p[6] = 0x7BDE; p[7] = 0x4210;
+}
+static void white_text(void) { ink_c = WHITE_INK; shade_c = WHITE_SHADE; }
+static void dark_text(void) { ink_c = INK; shade_c = SHADOW; }
+
+__attribute__((unused)) static void bar(u32 x, u32 y, int hp, int max)        /* a health bar, 48 pixels, drawn on the canvas */
+{
+    if (max <= 0) max = 1;
+    u32 w = 0; int h = hp < 0 ? 0 : hp;
+    for (u32 k = 0; k < 48; k++) if ((int)(k * max) < h * 48) w = k + 1;
+    u32 colour = w > 24 ? 3 : w > 9 ? 4 : 5;
+    for (u32 px = x; px < x + 48; px++) {
+        pixel(px, y, 2); pixel(px, y + 4, 2);
+        for (u32 py = y + 1; py < y + 4; py++) pixel(px, py, px < x + w ? (py == y + 1 ? 6 : colour) : 7);
+    }
+    for (u32 py = y; py <= y + 4; py++) { pixel(x - 1, py, 2); pixel(x + 48, py, 2); }
+}
+
+/* the party screen's health bar, from the game's own tiles (party_menu_hpbar: "H", "P", eight fill levels,
+ * the end), in its green, yellow or red (palettes 4, 5, 6 of the screen's) */
+static void hp_tiles(volatile u16 *at, int hp, int max)
+{
+    if (max <= 0) max = 1;
+    u32 w = 0; int h = hp < 0 ? 0 : hp;
+    for (u32 k = 0; k < 48; k++) if ((int)(k * max) < h * 48) w = k + 1;
+    u32 pal = w > 24 ? 4 : w > 9 ? 5 : 6;
+    at[0] = (0x300 + 9) | 3 << 12; at[1] = (0x300 + 10) | 3 << 12;
+    for (u32 j = 0; j < 6; j++) { u32 f = w > 8 * j ? w - 8 * j : 0; at[2 + j] = (0x300 + (f > 8 ? 8 : f)) | pal << 12; }
+    at[8] = (0x300 + 11) | pal << 12;
+}
+
+static char *lv_num(char *o, u32 lv) { *o++ = '\x01'; *o++ = 0x34; return num(o, lv); }   /* (the game's "Lv" mark) */
+
+/* ---------------------------------------------------------------- the party screen (party_menu.c's look)
+ * Its background and boxes from the ROM: the first Pokemon in the big box on the left, the others in the
+ * five on the right, CANCEL below. The chosen box lights up (the game's palettes 7 and 9; 5 for one
+ * that has fainted). */
+static PERSIST u8 boxlay[3][80];
+static void party_box(u32 i, u32 n, const u8 *mons, u32 sel)
+{
+    volatile u16 *map = VRAM16(0x3000);
+    u32 have = i < n, fainted = have && !rd16(mons + 100 * i + 0x56);
+    u32 pal = (fainted ? 5 : 3) + (i == sel ? 4 : 0);
+    if (i == 0) {
+        for (u32 y = 0; y < 7; y++) for (u32 x = 0; x < 11; x++) map[(3 + y) * 32 + x] = boxlay[0][y * 11 + x] | pal << 12;
+    } else {
+        const u8 *l = have ? boxlay[1] : boxlay[2];
+        if (!have) pal = 3;
+        u32 y0 = 1 + 3 * (i - 1);
+        for (u32 y = 0; y < 3; y++) for (u32 x = 0; x < 19; x++) map[(y0 + y) * 32 + 11 + x] = l[y * 19 + x] | pal << 12;
+    }
+}
+static void party_cancel(u32 lit)
+{
+    static const u8 tl[12] = { 0x2A, 0x0B, 0x0C, 0x0D, 0x0E, 0x2F, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F };
+    volatile u16 *map = VRAM16(0x3800);
+    for (u32 k = 0; k < 6; k++) { map[18 * 32 + 24 + k] = tl[k] | (lit ? 2 : 1) << 12; map[19 * 32 + 24 + k] = tl[6 + k] | (lit ? 2 : 1) << 12; }
+}
+static void party_message(const char *title)
+{
+    frame_std(0, 16, 22, 19);
+    draw_str(8, 136, title);
+}
+static void party_load(const char *title, const u8 *mons, u32 n, u32 sel)
+{
+    blank_screen();
+    lz_vram(S_PARTY_GFX, VRAM16(0));
+    lz_vram(S_PARTY_MAP, VRAM16(0x3800));
+    lz_vram(S_PARTY_PAL, PAL_BG_MEM);
+    lz_vram(S_HPBAR, VRAM16(0x6000));
+    for (u32 k = 0; k < 3; k++) lz_ram(S_BOX_BIG + k, boxlay[k]);
+    for (u32 i = 0; i < 0x400; i++) { VRAM16(0x3000)[i] = 0; VRAM16(26 * 0x800)[i] = 0; }
+    screen_text_palette();
+    load_icon_palettes();
+    BG3CNT = 0 << 2 | 7 << 8 | 3; BG2CNT = 0 << 2 | 6 << 8 | 2; BG1CNT = 0 << 2 | 26 << 8 | 1;
+    for (u32 i = 0; i < 6; i++) party_box(i, n, mons, sel);
+    party_cancel(sel == 6);
+    white_text();
+    volatile u16 *hpmap = VRAM16(26 * 0x800);
+    for (u32 i = 0; i < n && i < 6; i++) {
+        const u8 *m = mons + 100 * i;
+        struct mon d; mon_read(m, &d);
+        int hp = rd16(m + 0x56), mx = rd16(m + 0x58);
+        u32 nx, ny, lx, ly, hx, hy, bx, by, ix, iy;
+        if (i == 0) { ix = 4; iy = 24; nx = 32; ny = 34; lx = 40; ly = 44; hx = 2; hy = 7; }
+        else { u32 y0 = 8 * (1 + 3 * (i - 1)); ix = 90; iy = y0 - 6; nx = 118; ny = y0 + 1; lx = 126; ly = y0 + 10; hx = 21; hy = (y0 >> 3) + 1; }
+        bx = 8 * hx + 64; by = 8 * hy + 5;                  /* (where the HP numbers end, and their top) */
+        ink_area(nx >> 3, ny >> 3, (nx + 63) >> 3, (ly + 15) >> 3, 13);
+        char line[48], *o;
+        mon_name(line, m); draw_str(nx, ny, line);
+        o = lv_num(line, m[0x54]); draw_str(lx, ly, line);
+        hp_tiles(hpmap + hy * 32 + hx, hp, mx);
+        ink_area((bx - 40) >> 3, by >> 3, bx >> 3, (by + 15) >> 3, 13);
+        o = num(line, hp); o = cat(o, "/"); num(o, mx);
+        draw_str(bx - str_width(line), by, line);
+        if (d.species) show_icon(i, d.species, ix, iy);
+    }
+    { char c[48]; gword(c, T_CANCEL, "CANCEL"); ink_area(24, 18, 29, 19, 13); draw_str(200 + (40 - str_width(c)) / 2, 145, c); }
+    dark_text();
+    party_message(title);
+    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040;
+}
+
+/* choose one of up to six (the party screen); 6 is CANCEL. Returns the choice, or -1 */
+static int party_screen(const char *title, const u8 *mons, u32 n, u32 sel, int keep)
+{
+    if (!keep) party_load(title, mons, n, sel);
+    else { for (u32 i = 0; i < 6; i++) party_box(i, n, mons, sel); party_cancel(sel == 6); party_message(title); }
+    for (;;) {
+        wait_vblank();
+        u32 p = pressed(), old = sel;
+        if (p & K_UP) sel = sel == 0 ? 6 : sel == 6 ? n - 1 : sel - 1;
+        if (p & K_DOWN) sel = sel == 6 ? 0 : sel + 1 >= n ? 6 : sel + 1;
+        if ((p & K_LEFT) && sel != 6 && sel) sel = 0;
+        if ((p & K_RIGHT) && sel == 0 && n > 1) sel = 1;
+        if (sel != old) {
+            if (old < 6) party_box(old, n, mons, 0xFF); else party_cancel(0);
+            if (sel < 6) party_box(sel, n, mons, sel); else party_cancel(1);
+        }
+        if (p & K_A) return sel == 6 ? -1 : (int)sel;
+        if (p & K_B) return -1;
+    }
+}
+
+/* the old list (more than six: the PC's box), or everything without the game's screens */
 static void party_row(const u8 *m, u32 y)
 {
     char line[48], *o;
     mon_name(line, m); draw_str(54, y, line);
-    o = cat(line, "Lv"); num(o, m[0x54]); draw_str(140, y, line);
+    o = lv_num(line, m[0x54]); draw_str(140, y, line);
     o = num(line, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58)); draw_str(180, y, line);
 }
 
@@ -541,7 +938,6 @@ static void draw_mon_list(const char *title, const u8 *mons, u32 n, u32 top)
     draw_str(16, 8, title);
     if (n > 6) draw_str(168, 8, top ? "more above" : "more below");
     for (u32 i = top; i < n && i < top + 6; i++) party_row(mons + 100 * i, 32 + 20 * (i - top));
-    /* the icons, a chunk at a time: each chunk unpacked once, however many of its icons are shown */
     u32 sp[6], left = 0;
     for (u32 i = top; i < n && i < top + 6; i++) { struct mon d; mon_read(mons + 100 * i, &d); sp[i - top] = d.species; if (d.species) left |= 1 << (i - top); }
     while (left) {
@@ -550,16 +946,15 @@ static void draw_mon_list(const char *title, const u8 *mons, u32 n, u32 top)
         for (u32 k = 0; k < 6; k++) if ((left >> k & 1) && (int)((sp[k] - 1) >> 4) == chunk) any = 1;
         for (u32 k = 0; k < 6; k++) {
             if (!(left >> k & 1)) continue;
-            if (any && (int)((sp[k] - 1) >> 4) != chunk) continue;   /* (this chunk's icons first) */
+            if (any && (int)((sp[k] - 1) >> 4) != chunk) continue;
             show_icon(k, sp[k], 18, 32 + 20 * k - 10);
             left &= ~(1u << k);
-            if (!any) break;                                        /* (a new chunk: then its others) */
+            if (!any) break;
         }
     }
 }
 
-/* a list of Pokemon (100 bytes each) with icons; returns the one chosen, or -1 */
-static int choose_mon(const char *title, const u8 *mons, u32 n, u32 sel)
+static int list_mons(const char *title, const u8 *mons, u32 n, u32 sel)
 {
     if (!n) return -1;
     load_icon_palettes();
@@ -568,56 +963,100 @@ static int choose_mon(const char *title, const u8 *mons, u32 n, u32 sel)
         if (sel < top) top = sel;
         if (sel >= top + 6) top = sel - 5;
         if (top != drawn_top) { draw_mon_list(title, mons, n, top); drawn_top = top; }
-        glyph(9, 32 + 20 * (sel - top), code_of('>'));
+        u32 y = 32 + 20 * (sel - top);
+        rect(48, y - 1, 228, y + 15, RED);
         u32 p;
         do { wait_vblank(); p = pressed(); } while (!(p & (K_UP | K_DOWN | K_A | K_B)));
-        { u32 y = 32 + 20 * (sel - top);                 /* rub the cursor out */
-          for (u32 cy = y >> 3; cy <= (y + 15) >> 3; cy++) { paper_cell(1, cy); paper_cell(2, cy); } }
+        rect(48, y - 1, 228, y + 15, PAPER);
         if (p & K_UP) sel = sel ? sel - 1 : n - 1;
         if (p & K_DOWN) sel = sel + 1 < n ? sel + 1 : 0;
         if (p & (K_A | K_B)) { hide_menu_objs(); text_off(); return (p & K_A) ? (int)sel : -1; }
     }
 }
 
+/* choose a Pokemon: the party screen for a party, the list for the PC's box. The caller puts the room back
+ * (restore_room) when it's done with whole-screen menus. */
+static u32 on_screen;                                   /* 1: a game screen is up (the room isn't) */
+static int choose_mon(const char *title, const u8 *mons, u32 n, u32 sel)
+{
+    if (have_screens() && n <= 6) { int r = party_screen(title, mons, n, sel, 0); on_screen = 1; return r; }
+    return list_mons(title, mons, n, sel);
+}
+static void back_to_room(void) { if (on_screen) { restore_room(); on_screen = 0; } }
+
 static void swap_mons(u8 *a, u8 *b) { for (u32 i = 0; i < 100; i++) { u8 t = a[i]; a[i] = b[i]; b[i] = t; } }
 
-static void party_menu(void)
+/* a small menu in a window, with the game's red outline on the choice; the dialogue box can explain each */
+static int window_menu(u32 x0, u32 y0, u32 x1, const char items[][48], u32 n, u32 sel, const char *const *help)
 {
-    u32 sel = 0;
+    frame_std(x0, y0, x1, y0 + 2 * n + 1);
+    for (u32 i = 0; i < n; i++) draw_str(8 * x0 + 8, 8 * y0 + 8 + 16 * i, items[i]);
+    u32 shown = 0xFF;
     for (;;) {
-        int i = choose_mon("Your POK@MON", PARTY, PARTY_COUNT, sel);
+        if (help && shown != sel) { say_lines(help[sel]); shown = sel; }
+        cursor_box(8 * x0 + 4, 8 * y0 + 7 + 16 * sel, 8 * x1 + 3, 8 * y0 + 22 + 16 * sel);
+        wait_vblank();
+        u32 p = pressed();
+        if (p & (K_UP | K_DOWN)) sel = (p & K_UP) ? (sel ? sel - 1 : n - 1) : (sel + 1 < n ? sel + 1 : 0);
+        if (p & K_A) { cursor_off(); text_off(); return sel; }
+        if (p & K_B) { cursor_off(); text_off(); return -1; }
+    }
+}
+
+static void party_menu(void)                          /* START, POKEMON: as the game's party screen */
+{
+    char choose_t[48], cancel_t[48];
+    gword(choose_t, T_CHOOSE_POKE, "Choose a POK@MON.");
+    gword(cancel_t, T_CANCEL, "CANCEL");
+    u32 sel = 0; int keep = 0;
+    for (;;) {
+        int i = have_screens() ? party_screen(choose_t, PARTY, PARTY_COUNT, sel, keep) : list_mons(choose_t, PARTY, PARTY_COUNT, sel);
+        on_screen = have_screens();
         if (i < 0) return;
-        sel = i;
-        static const char opts[3][48] = { "SUMMARY", "SWITCH", "CANCEL" };
-        int c = choose("What will you do?", opts, 3);
-        if (c == 0) summary(PARTY + 100 * i);
+        sel = i; keep = 1;
+        char items[3][48], q[64], name[24];
+        gword(items[0], T_SUMMARY, "SUMMARY"); gword(items[1], T_SWITCH, "SWITCH"); cat(items[2], cancel_t);
+        mon_name(name, PARTY + 100 * i);
+        { const u8 *g = gtext(T_DO_WHAT); if (g) gconv(q, q + 63, g, name); else { char *o = cat(q, "Do what with "); o = cat(o, name); cat(o, "?"); } }
+        if (have_screens()) { frame_std(0, 16, 18, 19); draw_str(8, 136, q); }
+        int c = have_screens() ? window_menu(19, 12, 29, items, 3, 0, 0) : choose(q, items, 3);
+        if (c == 0) { summary(PARTY + 100 * i); keep = 0; }
         else if (c == 1) {
-            int j = choose_mon("Switch with which?", PARTY, PARTY_COUNT, i);
-            if (j >= 0 && j != i) swap_mons(PARTY + 100 * i, PARTY + 100 * j);
+            int j = have_screens() ? party_screen("Move to where?", PARTY, PARTY_COUNT, i, 1) : list_mons("Move to where?", PARTY, PARTY_COUNT, i);
+            if (j >= 0 && j != i) { swap_mons(PARTY + 100 * i, PARTY + 100 * j); keep = 0; sel = j; }
         }
     }
 }
 
-
 /* ---------------------------------------------------------------- the PC (in memory: the build fills it) */
 static void use_pc(void)
 {
-    say("You booted up the PC.\nThe POK@MON STORAGE SYSTEM opened.");
+    char buf[200];
+    game_say(T_PC_SOMEONES, 0, "Accessed someone's PC.");
+    game_say(T_PC_OPENED, 0, "POK@MON Storage System opened.");
     for (;;) {
-        static const char opts[3][48] = { "WITHDRAW POK@MON", "DEPOSIT POK@MON", "SEE YA!" };
-        int c = choose("What would you like to do?", opts, 3);
+        char items[3][48], help[3][96];
+        const char *hp[3] = { help[0], help[1], help[2] };
+        gword(items[0], T_WITHDRAW, "WITHDRAW POK@MON"); gword(items[1], T_DEPOSIT, "DEPOSIT POK@MON"); gword(items[2], T_SEE_YA, "SEE YA!");
+        gword(help[0], T_WITHDRAW_HELP, "Move POK@MON stored in BOXES to\nyour party.");
+        gword(help[1], T_DEPOSIT_HELP, "Store POK@MON in your party in BOXES.");
+        gword(help[2], T_SEE_YA_HELP, "Return to the previous menu.");
+        int c = window_menu(0, 0, 14, items, 3, 0, hp);
+        (void)buf;
         if (c == 0) {
-            if (!box_count) { say("There are no POK@MON in the box."); continue; }
-            if (PARTY_COUNT >= 6) { say("Your party is full!"); continue; }
-            int i = choose_mon("Withdraw which POK@MON?", box, box_count, 0);
+            if (!box_count) { say("There are no POK@MON in the BOX."); continue; }
+            if (PARTY_COUNT >= 6) { game_say(T_PARTY_FULL, 0, "Your party is full!"); continue; }
+            int i = list_mons("Which one will you take?", box, box_count, 0);
             if (i < 0) continue;
             memcpy(PARTY + 100 * PARTY_COUNT, box + 100 * i, 100); PARTY_COUNT++;
             for (u32 k = i; k + 1 < box_count; k++) memcpy(box + 100 * k, box + 100 * (k + 1), 100);
             box_count--;
         } else if (c == 1) {
-            if (PARTY_COUNT <= 1) { say("That's your last POK@MON!"); continue; }
-            if (box_count >= 30) { say("The box is full."); continue; }
-            int i = choose_mon("Deposit which POK@MON?", PARTY, PARTY_COUNT, 0);
+            if (PARTY_COUNT <= 1) { game_say(T_LAST_POKE, 0, "That's your last POK@MON!"); continue; }
+            if (box_count >= 30) { game_say(T_BOX_FULL, 0, "The BOX is full."); continue; }
+            char t[48]; gword(t, T_CHOOSE_POKE, "Choose a POK@MON.");
+            int i = choose_mon(t, PARTY, PARTY_COUNT, 0);
+            back_to_room();
             if (i < 0) continue;
             memcpy(box + 100 * box_count, PARTY + 100 * i, 100); box_count++;
             for (u32 k = i; k + 1 < PARTY_COUNT; k++) memcpy(PARTY + 100 * k, PARTY + 100 * (k + 1), 100);
@@ -626,29 +1065,53 @@ static void use_pc(void)
     }
 }
 
-/* ---------------------------------------------------------------- the START menu */
+/* ---------------------------------------------------------------- the START menu (start_menu.c's window) */
 static void start_menu(void)
 {
-    static const char opts[3][48] = { "POK@MON", "PC BOX", "EXIT" };
+    char items[2][48];
+    gword(items[0], T_POKEMON, "POK@MON"); gword(items[1], T_EXIT, "EXIT");
+    u32 sel = 0, drawn = 0;
     for (;;) {
-        int c = choose("Menu", opts, 3);
-        if (c == 0) party_menu();
-        else if (c == 1) {
-            if (!box_count) say("There are no POK@MON in the box.\nThe PC downstairs is where to swap.");
-            else choose_mon("In the PC", box, box_count, 0);
+        if (!drawn) { frame_std(22, 0, 29, 2 * 2 + 3); for (u32 i = 0; i < 2; i++) draw_str(184, 16 + 16 * i, items[i]); drawn = 1; }
+        cursor_box(178, 15 + 16 * sel, 236, 30 + 16 * sel);
+        wait_vblank();
+        u32 p = pressed();
+        if (p & (K_UP | K_DOWN)) sel ^= 1;
+        if (p & (K_B | K_START)) break;
+        if (p & K_A) {
+            if (sel == 1) break;
+            cursor_off(); text_off();
+            party_menu();
+            back_to_room();
+            drawn = 0;
         }
-        else return;
     }
+    cursor_off();
+    text_off();
 }
 
-static void heal(void)
+static void heal_party(u8 *party, u32 n)
 {
-    for (u32 i = 0; i < PARTY_COUNT; i++) {
-        u8 *m = PARTY + 100 * i;
+    for (u32 i = 0; i < n; i++) {
+        u8 *m = party + 100 * i;
         m[0x56] = m[0x58]; m[0x57] = m[0x59];                    /* HP back to full */
         m[0x50] = m[0x51] = m[0x52] = m[0x53] = 0;              /* no status */
     }
-    say("Your POK@MON are rested and ready.\nGood luck in the CABLE CLUB!");
+}
+
+static void heal(void)                                 /* the nurse, in the game's words */
+{
+    if (!gtext(T_NURSE_WELCOME)) {
+        heal_party(PARTY, PARTY_COUNT);
+        say("Your POK@MON are rested and ready.\nGood luck in the CABLE CLUB!");
+        return;
+    }
+    if (!game_ask(T_NURSE_WELCOME, 0, "")) { game_say(T_NURSE_BYE, 0, ""); return; }
+    { static PERSIST char buf[200]; gconv(buf, buf + sizeof buf, gtext(T_NURSE_OKAY), 0); say_pages(buf, 0); }
+    for (u32 f = 0; f < 100; f++) wait_vblank();         /* (the machine's little tune) */
+    heal_party(PARTY, PARTY_COUNT);
+    game_say(T_NURSE_THANKS, 0, "");
+    game_say(T_NURSE_BYE, 0, "");
 }
 
 /* ---------------------------------------------------------------- the Trade Center */
@@ -667,6 +1130,16 @@ static void link_status(void)
     shown_state = state;
     for (u32 x = 2; x < 28; x++) { paper_cell(x, 17); paper_cell(x, 18); }
     if (state < sizeof words / sizeof words[0]) draw_str(18, 136, words[state]);
+}
+
+volatile u32 lobby_phase;                             /* 1 while a room waits for the other GBA (the rehearsal watches) */
+static void please_wait(void)                         /* "Please wait. ... B Button: Cancel" */
+{
+    lobby_phase = 1;
+    static char buf[120];
+    const u8 *g = gtext(T_PLEASE_WAIT);
+    if (g) gconv(buf, buf + sizeof buf, g, 0); else cat(buf, "Please wait.\nOn the other GBA, talk to the attendant.");
+    say_lines(buf);
 }
 
 static void ask_trade(void)        /* their Pokemon is known: show it, and ask the player */
@@ -796,12 +1269,12 @@ static void mix_status(u32 st)
 
 static void record_corner(void)
 {
-    say("This is the RECORD CORNER. Mix your\nrecords with a friend's RUBY or SAPPHIRE.");
-    static const char opts[2][48] = { "Mix records", "Not now" };
-    if (choose("Shall we mix records?", opts, 2) != 0) { say("Come back any time."); return; }
+    if (!game_ask(T_RECORD_WELCOME, 0, "This is the RECORD CORNER. Mix your\nrecords with a friend's RUBY or SAPPHIRE.\fWould you like to mix records?")) {
+        game_say(T_COME_AGAIN, 0, "Please come again."); return;
+    }
     fresh_link_engines();
     mix_shown = 0xFF;
-    say_lines("On the other GBA, choose the RECORD\nCORNER.");
+    please_wait();
     u32 st = mix_lobby_run(pressed, mix_status);
     text_off();
     if (st < 2) { say("The link was never made.\nCome back any time."); return; }
@@ -820,15 +1293,16 @@ static void record_corner(void)
 
 static void cable_club(void)
 {
-    say("Welcome to the CABLE CLUB! Trade with\na friend's RUBY or SAPPHIRE here.");
-    char lines[6][48];
-    party_lines(lines);
-    int pick = choose("Which POK@MON will you offer?", lines, PARTY_COUNT);
-    if (pick < 0) { say("Come back any time."); return; }
+    if (!game_ask(T_TRADE_WELCOME, 0, "Welcome to the CABLE CLUB! Trade with\na friend's RUBY or SAPPHIRE here.\fWould you like to trade POK@MON?")) {
+        game_say(T_COME_AGAIN, 0, "Please come again."); return;
+    }
+    int pick = choose_mon("Which POK@MON will you offer?", PARTY, PARTY_COUNT, 0);
+    back_to_room();
+    if (pick < 0) { game_say(T_COME_AGAIN, 0, "Please come again."); return; }
     fresh_link_engines();
     cur_pick = pick;
     shown_state = 0xFF;
-    say_lines("On the other GBA, choose the TRADE CENTER.");
+    please_wait();
     link_run();
     clear_text();
     char msg[90], *o;
@@ -853,14 +1327,14 @@ extern u32 colo_info(u32); extern const u8 *colo_game_player(void); extern u32 c
 extern void (*colo_hook)(const u8 *, u32, u32); extern u32 colo_blob_store[];
 #define COLO ((u8 *)colo_blob_store)
 #define EVQ 48
-static u8 evq[EVQ][88];
+static PERSIST u8 evq[EVQ][88];
 static volatile u32 ev_head, ev_tail;
-static u8 foe_party[600];
+static PERSIST u8 foe_party[600];
 static u32 field[4] = { 0xFF, 0xFF, 0xFF, 0xFF };   /* each battler's party slot */
 static int mon_hp[2][6];                            /* [0] the game's side, [1] ours */
 static u32 battle_dirty, msg_frames;
 volatile u32 colo_asking, colo_st;       /* (read from outside too: the rehearsal watches them) */
-static char msg_now[160];
+static PERSIST char msg_now[160];
 
 static void colo_hook_fn(const u8 *b, u32 len, u32 kind)     /* (in the serial interrupt: copy, no more) */
 {
@@ -983,34 +1457,62 @@ static void battle_message(const u8 *b)              /* a PRINTSTRING: the game'
     msg_frames = 40;
 }
 
-static void hp_bar(u32 x, u32 y, int hp, int max)   /* 48 pixels: green, yellow or red */
+/* ---- the battle screen, as the game draws a link battle (battle_bg.c: the text box, the building
+ * background; battle_interface.c: the health boxes). With the game's screens missing (the lobby's own
+ * look), plain windows instead. */
+#define BG1VOFS REG16(0x04000016)
+#define HB_TILE 0                                   /* OBJ tiles for the health boxes (the people's, meanwhile) */
+static u32 battle_shown;                            /* 1: the battle screen is up */
+static void battle_load(void)
 {
-    if (max <= 0) max = 1;
-    u32 w = 0; int h = hp < 0 ? 0 : hp;
-    for (u32 k = 0; k < 48; k++) if ((int)(k * max) < h * 48) w = k + 1;
-    u32 colour = w > 24 ? 2 : w > 9 ? 3 : 4;         /* (text palette 15: 2, 3, 4 - see below) */
-    for (u32 py = y; py < y + 3; py++)
-        for (u32 px = x; px < x + 48; px++) {
-            volatile u16 *t = CANVAS_PX(CANVAS + (py >> 3) * 30 + (px >> 3)) + (py & 7) * 2 + ((px & 7) >> 2);
-            u32 sh = (px & 3) * 4, v = px < x + w ? colour : SHADOW;
-            *t = (*t & ~(15 << sh)) | v << sh;
-        }
+    blank_screen();
+    if (have_screens()) {
+        lz_vram(S_TB_TILES, VRAM16(0));
+        lz_vram(S_TB_MAP, VRAM16(26 * 0x800));
+        lz_vram(S_TB_PAL, PAL_BG_MEM);
+        lz_vram(S_BG_TILES, VRAM16(0x4000));
+        lz_vram(S_BG_MAP, VRAM16(28 * 0x800));
+        lz_vram(S_BG_PAL, PAL_BG_MEM + 32);
+        lz_vram(S_HB_LARGE, VRAM16(0x10000 + 32 * HB_TILE));
+        lz_vram(S_HB_SMALL, VRAM16(0x10000 + 32 * (HB_TILE + 128)));
+        lz_vram(S_HB_PAL, PAL_OB_MEM + 16 * 10);
+        BG1CNT = 0 << 2 | 26 << 8 | 2 << 14 | 1;           /* the text box: 32 x 64, three layouts */
+        BG3CNT = 1 << 2 | 28 << 8 | 1 << 14 | 3;           /* the background */
+        BG1VOFS = 0;
+    }
+    screen_text_palette();
+    { volatile u16 *p13 = PAL_BG_MEM + 16 * 13; p13[9] = 0x294A; p13[10] = 0x5EF7; }
+    load_icon_palettes();
+    OAM16[3] = 0x80; OAM16[7] = 0; OAM16[11] = 0; OAM16[15] = 0x80;      /* affine matrix 0: twice the size */
+    DISPCNT = 0x0100 | (have_screens() ? 0x0200 | 0x0800 : 0) | 0x1000 | 0x0040;
+    if (!have_screens()) PAL_BG_MEM[0] = 0x6F7B;
+    battle_shown = 1;
 }
 
-static void battle_box(u32 battler, u32 x0, u32 y0, u32 x1)
+/* a health box: the game's two sprites (OAM 104 + 2k), then the name, level, bar (and HP) on the canvas */
+static void battle_box(u32 k, u32 battler, int x, int y, int large)
 {
     const u8 *m = bmon(battler);
+    OAM16[(104 + 2 * k) * 4] = 0x200; OAM16[(105 + 2 * k) * 4] = 0x200;
     if (!m) return;
     u32 ours = battler & 1;
-    frame_std(x0, y0, x1, y0 + 4);
+    if (have_screens()) {
+        u32 t0 = large ? HB_TILE : HB_TILE + 128, t1 = large ? HB_TILE + 64 : HB_TILE + 128 + 32;
+        OAM16[(104 + 2 * k) * 4 + 0] = (y & 0xFF) | 1 << 14; OAM16[(104 + 2 * k) * 4 + 1] = (x & 0x1FF) | 3 << 14;
+        OAM16[(104 + 2 * k) * 4 + 2] = t0 | 1 << 10 | 10 << 12;
+        OAM16[(105 + 2 * k) * 4 + 0] = (y & 0xFF) | 1 << 14; OAM16[(105 + 2 * k) * 4 + 1] = ((x + 64) & 0x1FF) | 3 << 14;
+        OAM16[(105 + 2 * k) * 4 + 2] = t1 | 1 << 10 | 10 << 12;
+    } else frame_std(x >> 3, y >> 3, (x >> 3) + 12, (y >> 3) + 4);
+    if (have_screens()) ink_area((x + 8) >> 3, y >> 3, (x + 104) >> 3, (y + 39) >> 3, 13);
+    ink_c = 9; shade_c = 10;
     char line[48], *o = bname(line, battler, 0);
-    draw_str(8 * x0 + 8, 8 * y0 + 8, line);
-    o = cat(line, "Lv"); num(o, m[0x54]);
-    draw_str(8 * x0 + 84, 8 * y0 + 8, line);
+    draw_str(x + 14, y + 3, line);
+    o = num(line, m[0x54]);
+    draw_str(x + (large ? 86 : 82), y + 3, line);
     int hp = mon_hp[ours][field[battler]], mx = rd16(m + 0x58);
-    draw_str(8 * x0 + 8, 8 * y0 + 22, "HP");
-    hp_bar(8 * x0 + 24, 8 * y0 + 27, hp, mx);
-    if (ours) { o = num(line, hp < 0 ? 0 : hp); o = cat(o, "/"); num(o, mx); draw_str(8 * x0 + 76, 8 * y0 + 22, line); }
+    bar(x + (large ? 50 : 42), y + (large ? 17 : 17), hp, mx);
+    if (large) { o = num(line, hp < 0 ? 0 : hp); o = cat(o, "/"); num(o, mx); draw_str(x + 98 - str_width(line), y + 22, line); }
+    dark_text();
 }
 
 static void battle_icon(u32 slot, u32 battler, int x, int y, int big)   /* an icon (big: twice the size, affine) */
@@ -1020,28 +1522,34 @@ static void battle_icon(u32 slot, u32 battler, int x, int y, int big)   /* an ic
     if (!m || mon_hp[battler & 1][field[battler]] <= 0) return;
     struct mon d; mon_read(m, &d);
     show_icon(slot, d.species, x, y);
-    OAM16[(100 + slot) * 4 + 2] |= 1 << 10;                            /* behind the windows */
+    OAM16[(100 + slot) * 4 + 2] |= 2 << 10;                            /* behind the boxes and the text */
     if (!big) return;
     OAM16[(100 + slot) * 4 + 0] = (y & 0xFF) | 0x300;                  /* affine, double-size */
     OAM16[(100 + slot) * 4 + 1] = (x & 0x1FF) | 2 << 14 | 0 << 9;       /* matrix 0 */
 }
 
+/* the text box's own words: white on its blue, two lines at (16, 120) as the game writes them */
+static void battle_text(const char *s)
+{
+    if (have_screens()) { BG1VOFS = 0; ink_area(1, 15, 28, 18, 13); white_text(); draw_str(16, 120, s); dark_text(); }
+    else say_lines(s);
+}
+
 static void draw_battle(void)
 {
-    hide_people(); hide_menu_objs();
+    if (!battle_shown) battle_load();
     text_off();
-    load_icon_palettes();
     u32 dbl = colo_info(2);
     if (!dbl) {                                         /* theirs above, ours below, as the game has it */
-        battle_box(0, 0, 0, 14); battle_box(1, 15, 6, 29);
-        battle_icon(0, 0, 164, 0, 1); battle_icon(2, 1, 28, 44, 1);
-    } else {                                            /* two a side: theirs in a row on top, ours under */
-        battle_box(0, 0, 0, 14); battle_box(2, 15, 0, 29);
-        battle_box(1, 0, 9, 14); battle_box(3, 15, 9, 29);
-        battle_icon(0, 0, 152, 40, 0); battle_icon(1, 2, 192, 40, 0);
-        battle_icon(2, 1, 24, 40, 0); battle_icon(3, 3, 64, 40, 0);
+        battle_box(0, 0, 10, 12, 0); battle_box(1, 1, 126, 72, 1);
+        battle_icon(0, 0, 144, 16, 1); battle_icon(2, 1, 36, 48, 1);
+    } else {                                            /* two a side */
+        battle_box(0, 0, 12, 4, 0); battle_box(2, 2, 0, 30, 0);
+        battle_box(1, 1, 128, 62, 0); battle_box(3, 3, 140, 86, 0);
+        battle_icon(0, 0, 150, 20, 0); battle_icon(1, 2, 186, 28, 0);
+        battle_icon(2, 1, 30, 70, 0); battle_icon(3, 3, 70, 78, 0);
     }
-    if (msg_now[0]) say_lines(msg_now);
+    if (msg_now[0]) battle_text(msg_now);
 }
 
 static void battle_event(const u8 *b)
@@ -1068,67 +1576,155 @@ static void battle_event(const u8 *b)
     battle_dirty = 1;
 }
 
+/* the battle's menus, where the game has them: FIGHT / BAG / POKEMON / RUN beside "What will ... do?"
+ * (the text box's second layout), the moves with their PP and type (its third) */
+static int battle_menu4(const char *items[4], const u32 xy[4][2], u32 n, u32 sel, u32 w, void (*hint)(u32))
+{
+    ink_c = 9; shade_c = 10;
+    for (u32 i = 0; i < n; i++) if (items[i][0]) draw_str(xy[i][0], xy[i][1], items[i]);
+    dark_text();
+    u32 shown = 0xFF;
+    for (;;) {
+        if (hint && shown != sel) { hint(sel); shown = sel; }
+        cursor_box(xy[sel][0] - 3, xy[sel][1] - 1, xy[sel][0] + w, xy[sel][1] + 14);
+        wait_vblank();
+        u32 p = pressed(), was = sel;
+        if ((p & K_LEFT) && (sel & 1)) sel--;
+        if ((p & K_RIGHT) && !(sel & 1) && sel + 1 < n) sel++;
+        if ((p & K_UP) && sel >= 2) sel -= 2;
+        if ((p & K_DOWN) && sel + 2 < n) sel += 2;
+        if (sel != was && !items[sel][0]) sel = was;
+        if (p & K_A) { cursor_off(); return sel; }
+        if (p & K_B) { cursor_off(); return -1; }
+    }
+}
+
+static struct mon move_mon;                          /* (for the move menu's PP and type) */
+static void move_hint(u32 i)
+{
+    ink_area(22, 15, 28, 18, 13);
+    ink_c = 9; shade_c = 10;
+    char line[48], *o = cat(line, "PP");
+    draw_str(184, 120, line);
+    o = num(line, move_mon.pp[i]); o = cat(o, "/");
+    if (have_data() && move_mon.moves[i] < 355) {
+        u32 base = AT(PKF(88))[move_mon.moves[i]];
+        num(o, base + ((base * 205) >> 10) * ((move_mon.ppup >> (2 * i)) & 3));    /* (base / 5, no divide) */
+    }
+    draw_str(232 - str_width(line), 120, line);
+    if (have_data() && PKF(132) && move_mon.moves[i] < 355) {             /* the move's type, in the game's word */
+        gname(line, AT(PKF(120)) + 7 * AT(PKF(132))[move_mon.moves[i]], 7);
+        draw_str(184, 136, line);
+    }
+    dark_text();
+}
+
 static void battle_choice_ask(u32 side);
 static void battle_choice(u32 side)                 /* our battler (1 or 3) must choose: ask the player */
 {
     colo_asking = 1 + ((colo_info(7) >> (8 * side)) & 0xFF);
     battle_choice_ask(side);
     colo_asking = 0;
-    hide_menu_objs(); text_off();
+    cursor_off();
+    if (have_screens()) BG1VOFS = 0;
 }
 static void battle_choice_ask(u32 side)
 {
     u32 kind = (colo_info(7) >> (8 * side)) & 0xFF, battler = side ? 3 : 1, dbl = colo_info(2);
     if (kind == 0) {
-        static const char opts[2][48] = { "FIGHT", "POK@MON" };
-        char title[48], *o = cat(title, "What will "); o = bname(o, battler, 0); cat(o, " do?");
         for (;;) {
-            menu_row = 11; int c = choose(title, opts, 2); menu_row = 0;
+            char q[96], name[24], words[96];
+            bname(name, battler, 0);
+            { const u8 *g = gtext(T_BATTLE_WHAT_WILL); if (g) gconv(q, q + 95, g, name); else { char *o = cat(q, "What will\n"); o = cat(o, name); cat(o, " do?"); } }
+            int c;
+            if (have_screens()) {
+                BG1VOFS = 160;
+                ink_area(1, 15, 28, 18, 13); white_text(); draw_str(16, 120, q); dark_text();
+                char it[4][48]; const char *items[4] = { it[0], it[1], it[2], it[3] };
+                const u8 *g = gtext(T_BATTLE_OPTIONS);
+                if (g) gconv(words, words + 95, g, 0); else cat(words, "FIGHT\x02\x2e" "BAG\nPOK@MON\x02\x2e" "RUN");
+                /* (the game's own line: FIGHT, BAG; POKEMON, RUN, its columns 46 pixels apart) */
+                u32 k = 0; char *o = it[0];
+                for (const char *w = words; *w && k < 4; w++) {
+                    if (*w == '\n' || *w == '\x02') { *o = 0; o = it[++k]; if (*w == '\x02') w++; continue; }
+                    if (*w == '\x01') *o++ = *w++;
+                    *o++ = *w;
+                }
+                *o = 0;
+                static const u32 xy[4][2] = { { 144, 120 }, { 190, 120 }, { 144, 136 }, { 190, 136 } };
+                c = battle_menu4(items, xy, 4, 0, 42, 0);
+            } else {
+                static const char opts[2][48] = { "FIGHT", "POK@MON" };
+                menu_row = 11; c = choose(q, opts, 2); menu_row = 0;
+                if (c == 1) c = 2;
+            }
             if (c == 0) { colo_choose(side, 0, 0); return; }
-            if (c == 1) {
+            if (c == 1) { battle_text("Items can't be used now."); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
+            if (c == 3) { battle_text("No! There's no running\nfrom a TRAINER battle!"); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
+            if (c == 2) {
                 u32 can = 0;
                 for (u32 i = 0; i < COLO[0]; i++) if (mon_hp[1][i] > 0 && field[1] != i && field[3] != i) can = 1;
-                if (!can) { say("There's no one to switch in!"); continue; }
+                if (!can) { battle_text("There's no one to switch in!"); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
                 colo_choose(side, 2, 0); return;
             }
         }
     }
     if (kind == 1) {
         const u8 *m = bmon(battler);
-        struct mon d; mon_read(m, &d);
+        mon_read(m, &move_mon);
         u32 ok = (colo_info(8) >> (8 * side)) & 0xFF;
         char lines[4][48];
+        const char *items[4] = { lines[0], lines[1], lines[2], lines[3] };
         u32 n = 0;
         for (u32 i = 0; i < 4; i++) {
-            char *o = lines[i];
-            if (!d.moves[i]) { cat(o, "-"); continue; }
-            o = move_name(o, d.moves[i]); o = cat(o, "\t\t\tPP "); num(o, d.pp[i]);
-            n = i + 1;
+            lines[i][0] = 0;
+            if (move_mon.moves[i]) { move_name(lines[i], move_mon.moves[i]); n = i + 1; }
+            else cat(lines[i], "-");
         }
         for (;;) {
-            menu_row = 15 - 2 * (n ? n : 1); int c = choose("Which move?", lines, n ? n : 1); menu_row = 0;
-            if (c < 0) c = 0;
-            if (!(ok >> c & 1)) { say("There's no PP left for this move!"); continue; }
+            int c;
+            if (have_screens()) {
+                BG1VOFS = 320;
+                ink_area(1, 15, 28, 18, 13);
+                static const u32 xy[4][2] = { { 11, 120 }, { 91, 120 }, { 11, 136 }, { 91, 136 } };
+                c = battle_menu4(items, xy, n ? n : 1, 0, 70, move_hint);
+            } else {
+                char l2[4][48];
+                for (u32 i = 0; i < 4; i++) { char *o = cat(l2[i], lines[i]); o = cat(o, "\t\t\tPP "); num(o, move_mon.pp[i]); }
+                menu_row = 15 - 2 * (n ? n : 1); c = choose("Which move?", l2, n ? n : 1); menu_row = 0;
+            }
+            if (c < 0) { if (have_screens()) { kind = 0; battle_choice_ask(side); return; } c = 0; }
+            if (!(ok >> c & 1)) { battle_text("There's no PP left for\nthis move!"); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
             u32 target = battler ^ 1;                           /* the foe opposite */
             if (dbl) {
                 u32 alive0 = field[0] < 6 && mon_hp[0][field[0]] > 0, alive2 = field[2] < 6 && mon_hp[0][field[2]] > 0;
                 if (alive0 && alive2) {
                     char t[2][48]; bname(t[0], 0, 1); bname(t[1], 2, 1);
-                    menu_row = 11; target = choose("Which foe?", t, 2) == 1 ? 2 : 0; menu_row = 0;
+                    if (have_screens()) {
+                        const char *ti[2] = { t[0], t[1] };
+                        static const u32 xy[2][2] = { { 11, 120 }, { 91, 120 } };
+                        BG1VOFS = 320; ink_area(1, 15, 28, 18, 13);
+                        int tc = battle_menu4(ti, xy, 2, 0, 70, 0);
+                        if (tc < 0) continue;
+                        target = tc == 1 ? 2 : 0;
+                    } else { menu_row = 11; target = choose("Which foe?", t, 2) == 1 ? 2 : 0; menu_row = 0; }
                 } else target = alive2 ? 2 : 0;
             }
             colo_choose(side, c, target); return;
         }
     }
     if (kind == 2) {
+        char t[48]; gword(t, T_CHOOSE_POKE, "Choose a POK@MON.");
         for (;;) {
             u32 first = 0;                                     /* the cursor on one that can go in */
             for (u32 i = 0; i < COLO[0]; i++)
                 if (mon_hp[1][i] > 0 && field[1] != i && field[3] != i) { first = i; break; }
-            int c = choose_mon("Choose a POK@MON.", COLO + 48, COLO[0], first);
+            int c = choose_mon(t, COLO + 48, COLO[0], first);
+            on_screen = 0;
+            if (c >= 0 && mon_hp[1][c] <= 0) { party_message("There's no will to battle!"); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
+            if (c >= 0 && (field[1] == (u32)c || field[3] == (u32)c)) { party_message("It's already in battle!"); for (u32 f = 0; f < 60; f++) wait_vblank(); continue; }
             if (c < 0) continue;
-            if (mon_hp[1][c] <= 0) { say("There's no will to battle!"); continue; }
-            if (field[1] == (u32)c || field[3] == (u32)c) { say("It's already in battle!"); continue; }
+            battle_shown = 0;                              /* (the battle screen again, after the party's) */
             colo_choose(side, c, 0); return;
         }
     }
@@ -1136,21 +1732,20 @@ static void battle_choice_ask(u32 side)
 
 static void colosseum(void)
 {
-    say("This is the COLOSSEUM. Battle with a\nfriend's RUBY or SAPPHIRE.");
-    static const char opts[2][48] = { "Battle", "Not now" };
-    if (choose("Would you like to battle?", opts, 2) != 0) { say("Come back any time."); return; }
-    heal();
+    if (!game_ask(T_COLO_WELCOME, 0, "This is the COLOSSEUM. Battle with a\nfriend's RUBY or SAPPHIRE.\fWould you like to battle?")) {
+        game_say(T_COME_AGAIN, 0, "Please come again."); return;
+    }
     fresh_link_engines();
-    COLO[0] = PARTY_COUNT;                                   /* today's team, healed */
+    COLO[0] = PARTY_COUNT;                                   /* today's team, healed (a copy: the battle's own) */
     memcpy(COLO + 48, PARTY, 600);
+    heal_party(COLO + 48, PARTY_COUNT);
     for (u32 i = 0; i < 6; i++) { mon_hp[1][i] = rd16(COLO + 48 + 100 * i + 0x56); mon_hp[0][i] = 0; field[i & 3] = 0xFF; }
     ev_head = ev_tail = 0; msg_now[0] = 0; battle_dirty = 0;
     colo_hook = colo_hook_fn;
-    say_lines("On the other GBA, choose SINGLE or\nDOUBLE BATTLE.");
+    please_wait();
     /* the link: answered in the interrupt; colo_step in our loops (idle_fn, inside wait_vblank too) */
-    u16 saved_ie = REG_IE, saved_pal[3], saved_disp = DISPCNT, saved_back = PAL_BG_MEM[0];
-    for (u32 i = 0; i < 3; i++) saved_pal[i] = PAL_BG_MEM[16 * 15 + 2 + i];
-    PAL_BG_MEM[16 * 15 + 2] = 0x1B0E; PAL_BG_MEM[16 * 15 + 3] = 0x033F; PAL_BG_MEM[16 * 15 + 4] = 0x0C7F;
+    u16 saved_ie = REG_IE;
+    battle_shown = 0;
     REG_IME = 0;
     colo_begin();
     colo_active = 1;
@@ -1158,7 +1753,6 @@ static void colosseum(void)
     TM3CNT_H = 0; TM3CNT_L = (u16)(65536 - 13 * 1232); TM3CNT_H = 0x00C0;    /* every 13 lines, interrupting */
     REG_IE = IF_SERIAL | IF_TIMER3;
     REG_IME = 1;
-    OAM16[3] = 0x80; OAM16[7] = 0; OAM16[11] = 0; OAM16[15] = 0x80;      /* affine matrix 0: half steps */
     idle_fn = battle_idle;
     held_prev = keys_now();
     u32 teams_seen = 0, st;
@@ -1175,15 +1769,8 @@ static void colosseum(void)
         while (!msg_frames && ev_tail != ev_head) {         /* (a message stays up a moment before the next) */
             battle_event(evq[ev_tail]); ev_tail = ev_tail + 1 == EVQ ? 0 : ev_tail + 1;
         }
-        if (st >= 8 && st <= 9 && battle_dirty) {
-            DISPCNT = saved_disp & ~0x0E00;                 /* the battle: the room hidden, a pale ground */
-            PAL_BG_MEM[0] = 0x6F7B;
-            draw_battle(); battle_dirty = 0;
-        }
-        if (st > 9 && (DISPCNT & 0x0E00) != (saved_disp & 0x0E00)) {
-            for (u32 i = 0; i < 4; i++) OAM16[(100 + i) * 4] = 0x200;
-            text_off(); DISPCNT = saved_disp; PAL_BG_MEM[0] = saved_back;
-        }
+        if (st >= 8 && st <= 9 && battle_dirty) { draw_battle(); battle_dirty = 0; }
+        if (st > 9 && battle_shown) { restore_room(); battle_shown = 0; }   /* (the battle over: back in the room) */
         u32 pend = colo_info(6);
         if (st == 8 && pend && ev_tail == ev_head && !msg_frames) {
             for (u32 side = 0; side < 2; side++) if (pend >> side & 1) { battle_choice(side); battle_dirty = 1; }
@@ -1195,8 +1782,7 @@ static void colosseum(void)
     colo_end();
     colo_active = 0;
     REG_IE = saved_ie;
-    for (u32 i = 0; i < 3; i++) PAL_BG_MEM[16 * 15 + 2 + i] = saved_pal[i];
-    DISPCNT = saved_disp; PAL_BG_MEM[0] = saved_back;
+    if (battle_shown) { restore_room(); battle_shown = 0; }
     hide_menu_objs();
     text_off();
     while (ev_tail != ev_head) { battle_event(evq[ev_tail]); ev_tail = ev_tail + 1 == EVQ ? 0 : ev_tail + 1; }
@@ -1211,35 +1797,44 @@ static void colosseum(void)
 /* ---------------------------------------------------------------- walking about */
 static void sealed_doors(void)
 {
-    say("The doors won't open! This POK@MON\nCENTER is your whole world now.");
+    say("Rain is lashing against the doors!\nNo one can go out in this storm.");
     face = FACE_UP;
     if (!blocked(px, py - 1)) { step_draw(px, py, px, py - 1); py--; }
     draw_people();
 }
 
-static void chat(void)
+static void chat(u32 who)                            /* the visitors, sheltering from the storm */
 {
-    static const char *const lines[] = {
-        "The CABLE CLUB is upstairs. The TRADE\nCENTER is the middle counter.",
-        "I'd love to go outside, but the\ndoors won't budge.",
-        "Have you traded today? It's the best\nway to fill your POK@DEX.",
+    static const char *const lines[8] = {
+        "No boats are leaving MOSSDEEP until\nthe sea calms down. Not one!",
+        "The SPACE CENTER called off today's\nlaunch. Winds like these...!",
+        "I've lived on MOSSDEEP all my life,\nbut I've never seen rain like this.",
+        "The thunder's so loud! I'm staying\nright here, next to the NURSE.",
+        "The NURSE says no one leaves until\nthe storm passes. Let's trade!",
+        "My boat's tied up down at the pier.\nI hope the waves don't take it...",
+        "Everyone's waiting out the storm in\nthe CABLE CLUB. Why not battle?",
+        "Listen to that wind howl!",
     };
-    say(lines[frame_no & 1 ? 0 : (frame_no & 2 ? 1 : 2)]);
+    say(lines[who & 7]);
 }
 
 static void interact(void)
 {
+    lobby_phase = 0;
     int dx = face == FACE_LEFT ? -1 : face == FACE_RIGHT ? 1 : 0, dy = face == FACE_UP ? -1 : face == FACE_DOWN ? 1 : 0;
     u32 fx = px + dx, fy = py + dy;
     const struct person *who = person_at(fx, fy);
     if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
     if (!who && (cell(fx, fy) & PCELL)) { use_pc(); return; }
     if (!who) return;
-    switch (who->role) {
+    switch (ROLE(who)) {
     case ROLE_NURSE: heal(); break;
     case ROLE_TRADE: cable_club(); break;
     case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby yet."); break;
-    case ROLE_CHAT: chat(); break;
+    case ROLE_CHAT: {                                /* they turn to you, as people in the game do */
+        u32 i = who - people();
+        npc_face[i] = face == FACE_UP ? 0 : face == FACE_DOWN ? 1 : face == FACE_LEFT ? 3 : 2;
+        draw_people(); chat((who->role >> 3) & 7); break; }
     case ROLE_RECORD: record_corner(); break;
     case ROLE_COLO: colosseum(); break;
     case ROLE_CLUB: {                               /* (the lobby's own room: one clerk for every room) */
@@ -1270,12 +1865,14 @@ __attribute__((noreturn)) void lobby_main(void)
     { const u8 *b = AT(PKF(112)); box_count = rd32(b); if (box_count > 30) box_count = 0;
       memcpy(box, b + 4, 100 * box_count); }
     setup_screen();
-    say(PK->nmaps > 1 ? "Welcome! Our CABLE CLUB is upstairs.\nTalk with A. START shows your team."
-                             : "Welcome! The CABLE CLUB is on the\nright. Talk: A. Your team: START.");
+    storm_on = 1;
+    say("A storm has closed in over MOSSDEEP.\nEveryone must shelter indoors.");
+    say(PK->nmaps > 1 ? "The CABLE CLUB is upstairs.\nTalk with A. START shows your team."
+                      : "The CABLE CLUB is on the right.\nTalk: A. Your team: START.");
     for (;;) {
         wait_vblank();
         u32 p = pressed(), k = keys_now();
-        if (p & K_A) { interact(); draw_people(); continue; }
+        if (p & K_A) { interact(); lobby_phase = 0; draw_people(); continue; }
         if (p & K_START) { start_menu(); draw_people(); continue; }
         int dx = 0, dy = 0;
         if (k & K_UP) { dy = -1; face = FACE_UP; }
