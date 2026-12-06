@@ -50,7 +50,12 @@ def shot(tag):
     v.screenshot("partner", f"{OUT}/{k[0]:02d}_{tag}_ruby.png"); v.screenshot("duo", f"{OUT}/{k[0]:02d}_{tag}_lobby.png")
 def run(n): v.run_frames("partner", n)
 def lob(name, n=4): return int.from_bytes(v.read("duo", sym[name], n), "little")
-def lpress(key, then=12): v.keys("duo", key); run(8); v.keys("duo"); run(then)
+def lpress(key, then=14): v.keys("duo", key); run(4); v.keys("duo"); run(then)
+# the way to the Trade Center's clerk: the lobby's own room (one map), or the real Pokemon Centre read from
+# a ROM (two maps: round the gentleman, up the stairs, to the middle counter)
+pk = sym["__image_end"] - 0x02000000
+TWO_FLOORS = struct.unpack_from("<I", img, pk + 36)[0] > 1
+ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + ["RIGHT"] * 6 + ["UP", "UP"]) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
 def rpress(key, then=20, hold=6): v.keys("partner", key); run(hold); v.keys("partner"); run(then)
 class G:                                    # what savegen.point_continue wants, on the partner
     def read(self, a, n): return v.read("partner", a, n)
@@ -85,7 +90,7 @@ try:
             print("Ruby's player back at", ppos(), flush=True)
         if rnd == 0:
             lpress("A", 30)
-            for key in ["RIGHT"] * 5 + ["UP"] * 3: lpress(key, 12)
+            for key in ROUTE: lpress(key)
         lpress("A", 40); lpress("A", 40); shot("clerk")
         lpress("A", 40); shot("waiting")
         for i in range(80):

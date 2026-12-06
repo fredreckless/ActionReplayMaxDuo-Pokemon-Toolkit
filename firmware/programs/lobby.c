@@ -6,8 +6,9 @@
  * (python lobby.py --pk3 ...); a Pokemon traded in stays for as long as the GBA is on.
  *
  * The link is trade.c's engine, unchanged in what it says on the wire (built here with -DLOBBY: no PC,
- * one trade a visit, and the player's own yes or no). All pictures are this project's own
- * (lobby_assets.py). Nothing here touches a cartridge: there isn't one. */
+ * one trade a visit, and the player's own yes or no). The rooms and people come from the pack the build
+ * appends after the program (lobby_pack.py): this project's own drawings, or the real Pokemon Centre read
+ * from the owner's own ROM. Nothing here touches a cartridge: there isn't one. */
 #define LOBBY 1
 #include "trade.c"
 #include "lobby_assets.h"
@@ -31,17 +32,39 @@
 #define K_UP 0x040
 #define K_DOWN 0x080
 
-#define TEXT_SB  30                 /* screen blocks (2 KB each): the text layer, the room */
-#define ROOM_SB  28
-#define ROOM_CB  1                  /* character block of the room's tiles (the font's is 0) */
+#define BG2CNT   REG16(0x0400000C)
+#define BG3CNT   REG16(0x0400000E)
+#define BGHOFS(n) REG16(0x04000010 + 4 * (n))
+#define BGVOFS(n) REG16(0x04000012 + 4 * (n))
+/* VRAM: the rooms' tiles in character blocks 0-1 (1024 tiles, as the games have them); the text's in
+ * block 2; screen blocks 28-30 the rooms' top, middle and bottom layers, 31 the text */
+#define TEXT_SB  31
+#define TEXT_CB  2
+#define TEXT_PAL 15
 #define FONT_BASE 1                 /* tile numbers on the text layer: the font from 1, then the frame */
 #define FRAME_BASE (FONT_BASE + 95)
+#define TXT(t) ((t) | TEXT_PAL << 12)
+
+/* the pack (lobby_pack.py), right after the program */
+extern u8 __image_end[];
+struct pack { u32 magic, bgpal, tiles, ntiles, objpal, objtiles, nobjtiles, nsprites, sprites, nmaps, maps;
+              u8 start_map, start_x, start_y, start_face; };
+struct sprite { u16 first; u8 pal, frames, w, h, pad[2]; };
+struct map { u8 w, h, pad[2]; u32 layers, cells, npeople, people, nwarps, warps, zero; };
+struct person { u8 x, y, sprite, role; };
+struct warp { u8 x, y, to_map, to_x, to_y, face, pad[2]; };
+#define PK ((const struct pack *)__image_end)
+#define AT(off) ((const u8 *)__image_end + (off))
+#define SPRITE(i) ((const struct sprite *)AT(PK->sprites) + (i))
+#define MAP(i) ((const struct map *)AT(PK->maps) + (i))
+enum { SOLID = 1, COUNTER = 2, DOOR = 4 };
+enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT };
 
 enum { FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT };
 
 /* the lobby's own state: kept when the link engine's is put back between visits */
 #define PERSIST __attribute__((section(".persist")))
-static PERSIST u32 px = 7, py = 6, face = FACE_UP, held_prev, frame_no;
+static PERSIST u32 px, py, face, held_prev, frame_no, cur_map, ox, oy;
 static PERSIST u8 party_keep[600];
 extern u8 __snap_start[], __snap_end[];
 #define SNAP ((u8 *)0x02030000)     /* a copy of the engine's variables as built (above the image) */
@@ -72,7 +95,7 @@ static u32 pressed(void)             /* keys pressed since the last call */
 static void put_char(u32 x, u32 y, char c)
 {
     if (c < 32 || c > 126) c = '?';
-    VRAM16(TEXT_SB * 0x800)[y * 32 + x] = FONT_BASE + (c - 32);
+    VRAM16(TEXT_SB * 0x800)[y * 32 + x] = TXT(FONT_BASE + (c - 32));
 }
 
 static void put_text(u32 x, u32 y, const char *s)
@@ -99,7 +122,7 @@ static void box(u32 y0, u32 y1)
             else t = FRAME_BASE + 3;
             if (right) t |= 0x400;                      /* (horizontal flip) */
             if (bot) t |= 0x800;                        /* (vertical flip) */
-            m[y * 32 + x] = t;
+            m[y * 32 + x] = TXT(t);
         }
 }
 
@@ -167,62 +190,99 @@ static char *mon_name(char *out, const u8 *mon)
 
 static u32 rd16(const u8 *p) { return p[0] | p[1] << 8; }
 
-/* ---------------------------------------------------------------- the room and the people */
-static void draw_people(void)
+/* ---------------------------------------------------------------- the rooms and the people */
+static const struct map *M(void) { return MAP(cur_map); }
+static u32 cell(u32 x, u32 y) { const struct map *m = M(); return (x < m->w && y < m->h) ? AT(m->cells)[y * m->w + x] : SOLID; }
+static const struct person *people(void) { return (const struct person *)AT(M()->people); }
+
+static const struct person *person_at(u32 x, u32 y)
 {
-    /* OAM: attr0 y, square; attr1 x, 16x16 (size 1); attr2 tile, priority 1 */
-    static const u8 who[3] = { 0, SPR_NURSE, SPR_CLERK };
-    u32 pxs[3] = { px * 16, 5 * 16, 12 * 16 }, pys[3] = { py * 16 - 4, 1 * 16 - 4, 1 * 16 - 4 };
-    for (u32 i = 0; i < 3; i++) {
-        u32 tile = who[i] * 4, flip = 0;
-        if (i == 0) {
-            tile = (face == FACE_UP ? SPR_UP : face == FACE_DOWN ? SPR_DOWN : SPR_LEFT) * 4;
-            flip = face == FACE_RIGHT ? 0x1000 : 0;
-        }
-        OAM16[i * 4 + 0] = (pys[i] & 0xFF);
-        OAM16[i * 4 + 1] = (pxs[i] & 0x1FF) | 0x4000 | flip;
-        OAM16[i * 4 + 2] = tile | 0x400;
-    }
-    for (u32 i = 3; i < 128; i++) OAM16[i * 4] = 0x200;          /* the rest hidden */
+    for (u32 i = 0; i < M()->npeople; i++)
+        if (people()[i].x == x && people()[i].y == y) return &people()[i];
+    return 0;
 }
+
+/* one sprite in OAM: feet on the tile at pixel (x, y) of the screen */
+static void put_obj(u32 slot, u32 spr, u32 frame, u32 flip, int x, int y)
+{
+    const struct sprite *s = SPRITE(spr);
+    u32 tiles = (s->w >> 3) * (s->h >> 3);
+    u32 shape = s->h > s->w ? 2 : s->w > s->h ? 1 : 0;
+    u32 size = (s->w == 16 && s->h == 32) || (s->w == 32 && s->h == 16) ? 2 : s->w == 32 ? 2 : 1;
+    if (frame >= s->frames) frame = 0;
+    y -= s->h - 16;                                              /* (tall people stand on their tile) */
+    OAM16[slot * 4 + 0] = (y & 0xFF) | shape << 14;
+    OAM16[slot * 4 + 1] = (x & 0x1FF) | size << 14 | flip;
+    OAM16[slot * 4 + 2] = (s->first + frame * tiles) | 2 << 10 | s->pal << 12;
+}
+
+static u32 player_frame(u32 walking)                             /* down, up, left (right: flipped) */
+{
+    u32 f = face == FACE_UP ? 1 : face == FACE_DOWN ? 0 : 2;
+    if (walking && SPRITE(0)->frames >= 9) f = 3 + f * 2 + (walking - 1);
+    return f;
+}
+
+static void draw_people_at(int pxl, int pyl, u32 walking)
+{
+    put_obj(0, 0, player_frame(walking), face == FACE_RIGHT ? 0x1000 : 0, pxl + ox, pyl + oy);
+    u32 n = M()->npeople, i;
+    for (i = 0; i < n && i < 30; i++)
+        put_obj(1 + i, people()[i].sprite, 0, 0, people()[i].x * 16 + ox, people()[i].y * 16 + oy);
+    for (i = 1 + i; i < 128; i++) OAM16[i * 4] = 0x200;                  /* the rest hidden */
+}
+
+static void draw_people(void) { draw_people_at(px * 16, py * 16, 0); }
 
 static void step_draw(u32 fx, u32 fy, u32 tx, u32 ty)          /* 8 frames from one tile to the next */
 {
     int sx = ((int)tx - (int)fx) * 2, sy = ((int)ty - (int)fy) * 2;       /* 2 pixels a frame */
     for (u32 f = 1; f <= 8; f++) {
         wait_vblank();
-        u32 x = fx * 16 + sx * (int)f, y = fy * 16 + sy * (int)f;
-        OAM16[0] = ((y - 4 - ((f & 4) ? 1 : 0)) & 0xFF);
-        OAM16[1] = (x & 0x1FF) | 0x4000 | (face == FACE_RIGHT ? 0x1000 : 0);
+        draw_people_at(fx * 16 + sx * (int)f, fy * 16 + sy * (int)f, f < 5 ? 1 : 2);
     }
 }
 
-static int solid(u32 x, u32 y)
+static void show_map(u32 n)
 {
-    if (x >= 15 || y >= 10) return 1;
-    return ROOM_SOLID[y] >> x & 1;
+    cur_map = n;
+    const struct map *m = M();
+    DISPCNT |= 0x0080;
+    for (u32 layer = 0; layer < 3; layer++) {
+        volatile u16 *sb = VRAM16((28 + layer) * 0x800);
+        const u8 *src = AT(m->layers) + layer * (4 * m->w * m->h) * 2;
+        for (u32 y = 0; y < 32; y++)
+            for (u32 x = 0; x < 32; x++)
+                sb[y * 32 + x] = (x < 2u * m->w && y < 2u * m->h) ? rd16(src + 2 * (y * 2 * m->w + x)) : 0;
+    }
+    ox = (240 - 16 * m->w) >> 1; oy = (160 - 16 * m->h) >> 1;    /* the room in the middle of the screen */
+    for (u32 b = 1; b <= 3; b++) { BGHOFS(b) = (u16)(0 - ox); BGVOFS(b) = (u16)(0 - oy); }
+    draw_people();
+    DISPCNT &= ~0x0080;
 }
+
+static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y); }
 
 static void setup_screen(void)
 {
     DISPCNT = 0x0080;                                            /* (forced blank while loading) */
     for (u32 a = 0x04000008; a < 0x04000056; a += 2) REG16(a) = 0;   /* no scroll, window, blend or fade
                                                                     * left from whatever ran before */
-    copy16(PAL_BG_MEM, PAL_BG, sizeof PAL_BG);
-    copy16(PAL_OB_MEM, PAL_OB, sizeof PAL_OB);
-    copy16(VRAM16(ROOM_CB * 0x4000), ROOM_TILES, sizeof ROOM_TILES);
-    copy16(VRAM16(0x20 * FONT_BASE), FONT_TILES, sizeof FONT_TILES);
-    copy16(VRAM16(0x20 * FRAME_BASE), FRAME_TILES, sizeof FRAME_TILES);
-    copy16(VRAM16(0x10000), SPRITE_TILES, sizeof SPRITE_TILES);
-    volatile u16 *map = VRAM16(ROOM_SB * 0x800);
-    for (u32 y = 0; y < 32; y++)
-        for (u32 x = 0; x < 32; x++)
-            map[y * 32 + x] = (x < 30 && y < 20) ? rd16(ROOM_MAP + 2 * (y * 30 + x)) : 0;
+    copy16(PAL_BG_MEM, AT(PK->bgpal), 512);
+    copy16(PAL_BG_MEM + 16 * TEXT_PAL, PAL_TEXT, 32);
+    copy16(PAL_OB_MEM, AT(PK->objpal), 512);
+    copy16(VRAM16(0), AT(PK->tiles), PK->ntiles * 32);
+    copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FONT_BASE), FONT_TILES, sizeof FONT_TILES);
+    copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FRAME_BASE), FRAME_TILES, sizeof FRAME_TILES);
+    copy16(VRAM16(0x10000), AT(PK->objtiles), PK->nobjtiles * 32);
     clear_text();
-    BG0CNT = 0 << 2 | TEXT_SB << 8 | 0;                          /* the text: priority 0 */
-    BG1CNT = ROOM_CB << 2 | ROOM_SB << 8 | 2;                    /* the room: priority 2 */
-    draw_people();
-    DISPCNT = 0x0000 | 0x0100 | 0x0200 | 0x1000 | 0x0040;        /* mode 0, BG0, BG1, OBJ, 1D */
+    BG0CNT = TEXT_CB << 2 | TEXT_SB << 8 | 0;                    /* the text: priority 0 */
+    BG1CNT = 0 << 2 | 28 << 8 | 1;                               /* the rooms' top layer: above people */
+    BG2CNT = 0 << 2 | 29 << 8 | 2;                               /* middle: below them (as in the games) */
+    BG3CNT = 0 << 2 | 30 << 8 | 3;                               /* bottom */
+    px = PK->start_x; py = PK->start_y; face = PK->start_face;
+    show_map(PK->start_map);
+    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040; /* mode 0, BG0-3, OBJ, 1D */
 }
 
 /* ---------------------------------------------------------------- menus */
@@ -398,22 +458,50 @@ static void cable_club(void)
     }
 }
 
-/* ---------------------------------------------------------------- the room */
+/* ---------------------------------------------------------------- walking about */
 static void sealed_doors(void)
 {
     say("The doors won't open!\nThis POKeMON CENTER is\nyour whole world now.");
     face = FACE_UP;
-    step_draw(px, py, px, py - 1);
-    py--;
+    if (!blocked(px, py - 1)) { step_draw(px, py, px, py - 1); py--; }
     draw_people();
+}
+
+static void chat(void)
+{
+    static const char *const lines[] = {
+        "The CABLE CLUB is upstairs.\nThe TRADE CENTER is the\nmiddle counter.",
+        "I'd love to go outside,\nbut the doors won't budge.",
+        "Have you traded today?\nI hear it's the best way\nto fill your POKeDEX.",
+    };
+    say(lines[frame_no & 1 ? 0 : (frame_no & 2 ? 1 : 2)]);
 }
 
 static void interact(void)
 {
-    if (face != FACE_UP) return;
-    if (px == 1 && py == 2) { show_party(); return; }               /* the PC */
-    if (py == 3 && px >= 3 && px <= 7) { heal(); return; }           /* the nurse's counter */
-    if (py == 3 && px >= 10 && px <= 13) { cable_club(); return; }   /* the Cable Club */
+    int dx = face == FACE_LEFT ? -1 : face == FACE_RIGHT ? 1 : 0, dy = face == FACE_UP ? -1 : face == FACE_DOWN ? 1 : 0;
+    u32 fx = px + dx, fy = py + dy;
+    const struct person *who = person_at(fx, fy);
+    if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
+    if (!who) return;
+    switch (who->role) {
+    case ROLE_NURSE: heal(); break;
+    case ROLE_TRADE: cable_club(); break;
+    case ROLE_CLERK: say("I'm sorry, this room isn't\nopen in the lobby. The\nTRADE CENTER is."); break;
+    case ROLE_CHAT: chat(); break;
+    }
+}
+
+static void after_step(void)
+{
+    const struct warp *w = (const struct warp *)AT(M()->warps);
+    for (u32 i = 0; i < M()->nwarps; i++)
+        if (w[i].x == px && w[i].y == py) {
+            px = w[i].to_x; py = w[i].to_y; face = w[i].face;
+            show_map(w[i].to_map);
+            return;
+        }
+    if (cell(px, py) & DOOR) sealed_doors();
 }
 
 __attribute__((noreturn)) void lobby_main(void)
@@ -421,7 +509,8 @@ __attribute__((noreturn)) void lobby_main(void)
     for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) SNAP[i] = __snap_start[i];
     REG_IE = 0;
     setup_screen();
-    say("Welcome! The CABLE CLUB\nis on the right. Talk: A.\nYour team: START.");
+    say(PK->nmaps > 1 ? "Welcome! Our CABLE CLUB\nis upstairs. Talk: A.\nYour team: START."
+                             : "Welcome! The CABLE CLUB\nis on the right. Talk: A.\nYour team: START.");
     for (;;) {
         wait_vblank();
         u32 p = pressed(), k = keys_now();
@@ -435,10 +524,10 @@ __attribute__((noreturn)) void lobby_main(void)
         draw_people();
         if (!dx && !dy) continue;
         u32 nx = px + dx, ny = py + dy;
-        if (solid(nx, ny)) continue;
+        if (blocked(nx, ny)) continue;
         step_draw(px, py, nx, ny);
         px = nx; py = ny;
         draw_people();
-        if (py == DOOR_ROW && px >= DOOR_X0 && px <= DOOR_X1) sealed_doors();
+        after_step();
     }
 }

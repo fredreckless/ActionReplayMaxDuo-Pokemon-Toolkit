@@ -14,11 +14,12 @@ into the program you build. The .mb file stays on your PC.
 
 Needs LLVM (clang, ld.lld, llvm-objcopy, llvm-nm), as the toolkit's other GBA programs do.
 """
-import argparse, os, subprocess, sys, tempfile, zlib
+import argparse, os, struct, subprocess, sys, tempfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAMS = os.path.join(HERE, "firmware", "programs")
 sys.path.insert(0, os.path.join(HERE, "firmware"))
+sys.path.insert(0, PROGRAMS)
 sys.path.insert(0, HERE)
 
 LOAD_AT = 0x02000000
@@ -66,7 +67,7 @@ def compile_lobby(keep_elf=None):
     return bytearray(image), syms
 
 
-def build(pk3_paths, logo_from, keep_elf=None):
+def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brendan"):
     import duo_events as E
     raws = [open(p, "rb").read() for p in pk3_paths]
     if not 1 <= len(raws) <= 6:
@@ -86,7 +87,12 @@ def build(pk3_paths, logo_from, keep_elf=None):
         raise SystemExit(f"{os.path.basename(logo_from)} doesn't start with a GBA cartridge header (no logo found).")
     image[4:4 + 156] = logo
     image[0xBD] = (-(sum(image[0xA0:0xBD]) + 0x19)) & 0xFF
+    # the rooms and people, right after the program: the owner's ROM's, or this project's own drawings
+    import lobby_pack
+    assert len(image) == syms["__image_end"] - LOAD_AT
+    image += lobby_pack.rom_pack(graphics_from, player) if graphics_from else lobby_pack.own_pack()
     image += bytes(-len(image) % 16)
+    struct.pack_into("<I", image, 0xC8, len(image))
     if len(image) > MAX_IMAGE:
         raise SystemExit(f"The lobby is {len(image)} bytes: more than a multiboot program can be.")
     return bytes(image)
@@ -97,11 +103,15 @@ def main(argv=None):
                                  epilog="\n".join(__doc__.splitlines()[2:]))
     ap.add_argument("--pk3", nargs="+", required=True, help="the team: 1 to 6 .pk3 files (the first is shown as the trainer)")
     ap.add_argument("--logo-from", required=True, help="your own GBA ROM file, for the header's logo")
+    ap.add_argument("--graphics-from", metavar="ROM.gba",
+                    help="your own English Ruby or Sapphire ROM: the real Pokemon Centre, Cable Club and people "
+                         "(read when you build; only the built program holds them). Without it, the lobby's own drawings")
+    ap.add_argument("--player", choices=("brendan", "may"), default="brendan", help="with --graphics-from: who you are")
     ap.add_argument("--out", default=os.path.join(HERE, "lobby.mb"), help="where to write the program (default lobby.mb)")
     ap.add_argument("--elf", help=argparse.SUPPRESS)          # (tests: keep the linked program, for its symbols)
     ap.add_argument("--send", action="store_true", help="then send it with the DUO (python duo_events.py multiboot FILE --send)")
     a = ap.parse_args(argv)
-    image = build(a.pk3, a.logo_from, a.elf)
+    image = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player)
     open(a.out, "wb").write(image)
     print(f"Built {a.out}: {len(image):,} bytes ({len(image) / 1024:.1f} KB of the 256 KB a multiboot program may use).")
     if a.send:

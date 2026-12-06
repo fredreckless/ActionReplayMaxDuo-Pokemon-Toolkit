@@ -19,7 +19,8 @@ _header:
     .byte   0, 0                        @ 0xBE: reserved
     b       _start_arm                  @ 0xC0: the multiboot entry
     .byte   0, 0, 0, 0                  @ 0xC4: boot mode, slave number (the BIOS writes them)
-    .space  24, 0
+    .word   0                           @ 0xC8: the whole program's length, with its pack (the build)
+    .space  20, 0
     b       _start_arm                  @ 0xE0: the JOY bus entry (unused)
 
 _start_arm:
@@ -32,7 +33,8 @@ _start_arm:
     ldr     r1, =_header
     cmp     r0, r1
     beq     1f
-    ldr     r2, =__image_end
+    ldr     r2, [r0, #0xC8]
+    add     r2, r1, r2
 2:  ldr     r3, [r0], #4
     str     r3, [r1], #4
     cmp     r1, r2

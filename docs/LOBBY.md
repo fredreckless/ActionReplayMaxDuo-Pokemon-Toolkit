@@ -1,24 +1,29 @@
 # The Pokémon Centre lobby
 
-A small program of our own for a GBA with **no cartridge**. The DUO sends it over the link cable (multiboot), and the GBA wakes up inside a Pokémon Centre it can't leave: the doors are sealed. There's a nurse, a PC and the Cable Club. The Cable Club's clerk takes you to the **Trade Center**, where you trade with **English Ruby or Sapphire** on the other GBA, over the same cable.
+A small program of our own for a GBA with **no cartridge**. The DUO sends it over the link cable (multiboot), and the GBA wakes up inside a Pokémon Centre it can't leave: the doors are sealed. There's a nurse and the Cable Club. The Cable Club's clerk takes you to the **Trade Center**, where you trade with **English Ruby or Sapphire** on the other GBA, over the same cable.
+
+It comes in two looks:
+
+- **The real Pokémon Centre** (`--graphics-from RUBY.gba`): the build reads Oldale's Pokémon Centre, its upstairs Cable Club, and the people (you as Brendan or May, the nurse, the visitors, the three Cable Club attendants) from **your own** Ruby or Sapphire ROM. You walk upstairs as in the game, and the middle attendant is the Trade Center. Those pictures go only into the program you build, which stays on your PC.
+- **The lobby's own drawings** (without `--graphics-from`): one room drawn for this project, shown below.
 
 ![The lobby: the welcome, the sealed doors, choosing what to offer, and waiting for the other GBA](images/lobby.png)
 
 - **Your team** is chosen when you build the program: one to six `.pk3` files, baked in. A Pokémon traded in stays until the GBA is switched off. Nothing is saved, because there is no cartridge to save to.
-- **The nurse** heals the team (HP and status). **The PC** and START show the team.
+- **The nurse** heals the team (HP and status). START shows the team. The visitors chat; the Colosseum and Record Corner attendants explain that only the Trade Center is open.
 - **The clerk** asks which Pokémon you'll offer, then waits for the other GBA. On the other GBA, talk to the Trade Center's attendant as usual. When the other player offers a Pokémon, the lobby shows both and asks **Trade? A: yes, B: no**. One trade a visit; talk to the clerk again for another.
 - **The doors** at the bottom won't let you out.
 
-All the pictures are this project's own ([`lobby_assets.py`](../firmware/programs/lobby_assets.py)); the font is rendered from DejaVu Sans Mono (free to embed). Nothing from a game is inside the program except Nintendo's logo in its header, which every multiboot program must carry: the build copies it from **your own** ROM file, and the built `.mb` stays on your PC (it's in `.gitignore`).
+What's committed is only this project's own: the drawings ([`lobby_assets.py`](../firmware/programs/lobby_assets.py)), the font (rendered from DejaVu Sans Mono, free to embed), and, for the real look, **where** pret's source puts the two maps, the people's pictures and their palettes in each English Ruby and Sapphire (v1.0 to v1.2; [`lobby_pack.py`](../firmware/programs/lobby_pack.py)). The pictures themselves are read from your ROM when you build. So is Nintendo's logo, which every multiboot program's header must carry. The built `.mb` stays on your PC (it's in `.gitignore`).
 
 ## Build and send
 
 ```
-python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba
+python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba [--player may]
 python duo_events.py multiboot lobby.mb --send
 ```
 
-(`--send` on the first command does both.) It needs LLVM (clang, ld.lld), as the toolkit's other GBA programs do. The program is about 21 KB, so the send takes about the same time as the Bonus Disc's Jirachi program.
+(`--send` on the first command does both.) It needs LLVM (clang, ld.lld), as the toolkit's other GBA programs do. With the real Pokémon Centre the program is about 63 KB (the rooms' 1,024 tiles are most of it); with the lobby's own drawings, about 27 KB. Either is well inside the 256 KB a multiboot program may be.
 
 ## On hardware
 
@@ -26,7 +31,7 @@ python duo_events.py multiboot lobby.mb --send
 2. Link cable: the DUO's GBA on the **purple** end, a GBA with **no cartridge** on the other.
 3. Switch the empty GBA on (it shows the Nintendo logo and waits), then run the commands above. The lobby appears.
 4. On the DUO's GBA, start Ruby or Sapphire from the DUO's menu (no codes needed). The same cable now joins the two GBAs.
-5. In the lobby, talk to the clerk and choose a Pokémon. In Ruby, go to a Pokémon Centre's upstairs Cable Club, talk to the **Trade Center** attendant (the middle one) and save when it asks.
+5. In the lobby, go upstairs (with the real look) and talk to the Trade Center's clerk, then choose a Pokémon. In Ruby, go to a Pokémon Centre's upstairs Cable Club, talk to the **Trade Center** attendant (the middle one) and save when it asks.
 
 Either GBA can be on either end of the cable: the lobby plays whichever side it's given.
 
@@ -40,6 +45,8 @@ The lobby is [`lobby.c`](../firmware/programs/lobby.c), with the trade link engi
 
 What it says on the wire is unchanged. Built without `-DLOBBY`, `trade.c` gives exactly the same bytes as before, which we checked. Between visits, the engine's variables are put back as they were built, and the team as it is now ([`lobby.ld`](../firmware/programs/lobby.ld): `__snap_start`..`__snap_end`).
 
+The rooms and people are a "pack" appended after the program: palettes, tiles, the people's pictures, and per map its three background layers, which cells are solid, counters or the sealed doors, who stands where and does what, and the stairs. From a ROM, the build follows the two map headers to their layouts, tilesets (unpacking the LZ77-packed tiles), metatiles and object events, and draws each metatile into the game's three layers by its layer type, as `field_camera.c` does. Your character and the walking frames come from the game's object graphics table. The program shows whichever pack it's given.
+
 The program runs from `0x02000000`, where the BIOS puts a multiboot program. Started from a cartridge slot instead (an emulator, a flash cart, or the Virtual DUO's slot), it first copies itself there.
 
 ## Tested
@@ -51,5 +58,7 @@ On the Virtual DUO with English Ruby (a copy of a real save, kept in memory only
 | The lobby as the slave (Ruby on the master end) | Linked, seated, swapped teams, the lobby asked; **A**: traded (Pikachu for Sceptile), both games left the room, link closed |
 | The lobby as the master | The same, from the other end |
 | Three visits in one sitting: yes, no, yes | Traded; then "The trade has been canceled." in Ruby and nothing changed; then traded back. The link closed cleanly after each visit |
+| The real look, read from Ruby v1.1 | Round the visitors, up the stairs, to the middle attendant; the same three visits (yes, no, yes) as the slave, and a trade as the master: all passed |
+| The real look from Sapphire v1.1, as May | The rooms and May drawn and walking; not traded (the same program and pack format) |
 
 Not yet run: the lobby on real hardware, and the send through the GBA BIOS in simulation (`duo_events.py multiboot` accepts the file's header; the lobby itself was started from a cartridge slot in these runs). It's on [the hardware queue](HARDWARE_QUEUE.md).

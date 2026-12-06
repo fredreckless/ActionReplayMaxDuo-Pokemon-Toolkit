@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lobby_assets.py - draws the Pokemon Centre lobby's pictures and writes lobby_assets.h.
+"""lobby_assets.py - draws the Pokemon Centre lobby's own pictures, and writes lobby_assets.h (the text).
 
 All the art here is drawn for this project (no game's graphics): a room, three people, a text box and
 a font. The font's glyphs are rendered from DejaVu Sans Mono Bold (Bitstream Vera / DejaVu licence,
@@ -306,52 +306,20 @@ def c_bytes(name, data, kind="u8"):
     return f"static const {kind} {name}[{len(data)}] = {{{body}}};\n"
 
 def main():
-    pal_bg = [rgb15(BG[c]) for c in BG_ORDER]
-    pal_ob = [rgb15(OB[c]) for c in OB_ORDER]
-    # the room's tiles: each piece as 4 tiles (deduplicated)
-    tiles, index, pieces = [], {}, {}
-    def add(t):
-        if t not in index:
-            index[t] = len(tiles); tiles.append(t)
-        return index[t]
-    add(bytes(32))                                     # tile 0: colour 0
-    for name, art in M.items():
-        rows = grid(art)
-        pieces[name] = [add(tile4(rows, x, y, BG_ORDER)) for y in (0, 8) for x in (0, 8)]
-    room_map = []
-    for y in range(20):
-        row = []
-        for x in range(30):
-            p = pieces[PIECE[ROOM[y // 2][x // 2]]]
-            row.append(p[(y % 2) * 2 + (x % 2)])
-        room_map.append(row)
-    solid = [sum(1 << x for x in range(15) if ROOM[y][x] in SOLID) for y in range(10)]
-    # the text box's frame: corners and edges, as tiles after the font
+    """lobby_assets.h: what the program always carries (the text: font, box, colours). The room and the
+    people go in the pack appended at build time (lobby_pack.py: these drawings, or the owner's ROM's)."""
+    pal_text = [rgb15(BG[c]) for c in BG_ORDER]
     frame = {}
     for nm, art in (("tl", "kkkkkkkk" + "kwwwwwww" * 7), ("t", "kkkkkkkk" + "wwwwwwww" * 7),
                     ("l", "kwwwwwww" * 8), ("c", "wwwwwwww" * 8)):
         frame[nm] = tile4([art[i:i + 8] for i in range(0, 64, 8)], 0, 0, BG_ORDER)
-    sprites = b""
-    for name, art in SPRITES:
-        rows = grid(art)
-        for y in (0, 8):
-            for x in (0, 8):
-                sprites += tile4(rows, x, y, OB_ORDER)
     font = font_tiles()
-    h = ["/* lobby_assets.h - written by lobby_assets.py: the lobby's own pictures (see there) */\n"]
-    h.append(c_bytes("PAL_BG", b"".join(v.to_bytes(2, "little") for v in pal_bg)))
-    h.append(c_bytes("PAL_OB", b"".join(v.to_bytes(2, "little") for v in pal_ob)))
-    h.append(c_bytes("ROOM_TILES", b"".join(tiles)))
-    h.append(f"#define ROOM_TILE_COUNT {len(tiles)}\n")
-    h.append(c_bytes("ROOM_MAP", b"".join(t.to_bytes(2, "little") for r in room_map for t in r)))
-    h.append("static const u16 ROOM_SOLID[10] = {" + ",".join(str(v) for v in solid) + "};\n")
+    h = ["/* lobby_assets.h - written by lobby_assets.py: the lobby's text (see there) */\n"]
+    h.append(c_bytes("PAL_TEXT", b"".join(v.to_bytes(2, "little") for v in pal_text)))
     h.append(c_bytes("FONT_TILES", b"".join(font)))
     h.append(c_bytes("FRAME_TILES", frame["tl"] + frame["t"] + frame["l"] + frame["c"]))
-    h.append(c_bytes("SPRITE_TILES", sprites))
-    h.append("enum { SPR_DOWN, SPR_UP, SPR_LEFT, SPR_NURSE, SPR_CLERK };   /* 4 tiles each */\n")
-    h.append("#define DOOR_ROW 9\n#define DOOR_X0 6\n#define DOOR_X1 8\n")
     open(os.path.join(HERE, "lobby_assets.h"), "w").write("".join(h))
-    print(f"lobby_assets.h: {len(tiles)} room tiles, {len(font)} font glyphs, {len(SPRITES)} people")
+    print(f"lobby_assets.h: {len(font)} font glyphs and the text box")
 
 if __name__ == "__main__":
     main()

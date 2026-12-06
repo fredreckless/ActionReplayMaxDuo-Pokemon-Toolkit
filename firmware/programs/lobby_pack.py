@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""lobby_pack.py - the lobby's pictures and maps, as one block appended to the program (docs/LOBBY.md).
+
+Two sources:
+  own_pack()           this project's own room and people (lobby_assets.py): what's committed
+  rom_pack(ROM.gba)    the real Pokemon Centre, upstairs Cable Club and people, read from the owner's own
+                       English Ruby or Sapphire ROM at build time; never written anywhere but the built
+                       program, which stays on the owner's PC
+
+The pack (all little-endian; offsets from the pack's start):
+  0  'LBPK'            4  off bg palettes (16 x 16 colours)     8  off tiles   12  tile count
+  16 off obj palettes (16 x 16)   20 off obj tiles   24 obj tile count   28 sprite count   32 off sprites
+  36 map count   40 off maps   44 start: map, x, y, facing
+  sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
+                    (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
+  map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
+                  u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door); u32 people, off people (4 bytes:
+                  x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter);
+                  u32 warps, off warps (8 bytes: x, y, to map, to x, to y, facing, 0, 0); u32 0
+"""
+import struct
+
+FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT = 0, 1, 2, 3
+SOLID, COUNTER, DOOR = 1, 2, 4
+
+
+def pack(bg_pals, tiles, obj_pals, sprites, maps, start):
+    """bg_pals: 16 lists of 16 colours (15-bit); tiles: bytes (4bpp); obj_pals likewise; sprites: list of
+    dict(tiles=bytes, palette, frames, width, height); maps: list of dict(w, h, layers=(top, mid, bottom)
+    lists of u16, cells=bytes, people=[(x, y, sprite, role)], warps=[(x, y, to_map, to_x, to_y, facing)])."""
+    out = bytearray(64)
+    def put(data):
+        while len(out) % 4: out.append(0)
+        at = len(out); out.extend(data); return at
+    def pals(ps):
+        ps = list(ps) + [[0] * 16] * (16 - len(ps))
+        return b"".join(struct.pack("<16H", *(list(p) + [0] * 16)[:16]) for p in ps[:16])
+    o_bgp = put(pals(bg_pals))
+    o_tiles = put(tiles)
+    o_obp = put(pals(obj_pals))
+    objt, table, first = bytearray(), bytearray(), 0
+    for s in sprites:
+        table += struct.pack("<HBBBBBB", first, s["palette"], s["frames"], s["width"], s["height"], 0, 0)
+        objt += s["tiles"]; first += len(s["tiles"]) // 32
+    o_objt = put(bytes(objt)); o_spr = put(bytes(table))
+    recs = bytearray()
+    for m in maps:
+        lay = put(b"".join(struct.pack(f"<{len(l)}H", *l) for l in m["layers"]))
+        cells = put(bytes(m["cells"]))
+        ppl = put(b"".join(struct.pack("<4B", *p) for p in m["people"]))
+        wps = put(b"".join(struct.pack("<6B2x", *w) for w in m["warps"]))
+        recs += struct.pack("<BBxxIIIIIII", m["w"], m["h"], lay, cells, len(m["people"]), ppl, len(m["warps"]), wps, 0)
+    o_maps = put(bytes(recs))
+    struct.pack_into("<4sIIIIIIIIIIBBBB", out, 0, b"LBPK", o_bgp, o_tiles, len(tiles) // 32, o_obp, o_objt,
+                     len(objt) // 32, len(sprites), o_spr, len(maps), o_maps, *start)
+    while len(out) % 16: out.append(0)
+    return bytes(out)
+
+
+# ---------------------------------------------------------------- this project's own room
+def own_pack():
+    import lobby_assets as A
+    bgpal = [A.rgb15(A.BG[c]) for c in A.BG_ORDER]
+    obpal = [A.rgb15(A.OB[c]) for c in A.OB_ORDER]
+    tiles, index, pieces = [bytes(32)], {bytes(32): 0}, {}
+    for name, art in A.M.items():
+        rows = A.grid(art); ids = []
+        for y in (0, 8):
+            for x in (0, 8):
+                t = A.tile4(rows, x, y, A.BG_ORDER)
+                if t not in index: index[t] = len(tiles); tiles.append(t)
+                ids.append(index[t])
+        pieces[name] = ids
+    W, H = 15, 10
+    bottom = []
+    for y in range(2 * H):
+        for x in range(2 * W):
+            bottom.append(pieces[A.PIECE[A.ROOM[y // 2][x // 2]]][(y % 2) * 2 + x % 2])
+    empty = [0] * (4 * W * H)
+    cells = bytes((SOLID if A.ROOM[y][x] in A.SOLID else 0) | (COUNTER if A.ROOM[y][x] in "KL" else 0) |
+                  (DOOR if A.ROOM[y][x] == "X" else 0) for y in range(H) for x in range(W))
+    def spr(arts):
+        t = b""
+        for art in arts:
+            rows = A.grid(art)
+            for y in (0, 8):
+                for x in (0, 8):
+                    t += A.tile4(rows, x, y, A.OB_ORDER)
+        return t
+    sprites = [dict(tiles=spr([A.P_DOWN, A.P_UP, A.P_LEFT]), palette=0, frames=3, width=16, height=16),
+               dict(tiles=spr([A.NURSE]), palette=0, frames=1, width=16, height=16),
+               dict(tiles=spr([A.CLERK]), palette=0, frames=1, width=16, height=16)]
+    room = dict(w=W, h=H, layers=(empty, empty, bottom), cells=cells,
+                people=[(5, 1, 1, 1), (12, 1, 2, 2)], warps=[])
+    return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP))
+
+
+# ---------------------------------------------------------------- the owner's own ROM
+# Where pret's source puts what we read, in each English revision (pokeruby built for each, byte-identical to
+# the cartridges): Oldale's Pokemon Centre 1F and 2F map headers, the object graphics table, the object
+# palettes. Addresses only; everything else is followed from there in the owner's ROM.
+ROM_TABLES = {
+    ("AXVE", 0): (0x08305AF4, 0x08305B10, 0x0836DC58, 0x0837377C),
+    ("AXVE", 1): (0x08305B0C, 0x08305B28, 0x0836DC70, 0x08373794),
+    ("AXVE", 2): (0x08305B0C, 0x08305B28, 0x0836DC70, 0x08373794),
+    ("AXPE", 0): (0x08305A84, 0x08305AA0, 0x0836DBE8, 0x0837370C),
+    ("AXPE", 1): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
+    ("AXPE", 2): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
+}
+GFX_BRENDAN, GFX_MAY, GFX_NURSE, GFX_TEALA = 0, 89, 58, 85
+
+
+def lz77(rom, at):
+    """The BIOS's LZ77 (type 0x10)."""
+    hdr = struct.unpack_from("<I", rom, at)[0]
+    assert hdr & 0xFF == 0x10, "not LZ77 data"
+    size, out, i = hdr >> 8, bytearray(), at + 4
+    while len(out) < size:
+        flags = rom[i]; i += 1
+        for b in range(8):
+            if len(out) >= size: break
+            if flags & (0x80 >> b):
+                n = (rom[i] >> 4) + 3; d = ((rom[i] & 15) << 8 | rom[i + 1]) + 1; i += 2
+                for _ in range(n): out.append(out[-d])
+            else:
+                out.append(rom[i]); i += 1
+    return bytes(out)
+
+
+def rom_pack(path, player="brendan"):
+    rom = open(path, "rb").read()
+    code, rev = rom[0xAC:0xB0].decode("latin-1"), rom[0xBC]
+    if (code, rev) not in ROM_TABLES:
+        raise SystemExit(f"The lobby can read its pictures from English Ruby or Sapphire (AXVE/AXPE, v1.0-v1.2); "
+                         f"this ROM is {code} v1.{rev}.")
+    h1, h2, gfx_table, pal_table = ROM_TABLES[(code, rev)]
+    u8 = lambda a: rom[a - 0x08000000]
+    u16 = lambda a: struct.unpack_from("<H", rom, a - 0x08000000)[0]
+    s16 = lambda a: struct.unpack_from("<h", rom, a - 0x08000000)[0]
+    u32 = lambda a: struct.unpack_from("<I", rom, a - 0x08000000)[0]
+    def tileset(a):
+        compressed, tiles, pals, metatiles, attrs = u8(a), u32(a + 4), u32(a + 8), u32(a + 12), u32(a + 16)
+        return dict(compressed=compressed, tiles=tiles, pals=pals, metatiles=metatiles, attrs=attrs)
+    def tiles_of(ts, count=512):
+        data = lz77(rom, ts["tiles"] - 0x08000000) if ts["compressed"] else rom[ts["tiles"] - 0x08000000:][:count * 32]
+        return data[:count * 32].ljust(count * 32, b"\0")
+    headers = [h1, h2]
+    layout0 = u32(h1)
+    prim, sec = tileset(u32(layout0 + 16)), tileset(u32(layout0 + 20))
+    tiles = tiles_of(prim) + tiles_of(sec)
+    bg_pals = [[u16(prim["pals"] + 32 * p + 2 * c) for c in range(16)] for p in range(6)] + \
+              [[u16(sec["pals"] + 32 * p + 2 * c) for c in range(16)] for p in range(6, 12)]
+    bg_pals[0][0] = 0                                    # (the backdrop: black outside the rooms)
+    # people: the player, then whoever stands in the two rooms (one picture per kind)
+    sprites, obj_pals, pal_slot, spr_of = [], [], {}, {}
+    def palette(tag):
+        a = pal_table
+        while True:
+            data, t = u32(a), u16(a + 4)
+            if t == tag or t == 0x11FF: break
+            a += 8
+        if tag not in pal_slot:
+            pal_slot[tag] = len(obj_pals)
+            obj_pals.append([u16(data + 2 * c) for c in range(16)])
+        return pal_slot[tag]
+    def sprite(gfx, frames):
+        if gfx in spr_of: return spr_of[gfx]
+        info = u32(gfx_table + 4 * gfx)
+        tag, w, h, images = u16(info + 2), s16(info + 8), s16(info + 10), u32(info + 0x1C)
+        data = b""
+        for f in range(frames):
+            img, size = u32(images + 8 * f), u16(images + 8 * f + 4)
+            data += rom[img - 0x08000000:][:size]
+        spr_of[gfx] = len(sprites)
+        sprites.append(dict(tiles=data, palette=palette(tag), frames=frames, width=w, height=h))
+        return spr_of[gfx]
+    sprite(GFX_MAY if player == "may" else GFX_BRENDAN, 9)
+    maps = []
+    for mi, hdr in enumerate(headers):
+        layout, events = u32(hdr), u32(hdr + 4)
+        w, h, mapdata = u32(layout), u32(layout + 4), u32(layout + 12)
+        top, mid, bot = [0] * (4 * w * h), [0] * (4 * w * h), [0] * (4 * w * h)
+        cells = bytearray(w * h)
+        for y in range(h):
+            for x in range(w):
+                v = u16(mapdata + 2 * (y * w + x))
+                mid_id, coll = v & 0x3FF, (v >> 10) & 3
+                ts, idx = (prim, mid_id) if mid_id < 512 else (sec, mid_id - 512)
+                mt = [u16(ts["metatiles"] + 16 * idx + 2 * k) for k in range(8)]
+                attr = u16(ts["attrs"] + 2 * idx)
+                layer, behaviour = attr >> 12, attr & 0xFF
+                lower, upper = mt[:4], mt[4:]
+                if layer == 2:   b_, m_, t_ = lower, [0] * 4, upper
+                elif layer == 1: b_, m_, t_ = lower, upper, [0] * 4
+                else:            b_, m_, t_ = [0x3014] * 4, lower, upper
+                for k in range(4):
+                    at = (2 * y + k // 2) * (2 * w) + 2 * x + k % 2
+                    bot[at], mid[at], top[at] = b_[k], m_[k], t_[k]
+                cells[y * w + x] = (SOLID if coll else 0) | (COUNTER if behaviour == 0x80 else 0)
+        n_obj, n_warp = u8(events), u8(events + 1)
+        objs, warps = u32(events + 4), u32(events + 8)
+        people = []
+        for k in range(n_obj):
+            o = objs + 24 * k
+            gfx, x, y = u8(o + 1), s16(o + 4), s16(o + 6)
+            role = 1 if gfx == GFX_NURSE else (2 if (gfx == GFX_TEALA and x == 7) else 3) if gfx == GFX_TEALA else 4
+            people.append((x, y, sprite(gfx, 1), role))
+        wl = []
+        for k in range(n_warp):
+            a = warps + 8 * k
+            x, y, warp_id, mnum, mgrp = s16(a), s16(a + 2), u8(a + 5), u8(a + 6), u8(a + 7)
+            wl.append((x, y, warp_id, mnum, mgrp))
+        maps.append(dict(w=w, h=h, layers=(top, mid, bot), cells=cells, people=people, raw_warps=wl))
+    # the warps: the stairs join the two maps (a warp whose destination warp leads back to it); 1F's other
+    # warps are the front doors, sealed; 2F's others lead to the link rooms, behind the counters, unused
+    for mi in (0, 1):
+        mine, other, out = maps[mi]["raw_warps"], maps[1 - mi]["raw_warps"], []
+        for k, (x, y, warp_id, mnum, mgrp) in enumerate(mine):
+            if warp_id < len(other) and other[warp_id][2] == k and other[warp_id][4] == mgrp:   # (same group: the stairs)
+                tx, ty = other[warp_id][:2]
+                out.append((x, y, 1 - mi, tx, ty, FACE_DOWN))
+            elif mi == 0:
+                maps[0]["cells"][y * maps[0]["w"] + x] |= DOOR
+        maps[mi]["warps"] = out
+    # start: in front of the nurse's counter, facing her
+    nurse = [p for p in maps[0]["people"] if p[3] == 1][0]
+    return pack(bg_pals, tiles, obj_pals, sprites, maps, (0, nurse[0], nurse[1] + 2, FACE_UP))
