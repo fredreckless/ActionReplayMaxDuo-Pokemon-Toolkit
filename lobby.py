@@ -41,7 +41,7 @@ def compile_lobby(keep_elf=None):
                  "-fno-pic", "-Wall", "-Werror", "-I", PROGRAMS]
         subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "lobby.c"), "-o", o1], check=True)
         subprocess.run([_tool("clang"), *flags, "-DLOBBY", "-c", os.path.join(PROGRAMS, "mix.c"), "-o", o3], check=True)
-        subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "inflate.c"), "-o", o4], check=True)
+        subprocess.run([_tool("clang"), *flags, "-DINFLATE_STATE_PERSIST", "-c", os.path.join(PROGRAMS, "inflate.c"), "-o", o4], check=True)
         subprocess.run([_tool("clang"), *flags, "-DLOBBY", "-c", os.path.join(PROGRAMS, "colosseum.c"), "-o", o5], check=True)
         subprocess.run([_tool("clang"), "--target=armv4t-none-eabi", "-c", os.path.join(PROGRAMS, "lobby_crt0.s"),
                         "-o", o2], check=True)

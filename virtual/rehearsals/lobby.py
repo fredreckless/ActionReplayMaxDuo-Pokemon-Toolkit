@@ -28,6 +28,7 @@ ap.add_argument("--as-multiboot", action="store_true",
                 help="start the lobby as a multiboot send leaves it: copied to 0x02000000 and started at 0x020000C0 "
                      "(a few instructions at the end of the cartridge image do what the BIOS does), not from the slot")
 ap.add_argument("--minutes", type=float, default=20, help="(the Colosseum) how long the battle may take")
+ap.add_argument("--story", action="store_true", help="let the storm's story run (its messages wait for A)")
 ap.add_argument("--sent", action="store_true",
                 help="as on hardware: the lobby sent to a GBA with no cartridge by the DUO's multiboot (duo_events.py "
                      "multiboot, the DUO's firmware/programs/mbsend.c and both BIOS halves, virtual/mgba/multiboot_bios.c), "
@@ -162,6 +163,8 @@ def ruby_pos():                             # Ruby's own player, as the game kee
 try:
     run(60); shot("start")
     print("lobby running:", v.read(LOB, 0x02000000, 4).hex(), "state", lob("state"), flush=True)
+    if "story_done" in sym and not args.story:   # (the storm's turns hold for a key: a long rehearsal would walk
+        v.write(LOB, sym["story_done"], struct.pack("<I", 0x80))   # into one, so they're held back unless --story)
     for _ in range(3000):
         if cb2() == p.sym["CB2_MainMenu"] & ~1: break
         rpress("A", 10, 3)

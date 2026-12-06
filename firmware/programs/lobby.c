@@ -93,20 +93,37 @@ static PERSIST void (*idle_fn)(void);       /* the Colosseum's link work, while 
 /* the storm outside: now and then a flash of lightning (the whole screen brightened, BLDCNT/BLDY, twice) */
 #define BLDCNT REG16(0x04000050)
 #define BLDY   REG16(0x04000054)
-static PERSIST u32 storm_seed = 0x5EED, storm_wait = 400, storm_t;
-static u32 storm_on;
+#define BLDALPHA REG16(0x04000052)
+static PERSIST u32 storm_seed = 0x5EED, storm_wait = 400, storm_t, storm_on;
+/* the storm's story (kept through the link rooms): its clock in frames, which of its turns have come
+ * (1 the power cut, 2 the lights back and the storm easing, 4 the storm passed), and what's happened since */
+static PERSIST u32 story_t, story_done, power_out, candles_lit, room_view, dark_on;
+#define STORY_CUT    (3 * 3600)                     /* (3 minutes in: the power goes) */
+#define STORY_EASE   (7 * 3600)                     /* (7: it comes back, and the storm eases) */
+#define STORY_PASSED (10 * 3600)                    /* (10: it has passed) */
+/* the power cut: everything but the text darkened (BLDY); the candles are semi-transparent sprites,
+ * blended at full strength (BLDALPHA 16:0) and so not darkened */
+static void dark_base(void)
+{
+    u32 want = power_out && room_view;
+    if (want) { BLDCNT = 0x2EFE; BLDALPHA = 0x0010; BLDY = 8; }
+    else if (dark_on) { BLDCNT = 0; BLDY = 0; }
+    dark_on = want;
+}
 static void storm(void)
 {
-    if (!storm_on || idle_fn) { if (storm_t) { BLDY = 0; BLDCNT = 0; storm_t = 0; } return; }
+    story_t++;
+    if (!storm_on || idle_fn) { if (storm_t) { storm_t = 0; dark_on = 1; dark_base(); } return; }
     if (storm_t == 0) {
+        if (dark_on != (power_out && room_view)) dark_base();
         if (--storm_wait) return;
         storm_seed = storm_seed * 1103515245 + 12345;
-        storm_wait = 500 + ((storm_seed >> 16) & 1023);        /* every 8 to 25 seconds */
+        storm_wait = ((story_done & 2) ? 1400 : 500) + ((storm_seed >> 16) & 1023);   /* 8 to 25 seconds; rarer as it eases */
         storm_t = 1;
     }
     static const u8 flash[] = { 0, 12, 14, 6, 0, 0, 16, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
     BLDCNT = 0x00BF; BLDY = flash[storm_t];
-    if (++storm_t >= sizeof flash) { storm_t = 0; BLDY = 0; BLDCNT = 0; }
+    if (++storm_t >= sizeof flash) { storm_t = 0; dark_on = 1; dark_base(); }
 }
 static void wait_vblank(void)
 {
@@ -517,11 +534,79 @@ static const struct map *M(void) { return MAP(cur_map); }
 static u32 cell(u32 x, u32 y) { const struct map *m = M(); return (x < m->w && y < m->h) ? AT(m->cells)[y * m->w + x] : SOLID; }
 static const struct person *people(void) { return (const struct person *)AT(M()->people); }
 
+static PERSIST u32 gale_traded, glasses, react, react_species, gave_species;
+static int person_gone(u32 i)                    /* (GALE, once the sailor has traded it to you) */
+{
+    const struct person *p = &people()[i];
+    return gale_traded && cur_map == 0 && PK->nmaps > 1 && (p->role & 7) == 4 && ((p->role >> 3) & 7) == 7;
+}
 static const struct person *person_at(u32 x, u32 y)
 {
     for (u32 i = 0; i < M()->npeople; i++)
-        if (people()[i].x == x && people()[i].y == y) return &people()[i];
+        if (people()[i].x == x && people()[i].y == y && !person_gone(i)) return &people()[i];
     return 0;
+}
+
+/* the storm's things (with the real Pokemon Centre only): candles, lit while the power's out once you
+ * come back into a room, and a bucket catching a drip downstairs. Their pictures are the lobby's own,
+ * drawn here into OBJ tiles 704-719 (the summary's picture's, meanwhile), palette 15 */
+#define PROP_TILE 704
+struct prop { u8 map, x, y, kind; };                /* kind: 0 a candle, 1 the bucket */
+static const struct prop PROPS[] = {
+    { 0, 4, 3, 0 }, { 0, 9, 3, 0 }, { 0, 11, 6, 0 }, { 0, 13, 7, 1 },
+    { 1, 5, 3, 0 }, { 1, 9, 3, 0 }, { 1, 3, 7, 0 }, { 1, 8, 7, 0 },
+};
+static int prop_shown(const struct prop *q)
+{
+    return PK->nmaps > 1 && q->map == cur_map && (q->kind == 1 || (candles_lit && power_out));
+}
+static const struct prop *prop_at(u32 x, u32 y)
+{
+    for (u32 i = 0; i < sizeof PROPS / sizeof PROPS[0]; i++)
+        if (PROPS[i].x == x && PROPS[i].y == y && prop_shown(&PROPS[i])) return &PROPS[i];
+    return 0;
+}
+static void prop_px(u32 frame, u32 x, u32 y, u32 c)  /* a pixel of a 16 x 16 picture (four tiles, 1D) */
+{
+    volatile u16 *t = VRAM16(0x10000 + 32 * (PROP_TILE + 4 * frame + ((y >> 3) << 1) + (x >> 3))) + (y & 7) * 2 + ((x & 7) >> 2);
+    *t = (*t & ~(15 << ((x & 3) * 4))) | c << ((x & 3) * 4);
+}
+static void prop_rect(u32 frame, u32 x0, u32 y0, u32 x1, u32 y1, u32 c)
+{
+    for (u32 y = y0; y <= y1; y++) for (u32 x = x0; x <= x1; x++) prop_px(frame, x, y, c);
+}
+static void props_load(void)
+{
+    static const u16 PAL[11] = { 0, 0x6BDF, 0x4E7B, 0x13FF, 0x027F, 0x7FFF, 0x4A52, 0x294A, 0x7E8C, 0x7F57, 0x22DC };
+    for (u32 i = 0; i < 11; i++) PAL_OB_MEM[16 * 15 + i] = PAL[i];
+    volatile u16 *t = VRAM16(0x10000 + 32 * PROP_TILE);
+    for (u32 i = 0; i < 16 * 16; i++) t[i] = 0;
+    for (u32 f = 0; f < 2; f++) {                   /* a candle in its brass dish; its flame in two shapes */
+        prop_rect(f, 4, 13, 11, 13, 10); prop_rect(f, 5, 14, 10, 14, 10);
+        prop_rect(f, 6, 7, 8, 12, 1); prop_rect(f, 9, 7, 9, 12, 2); prop_px(f, 7, 6, 7);
+        prop_rect(f, 7, 4, 8, 5, 4); prop_px(f, 7 + f, 5, 5); prop_px(f, 8 - f, 3, 3); prop_px(f, 7 + f, 4, 3);
+    }
+    for (u32 f = 2; f < 4; f++) {                   /* a bucket under a drip: the drop falling, then a ripple */
+        prop_rect(f, 4, 6, 11, 6, 7); prop_px(f, 3, 7, 7); prop_px(f, 12, 7, 7);
+        prop_rect(f, 3, 8, 12, 8, 7); prop_rect(f, 4, 9, 11, 15, 6); prop_rect(f, 4, 9, 4, 15, 7);
+        prop_rect(f, 5, 9, 10, 9, 8);
+    }
+    prop_rect(2, 8, 0, 8, 2, 9);
+    prop_rect(3, 6, 9, 9, 9, 9);
+}
+
+static void draw_props(u32 slot)
+{
+    for (u32 i = 0; i < sizeof PROPS / sizeof PROPS[0] && slot < 128; i++) {
+        const struct prop *q = &PROPS[i];
+        if (!prop_shown(q)) continue;
+        u32 frame = q->kind * 2 + ((frame_no >> (q->kind ? 5 : 3)) & 1);
+        int x = q->x * 16 + (int)ox, y = q->y * 16 + (int)oy;
+        OAM16[slot * 4 + 0] = (y & 0xFF) | (q->kind ? 0 : 1 << 10);      /* (a candle: semi-transparent, so it glows) */
+        OAM16[slot * 4 + 1] = (x & 0x1FF) | 1 << 14;
+        OAM16[slot * 4 + 2] = (PROP_TILE + 4 * frame) | 2 << 10 | 15 << 12;
+        slot++;
+    }
 }
 
 /* one sprite in OAM: feet on the tile at pixel (x, y) of the screen */
@@ -551,9 +636,11 @@ static void draw_people_at(int pxl, int pyl, u32 walking)
     u32 n = M()->npeople, i;
     for (i = 0; i < n && i < 30; i++) {
         u32 f = npc_face[i];
+        if (person_gone(i)) { OAM16[(3 + i) * 4] = 0x200; continue; }
         put_obj(3 + i, people()[i].sprite, f == 3 ? 2 : f, f == 3 ? 0x1000 : 0, people()[i].x * 16 + ox, people()[i].y * 16 + oy);
     }
     for (i = 3 + i; i < 128; i++) OAM16[i * 4] = 0x200;                  /* the rest hidden */
+    draw_props(3 + (n < 30 ? n : 30));
 }
 
 static void draw_people(void) { draw_people_at(px * 16, py * 16, 0); }
@@ -599,11 +686,13 @@ static void show_map(u32 n)
                 sb[y * 32 + x] = (x < 2u * m->w && y < 2u * m->h) ? rd16(src + 2 * (y * 2 * m->w + x)) : 0;
     }
     camera(px * 16, py * 16);
+    if (PK->nmaps > 1) props_load();
     draw_people();
+    room_view = 1;
     DISPCNT &= ~0x0080;
 }
 
-static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y); }
+static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y) || prop_at(x, y); }
 
 /* the rooms' and people's tiles: kept packed (lobby_pack.py chunked), unpacked 8 KB at a time through the
  * icons' buffer straight into VRAM */
@@ -717,6 +806,24 @@ static char *item_name(char *o, u32 it) { return it == 0 ? cat(o, "None") : have
 #define OBJ_ICON_TILE 512                   /* OBJ tiles: people from 0, icons from 512 (16 each), a picture at 704 */
 #define OBJ_PIC_TILE  704
 static PERSIST int icon_chunk_loaded = -1;
+/* the storm's words: the visitors' (lines 0-5 downstairs, 6 upstairs, 7 GALE the WINGULL; each as the
+ * storm builds, during the power cut, and as it passes: STORY_TEXT 3 * who + stage) and the rest, in the
+ * pack (lobby_pack.py STORY_TEXT, DEFLATE-packed: they'd take 2 KB as they are) */
+enum { SX_SAILOR_HAPPY = 24, SX_SAILOR_OFFER = 25, SX_SAILOR_NO = 26, SX_TRADED = 27, SX_FOR_GALE = 28, SX_SAILOR_AFTER = 29, SX_GLASSES_THANKS = 30, SX_GLASSES_DELAYED = 31, SX_GLASSES_LOST = 32, SX_WAS_THAT = 33, SX_SENT_OFF = 34, SX_HEARD_BATTLE = 35, SX_MIXED = 36, SX_GIRL_CANDLES = 37, SX_CUT = 38, SX_LIGHTS_BACK = 39, SX_PASSED = 40, SX_BUCKET = 41, SX_CANDLE = 42, SX_GLASSES_FOUND = 43, SX_CANDLES_LIT = 44, SX_NURSE_PASSED = 45, SX_PC_OUT = 46, SX_DOORS_AFTER = 47, SX_WHICH_GIVE = 48 };
+static PERSIST char ts_buf[128];
+static const char *ts(u32 n)
+{
+    ts_buf[0] = 0;
+    if (!PKF(196)) return ts_buf;
+    u32 len = inflate_raw(AT(PKF(196)), ICONBUF, 8192);
+    icon_chunk_loaded = -1;
+    const u8 *t = ICONBUF, *end = ICONBUF + len;
+    while (n && t < end) { if (!*t++) n--; }
+    u32 k = 0;
+    while (t < end && *t && k < sizeof ts_buf - 1) ts_buf[k++] = (char)*t++;
+    ts_buf[k] = 0;
+    return ts_buf;
+}
 
 static void hide_menu_objs(void) { for (u32 i = 100; i < 128; i++) OAM16[i * 4] = 0x200; }
 static void hide_people(void) { for (u32 i = 0; i < 100; i++) OAM16[i * 4] = 0x200; }   /* (under a whole-screen menu) */
@@ -865,7 +972,7 @@ static void blank_screen(void)
 {
     DISPCNT = 0x0080;
     for (u32 a = 0x04000010; a < 0x04000020; a += 2) REG16(a) = 0;    /* no scroll */
-    BLDCNT = 0; BLDY = 0;
+    BLDCNT = 0; BLDY = 0; room_view = 0; dark_on = 0;
     hide_people(); hide_menu_objs(); text_off();
 }
 
@@ -1063,17 +1170,18 @@ static void party_load(const char *title, const u8 *mons, u32 n, u32 sel)
 /* the icons' animation (pokemon_icon.c sMonIconAnims, chosen by HP as SetMonIconAnimByHP does; the one
  * chosen also bobs, party_menu.c UpdateMonIconFrame_806DA0C): two frames, each shown its time and one more */
 static u8 ic_idx[6], ic_cnt[6], ic_anim[6];
-static const u8 *ic_second[6];
-#define IC_KEEP_TILE 800                              /* (each icon's first frame kept in spare OBJ tiles) */
+#define IC_KEEP_TILE 768                              /* (each icon's two frames kept in spare OBJ tiles: the battle's,
+                                                       * meanwhile; the second unpacked from the pack's own) */
+#define IC_TWO_TILE  864
 static void icon_frames_keep(u32 i, u32 species, u32 hp, u32 mx)
 {
     volatile u16 *a = VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * i)), *b = VRAM16(0x10000 + 32 * (IC_KEEP_TILE + 16 * i));
-    for (u32 k = 0; k < 256; k++) b[k] = a[k];
-    ic_second[i] = 0;
-    if (have_data() && PKF(188)) {
-        const u8 *t = AT(PKF(188));
-        for (u32 k = 0, n = rd32(t); k < n; k++)
-            if (rd16(t + 4 + 516 * k) == species) ic_second[i] = t + 8 + 516 * k;
+    volatile u16 *c = VRAM16(0x10000 + 32 * (IC_TWO_TILE + 16 * i));
+    for (u32 k = 0; k < 256; k++) b[k] = c[k] = a[k];
+    if (have_data() && PKF(188) && inflate_raw(AT(PKF(188)), ICONBUF, 8192)) {
+        icon_chunk_loaded = -1;
+        for (u32 k = 0, n = rd32(ICONBUF); k < n && k < 6; k++)
+            if (rd16(ICONBUF + 4 + 516 * k) == species) copy16(c, ICONBUF + 8 + 516 * k, 512);
     }
     u32 f = 0;                                        /* GetHPBarLevel: 48ths */
     while (f < 48 && (f + 1) * mx <= hp * 48) f++;
@@ -1087,8 +1195,8 @@ static void icon_tick(u32 i, int chosen, int y)
     if (ic_cnt[i]) { ic_cnt[i]--; return; }
     if (ic_idx[i] == 2) { ic_idx[i] = 0; return; }       /* (ANIMCMD_JUMP: a frame of its own) */
     volatile u16 *to = VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * i));
-    if (ic_idx[i] && ic_anim[i] != 4 && ic_second[i]) copy16(to, ic_second[i], 512);
-    else { volatile u16 *b = VRAM16(0x10000 + 32 * (IC_KEEP_TILE + 16 * i)); for (u32 k = 0; k < 256; k++) to[k] = b[k]; }
+    volatile u16 *from = VRAM16(0x10000 + 32 * ((ic_idx[i] && ic_anim[i] != 4 ? IC_TWO_TILE : IC_KEEP_TILE) + 16 * i));
+    for (u32 k = 0; k < 256; k++) to[k] = from[k];
     ic_cnt[i] = TIME[ic_anim[i]];
     ic_idx[i]++;
     if (chosen) OAM16[(100 + i) * 4] = (OAM16[(100 + i) * 4] & ~0xFF) | ((y + (ic_idx[i] & 1 ? -3 : 1)) & 0xFF);
@@ -1463,6 +1571,7 @@ static int game_summary(const u8 *m)
 static void use_pc_storage(void);
 static void use_pc(void)
 {
+    if (power_out) { say(ts(SX_PC_OUT)); return; }
     /* data/scripts/pc.inc: "booted up the PC.", "Which PC should be accessed?" (ScriptMenu_CreatePCMenu: its
      * window at (0, 0), 8 tiles of text; here SOMEONE'S PC and LOG OFF, the lobby having no PC of yours) */
     game_say(T_PC_BOOT, 0, "You booted up the PC.");
@@ -1567,6 +1676,7 @@ static void heal(void)                                 /* the nurse, in the game
     for (u32 f = 0; f < 100; f++) wait_vblank();         /* (the machine's little tune) */
     heal_party(PARTY, PARTY_COUNT);
     game_say(T_NURSE_THANKS, 0, "");
+    if (story_done & 4) say(ts(SX_NURSE_PASSED));
     game_say(T_NURSE_BYE, 0, "");
 }
 
@@ -1738,6 +1848,7 @@ static void record_corner(void)
     u32 bases = 0, first = 0xFF;
     for (u32 i = 0; i < 20; i++)
         if (r[0xA0 * i]) { if (first == 0xFF) first = i; bases++; }
+    react = 3;
     char msg[96], *o = cat(msg, "Records mixed! ");
     if (bases) {
         o = cat(o, "You saw ");
@@ -1757,12 +1868,14 @@ static void cable_club(void)
     if (pick < 0) { game_say(T_COME_AGAIN, 0, "Please come again."); return; }
     fresh_link_engines();
     cur_pick = pick;
+    { struct mon d; mon_read(PARTY + 100 * pick, &d); react_species = d.species; }
     shown_state = 0xFF;
     please_wait();
     link_run();
     clear_text();
     char msg[90], *o;
     if (traded) {
+        react = 1;
         o = cat(msg, "You received ");
         o = mon_name(o, PARTY + 100 * cur_pick);
         cat(o, "!\nTake good care of it.");
@@ -1965,7 +2078,7 @@ static const u8 *bpart(u32 k) { return AT(rd32((const u8 *)AT(PKF(184)) + 4 * k)
 #define HB_ELEM(n) (bpart(0) + 32 * (n))
 #define HB_BAR_TILE 256                              /* each position's bar sprite: 9 tiles */
 #define BACK_TILE 768                                /* our Pokemon's back pictures: 64 tiles each */
-static u8 hb_strip[7 * 64];
+static PERSIST u8 hb_strip[7 * 64];
 static u32 hb_x, hb_fg, hb_bg, hb_sh, hb_spacing;
 static void hb_px(u32 x, u32 y, u32 c)
 {
@@ -2456,6 +2569,7 @@ static void colosseum(void)
     if (!teams_seen) { say(colo_info(0) < 2 ? "The link was never made.\nCome back any time." : "No battle this time.\nCome back any time."); return; }
     /* the outcome as the game's battle engine sends it: from its own side (1 it won, 2 it lost, 3 a draw) */
     u32 outcome = colo_info(3);
+    react = 2;
     say(outcome == 2 ? "You won the battle!\nYour POK@MON are heroes." :
         outcome == 1 ? "You lost the battle...\nThe nurse downstairs can help." :
         outcome == 3 ? "The battle was a draw!\nWell matched." : "The battle is over.\nCome back any time.");
@@ -2464,25 +2578,91 @@ static void colosseum(void)
 /* ---------------------------------------------------------------- walking about */
 static void sealed_doors(void)
 {
-    say("Rain is lashing against the doors!\nNo one can go out in this storm.");
+    say(story_done & 4 ? ts(SX_DOORS_AFTER)
+                       : "Rain is lashing against the doors!\nNo one can go out in this storm.");
     face = FACE_UP;
     if (!blocked(px, py - 1)) { step_draw(px, py, px, py - 1); py--; }
     draw_people();
 }
 
-static void chat(u32 who)                            /* the visitors, sheltering from the storm */
+
+static void sailor(void)                             /* ISAAC: GALE hates storms; he'd swap it */
 {
-    static const char *const lines[8] = {
-        "No boats are leaving MOSSDEEP until\nthe sea calms down. Not one!",
-        "The SPACE CENTER called off today's\nlaunch. Winds like these...!",
-        "I've lived on MOSSDEEP all my life,\nbut I've never seen rain like this.",
-        "The thunder's so loud! I'm staying\nright here, next to the NURSE.",
-        "The NURSE says no one leaves until\nthe storm passes. Let's trade!",
-        "My boat's tied up down at the pier.\nI hope the waves don't take it...",
-        "Everyone's waiting out the storm in\nthe CABLE CLUB. Why not battle?",
-        "Listen to that wind howl!",
-    };
-    say(lines[who & 7]);
+    char line[90], *o;
+    if (gale_traded) {
+        o = cat(line, ts(SX_SAILOR_HAPPY));
+        o = species_name(o, gave_species); cat(o, "!");
+        say(line); return;
+    }
+    say(ts((story_done & 2) ? 2 : power_out ? 1 : 0));
+    say_pages(ts(SX_SAILOR_OFFER), 0);
+    if (!yes_no()) { say(ts(SX_SAILOR_NO)); return; }
+    int pick = choose_mon(ts(SX_WHICH_GIVE), PARTY, PARTY_COUNT, 0);
+    back_to_room();
+    if (pick < 0) { say(ts(SX_SAILOR_NO)); return; }
+    struct mon d; mon_read(PARTY + 100 * pick, &d); gave_species = d.species;
+    memcpy(PARTY + 100 * pick, AT(PKF(192)), 100);
+    gale_traded = 1;
+    draw_people();
+    o = cat(line, ts(SX_TRADED)); o = species_name(o, gave_species); cat(o, ts(SX_FOR_GALE));
+    say(line);
+    say(ts(SX_SAILOR_AFTER));
+}
+
+static void old_man(void)                            /* he can't find his glasses */
+{
+    if (glasses == 1) {
+        say(ts(SX_GLASSES_THANKS));
+        say(ts(SX_GLASSES_DELAYED));
+        glasses = 2; return;
+    }
+    say(ts(6 + ((story_done & 2) ? 2 : power_out ? 1 : 0)));
+    if (!glasses) say(ts(SX_GLASSES_LOST));
+}
+
+static void chat(u32 who)
+{
+    who &= 7;
+    if (react && who != 7) {                         /* (what you've been doing upstairs: the next one you talk to noticed) */
+        char line[90], *o;
+        if (react == 1) { o = cat(line, ts(SX_WAS_THAT)); o = species_name(o, react_species); cat(o, ts(SX_SENT_OFF)); }
+        else cat(line, react == 2 ? ts(SX_HEARD_BATTLE)
+                                  : ts(SX_MIXED));
+        react = 0;
+        say(line); return;
+    }
+    if (PK->nmaps > 1 && cur_map == 0) {
+        if (who == 0) { sailor(); return; }
+        if (who == 2) { old_man(); return; }
+    }
+    u32 st = (story_done & 2) ? 2 : power_out ? 1 : 0;
+    if (who == 3 && st == 1 && candles_lit) { say(ts(SX_GIRL_CANDLES)); return; }
+    say(ts(3 * who + st));
+}
+
+/* the storm's turns, between steps in the room */
+static void story_events(void)
+{
+    if ((!storm_on && !(story_done & 4)) || (story_done & 0x80)) return;   /* (not started; or held back: 0x80) */
+    if (!(story_done & 1) && story_t >= STORY_CUT) {
+        story_done |= 1;
+        storm_t = 1;                                     /* (a flash of lightning first) */
+        for (u32 f = 0; f < 24; f++) wait_vblank();
+        power_out = 1; candles_lit = 0; dark_base();
+        draw_people();
+        say(ts(SX_CUT));
+    }
+    if ((story_done & 1) && !(story_done & 2) && story_t >= STORY_EASE) {
+        story_done |= 2;
+        power_out = 0; candles_lit = 0; dark_base();
+        draw_people();
+        say(ts(SX_LIGHTS_BACK));
+    }
+    if ((story_done & 2) && !(story_done & 4) && story_t >= STORY_PASSED) {
+        story_done |= 4;
+        storm_on = 0;
+        say(ts(SX_PASSED));
+    }
 }
 
 static void interact(void)
@@ -2493,7 +2673,16 @@ static void interact(void)
     const struct person *who = person_at(fx, fy);
     if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
     if (!who && (cell(fx, fy) & PCELL)) { use_pc(); return; }
-    if (!who) return;
+    if (!who) {
+        const struct prop *q = prop_at(fx, fy);
+        if (q) say(q->kind ? ts(SX_BUCKET)
+                           : ts(SX_CANDLE));
+        else if (PK->nmaps > 1 && cur_map == 0 && fx == 13 && fy == 8 && !glasses) {
+            say(ts(SX_GLASSES_FOUND));
+            glasses = 1;
+        }
+        return;
+    }
     {   u32 i = who - people();                       /* (faceplayer: everyone turns to you, as in the game) */
         npc_face[i] = face == FACE_UP ? 0 : face == FACE_DOWN ? 1 : face == FACE_LEFT ? 3 : 2;
         draw_people(); }
@@ -2520,6 +2709,10 @@ static void after_step(void)
         if (w[i].x == px && w[i].y == py) {
             px = w[i].to_x; py = w[i].to_y; face = w[i].face;
             show_map(w[i].to_map);
+            if (power_out && PK->nmaps > 1 && !candles_lit) {
+                candles_lit = 1; draw_people();
+                say(ts(SX_CANDLES_LIT));
+            }
             return;
         }
     if (cell(px, py) & DOOR) sealed_doors();
@@ -2534,10 +2727,12 @@ __attribute__((noreturn)) void lobby_main(void)
     setup_screen();
     storm_on = 1;
     say("A storm has closed in over MOSSDEEP.\nEveryone must shelter indoors.");
+    story_t = 0;
     say(PK->nmaps > 1 ? "The CABLE CLUB is upstairs.\nTalk with A. START shows your team."
                       : "The CABLE CLUB is on the right.\nTalk: A. Your team: START.");
     for (;;) {
         wait_vblank();
+        story_events();
         u32 p = pressed(), k = keys_now();
         if (p & K_A) { interact(); lobby_phase = 0; draw_people(); continue; }
         if (p & K_START) { start_menu(); draw_people(); continue; }

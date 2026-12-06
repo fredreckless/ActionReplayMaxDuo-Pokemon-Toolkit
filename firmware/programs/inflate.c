@@ -147,7 +147,12 @@ static int dynamic(struct state *s)
 /* Raw DEFLATE (no zlib header) from src into dst; returns the bytes written, or 0 on an error. */
 u32 inflate_raw(const u8 *src, u8 *dst, u32 dst_max)
 {
+#ifdef INFLATE_STATE_PERSIST
+    static struct state s __attribute__((section(".persist")));   /* (the lobby: not among the link engines' variables
+                                                                    * it puts back between visits, so stored once) */
+#else
     static struct state s;
+#endif
     s.in = src; s.bitbuf = 0; s.bitcnt = 0; s.out = dst; s.outlen = 0; s.outmax = dst_max;
     int last, err;
     do {

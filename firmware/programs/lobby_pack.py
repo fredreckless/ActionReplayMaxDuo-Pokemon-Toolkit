@@ -45,9 +45,11 @@ The pack (all little-endian; offsets from the pack's start):
       off its elevation (440 bytes each), off the doubles' health boxes (gBattleWindowSmall2Gfx, Small3Gfx:
       raw DEFLATE, 2048 bytes each unpacked), off the team's back pictures: count, then 12 bytes each:
       species, shiny, y offset, 0, offset (LZ77 64 x 64), offset (palette)
-  188 the team's icons' second frames (the party screen's animation): count, then 516 bytes each: species
-      (u16), 0 (u16), the frame (32 x 32, 4bpp)
-  (the header is 192 bytes)
+  188 the team's icons' second frames (the party screen's animation), raw DEFLATE: count, then 516 bytes
+      each: species (u16), 0 (u16), the frame (32 x 32, 4bpp)
+  192 the storm's story: off the sailor's WINGULL, GALE (100 bytes, the game's party form: lobby_pack.gale())
+  196 off the storm's words (STORY_TEXT, raw DEFLATE: each ends with a 0)
+  (the header is 200 bytes)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
@@ -67,7 +69,7 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
     """bg_pals: 16 lists of 16 colours (15-bit); tiles: bytes (4bpp); obj_pals likewise; sprites: list of
     dict(tiles=bytes, palette, frames, width, height); maps: list of dict(w, h, layers=(top, mid, bottom)
     lists of u16, cells=bytes, people=[(x, y, sprite, role)], warps=[(x, y, to_map, to_x, to_y, facing)])."""
-    out = bytearray(192)
+    out = bytearray(200)
     def put(data):
         while len(out) % 4: out.append(0)
         at = len(out); out.extend(data); return at
@@ -112,6 +114,7 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
         o_pics = put(bytes(recs_p))
         struct.pack_into("<7I", out, 68, *offs)
         struct.pack_into("<IIII", out, 96, o_icon_index, o_icon_pi, o_icon_pals, o_pics)
+    struct.pack_into("<II", out, 192, put(gale()), put(deflate(b"".join(t.encode("latin-1") + b"\0" for t in STORY_TEXT))))
     o_box = put(struct.pack("<I", len(box)) + b"".join(box))
     struct.pack_into("<I", out, 112, o_box)
     if data and data.get("battle_strings"):
@@ -139,8 +142,8 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
                 put(b["small2"]), put(b["small3"]), o_backs]
         struct.pack_into("<I", out, 184, put(struct.pack("<7I", *offs)))
     if data and data.get("icon2"):
-        struct.pack_into("<I", out, 188, put(struct.pack("<I", len(data["icon2"])) +
-                                             b"".join(struct.pack("<HH", sp, 0) + fr for sp, fr in data["icon2"])))
+        struct.pack_into("<I", out, 188, put(deflate(struct.pack("<I", len(data["icon2"])) +
+                                             b"".join(struct.pack("<HH", sp, 0) + fr for sp, fr in data["icon2"]))))
     if data and data.get("down_arrow"):
         struct.pack_into("<I", out, 148, put(data["down_arrow"]))
     if data and data.get("small_font"):
@@ -258,9 +261,10 @@ ROM_TABLES = {
 # The storm: downstairs, the map's own visitors give way to ours, sheltering from it (pokeruby
 # include/constants/event_objects.h: the object graphics). (x, y, graphics, which lines in lobby.c's chat(),
 # facing: 0 down, 1 up, 2 left, 3 right). Upstairs, the map's own visitor gets lines 6.
-GFX_SAILOR, GFX_SCIENTIST, GFX_OLD_MAN, GFX_GIRL, GFX_WOMAN, GFX_FISHERMAN = 49, 46, 21, 8, 20, 50
+GFX_SAILOR, GFX_SCIENTIST, GFX_OLD_MAN, GFX_GIRL, GFX_WOMAN, GFX_FISHERMAN, GFX_WINGULL = 49, 46, 21, 8, 20, 50, 211
 STORM_VISITORS = [(13, 5, GFX_SAILOR, 0, 2), (3, 4, GFX_SCIENTIST, 1, 3), (9, 7, GFX_OLD_MAN, 2, 1),
-                  (2, 7, GFX_GIRL, 3, 1), (10, 4, GFX_WOMAN, 4, 2), (4, 8, GFX_FISHERMAN, 5, 1)]
+                  (2, 7, GFX_GIRL, 3, 1), (10, 4, GFX_WOMAN, 4, 2), (4, 8, GFX_FISHERMAN, 5, 1),
+                  (12, 5, GFX_WINGULL, 7, 3)]     # (the sailor's WINGULL, GALE, sheltering by him)
 GFX_BRENDAN, GFX_MAY, GFX_NURSE, GFX_TEALA = 0, 89, 58, 85
 # the game data for menus and the summary: gMonIconTable, gMonIconPaletteIndices, gMonIconPalettes, gSpeciesNames,
 # gMoveNames, gItems, gAbilityNames, gBaseStats, gNatureNames, gMonFrontPicTable, gMonPaletteTable, gBattleMoves
@@ -326,6 +330,81 @@ SCREEN_ADDRS = {
 # its 8 KB buffer and copies it into VRAM. Every one is 8 KB or less)
 SCREEN_RAW = {"gUnknown_083769D8": 77, "gUnknown_08376A25": 57, "gUnknown_08376A5E": 57, "gBattleTextboxTilemap": 0x1000,
               "gUnknown_08D1212C": 32, "gUnknown_08D1214C": 32}
+
+
+# The storm's words (lobby.c ts(): the visitors' first, 3 * who + stage, then lobby.c's ST_ order). In the
+# lobby's text: '\n' a new line, '\f' a new box, '@' an e with an accent
+STORY_TEXT = [
+    "No boats are leaving MOSSDEEP until\nthe sea calms down. Not one!",
+    "Lights out, and the wind howling...\nGALE hates storms, poor thing.",
+    "The wind's dropping. The ferry might\nsail tonight after all!",
+    "The SPACE CENTER called off today's\nlaunch. Winds like these...!",
+    "The power's out across the island!\nThe SPACE CENTER is on its backup.",
+    "The pressure's rising. Good! The\nlaunch is only put off, not lost.",
+    "I've lived on MOSSDEEP all my life,\nbut I've never seen rain like this.",
+    "When I was a boy, they said storms\nlike this rose from the deep sea.",
+    "Hear that? The rain's easing. The old\nlegends can sleep a while longer.",
+    "The thunder's so loud! I'm staying\nright here, next to the NURSE.",
+    "It's so dark! I'm not moving an inch\nuntil the lights come back on!",
+    "Is it over? The thunder sounds\nmuch further away now.",
+    "The NURSE says no one leaves until\nthe storm passes. Let's trade!",
+    "The CABLE CLUB still works in the\ndark. Fancy a trade by candlelight?",
+    "Nearly over! One more trade before\nthe doors open?",
+    "My boat's tied up down at the pier.\nI hope the waves don't take it...",
+    "The roof's dripping again. Someone\nput a bucket under it, at least.",
+    "The sea's settling down, I reckon.\nMy boat'll be fine.",
+    "Everyone's waiting out the storm in\nthe CABLE CLUB. Why not battle?",
+    "The lights went out right in the\nmiddle of my battle! I still won.",
+    "The storm's moving off. One last\nbattle before it's gone?",
+    "GALE: Pihyoo...\nIt's huddled against the sailor.",
+    "GALE: Pihyo...\nIt's tucked its head under a wing.",
+    "GALE: Pihyoo!\nIt's ruffling its feathers dry.",
+    "GALE looks happier with you already.\nI'll take good care of your ",   # SAILOR_HAPPY
+    "GALE gets so scared in storms.\fWould you take it somewhere calmer?\nI'd swap it for one of yours.",   # SAILOR_OFFER
+    "I understand. GALE and I will\nwait it out together.",   # SAILOR_NO
+    "You traded your ",   # TRADED
+    " for GALE!",   # FOR_GALE
+    "Look after GALE for me. It's braver\nthan it looks, once the sun's out.",   # SAILOR_AFTER
+    "My glasses! Bless you, young one.\nNow, the ferry timetable says...",   # GLASSES_THANKS
+    "...DELAYED. Well, I could have\ntold you that without my glasses!",   # GLASSES_DELAYED
+    "Oh dear, I've put my glasses down\nsomewhere. I can't read a thing.",   # GLASSES_LOST
+    "Was that a ",   # WAS_THAT
+    " you sent off?\nI hope it likes its new home!",   # SENT_OFF
+    "I heard a rumble upstairs. Thunder,\nor was that your battle?",   # HEARD_BATTLE
+    "Mixing records? Maybe someone's\nSECRET BASE has a drier roof!",   # MIXED
+    "Someone lit candles. It's still\nspooky, but I feel braver now.",   # GIRL_CANDLES
+    "CRACK! Lightning struck nearby,\nand all the lights went out!",   # CUT
+    "The lights flicker back on!\nThe thunder is further away now.",   # LIGHTS_BACK
+    "The rain has stopped. The storm\nhas passed over MOSSDEEP!",   # PASSED
+    "Plink... plink... Rain from the roof\nis dripping into a bucket.",   # BUCKET
+    "A candle flickers. Someone lit it\nwhile the power's out.",   # CANDLE
+    "There's a pair of glasses in the\nplant pot! Someone must have lost them.",   # GLASSES_FOUND
+    "Someone has lit candles while\nyou were away.",   # CANDLES_LIT
+    "The storm has passed. The ferry will\nrun again soon, they say.",   # NURSE_PASSED
+    "The PC won't turn on.\nThe power's out!",   # PC_OUT
+    "The rain has stopped, but the doors stay\nshut until the harbor is cleared.",   # DOORS_AFTER
+    "Which POK@MON will you give?",   # WHICH_GIVE
+]
+
+
+def gale():
+    """The sailor's WINGULL, nicknamed GALE, for the trade he offers during the storm: made here, not read
+    from any game (Lv 20, met at Mossdeep, a POKe BALL, OT ISAAC; its party fields worked out as the game
+    does, duo_events.pk3_party_form)."""
+    import duo_events as E
+    text = lambda t, n: bytes(0xBB + ord(c) - 65 for c in t).ljust(n, b"\xff")
+    pid, tid, sid = 0x5A1C0E27, 51309, 22717
+    g = struct.pack("<HHIBBH", 309, 0, E.pk3_exp_for_level(0, 20), 0, 70, 0)          # WINGULL; exp; friendship
+    a = struct.pack("<4H4B", 45, 55, 48, 0, 40, 25, 20, 0)                              # GROWL, WATER GUN, SUPERSONIC
+    e = bytes(12)
+    ivs = 18 | 22 << 5 | 15 << 10 | 25 << 15 | 20 << 20 | 17 << 25
+    m = struct.pack("<BBHII", 0, 13, 20 | 2 << 7 | 4 << 11, ivs, 0)                     # MOSSDEEP, Lv 20, RUBY, POKe BALL
+    blocks = g + a + e + m
+    head = struct.pack("<II", pid, tid | sid << 16) + text("GALE", 10) + bytes([2, 0x02]) + text("ISAAC", 7) + b"\x00"
+    head += struct.pack("<HH", sum(struct.unpack("<24H", blocks)) & 0xFFFF, 0)
+    pk3 = head + blocks
+    assert len(pk3) == 80
+    return E.pk3_party_form(pk3)
 
 
 def chunked(tiles):
