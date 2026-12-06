@@ -217,7 +217,7 @@ A trade is one for one. **Whatever you give is kept** as a `.pk3` in a `received
 
 ## A Pokémon Centre you can't leave
 
-`lobby.py` builds a small program of our own for a GBA with **no cartridge**: the DUO sends it over the link cable, and that GBA wakes up in Mossdeep's Pokémon Centre with a storm outside, so no one can leave. It speaks with Ruby's own words and draws Ruby's own menus, party screen and battle screen from your ROM. Its nurse heals your team, and upstairs its Cable Club has all three rooms (the Trade Center, the Record Corner and the Colosseum, single or double battles) to play with English Ruby or Sapphire on the other GBA, over the same cable. The team is the `.pk3` files you choose when you build it. It's sent packed (about 112 KB instead of 211) and unpacks itself on the GBA.
+`lobby.py` builds a small program of our own for a GBA with **no cartridge**: the DUO sends it over the link cable, and that GBA wakes up in Mossdeep's Pokémon Centre with a storm outside, so no one can leave. It speaks with Ruby's own words and draws Ruby's own menus, party screen and battle screen from your ROM. Its nurse heals your team, and upstairs its Cable Club has all three rooms (the Trade Center, the Record Corner and the Colosseum, single or double battles) to play with English Ruby or Sapphire on the other GBA, over the same cable. The team is the `.pk3` files you choose when you build it. It's sent packed (about 133 KB instead of 210) and unpacks itself on the GBA.
 
 ```
 python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba --send

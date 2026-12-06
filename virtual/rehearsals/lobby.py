@@ -279,8 +279,9 @@ try:
                 t = v.read("partner", p.gObjectEvents, 16 * 0x24)
                 for i in range(16):
                     if t[i*0x24] & 1 and t[i*0x24+8] == 0xFF: return struct.unpack_from("<hh", t, i*0x24+0x10)
-            for _ in range(20):                                 # back to the Trade Center's attendant: (7,4) + 7
+            for _ in range(40):                                 # back to the Trade Center's attendant: (7,4) + 7
                 c = ppos()
+                if c is None: run(30); continue                 # (Ruby still warping out of the room: no player yet)
                 if c == (14, 11): break
                 d = "LEFT" if c[0] > 14 else "RIGHT" if c[0] < 14 else "UP" if c[1] > 11 else "DOWN"
                 rpress(d, 20, 10)

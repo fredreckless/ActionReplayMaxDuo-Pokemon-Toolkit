@@ -196,9 +196,10 @@ static u32 code_of(char c)                  /* ASCII to the game's character cod
 }
 
 static u32 ink_c = INK, shade_c = SHADOW;   /* the colours glyphs are drawn in (the text palette's) */
+static u32 small_font;                      /* 1: the game's small font (font 4: the party screen's) */
 static void glyph(u32 x, u32 y, u32 code)   /* draw one glyph with its top left at pixel (x, y) */
 {
-    const u8 *g = AT(PKF(48)) + 32 * code;
+    const u8 *g = AT(PKF(small_font ? 136 : 48)) + 32 * code;
     for (u32 row = 0; row < 16; row++) {
         u32 bits = g[2 * row] | g[2 * row + 1] << 8, py = y + row;
         if (!bits) continue;
@@ -212,7 +213,18 @@ static void glyph(u32 x, u32 y, u32 code)   /* draw one glyph with its top left 
     }
 }
 
-static u32 width_of(u32 code) { return AT(PKF(52))[code]; }
+static u32 width_of(u32 code) { return AT(PKF(small_font ? 140 : 52))[code]; }
+
+/* the summary screen's text colours (its sSummaryScreenTextColors: an id to a colour and a shadow, in
+ * palette 13); id 1 puts back the window's own (15 on 10) */
+static int have_data(void);
+static void text_colour(u32 id)
+{
+    if (id == 1 || !have_data() || !PKF(152)) { ink_c = 15; shade_c = 10; return; }
+    const u8 *t = AT(PKF(152));
+    for (u32 i = 0; i < 8; i++)
+        if (t[4 * i] == id || t[4 * i] == 0xFF) { ink_c = t[4 * i + 1]; shade_c = t[4 * i + 3]; return; }
+}
 
 static void draw_str(u32 x0, u32 y, const char *s)
 {
@@ -223,6 +235,7 @@ static void draw_str(u32 x0, u32 y, const char *s)
         if (*s == '\t') { u32 t = 48; while (x0 + t <= x) t += 48; x = x0 + t; continue; }   /* (no divide) */
         if (*s == '\x02') { if (!*++s) break; x = x0 + (u8)*s; continue; }   /* (the game's CLEAR_TO) */
         if (*s == '\x03') { if (!*++s) break; x += (u8)*s; continue; }        /* (its CLEAR and SKIP) */
+        if (*s == '\x04') { if (!*++s) break; text_colour((u8)*s); continue; }  /* (the summary's colours) */
         if (*s == '\x01') { c = (u8)*++s; if (!*s) break; }
         else c = code_of(*s);
         glyph(x, y, c);
@@ -236,6 +249,7 @@ static u32 str_width(const char *s)             /* a line's width in pixels (to 
     for (; *s && *s != '\n' && *s != '\f'; s++) {
         if (*s == '\x02') { if (!*++s) break; x = (u8)*s; continue; }
         if (*s == '\x03') { if (!*++s) break; x += (u8)*s; continue; }
+        if (*s == '\x04') { if (!*++s) break; continue; }
         u32 c = *s == '\x01' ? (u8)*++s : code_of(*s);
         if (!*s) break;
         x += width_of(c);
@@ -265,13 +279,14 @@ static void cursor_box(u32 x0, u32 y0, u32 x1, u32 y1)
 {
     volatile u16 *t = VRAM16(0x10000 + 32 * CURSOR_TILE);
     for (u32 i = 0; i < 64 * 16; i++) t[i] = 0;
-    PAL_OB_MEM[16 * 11 + 1] = 0x001F;
+    PAL_OB_MEM[16 * 11 + 1] = 0x2D9F;                    /* (the game's cursor red) */
     u32 w = x1 - x0 + 1, h = y1 - y0 + 1;
     if (w > 128) w = 128;
     if (h > 32) h = 32;
     for (u32 y = 0; y < h; y++)
         for (u32 x = 0; x < w; x++) {
             if (y && y + 1 < h && x && x + 1 < w) continue;
+            if ((!y || y + 1 == h) && (!x || x + 1 == w)) continue;      /* (its corners rounded off) */
             u32 k = x >> 6, lx = x & 63, tile = k * 32 + (y >> 3) * 8 + (lx >> 3);
             volatile u16 *px = t + 16 * tile + (y & 7) * 2 + ((lx & 7) >> 2);
             *px |= 1 << ((lx & 3) * 4);
@@ -285,13 +300,33 @@ static void cursor_box(u32 x0, u32 y0, u32 x1, u32 y1)
 }
 static void cursor_off(void) { OAM16[0] = 0x200; OAM16[4] = 0x200; }
 
-static void more_arrow(u32 x, u32 y)            /* the red arrow at the end of a box that waits for A */
+/* the red arrow at the end of a box that waits for A: the game's own (text.c DrawDownArrow), right after the
+ * text, bobbing through its four frames every 6 frames; a plain one without the ROM */
+static int have_data(void);
+static void more_arrow_frame(u32 x, u32 y, u32 f)
 {
-    for (u32 r = 0; r < 4; r++)
-        for (u32 c = r; c < 7 - r; c++) pixel(x + c, y + r, RED);
+    if (!have_data() || !PKF(148)) {
+        for (u32 r = 0; r < 4; r++) for (u32 c = r; c < 7 - r; c++) pixel(x + c, y + 6 + r, RED);
+        return;
+    }
+    const u8 *t = AT(PKF(148)) + 64 * (f & 3);
+    for (u32 row = 0; row < 16; row++)
+        for (u32 col = 0; col < 8; col++) {
+            u32 v = (t[32 * (row >> 3) + 4 * (row & 7) + (col >> 1)] >> (4 * (col & 1))) & 15;
+            pixel(x + col, y + row, v ? v : PAPER);
+        }
+}
+static void wait_a_arrow(u32 x, u32 y)
+{
+    for (u32 wait = 0, frame = 0;; ) {
+        if (!wait) more_arrow_frame(x, y, frame++);
+        if (++wait == 6) wait = 0;
+        wait_vblank();
+        if (pressed() & (K_A | K_B)) return;
+    }
 }
 
-static void say_lines(const char *s) { frame_dlg(); draw_str(18, 120, s); }
+static void say_lines(const char *s) { frame_dlg(); draw_str(16, 120, s); }
 static void wait_a(void);
 
 /* A message in the dialogue box as the game shows it: two lines at a time, scrolling a line at a time
@@ -316,11 +351,10 @@ static void say_pages(const char *s, int last_waits)
             *o = 0;
             say_lines(two);
             u32 last = i + 2 >= n;
-            if (!last || more_boxes || last_waits) {
+            if (!last || more_boxes) {                 /* (more to come: the arrow) */
                 u32 k = (i + 1 < n) ? i + 1 : i;
-                more_arrow(18 + str_width(line[k]) + 2, 120 + 16 * (k - i) + 6);
-                wait_a();
-            }
+                wait_a_arrow(16 + str_width(line[k]), 120 + 16 * (k - i));
+            } else if (last_waits) wait_a();            /* (the last box: the game waits without one) */
             if (last) break;
         }
     }
@@ -382,11 +416,34 @@ static char *gconv(char *o, char *end, const u8 *s, const char *var)
     return o;
 }
 
-static char *gword(char *o, u32 id, const char *fallback)       /* a menu word: the game's, or ours */
+static char *gword_n(char *o, u32 n, u32 id, const char *fallback)   /* the game's words, or ours, in n bytes */
 {
     const u8 *g = gtext(id);
-    if (g) return gconv(o, o + 47, g, 0);
+    if (g) return gconv(o, o + n - 1, g, 0);
     return cat(o, fallback);
+}
+static char *gword(char *o, u32 id, const char *fallback) { return gword_n(o, 48, id, fallback); }
+
+/* a script menu (script_menu.c DrawMultichoiceMenu): its window at (left, top), as wide as its widest
+ * choice, the choices a line apart, the red outline on one. Returns the choice, or -1 for B */
+static int multichoice(u32 left, u32 top, const char items[][48], u32 n)
+{
+    u32 w = 0;
+    for (u32 i = 0; i < n; i++) { u32 t = (str_width(items[i]) + 7) >> 3; if (t > w) w = t; }
+    u32 right = left + w + 1;
+    if (right > 29) { left -= right - 29; right = 29; }
+    frame_std(left, top, right, top + 2 * n + 1);
+    for (u32 i = 0; i < n; i++) draw_str(8 * (left + 1), 8 * (top + 1 + 2 * i), items[i]);
+    u32 sel = 0;
+    for (;;) {
+        cursor_box(8 * (left + 1) - 1, 8 * (top + 1 + 2 * sel), 8 * right, 8 * (top + 1 + 2 * sel) + 15);
+        wait_vblank();
+        u32 p = pressed();
+        if (p & K_UP) sel = sel ? sel - 1 : n - 1;
+        if (p & K_DOWN) sel = sel + 1 < n ? sel + 1 : 0;
+        if (p & K_A) { cursor_off(); text_off(); return sel; }
+        if (p & K_B) { cursor_off(); text_off(); return -1; }
+    }
 }
 
 static void game_say(u32 id, const char *var, const char *fallback)
@@ -405,10 +462,10 @@ static int yes_no(void)
     char y[48], n[48];
     gword(y, T_YES, "YES"); gword(n, T_NO, "NO");
     frame_std(20, 8, 26, 13);
-    draw_str(176, 72, y); draw_str(176, 88, n);
+    draw_str(168, 72, y); draw_str(168, 88, n);           /* (InitYesNoMenu: the words at left + 1) */
     u32 sel = 0;
     for (;;) {
-        cursor_box(164, 71 + 16 * sel, 210, 86 + 16 * sel);
+        cursor_box(167, 72 + 16 * sel, 208, 87 + 16 * sel);
         wait_vblank();
         u32 p = pressed();
         if (p & (K_UP | K_DOWN)) sel ^= 1;
@@ -501,12 +558,30 @@ static void draw_people_at(int pxl, int pyl, u32 walking)
 
 static void draw_people(void) { draw_people_at(px * 16, py * 16, 0); }
 
+/* the camera, as the game's follows its player: the player always at the same place on the screen (the
+ * tile at (112, 72)); the room scrolls round them */
+static void camera(int cx, int cy)                               /* (cx, cy: the player's place, in pixels) */
+{
+    ox = (u32)(112 - cx); oy = (u32)(72 - cy);
+    for (u32 b = 1; b <= 3; b++) { BGHOFS(b) = (u16)(0 - ox); BGVOFS(b) = (u16)(0 - oy); }
+    /* beyond the room, black as in the game: window 0 shows the room's layers only over the room (a
+     * background wraps round at 256 pixels and would show the room again) */
+    int l = (int)ox, t = (int)oy, r = l + 16 * M()->w, b = t + 16 * M()->h;
+    l = l < 0 ? 0 : l > 240 ? 240 : l; r = r < 0 ? 0 : r > 240 ? 240 : r;
+    t = t < 0 ? 0 : t > 160 ? 160 : t; b = b < 0 ? 0 : b > 160 ? 160 : b;
+    REG16(0x04000040) = l << 8 | r; REG16(0x04000044) = t << 8 | b;
+    REG16(0x04000048) = 0x003F;                                  /* inside: everything */
+    REG16(0x0400004A) = 0x0031;                                  /* outside: the text, people, blending */
+}
+
 static void step_draw(u32 fx, u32 fy, u32 tx, u32 ty)          /* 8 frames from one tile to the next */
 {
     int sx = ((int)tx - (int)fx) * 2, sy = ((int)ty - (int)fy) * 2;       /* 2 pixels a frame */
     for (u32 f = 1; f <= 8; f++) {
         wait_vblank();
-        draw_people_at(fx * 16 + sx * (int)f, fy * 16 + sy * (int)f, f < 5 ? 1 : 2);
+        int cx = fx * 16 + sx * (int)f, cy = fy * 16 + sy * (int)f;
+        camera(cx, cy);
+        draw_people_at(cx, cy, f < 5 ? 1 : 2);
     }
 }
 
@@ -523,13 +598,26 @@ static void show_map(u32 n)
             for (u32 x = 0; x < 32; x++)
                 sb[y * 32 + x] = (x < 2u * m->w && y < 2u * m->h) ? rd16(src + 2 * (y * 2 * m->w + x)) : 0;
     }
-    ox = (240 - 16 * m->w) >> 1; oy = (160 - 16 * m->h) >> 1;    /* the room in the middle of the screen */
-    for (u32 b = 1; b <= 3; b++) { BGHOFS(b) = (u16)(0 - ox); BGVOFS(b) = (u16)(0 - oy); }
+    camera(px * 16, py * 16);
     draw_people();
     DISPCNT &= ~0x0080;
 }
 
 static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y); }
+
+/* the rooms' and people's tiles: kept packed (lobby_pack.py chunked), unpacked 8 KB at a time through the
+ * icons' buffer straight into VRAM */
+extern u32 inflate_raw(const u8 *, u8 *, u32);
+static PERSIST int icon_chunk_loaded;
+static void tiles_to(volatile u16 *dst, u32 table_off)
+{
+    const u8 *t = AT(table_off);
+    for (u32 i = 0, n = rd32(t); i < n; i++) {
+        u32 got = inflate_raw(t + rd32(t + 4 + 4 * i), ICONBUF, 8192);
+        copy16(dst + 4096 * i, ICONBUF, (got + 1) & ~1u);
+    }
+    icon_chunk_loaded = -1;
+}
 
 static void setup_screen(void)
 {
@@ -539,9 +627,9 @@ static void setup_screen(void)
     copy16(PAL_BG_MEM, AT(PK->bgpal), 512);
     copy16(PAL_BG_MEM + 16 * 14, AT(PKF(60)), 64);   /* the text's palettes: 14, 15 */
     copy16(PAL_OB_MEM, AT(PK->objpal), 512);
-    copy16(VRAM16(0), AT(PK->tiles), PK->ntiles * 32);
+    tiles_to(VRAM16(0), PK->tiles);
     copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FRAME9), AT(PKF(56)), 23 * 32);
-    copy16(VRAM16(0x10000), AT(PK->objtiles), PK->nobjtiles * 32);
+    tiles_to(VRAM16(0x10000), PK->objtiles);
     clear_text();
     BG0CNT = TEXT_CB << 2 | TEXT_SB << 8 | 0;                    /* the text: priority 0 */
     BG1CNT = 0 << 2 | 28 << 8 | 1;                               /* the rooms' top layer: above people */
@@ -549,7 +637,7 @@ static void setup_screen(void)
     BG3CNT = 0 << 2 | 30 << 8 | 3;                               /* bottom */
     px = PK->start_x; py = PK->start_y; face = PK->start_face;
     show_map(PK->start_map);
-    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040; /* mode 0, BG0-3, OBJ, 1D */
+    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040 | 0x2000; /* mode 0, BG0-3, OBJ, 1D; window 0 */
 }
 
 /* ---------------------------------------------------------------- menus */
@@ -684,8 +772,10 @@ static int show_picture(u32 species, u32 shiny, int x, int y)  /* the front pict
 static void load_icon_palettes(void) { if (have_data()) copy16(PAL_OB_MEM + 16 * 12, AT(PKF(104)), 96); }
 
 /* ---------------------------------------------------------------- the summary */
+static int game_summary(const u8 *m);
 static void summary(const u8 *m)
 {
+    if (game_summary(m)) return;                     /* (the game's own screen, when the ROM gave it) */
     static const char *const STAT[6] = { "HP", "ATTACK", "DEFENSE", "SP. ATK", "SP. DEF", "SPEED" };
     static const u8 STAT_AT[6] = { 0x58, 0x5A, 0x5C, 0x60, 0x62, 0x5E };     /* (max HP; HP itself is 0x56) */
     struct mon d; mon_read(m, &d);
@@ -747,7 +837,8 @@ static void summary(const u8 *m)
  * order), LZ77-packed: the BIOS unpacks each straight into VRAM. While one of these screens is up the room
  * isn't, so they borrow its tiles and maps; restore_room() puts the room back. */
 enum { S_PARTY_GFX, S_PARTY_PAL, S_PARTY_MAP, S_HPBAR, S_BOX_BIG, S_BOX_SMALL, S_BOX_EMPTY, S_TB_TILES, S_TB_MAP,
-       S_TB_PAL, S_BG_TILES, S_BG_MAP, S_BG_PAL, S_HB_LARGE, S_HB_SMALL, S_HB_PAL, S_HPBAR_PAL };
+       S_TB_PAL, S_BG_TILES, S_BG_MAP, S_BG_PAL, S_HB_LARGE, S_HB_SMALL, S_HB_PAL, S_HPBAR_PAL,
+       S_ORDER_GFX, S_STATUS_GFX, S_STATUS_PAL };
 static int have_screens(void) { return have_data() && PKF(128); }
 static const u8 *scr(u32 i) { const u8 *t = AT(PKF(128)); return AT(rd32(t + 4 + 4 * i)); }
 extern u32 inflate_raw(const u8 *, u8 *, u32);
@@ -785,15 +876,15 @@ static void restore_room(void)                         /* back from a whole-scre
     blank_screen();
     copy16(PAL_BG_MEM, AT(PK->bgpal), 512);
     copy16(PAL_BG_MEM + 16 * 14, AT(PKF(60)), 64);
-    copy16(VRAM16(0), AT(PK->tiles), PK->ntiles * 32);
-    copy16(VRAM16(0x10000), AT(PK->objtiles), PK->nobjtiles * 32);     /* (the battle borrowed the people's) */
+    tiles_to(VRAM16(0), PK->tiles);
+    tiles_to(VRAM16(0x10000), PK->objtiles);                          /* (the battle borrowed the people's) */
     copy16(PAL_OB_MEM, AT(PK->objpal), 512);
     BG0CNT = TEXT_CB << 2 | TEXT_SB << 8 | 0;
     BG1CNT = 0 << 2 | 28 << 8 | 1; BG2CNT = 0 << 2 | 29 << 8 | 2; BG3CNT = 0 << 2 | 30 << 8 | 3;
     show_map(cur_map);
     for (u32 i = 0; i < 32; i++) npc_face[i] = faces[i];
     draw_people();
-    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040;
+    DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040 | 0x2000;
 }
 
 /* the text palette for writing on the game's screens (13): white with a grey shadow, as the game's party
@@ -803,7 +894,7 @@ static void restore_room(void)                         /* back from a whole-scre
 static void screen_text_palette(void)
 {
     volatile u16 *p = PAL_BG_MEM + 16 * 13;
-    p[1] = 0x7FFF; p[8] = 0x35AD; p[2] = 0x2108; p[3] = 0x2BEE; p[4] = 0x0B7F; p[5] = 0x10DF; p[6] = 0x7BDE; p[7] = 0x4210;
+    p[1] = 0x7FFF; p[8] = 0x2529; p[2] = 0x2108; p[3] = 0x2BEE; p[4] = 0x0B7F; p[5] = 0x10DF; p[6] = 0x7BDE; p[7] = 0x4210;
 }
 static void white_text(void) { ink_c = WHITE_INK; shade_c = WHITE_SHADE; }
 static void dark_text(void) { ink_c = INK; shade_c = SHADOW; }
@@ -829,9 +920,9 @@ static void hp_tiles(volatile u16 *at, int hp, int max)
     u32 w = 0; int h = hp < 0 ? 0 : hp;
     for (u32 k = 0; k < 48; k++) if ((int)(k * max) < h * 48) w = k + 1;
     u32 pal = w > 24 ? 4 : w > 9 ? 5 : 6;
-    at[0] = (0x300 + 9) | 3 << 12; at[1] = (0x300 + 10) | 3 << 12;
-    for (u32 j = 0; j < 6; j++) { u32 f = w > 8 * j ? w - 8 * j : 0; at[2 + j] = (0x300 + (f > 8 ? 8 : f)) | pal << 12; }
-    at[8] = (0x300 + 11) | pal << 12;
+    at[0] = 0x3109; at[1] = 0x310A;                    /* (party_menu.c PartyMenuDoDrawHPBar: these very entries) */
+    for (u32 j = 0; j < 6; j++) { u32 f = w > 8 * j ? w - 8 * j : 0; at[2 + j] = (0x100 + (f > 8 ? 8 : f)) | pal << 12; }
+    at[8] = 0x310B;
 }
 
 static char *lv_num(char *o, u32 lv) { *o++ = '\x01'; *o++ = 0x34; return num(o, lv); }   /* (the game's "Lv" mark) */
@@ -863,44 +954,105 @@ static void party_cancel(u32 lit)
 }
 static void party_message(const char *title)
 {
-    frame_std(0, 16, 22, 19);
+    frame_std(0, 16, 23, 19);
     draw_str(8, 136, title);
 }
+/* party_menu.c's places for the standard layout: PartyMonTextSettings (where each one's text sprites go,
+ * in tiles), gUnknown_08376738 (its "Lv" or status, and its gender), gUnknown_08376858 (its HP bar),
+ * gUnknown_08376678 (its icon's centre) */
+static const u8 PM_TEXT[6][2] = { { 1, 4 }, { 12, 1 }, { 12, 4 }, { 12, 7 }, { 12, 10 }, { 12, 13 } };
+static const u8 PM_LV[6][2] = { { 6, 5 }, { 17, 2 }, { 17, 5 }, { 17, 8 }, { 17, 11 }, { 17, 14 } };
+static const u8 PM_ICON[6][2] = { { 16, 40 }, { 104, 18 }, { 104, 42 }, { 104, 66 }, { 104, 90 }, { 104, 114 } };
+
+static u32 gender_of(const u8 *m, u32 species)       /* 0 male, 1 female, 2 neither (GetMonGender) */
+{
+    if (!have_data() || !PKF(144) || species >= 412) return 2;
+    u32 ratio = AT(PKF(144))[species];
+    if (ratio == 255) return 2;
+    if (ratio == 254) return 1;
+    if (ratio == 0) return 0;
+    return (rd32(m) & 0xFF) < ratio ? 1 : 0;
+}
+
+static u32 status_of(const u8 *m)                    /* GetMonStatusAndPokerus: 0, or 1 PSN .. 5 BRN, 7 FNT */
+{
+    if (!rd16(m + 0x56)) return 7;
+    u32 st = rd32(m + 0x50);
+    if (st & 0x88) return 1;
+    if (st & 0x40) return 2;
+    if (st & 0x07) return 3;
+    if (st & 0x20) return 4;
+    if (st & 0x10) return 5;
+    return 0;
+}
+
+/* a number as party_menu.c lines it up (menu.c AlignInt1, type 1): its right edge at `edge` */
+static char *num_to(char *o, u32 v, u32 edge)
+{
+    char d[8]; num(d, v);
+    u32 w = str_width(d);                              /* (in the font being drawn with) */
+    if (edge > w) { *o++ = '\x02'; *o++ = edge - w; }
+    return cat(o, d);
+}
+
 static void party_load(const char *title, const u8 *mons, u32 n, u32 sel)
 {
     blank_screen();
+    /* LoadPartyMenuGraphics: the background, its boxes' tiles and palettes at 0x0000; the HP bar, "Lv" and
+     * genders, and the status icons in the second character block (0x6000, 0x6180, 0x7180) */
     lz_vram(S_PARTY_GFX, VRAM16(0));
     lz_vram(S_PARTY_MAP, VRAM16(0x3800));
     lz_vram(S_PARTY_PAL, PAL_BG_MEM);
     lz_vram(S_HPBAR, VRAM16(0x6000));
+    lz_vram(S_ORDER_GFX, VRAM16(0x6180));
+    lz_vram(S_STATUS_GFX, VRAM16(0x7180));
+    lz_vram(S_STATUS_PAL, PAL_BG_MEM + 16 * 11);
     for (u32 k = 0; k < 3; k++) lz_ram(S_BOX_BIG + k, boxlay[k]);
-    for (u32 i = 0; i < 0x400; i++) { VRAM16(0x3000)[i] = 0; VRAM16(26 * 0x800)[i] = 0; }
+    for (u32 i = 0; i < 0x400; i++) { VRAM16(0x3000)[i] = 0; VRAM16(0xF000)[i] = 0; }
     screen_text_palette();
     load_icon_palettes();
-    BG3CNT = 0 << 2 | 7 << 8 | 3; BG2CNT = 0 << 2 | 6 << 8 | 2; BG1CNT = 0 << 2 | 26 << 8 | 1;
+    /* (the game's BG1 and BG3: the background and the boxes; its BG0, the bars and marks, is our BG1 here,
+     * and its text window, our BG0) */
+    BG3CNT = 0 << 2 | 7 << 8 | 3; BG2CNT = 0 << 2 | 6 << 8 | 2; BG1CNT = 1 << 2 | 30 << 8 | 1;
+    REG16(0x0400001A) = 0x1FF;                            /* (sub_806B4A8: the boxes' layer one pixel down, REG_BG3VOFS = -1) */
     for (u32 i = 0; i < 6; i++) party_box(i, n, mons, sel);
     party_cancel(sel == 6);
     white_text();
-    volatile u16 *hpmap = VRAM16(26 * 0x800);
+    small_font = 1;
+    volatile u16 *marks = VRAM16(0xF000);
     for (u32 i = 0; i < n && i < 6; i++) {
         const u8 *m = mons + 100 * i;
         struct mon d; mon_read(m, &d);
+        if (!d.species) continue;
         int hp = rd16(m + 0x56), mx = rd16(m + 0x58);
-        u32 nx, ny, lx, ly, hx, hy, bx, by, ix, iy;
-        if (i == 0) { ix = 4; iy = 24; nx = 32; ny = 34; lx = 40; ly = 44; hx = 2; hy = 7; }
-        else { u32 y0 = 8 * (1 + 3 * (i - 1)); ix = 90; iy = y0 - 6; nx = 118; ny = y0 + 1; lx = 126; ly = y0 + 10; hx = 21; hy = (y0 >> 3) + 1; }
-        bx = 8 * hx + 64; by = 8 * hy + 5;                  /* (where the HP numbers end, and their top) */
-        ink_area(nx >> 3, ny >> 3, (nx + 63) >> 3, (ly + 15) >> 3, 13);
+        u32 bx = 8 * PM_TEXT[i][0], by = 8 * PM_TEXT[i][1], left = i == 0;
+        u32 lvx = PM_LV[i][0], lvy = PM_LV[i][1];
+        /* the text sprites' places (PartyMonOAMSettings): the name at (24, 0), 16 high; the level's digits
+         * and the HP, the lower half of a line of the small font, at (32, 16) and (37 or 101, 32 or 16) */
+        u32 hpx = bx + (left ? 37 : 101), hpy = by + (left ? 24 : 8);
+        ink_area((bx + 24) >> 3, by >> 3, (bx + 87) >> 3, (by + 15) >> 3, 13);
+        ink_area((bx + 32) >> 3, (by + 16) >> 3, (bx + 63) >> 3, (by + 23) >> 3, 13);
+        ink_area(hpx >> 3, (hpy + 8) >> 3, (hpx + 63) >> 3, (hpy + 15) >> 3, 13);
         char line[48], *o;
-        mon_name(line, m); draw_str(nx, ny, line);
-        o = lv_num(line, m[0x54]); draw_str(lx, ly, line);
-        hp_tiles(hpmap + hy * 32 + hx, hp, mx);
-        ink_area((bx - 40) >> 3, by >> 3, bx >> 3, (by + 15) >> 3, 13);
-        o = num(line, hp); o = cat(o, "/"); num(o, mx);
-        draw_str(bx - str_width(line), by, line);
-        if (d.species) show_icon(i, d.species, ix, iy);
+        mon_name(line, m); draw_str(bx + 24, by, line);
+        u32 st = status_of(m);
+        if (st && st != 6) {                               /* PartyMenuPutStatusTilemap */
+            for (u32 k = 0; k < 4; k++) marks[(lvy + 1) * 32 + lvx - 1 + k] = (0x18C + 4 * (st - 1) + k) | 0xB000;
+        } else {                                           /* PartyMenuDoPrintLevel: "Lv", then (after 8) the level */
+            marks[(lvy + 1) * 32 + lvx - 1] = 0x10C + 0x40;
+            o = cat(line, "\x03\x08"); num(o, m[0x54]);
+            draw_str(bx + 32, by + 8, line);
+        }
+        u32 g = gender_of(m, d.species);                   /* PartyMenuDoPrintGenderIcon */
+        int nido = (d.species == 29 || d.species == 32);   /* (Nidoran: no mark if it still has its own name) */
+        if (nido) { char a[24], b2[24]; mon_name(a, m); species_name(b2, d.species); for (u32 k = 0;; k++) { if (a[k] != b2[k]) { nido = 0; break; } if (!a[k]) break; } }
+        if (g < 2 && !nido) marks[(lvy + 1) * 32 + lvx + 3] = 0x10C + (g ? 0x44 : 0x42);
+        hp_tiles(marks + (left ? 7 * 32 + 2 : (2 + 3 * (i - 1)) * 32 + 21), hp, mx);
+        o = num_to(line, hp, 15); o = cat(o, "/"); num_to(o, mx, 35);   /* PartyMenuDoPrintHP */
+        draw_str(hpx, hpy, line);
+        show_icon(i, d.species, PM_ICON[i][0] - 16, PM_ICON[i][1] - 16);
     }
-    { char c[48]; gword(c, T_CANCEL, "CANCEL"); ink_area(24, 18, 29, 19, 13); draw_str(200 + (40 - str_width(c)) / 2, 145, c); }
+    small_font = 0;
     dark_text();
     party_message(title);
     DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040;
@@ -999,7 +1151,7 @@ static int window_menu(u32 x0, u32 y0, u32 x1, const char items[][48], u32 n, u3
     u32 shown = 0xFF;
     for (;;) {
         if (help && shown != sel) { say_lines(help[sel]); shown = sel; }
-        cursor_box(8 * x0 + 4, 8 * y0 + 7 + 16 * sel, 8 * x1 + 3, 8 * y0 + 22 + 16 * sel);
+        cursor_box(8 * (x0 + 1) - 1, 8 * y0 + 8 + 16 * sel, 8 * x1, 8 * y0 + 23 + 16 * sel);
         wait_vblank();
         u32 p = pressed();
         if (p & (K_UP | K_DOWN)) sel = (p & K_UP) ? (sel ? sel - 1 : n - 1) : (sel + 1 < n ? sel + 1 : 0);
@@ -1033,21 +1185,281 @@ static void party_menu(void)                          /* START, POKEMON: as the 
     }
 }
 
+/* ---------------------------------------------------------------- the summary (pokemon_summary_screen.c)
+ * Its pictures and tilemaps from the ROM where the game loads them (LoadPokemonSummaryScreenGraphics), its
+ * four pages shown with the backgrounds set as the game leaves them on each, and its words where its
+ * Menu_PrintText calls put them, in its colours. (Ported without the pages' sliding.) */
+enum { S_SUM_INFO = 20, S_SUM_EGG, S_SUM_SKILLS, S_SUM_BATTLE, S_SUM_CONTEST, S_SUM_GFX, S_SUM_PAL, S_SUM_TYPES,
+       S_SUM_TYPES_PAL, S_SUM_BALL, S_SUM_BALL_PAL, S_SUM_TEXT_TILES, S_SUM_BUTTONS, S_SUM_MARKS, S_SUM_MARKS_PAL };
+#define SUM_MARKS_TILE 240
+enum { T_S_TYPE = 39, T_S_OT, T_S_EXP, T_S_NEXT, T_S_HP, T_S_ATK, T_S_DEF, T_S_SPATK, T_S_SPDEF, T_S_SPEED, T_S_NONE,
+       T_S_RIBBONS, T_S_SPACE, T_S_NATURE, T_S_MET, T_S_MET2, T_S_TRADE, T_S_FATEFUL, T_S_EGG2, T_S_MALE, T_S_FEMALE,
+       T_S_COMMA, T_S_ONEDASH, T_S_TWODASH, T_S_HIDEOUT, T_S_FERRY, T_S_SECRETBASE, T_S_PAGE0, T_S_PAGE1, T_S_PAGE2,
+       T_S_PAGE3, T_S_HDR_INFO, T_S_HDR_CANCEL, T_PC_BOOT, T_PC_WHICH, T_PC_SOMEONE, T_PC_LOGOFF,
+       T_COLO_INFO1, T_COLO_INFO2 };
+#define SUM_TYPE_TILE 0                                /* OBJ tiles: the type icons (the people's, meanwhile) */
+#define SUM_BALL_TILE 200
+
+static char *sgw(char *o, u32 id) { const u8 *g = gtext(id); return g ? gconv(o, o + 60, g, 0) : o; }
+static char *colour(char *o, u32 id) { *o++ = '\x04'; *o++ = id; return o; }
+static char *dec_n(char *o, u32 v, u32 n)                /* (ConvertIntToDecimalStringN, leading zeros) */
+{
+    char d[12]; char *e = num(d, v); u32 len = e - d;
+    while (len < n) { *o++ = '0'; n--; }
+    return cat(o, d);
+}
+static void sum_tile(u32 tile, u32 pal, u32 x, u32 y)    /* SummaryScreen_PlaceTextTile */
+{
+    TEXTMAP[y * 32 + x] = (pal << 12) + 0x280 + tile * 2;
+    TEXTMAP[(y + 1) * 32 + x] = (pal << 12) + 0x281 + tile * 2;
+}
+static void sum_print(u32 x, u32 y, const char *s) { text_colour(1); draw_str(x, y, s); text_colour(1); }
+static void sum_centered(u32 left, u32 top, u32 width, const char *s)
+{
+    u32 w = str_width(s);
+    sum_print(8 * left + (w < width ? (width - w) >> 1 : 0), 8 * top, s);
+}
+static void sum_right(u32 right, u32 top, const char *s) { sum_print(8 * right - str_width(s), 8 * top, s); }
+
+static void sum_type_icon(u32 k, u32 type, u32 x, u32 y) /* SummaryScreen_DrawTypeIcon: 32 x 16, OAM 110 + k */
+{
+    const u8 *t = AT(PKF(152)) + 32;
+    u32 slot = 110 + k;
+    OAM16[slot * 4 + 0] = (y & 0xFF) | 1 << 14;
+    OAM16[slot * 4 + 1] = (x & 0x1FF) | 2 << 14;
+    OAM16[slot * 4 + 2] = (SUM_TYPE_TILE + 8 * type) | 1 << 10 | t[type < 23 ? type : 0] << 12;
+}
+
+static void sum_load(void)
+{
+    blank_screen();
+    lz_vram(S_SUM_GFX, VRAM16(0));
+    lz_vram(S_SUM_INFO, VRAM16(0xE000)); lz_vram(S_SUM_EGG, VRAM16(0xE800));
+    lz_vram(S_SUM_SKILLS, VRAM16(0x4800)); lz_vram(S_SUM_BATTLE, VRAM16(0x5800)); lz_vram(S_SUM_CONTEST, VRAM16(0x6800));
+    for (u32 i = 0; i < 0x400; i++) { VRAM16(0x4000)[i] = 0; VRAM16(0x5000)[i] = 0; VRAM16(0x6000)[i] = 0; }
+    /* (as the game's sliding tasks leave them, sub_80A1488 and sub_80A1654 and, with no status, sub_80A1048:
+     * the moves pages' lower left clear, the status row blank) */
+    for (u32 y = 13; y < 20; y++) for (u32 x = 0; x < 10; x++) { VRAM16(0x5800)[y * 32 + x] = 0; VRAM16(0x6800)[y * 32 + x] = 0; }
+    for (u32 y = 18; y < 20; y++) for (u32 x = 0; x < 10; x++) VRAM16(0xE000)[y * 32 + x] = 1;
+    lz_vram(S_SUM_PAL, PAL_BG_MEM);
+    lz_vram(S_SUM_TEXT_TILES, VRAM16(0xD000)); lz_vram(S_SUM_BUTTONS, VRAM16(0xD140));
+    lz_vram(S_SUM_TYPES, VRAM16(0x10000 + 32 * SUM_TYPE_TILE));
+    lz_vram(S_SUM_TYPES_PAL, PAL_OB_MEM + 16 * 13);
+    lz_vram(S_SUM_BALL, VRAM16(0x10000 + 32 * SUM_BALL_TILE));
+    lz_vram(S_SUM_BALL_PAL, PAL_OB_MEM + 16 * 3);
+    lz_vram(S_SUM_MARKS, VRAM16(0x10000 + 32 * SUM_MARKS_TILE));
+    lz_vram(S_SUM_MARKS_PAL, PAL_OB_MEM + 16 * 2);
+    /* SummaryScreen_LoadPalettes: palette 13 (the text's colours) and bits of 8 and 15, from the game's own */
+    const u8 *t = AT(PKF(152));
+    const u16 *g = (const u16 *)(t + 56), *font = (const u16 *)(t + 88);
+    volatile u16 *P = PAL_BG_MEM;
+    P[129] = g[14]; P[136] = g[15]; P[143] = g[14]; P[137] = g[15];
+    static const u8 FROM[15] = { 6, 7, 10, 11, 14, 15, 6, 7, 4, 5, 8, 9, 2, 3, 1 };
+    for (u32 i = 0; i < 15; i++) P[209 + i] = g[FROM[i]];
+    for (u32 i = 0; i < 16; i++) P[240 + i] = font[i];
+    P[249] = g[3];
+    BG3CNT = 0x5C03;                                      /* (sub_809DE64) */
+}
+
+static void sum_page_bgs(u32 page)                    /* the backgrounds as the game leaves them on each page */
+{
+    static const u16 CNT[4][2] = { { 0x4801, 0x4A02 }, { 0x4802, 0x4801 }, { 0x4A01, 0x4802 }, { 0x4A02, 0x4C01 } };
+    static const u16 X[4][2] = { { 0, 0 }, { 0, 256 }, { 256, 256 }, { 256, 256 } };
+    BG1CNT = CNT[page][0]; BG2CNT = CNT[page][1];
+    REG16(0x04000014) = X[page][0]; REG16(0x04000018) = X[page][1];
+    /* DrawSummaryScreenNavigationDots (pages 0 to 3, all four there) */
+    volatile u16 *nav = VRAM16(0xE016);
+    for (u32 i = 0; i < 4; i++) {
+        u16 a, b;
+        if (i < page) { a = 0x4046; b = 0x4047; }
+        else if (i == page) { if (i != 3) { a = 0x4041; b = 0x4042; } else { a = 0x404B; b = 0x404C; } }
+        else { if (i != 3) { a = 0x4043; b = 0x4044; } else { a = 0x4048; b = 0x4049; } }
+        nav[2 * i] = a; nav[2 * i + 1] = b; nav[32 + 2 * i] = a + 0x10; nav[32 + 2 * i + 1] = b + 0x10;
+    }
+}
+
+static int game_summary(const u8 *m)
+{
+    if (!have_screens() || !PKF(152) || !gtext(T_S_PAGE0)) return 0;
+    struct mon d; mon_read(m, &d);
+    if (!d.species || d.species >= 412) return 0;
+    u32 misc0 = 0, ribbons = 0;
+    {   /* the misc part: pokerus, met location, origins; ribbons */
+        u32 pid = rd32(m), key = pid ^ rd32(m + 4);
+        const u8 *ord = ORDER24[umod(pid, 24)];
+        misc0 = rd32(m + 32 + 12 * ord[3]) ^ key;
+        ribbons = rd32(m + 32 + 12 * ord[3] + 8) ^ key;
+    }
+    u32 met_loc = (misc0 >> 8) & 0xFF, origins = misc0 >> 16, met_lv = origins & 0x7F, met_game = (origins >> 7) & 15;
+    u32 ot_female = origins >> 15;
+    sum_load();
+    on_screen = 1;
+    u32 page = 0;
+    for (;;) {
+        hide_people(); hide_menu_objs(); text_off();
+        ink_area(0, 0, 29, 19, 13);
+        sum_page_bgs(page);
+        char line[96], *o;
+        /* PrintSummaryWindowHeaderText */
+        static const u8 ACTION[4] = { T_S_HDR_CANCEL, 0, T_S_HDR_INFO, T_S_HDR_INFO };
+        o = cat(line, "\x03\x02"); o = colour(o, 13); sgw(o, T_S_PAGE0 + page); sum_print(0, 0, line);
+        if (ACTION[page]) {
+            sum_tile(5, 15, 23, 0); sum_tile(6, 15, 24, 0);
+            o = colour(line, 13); sgw(o, ACTION[page]); sum_print(200, 0, line);
+        }
+        /* the left panel (sub_809FAC8, sub_80A0958, sub_80A0A2C) */
+        u32 dex = AT(PKF(180))[2 * (d.species - 1)] | AT(PKF(180))[2 * (d.species - 1) + 1] << 8;
+        if (dex && dex <= 202) {
+            sum_tile(2, d.shiny ? 8 : 15, 1, 2);
+            o = colour(line, d.shiny ? 8 : 13); dec_n(o, dex, 3); sum_print(17, 16, line);
+        }
+        o = colour(line, 13); mon_name(o, m); sum_print(8, 96, line);
+        o = colour(line, 13); o = cat(o, "\x03\x07/"); species_name(o, d.species); sum_print(0, 112, line);
+        o = colour(line, 13); *o++ = '\x01'; *o++ = 0x34; num(o, m[0x54]); sum_print(24, 128, line);
+        if (d.species != 29 && d.species != 32) {
+            u32 gd = gender_of(m, d.species);
+            if (gd < 2) { o = colour(line, gd ? 12 : 11); sgw(o, gd ? T_S_FEMALE : T_S_MALE); sum_print(56, 128, line); }
+        }
+        if (!show_picture(d.species, d.shiny, 8, 32)) show_icon(0, d.species, 24, 48);
+        else {                                             /* (the picture in palette 4, as the game has it) */
+            OAM16[99 * 4 + 2] = (OAM16[99 * 4 + 2] & 0x0FFF) | 4 << 12;
+            OAM16[99 * 4 + 1] |= 1 << 12;                  /* (facing the other way, as the game shows it here) */
+            for (u32 i = 0; i < 16; i++) PAL_OB_MEM[16 * 4 + i] = PAL_OB_MEM[16 * 15 + i];
+            lz_vram(S_SUM_TYPES_PAL, PAL_OB_MEM + 16 * 13);
+        }
+        OAM16[98 * 4 + 0] = 128; OAM16[98 * 4 + 1] = 0x1FE | 1 << 14;              /* the ball (16 x 16 at (-2, 128)) */
+        OAM16[98 * 4 + 2] = SUM_BALL_TILE | 3 << 10 | 3 << 12;
+        OAM16[97 * 4 + 0] = 22 | 1 << 14; OAM16[97 * 4 + 1] = 44 | 1 << 14;     /* the markings (sub_80A1D84) */
+        OAM16[97 * 4 + 2] = (SUM_MARKS_TILE + 4 * (m[0x1B] & 15)) | 2 << 12;
+        if (page == 0) {                                   /* POKeMON INFO */
+            sgw(line, T_TYPE); sum_print(88, 48, line);
+            sum_tile(0, 15, 22, 4); sum_tile(2, 15, 23, 4);
+            o = colour(line, 13); o = sgw(o, T_S_OT); o = colour(o, ot_female ? 10 : 9); gname(o, m + 0x14, 7); sum_print(88, 32, line);
+            o = colour(line, 13); dec_n(o, rd16(m + 4), 5); sum_print(193, 32, line);
+            const u8 *types = AT(PKF(164)) + 2 * d.species;
+            sum_type_icon(0, types[0], 120, 48);
+            if (types[1] != types[0]) sum_type_icon(1, types[1], 160, 48);
+            u32 ab = AT(PKF(84))[2 * d.species + (d.alt_ability && AT(PKF(84))[2 * d.species + 1] ? 1 : 0)];
+            o = colour(line, 13); gname(o, AT(PKF(80)) + 13 * ab, 12); sum_print(88, 72, line);
+            { const u8 *t = AT(PKF(168)); if (ab < rd32(t)) { gconv(line, line + 95, AT(rd32(t + 4 + 4 * ab)), 0); sum_print(88, 88, line); } }
+            /* PokemonSummaryScreen_PrintTrainerMemo */
+            o = colour(line, 14); o = gname(o, AT(PKF(92)) + 8 * d.nature, 8); o = colour(o, 1);
+            if (d.nature != 1 && d.nature != 21) o = sgw(o, T_S_SPACE);         /* (not BOLD, GENTLE) */
+            o = sgw(o, T_S_NATURE);
+            const u8 *me = player_name();
+            u32 mine = rd16(m + 4) == rd16((const u8 *)blob_words + 12);
+            for (u32 i = 0; mine && i < 7; i++) { if (m[0x14 + i] != me[i]) mine = 0; if (me[i] == 0xFF) break; }
+            u32 trade = mine ? met_loc >= 88 : (!(met_game == 1 || met_game == 2 || met_game == 3) || (met_loc != 0xFF && met_loc >= 88));
+            if (!mine && met_loc == 0xFF && (met_game >= 1 && met_game <= 3)) {
+                *o++ = '\x01'; *o++ = 0x34; o = colour(o, 14); o = num(o, met_lv ? met_lv : 5); o = colour(o, 1); o = sgw(o, T_S_COMMA);
+                *o++ = '\n'; sgw(o, T_S_FATEFUL);
+            } else if (trade) { *o++ = '\n'; sgw(o, T_S_TRADE); }
+            else {
+                *o++ = '\x01'; *o++ = 0x34; o = colour(o, 14); o = num(o, met_lv ? met_lv : 5); o = colour(o, 1); o = sgw(o, T_S_COMMA);
+                *o++ = '\n'; o = colour(o, 14);
+                if (met_loc < 88) { const u8 *pl = AT(PKF(172)); o = gconv(o, o + 40, AT(rd32(pl + 4 + 4 * met_loc)), 0); }
+                o = colour(o, 1); sgw(o, met_lv ? (mine ? T_S_MET : T_S_MET2) : T_S_EGG2);
+            }
+            sum_print(88, 112, line);
+        } else if (page == 1) {                            /* POKeMON SKILLS */
+            o = colour(line, 13); o = sgw(o, T_S_EXP); sum_print(88, 112, line);
+            o = colour(line, 13); o = sgw(o, T_S_NEXT); sum_print(88, 128, line);
+            static const u8 LBL[6] = { T_S_HP, T_S_ATK, T_S_DEF, T_S_SPATK, T_S_SPDEF, T_S_SPEED };
+            for (u32 i = 0; i < 6; i++) { o = colour(line, 13); sgw(o, LBL[i]); sum_centered(i < 3 ? 11 : 22, 7 + 2 * (i % 3 == 0 ? 0 : i % 3), i < 3 ? 42 : 36, line); }
+            item_name(line, d.item); if (!d.item) sgw(line, T_S_NONE); sum_print(88, 32, line);
+            u32 nrib = 0;
+            for (u32 k = 0; k < 15; k += 3) nrib += (ribbons >> k) & 7;
+            for (u32 k = 15; k < 27; k++) nrib += (ribbons >> k) & 1;
+            if (!nrib) sgw(line, T_S_NONE);
+            else { o = sgw(line, T_S_RIBBONS); o -= 4; o = dec_n(o, nrib, 2); *o = 0; }
+            sum_print(168, 32, line);
+            num(line, d.exp); sum_right(29, 14, line);
+            static const u8 STAT_AT[5] = { 0x5A, 0x5C, 0x60, 0x62, 0x5E };
+            static const u8 SX[5] = { 16, 16, 27, 27, 27 }, SY[5] = { 9, 11, 7, 9, 11 }, SW[5] = { 50, 50, 18, 18, 18 };
+            for (u32 i = 0; i < 5; i++) { num(line, rd16(m + STAT_AT[i])); sum_centered(SX[i], SY[i], SW[i], line); }
+            o = num_to(line, rd16(m + 0x56), 24); o = cat(o, "/"); num_to(o, rd16(m + 0x58), 48);
+            sum_print(126, 56, line);
+            /* DrawExperienceProgressBar: the points to the next level, and the bar's eight tiles */
+            const u32 *exp = (const u32 *)AT(PKF(156));
+            u32 lv = m[0x54], rate = AT(PKF(160))[d.species], ticks = 0, to_next = 0;
+            if (lv < 100 && rate < 6) {
+                u32 next = exp[101 * rate + lv + 1], cur = exp[101 * rate + lv];
+                to_next = next - d.exp;
+                u32 since = d.exp - cur, span = next - cur;
+                while (ticks < 64 && (ticks + 1) * span <= since * 64) ticks++;     /* (since * 64 / span, no divide) */
+                if (!ticks && since) ticks = 1;
+            }
+            num(line, to_next); sum_right(29, 16, line);
+            volatile u16 *bar = VRAM16(0x4CAA);
+            for (u32 i = 0; i < 8; i++) { u32 f = ticks > 8 * i ? ticks - 8 * i : 0; bar[i] = 0x2062 + (f >= 8 ? 8 : f); }
+        } else {                                           /* BATTLE MOVES, CONTEST MOVES */
+            for (u32 i = 0; i < 4; i++) {
+                u32 mv = d.moves[i], y = 4 + 2 * i;
+                if (!mv) { o = colour(line, 13); sgw(o, T_S_ONEDASH); sum_print(120, 8 * y, line); sgw(line, T_S_TWODASH); sum_print(208, 8 * y, line); continue; }
+                u32 type = page == 2 ? (mv < 355 ? AT(PKF(132))[mv] : 0) : (mv < 355 ? AT(PKF(176))[mv] : 0) + 18;
+                sum_type_icon(i, type, 87, 8 * y);
+                o = colour(line, 13); move_name(o, mv); sum_print(120, 8 * y, line);
+                sum_tile(1, 15, 24, y);
+                u32 base = mv < 355 ? AT(PKF(88))[mv] : 0, mx = base + ((base * 205) >> 10) * ((d.ppup >> (2 * i)) & 3);
+                o = num_to(line, d.pp[i], 14); o = cat(o, "/"); num_to(o, mx, 32);
+                sum_print(200, 8 * y, line);
+            }
+        }
+        DISPCNT = 0x1F40;
+        u32 p;
+        do { wait_vblank(); p = pressed(); } while (!(p & (K_LEFT | K_RIGHT | K_A | K_B)));
+        if (p & K_B) break;
+        if ((p & K_A) && page == 0) break;                 /* (A: CANCEL on the first page) */
+        if (p & K_RIGHT) page = page == 3 ? 3 : page + 1;
+        if (p & K_LEFT) page = page ? page - 1 : 0;
+        for (u32 k = 0; k < 4; k++) OAM16[(110 + k) * 4] = 0x200;
+    }
+    for (u32 k = 0; k < 4; k++) OAM16[(110 + k) * 4] = 0x200;
+    OAM16[97 * 4] = 0x200; OAM16[98 * 4] = 0x200; OAM16[99 * 4] = 0x200;
+    text_off();
+    return 1;
+}
+
 /* ---------------------------------------------------------------- the PC (in memory: the build fills it) */
+static void use_pc_storage(void);
 static void use_pc(void)
 {
-    char buf[200];
-    game_say(T_PC_SOMEONES, 0, "Accessed someone's PC.");
-    game_say(T_PC_OPENED, 0, "POK@MON Storage System opened.");
+    /* data/scripts/pc.inc: "booted up the PC.", "Which PC should be accessed?" (ScriptMenu_CreatePCMenu: its
+     * window at (0, 0), 8 tiles of text; here SOMEONE'S PC and LOG OFF, the lobby having no PC of yours) */
+    game_say(T_PC_BOOT, 0, "You booted up the PC.");
     for (;;) {
-        char items[3][48], help[3][96];
+        { static PERSIST char q[80]; const u8 *g = gtext(T_PC_WHICH); if (g) { gconv(q, q + 79, g, 0); say_lines(q); } }
+        char pcs[2][48];
+        gword(pcs[0], T_PC_SOMEONE, "SOMEONE'S PC"); gword(pcs[1], T_PC_LOGOFF, "LOG OFF");
+        frame_std(0, 0, 10, 5);
+        draw_str(8, 8, pcs[0]); draw_str(8, 24, pcs[1]);
+        u32 at = 0; int pick = -1;
+        while (pick < 0) {
+            cursor_box(7, 8 + 16 * at, 80, 23 + 16 * at);
+            wait_vblank();
+            u32 p = pressed();
+            if (p & (K_UP | K_DOWN)) at ^= 1;
+            if (p & K_A) pick = at;
+            if (p & K_B) pick = 1;
+        }
+        cursor_off(); text_off();
+        if (pick == 1) return;
+        game_say(T_PC_SOMEONES, 0, "Accessed someone's PC.");
+        game_say(T_PC_OPENED, 0, "POK@MON Storage System opened.");
+        use_pc_storage();
+    }
+}
+
+static void use_pc_storage(void)
+{
+    for (;;) {
+        char items[3][48], help[3][128];
         const char *hp[3] = { help[0], help[1], help[2] };
         gword(items[0], T_WITHDRAW, "WITHDRAW POK@MON"); gword(items[1], T_DEPOSIT, "DEPOSIT POK@MON"); gword(items[2], T_SEE_YA, "SEE YA!");
-        gword(help[0], T_WITHDRAW_HELP, "Move POK@MON stored in BOXES to\nyour party.");
-        gword(help[1], T_DEPOSIT_HELP, "Store POK@MON in your party in BOXES.");
-        gword(help[2], T_SEE_YA_HELP, "Return to the previous menu.");
-        int c = window_menu(0, 0, 14, items, 3, 0, hp);
-        (void)buf;
+        gword_n(help[0], 128, T_WITHDRAW_HELP, "Move POK@MON stored in BOXES to\nyour party.");
+        gword_n(help[1], 128, T_DEPOSIT_HELP, "Store POK@MON in your party in BOXES.");
+        gword_n(help[2], 128, T_SEE_YA_HELP, "Return to the previous menu.");
+        int c = window_menu(0, 0, 13, items, 3, 0, hp);
         if (c == 0) {
             if (!box_count) { say("There are no POK@MON in the BOX."); continue; }
             if (PARTY_COUNT >= 6) { game_say(T_PARTY_FULL, 0, "Your party is full!"); continue; }
@@ -1078,7 +1490,7 @@ static void start_menu(void)
     u32 sel = 0, drawn = 0;
     for (;;) {
         if (!drawn) { frame_std(22, 0, 29, 2 * 2 + 3); for (u32 i = 0; i < 2; i++) draw_str(184, 16 + 16 * i, items[i]); drawn = 1; }
-        cursor_box(178, 15 + 16 * sel, 236, 30 + 16 * sel);
+        cursor_box(183, 16 + 16 * sel, 232, 31 + 16 * sel);
         wait_vblank();
         u32 p = pressed();
         if (p & (K_UP | K_DOWN)) sel ^= 1;
@@ -1737,8 +2149,20 @@ static void battle_choice_ask(u32 side)
 
 static void colosseum(void)
 {
-    if (!game_ask(T_COLO_WELCOME, 0, "This is the COLOSSEUM. Battle with a\nfriend's RUBY or SAPPHIRE.\fWould you like to battle?")) {
-        game_say(T_COME_AGAIN, 0, "Please come again."); return;
+    {   /* cable_club.inc 1A3EA6: the welcome, then YES / NO / INFO (multichoice 17, 6) */
+        static PERSIST char buf[300];
+        const u8 *g = gtext(T_COLO_WELCOME);
+        if (g) gconv(buf, buf + sizeof buf, g, 0); else cat(buf, "This is the COLOSSEUM. Battle with a\nfriend's RUBY or SAPPHIRE.\fWould you like to battle?");
+        say_pages(buf, 0);
+        char ch[3][48];
+        gword(ch[0], T_YES, "YES"); gword(ch[1], T_NO, "NO"); gword(ch[2], T_S_HDR_INFO, "INFO");
+        for (;;) {
+            int c = multichoice(17, 6, ch, gtext(T_COLO_INFO1) ? 3 : 2);
+            if (c == 0) break;
+            if (c != 2) { game_say(T_COME_AGAIN, 0, "Please come again."); return; }
+            game_say(T_COLO_INFO1, 0, "");                 /* (INFO: the rules, then the question again) */
+            { const u8 *q = gtext(T_COLO_INFO2); if (q) { gconv(buf, buf + sizeof buf, q, 0); say_pages(buf, 0); } }
+        }
     }
     fresh_link_engines();
     COLO[0] = PARTY_COUNT;                                   /* today's team, healed (a copy: the battle's own) */
@@ -1832,14 +2256,14 @@ static void interact(void)
     if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
     if (!who && (cell(fx, fy) & PCELL)) { use_pc(); return; }
     if (!who) return;
+    {   u32 i = who - people();                       /* (faceplayer: everyone turns to you, as in the game) */
+        npc_face[i] = face == FACE_UP ? 0 : face == FACE_DOWN ? 1 : face == FACE_LEFT ? 3 : 2;
+        draw_people(); }
     switch (ROLE(who)) {
     case ROLE_NURSE: heal(); break;
     case ROLE_TRADE: cable_club(); break;
     case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby yet."); break;
-    case ROLE_CHAT: {                                /* they turn to you, as people in the game do */
-        u32 i = who - people();
-        npc_face[i] = face == FACE_UP ? 0 : face == FACE_DOWN ? 1 : face == FACE_LEFT ? 3 : 2;
-        draw_people(); chat((who->role >> 3) & 7); break; }
+    case ROLE_CHAT: chat((who->role >> 3) & 7); break;
     case ROLE_RECORD: record_corner(); break;
     case ROLE_COLO: colosseum(); break;
     case ROLE_CLUB: {                               /* (the lobby's own room: one clerk for every room) */
