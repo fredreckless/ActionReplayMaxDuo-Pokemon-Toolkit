@@ -636,13 +636,23 @@ static void hide_people(void) { for (u32 i = 0; i < 100; i++) OAM16[i * 4] = 0x2
 static void show_icon(u32 slot, u32 species, int x, int y)   /* an icon (OAM 100 + slot), above the text */
 {
     if (!have_data() || species == 0 || species >= 412) return;
-    u32 chunk = (species - 1) >> 4;
+    u32 chunk = (species - 1) >> 3;
     if ((int)chunk != icon_chunk_loaded) {
         extern u32 inflate_raw(const u8 *, u8 *, u32);
-        if (!inflate_raw(AT(rd32(AT(PKF(96)) + 4 * chunk)), ICONBUF, 16 * 512)) return;
+        if (!inflate_raw(AT(rd32(AT(PKF(96)) + 4 * chunk)), ICONBUF, 8 * 1024)) return;
         icon_chunk_loaded = chunk;
     }
-    copy16(VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * slot)), ICONBUF + 512 * ((species - 1) & 15), 512);
+    /* (packed a pixel to a byte, in rows: it packs smaller. Here back into the GBA's 4bpp tiles) */
+    const u8 *px = ICONBUF + 1024 * ((species - 1) & 7);
+    volatile u16 *t = VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * slot));
+    for (u32 ty = 0; ty < 4; ty++)
+        for (u32 tx = 0; tx < 4; tx++)
+            for (u32 y = 0; y < 8; y++) {
+                const u8 *r = px + (ty * 8 + y) * 32 + tx * 8;
+                volatile u16 *o = t + 16 * (ty * 4 + tx) + 2 * y;
+                o[0] = r[0] | r[1] << 4 | r[2] << 8 | r[3] << 12;
+                o[1] = r[4] | r[5] << 4 | r[6] << 8 | r[7] << 12;
+            }
     u32 pal = 12 + AT(PKF(100))[species];
     OAM16[(100 + slot) * 4 + 0] = (y & 0xFF);                               /* square */
     OAM16[(100 + slot) * 4 + 1] = (x & 0x1FF) | 2 << 14;                    /* 32 x 32 */
@@ -737,22 +747,17 @@ static void summary(const u8 *m)
  * order), LZ77-packed: the BIOS unpacks each straight into VRAM. While one of these screens is up the room
  * isn't, so they borrow its tiles and maps; restore_room() puts the room back. */
 enum { S_PARTY_GFX, S_PARTY_PAL, S_PARTY_MAP, S_HPBAR, S_BOX_BIG, S_BOX_SMALL, S_BOX_EMPTY, S_TB_TILES, S_TB_MAP,
-       S_TB_PAL, S_BG_TILES, S_BG_MAP, S_BG_PAL, S_HB_LARGE, S_HB_SMALL, S_HB_PAL, S_HPBAR_PAL, S_STATUS_GFX,
-       S_STATUS_MAP, S_STATUS_PAL };
+       S_TB_PAL, S_BG_TILES, S_BG_MAP, S_BG_PAL, S_HB_LARGE, S_HB_SMALL, S_HB_PAL, S_HPBAR_PAL };
 static int have_screens(void) { return have_data() && PKF(128); }
 static const u8 *scr(u32 i) { const u8 *t = AT(PKF(128)); return AT(rd32(t + 4 + 4 * i)); }
-static void lz_vram(u32 i, volatile void *dst)       /* (BIOS LZ77UnCompVram: 16 bits at a time) */
+extern u32 inflate_raw(const u8 *, u8 *, u32);
+static void lz_vram(u32 i, volatile void *dst)       /* (DEFLATE: unpacked in the icons' buffer, then copied) */
 {
-    register const u8 *src asm("r0") = scr(i);
-    register volatile void *d asm("r1") = dst;
-    asm volatile("swi 0x12" : "+r"(src), "+r"(d) : : "r2", "r3", "memory");
+    u32 n = inflate_raw(scr(i), ICONBUF, 8192);
+    icon_chunk_loaded = -1;
+    copy16((volatile u16 *)dst, ICONBUF, (n + 1) & ~1u);
 }
-static void lz_ram(u32 i, u8 *dst)                    /* (LZ77UnCompWram) */
-{
-    register const u8 *src asm("r0") = scr(i);
-    register u8 *d asm("r1") = dst;
-    asm volatile("swi 0x11" : "+r"(src), "+r"(d) : : "r2", "r3", "memory");
-}
+static void lz_ram(u32 i, u8 *dst) { inflate_raw(scr(i), dst, 8192); }
 
 static void ink_cell(u32 x, u32 y, u32 pal)           /* a clear cell of the canvas (the screen shows through) */
 {
@@ -943,10 +948,10 @@ static void draw_mon_list(const char *title, const u8 *mons, u32 n, u32 top)
     while (left) {
         int chunk = icon_chunk_loaded;
         u32 any = 0;
-        for (u32 k = 0; k < 6; k++) if ((left >> k & 1) && (int)((sp[k] - 1) >> 4) == chunk) any = 1;
+        for (u32 k = 0; k < 6; k++) if ((left >> k & 1) && (int)((sp[k] - 1) >> 3) == chunk) any = 1;
         for (u32 k = 0; k < 6; k++) {
             if (!(left >> k & 1)) continue;
-            if (any && (int)((sp[k] - 1) >> 4) != chunk) continue;
+            if (any && (int)((sp[k] - 1) >> 3) != chunk) continue;
             show_icon(k, sp[k], 18, 32 + 20 * k - 10);
             left &= ~(1u << k);
             if (!any) break;

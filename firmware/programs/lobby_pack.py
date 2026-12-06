@@ -17,7 +17,8 @@ The pack (all little-endian; offsets from the pack's start):
   dialogue frame is there; 2: the game data below is there, read from the owner's ROM)
   68 species names (11 each, 412)  72 move names (13 each, 355)  76 item names (14 each, 349)
   80 ability names (13 each, 78)   84 each species' two abilities   88 each move's PP   92 natures (8 each, 25)
-  96 icons: an offset per chunk of 16 species (raw DEFLATE of 16 x 512 bytes: 32 x 32, 4bpp; species 1 first)
+  96 icons: an offset per chunk of 8 species (raw DEFLATE of 8 x 1024 bytes: 32 x 32, a pixel to a byte, row
+     by row; species 1 first. About 15% smaller packed than the GBA's 4bpp tiles)
   100 each species' icon palette   104 3 icon palettes
   108 pictures: count, then 12 bytes each: species, shiny, 0, 0, offset (LZ77 64 x 64), offset (palette)
   112 the PC: count, then 100 bytes each (party form)
@@ -25,7 +26,7 @@ The pack (all little-endian; offsets from the pack's start):
   names   120 type names (7 each, 18)
   124 the game's own words (GAME_TEXT below, in lobby.c's T_ order): count, then an offset each
   128 the game's own screens' pictures (SCREEN_NAMES below, in lobby.c's S_ order): count, then an offset
-      each, every one LZ77-packed (GBA BIOS type 10h) for the BIOS to unpack straight into VRAM
+      each, every one raw DEFLATE
   132 each move's type
   (the header is 160 bytes)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
@@ -76,12 +77,10 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
     struct.pack_into("<IIIII", out, 48, o_font, o_wid, o_frames, o_tpal, flags)
     if data:
         offs = [put(data[k]) for k in ("species", "moves", "items", "abilities", "species_abilities", "move_pp", "natures")]
-        import zlib
-        raw = b"".join(ic for ic in data["icons"][1:])
+        raw = b"".join(icon_rows(ic) for ic in data["icons"][1:])
         chunks = []
-        for k in range(0, len(raw), 16 * 512):
-            c = zlib.compressobj(9, zlib.DEFLATED, -15)
-            chunks.append(put(c.compress(raw[k:k + 16 * 512]) + c.flush()))
+        for k in range(0, len(raw), 8 * 1024):
+            chunks.append(put(deflate(raw[k:k + 8 * 1024])))
         o_icon_index = put(b"".join(struct.pack("<I", a) for a in chunks))
         o_icon_pi = put(data["icon_pal_index"]); o_icon_pals = put(pals(data["icon_pals"])[:96])
         pics = data["pictures"]
@@ -269,50 +268,42 @@ GAME_TEXT = [("gText_NurseJoy_Welcome", 0), ("gText_NurseJoy_OkayIllTakeYourPoke
 
 # The game's own screens (the party menu, the battle's text box and background, its health boxes, the
 # summary): where each picture, tilemap, palette and box layout is, in every English revision.
-SCREEN_NAMES = ['gPartyMenuMisc_Gfx', 'gPartyMenuMisc_Pal', 'gPartyMenuMisc_Tilemap', 'gPartyMenuHpBar_Gfx', 'gUnknown_083769D8', 'gUnknown_08376A25', 'gUnknown_08376A5E', 'gBattleTextboxTiles', 'gBattleTextboxTilemap', 'gBattleTextboxPalette', 'gBattleEnvironmentTiles_Building', 'gBattleEnvironmentTilemap_Building', 'gBattleEnvironmentPalette_BattleTower', 'gBattleWindowLargeGfx', 'gBattleWindowSmallGfx', 'gUnknown_08D1212C', 'gUnknown_08D1214C', 'gStatusScreen_Gfx', 'gStatusScreen_Tilemap', 'gStatusScreen_Pal']
+SCREEN_NAMES = ['gPartyMenuMisc_Gfx', 'gPartyMenuMisc_Pal', 'gPartyMenuMisc_Tilemap', 'gPartyMenuHpBar_Gfx', 'gUnknown_083769D8', 'gUnknown_08376A25', 'gUnknown_08376A5E', 'gBattleTextboxTiles', 'gBattleTextboxTilemap', 'gBattleTextboxPalette', 'gBattleEnvironmentTiles_Building', 'gBattleEnvironmentTilemap_Building', 'gBattleEnvironmentPalette_BattleTower', 'gBattleWindowLargeGfx', 'gBattleWindowSmallGfx', 'gUnknown_08D1212C', 'gUnknown_08D1214C']
 SCREEN_ADDRS = {
-    ('AXVE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769D8, 0x08376A25, 0x08376A5E, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
-    ('AXVE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
-    ('AXVE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
-    ('AXPE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376968, 0x083769B5, 0x083769EE, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
-    ('AXPE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
-    ('AXPE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C, 0x08E72A78, 0x08E73D08, 0x08E73468),
+    ('AXVE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769D8, 0x08376A25, 0x08376A5E, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
+    ('AXVE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
+    ('AXVE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x083769F0, 0x08376A3D, 0x08376A76, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
+    ('AXPE', 0): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376968, 0x083769B5, 0x083769EE, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
+    ('AXPE', 1): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
+    ('AXPE', 2): (0x08E71354, 0x08E716A0, 0x08E71788, 0x08E71894, 0x08376980, 0x083769CD, 0x08376A06, 0x08D00000, 0x08D00524, 0x08D004E0, 0x08E62514, 0x08E62AFC, 0x08E62AC0, 0x08D1F52C, 0x08D1F7E0, 0x08D1212C, 0x08D1214C),
 }
 # (the box layouts are plain bytes in the ROM, and the two health box palettes plain colours; the rest is
-# LZ77 there. Here each is unpacked, then packed again, all alike)
+# LZ77 there. Here each is unpacked, then packed again, all alike, with DEFLATE: lobby.c unpacks one into
+# its 8 KB buffer and copies it into VRAM. Every one is 8 KB or less)
 SCREEN_RAW = {"gUnknown_083769D8": 77, "gUnknown_08376A25": 57, "gUnknown_08376A5E": 57, "gBattleTextboxTilemap": 0x1000,
               "gUnknown_08D1212C": 32, "gUnknown_08D1214C": 32}
 
 
-def lz77_vram(data):
-    """GBA BIOS LZ77 (type 10h) that LZ77UnCompVram can unpack: VRAM takes 16 bits at a time, so a match
-    must reach back at least 2 bytes (GBATEK). Greedy, matches of 3-18 bytes up to 4 KB back."""
-    out = bytearray(struct.pack("<I", 0x10 | len(data) << 8))
-    i, n, index = 0, len(data), {}
-    while i < n:
-        flag_at = len(out); out.append(0); flags = 0
-        for bit in range(8):
-            if i >= n: break
-            best_len = best_d = 0
-            for j in reversed(index.get(data[i:i + 3], [])[-64:]):
-                d = i - j
-                if d > 4096: break
-                if d < 2: continue
-                ln = 0
-                while ln < 18 and i + ln < n and data[j + ln] == data[i + ln]: ln += 1
-                if ln > best_len:
-                    best_len, best_d = ln, d
-                    if ln == 18: break
-            if best_len >= 3:
-                flags |= 0x80 >> bit
-                x = (best_len - 3) << 12 | (best_d - 1)
-                out += bytes([x >> 8, x & 0xFF]); step = best_len
-            else:
-                out.append(data[i]); step = 1
-            for k in range(i, i + step): index.setdefault(data[k:k + 3], []).append(k)
-            i += step
-        out[flag_at] = flags
-    return bytes(out + bytes(-len(out) % 4))
+def deflate(data):
+    """Raw DEFLATE, as small as we can: zopfli if it's installed (pip install zopfli), else zlib at 9."""
+    try:
+        import zopfli.zopfli as Z
+        return Z.compress(bytes(data), numiterations=15, gzip_mode=0)[2:-4]
+    except ImportError:
+        import zlib
+        c = zlib.compressobj(9, zlib.DEFLATED, -15, 9)
+        return c.compress(bytes(data)) + c.flush()
+
+
+def icon_rows(tiles):
+    """An icon's first frame (4 x 4 tiles of 8 x 8, 4bpp) as 32 rows of 32 pixels, a byte each."""
+    out = bytearray(1024)
+    for t in range(16):
+        for y in range(8):
+            for x in range(8):
+                b = tiles[32 * t + 4 * y + (x >> 1)]
+                out[((t >> 2) * 8 + y) * 32 + (t & 3) * 8 + x] = (b >> (4 * (x & 1))) & 15
+    return bytes(out)
 
 
 def screens(rom, code, rev):
@@ -320,7 +311,8 @@ def screens(rom, code, rev):
     for name, at in zip(SCREEN_NAMES, SCREEN_ADDRS[(code, rev)]):
         o = at - 0x08000000
         raw = rom[o:o + SCREEN_RAW[name]] if name in SCREEN_RAW else lz77(rom, o)
-        out.append(lz77_vram(raw + bytes(-len(raw) % 4)))
+        assert len(raw) <= 8192
+        out.append(deflate(raw + bytes(-len(raw) % 4)))
     return out
 
 

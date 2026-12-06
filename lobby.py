@@ -95,7 +95,26 @@ def _in_place_safe(packed, out_len, region=0x40000, margin=16):
     return out == out_len
 
 
-def pack_for_sending(image):
+def _thumb_calls(data, end, forward=True):
+    """Thumb's BL (a call) holds the distance to where it goes; the same function called from many places
+    gives many different distances. Written as the place it goes instead, the calls repeat and pack
+    smaller (as xz's BCJ filters do). forward: to places; else back. lobby_unpack.c undoes it."""
+    d = bytearray(data)
+    i = 0
+    while i + 4 <= end:
+        h1, h2 = d[i] | d[i + 1] << 8, d[i + 2] | d[i + 3] << 8
+        if h1 & 0xF800 == 0xF000 and h2 & 0xF800 == 0xF800:
+            v = (h1 & 0x7FF) << 11 | (h2 & 0x7FF)
+            v = (v + ((i + 4) >> 1) if forward else v - ((i + 4) >> 1)) & 0x3FFFFF
+            h1, h2 = 0xF000 | v >> 11, 0xF800 | (v & 0x7FF)
+            d[i:i + 4] = bytes((h1 & 0xFF, h1 >> 8, h2 & 0xFF, h2 >> 8))
+            i += 4
+        else:
+            i += 2
+    return bytes(d)
+
+
+def pack_for_sending(image, code_end):
     """The lobby as it's sent: lobby_unpack.s's header and start, the unpacker (lobby_unpack.c with
     inflate.c, for IWRAM, in ARM), then the program DEFLATE-packed. Unpacked, it's `image` byte for byte
     (checked here). Returns None if packing wouldn't help or can't be made safe."""
@@ -116,9 +135,11 @@ def pack_for_sending(image):
         subprocess.run([_tool("llvm-objcopy"), "-O", "binary", "-j", ".iwram", un_elf, un_bin], check=True)
         head, unpacker = bytearray(open(hdr_bin, "rb").read()), open(un_bin, "rb").read()
     unpacker += bytes(-len(unpacker) % 4)
-    packed = _deflate(image)
+    unpacker += struct.pack("<I", code_end)           # (the last word: how far the calls were rewritten)
+    filtered = _thumb_calls(image, code_end)
+    packed = _deflate(filtered)
     d = zlib.decompressobj(-15)
-    if d.decompress(packed) + d.flush() != bytes(image):
+    if _thumb_calls(d.decompress(packed) + d.flush(), code_end, forward=False) != bytes(image):
         raise SystemExit("lobby: packing didn't give the program back exactly")
     if not _in_place_safe(packed, len(image)):
         print("  (sent unpacked: this program can't unpack in place after a multiboot send)")
@@ -188,7 +209,7 @@ def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brend
     need = ((len(image) + 15) & ~15) + (syms["__snap_end"] - syms["__snap_start"]) + 8192
     if need > 0x40000:
         raise SystemExit(f"The lobby needs {need} bytes of EWRAM while it runs: more than the 262,144 there are.")
-    return bytes(image)
+    return bytes(image), syms["__image_end"] - LOAD_AT
 
 
 def main(argv=None):
@@ -209,8 +230,8 @@ def main(argv=None):
     ap.add_argument("--send", action="store_true", help="then send it with the DUO (python duo_events.py multiboot FILE --send)")
     ap.add_argument("--unpacked", action="store_true", help="write the program as it runs, not packed for sending")
     a = ap.parse_args(argv)
-    image = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player, a.base, a.box)
-    sent = None if a.unpacked else pack_for_sending(image)
+    image, code_end = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player, a.base, a.box)
+    sent = None if a.unpacked else pack_for_sending(image, code_end)
     open(a.out, "wb").write(sent or image)
     print(f"Built {a.out}: {len(image):,} bytes ({len(image) / 1024:.1f} KB of the 256 KB a multiboot program may use).")
     if sent:
