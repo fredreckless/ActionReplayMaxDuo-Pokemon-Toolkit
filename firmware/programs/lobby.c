@@ -55,7 +55,7 @@ struct warp { u8 x, y, to_map, to_x, to_y, face, pad[2]; };
 #define SPRITE(i) ((const struct sprite *)AT(PK->sprites) + (i))
 #define MAP(i) ((const struct map *)AT(PK->maps) + (i))
 enum { SOLID = 1, COUNTER = 2, DOOR = 4, PCELL = 8 };
-enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT, ROLE_RECORD, ROLE_CLUB };
+enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT, ROLE_RECORD, ROLE_CLUB, ROLE_COLO };
 /* the Record Corner: mix.c built with -DLOBBY, its own object file */
 extern u32 mix_lobby_run(u32 (*pressed)(void), void (*status)(u32));
 extern const u8 *mix_received(void);
@@ -84,10 +84,16 @@ static void copy16(volatile u16 *d, const void *s, u32 bytes)
     for (u32 i = 0; i < bytes; i += 2) d[i >> 1] = p[i] | p[i + 1] << 8;
 }
 
+static PERSIST void (*idle_fn)(void);       /* the Colosseum's link work, while a menu waits for a key */
 static void wait_vblank(void)
 {
-    while ((VCOUNT & 0xFF) >= 160) ;
-    while ((VCOUNT & 0xFF) < 160) ;
+    if (idle_fn) {
+        while ((VCOUNT & 0xFF) >= 160) idle_fn();
+        while ((VCOUNT & 0xFF) < 160) idle_fn();
+    } else {
+        while ((VCOUNT & 0xFF) >= 160) ;
+        while ((VCOUNT & 0xFF) < 160) ;
+    }
     frame_no++;
 }
 
@@ -329,16 +335,17 @@ static void setup_screen(void)
 
 /* ---------------------------------------------------------------- menus */
 /* a list of up to 6 lines in a box from the top; returns the choice, or -1 for B */
+static u32 menu_row;                            /* where choose() puts its window: rows down (0: the top) */
 static int choose(const char *title, const char lines[][48], u32 n)
 {
-    u32 sel = 0, bottom = 2 * n + 4;
-    frame_std(0, 0, 29, bottom);
-    draw_str(16, 8, title);
-    for (u32 i = 0; i < n; i++) draw_str(24, 24 + 16 * i, lines[i]);
+    u32 sel = 0, r = menu_row, bottom = 2 * n + 4 + r, top = 8 * r;
+    frame_std(0, r, 29, bottom);
+    draw_str(16, 8 + top, title);
+    for (u32 i = 0; i < n; i++) draw_str(24, 24 + 16 * i + top, lines[i]);
     for (;;) {
         for (u32 i = 0; i < n; i++) {                  /* the cursor: a column of its own */
-            paper_cell(1, 3 + 2 * i); paper_cell(1, 4 + 2 * i); paper_cell(2, 3 + 2 * i); paper_cell(2, 4 + 2 * i);
-            if (i == sel) glyph(10, 24 + 16 * i, code_of('>'));
+            paper_cell(1, 3 + 2 * i + r); paper_cell(1, 4 + 2 * i + r); paper_cell(2, 3 + 2 * i + r); paper_cell(2, 4 + 2 * i + r);
+            if (i == sel) glyph(10, 24 + 16 * i + top, code_of('>'));
         }
         wait_vblank();
         u32 p = 0;
@@ -679,10 +686,17 @@ static void ask_trade(void)        /* their Pokemon is known: show it, and ask t
 extern void lobby_irq_stub(void);
 static volatile u32 l_in_flight, l_last_done, l_next_cycle, l_started_at;
 
+extern void colo_irq(void); extern void colo_tick(void);
+static PERSIST u32 colo_active;
+#define IF_TIMER3 0x0040
+#define TM3CNT_L REG16(0x0400010C)
+#define TM3CNT_H REG16(0x0400010E)
 void lobby_irq(void)
 {
     u16 f = REG_IF & REG_IE;
-    if (f & IF_SERIAL) {
+    if ((f & IF_TIMER3) && colo_active) { REG_IF = IF_TIMER3; colo_tick(); }
+    if ((f & IF_SERIAL) && colo_active) { REG_IF = IF_SERIAL; colo_irq(); }
+    else if (f & IF_SERIAL) {
         int was = state >= ST_CONNECTED && hs_run != 0xFFFF;
         REG_IF = IF_SERIAL;
         l_in_flight = 0;
@@ -830,6 +844,370 @@ static void cable_club(void)
     }
 }
 
+/* ---------------------------------------------------------------- the Colosseum
+ * colosseum.c (built -DLOBBY, its own object) plays the battle's link; the game on the other GBA runs the
+ * battle itself (it's always the battle's master: docs/BATTLE.md). The lobby shows it - the active
+ * Pokemon, HP, the game's battle messages - and the player makes our side's choices. */
+extern void colo_begin(void); extern u32 colo_step(void); extern void colo_end(void);
+extern u32 colo_info(u32); extern const u8 *colo_game_player(void); extern u32 colo_choose(u32, u32, u32);
+extern void (*colo_hook)(const u8 *, u32, u32); extern u32 colo_blob_store[];
+#define COLO ((u8 *)colo_blob_store)
+#define EVQ 48
+static u8 evq[EVQ][88];
+static volatile u32 ev_head, ev_tail;
+static u8 foe_party[600];
+static u32 field[4] = { 0xFF, 0xFF, 0xFF, 0xFF };   /* each battler's party slot */
+static int mon_hp[2][6];                            /* [0] the game's side, [1] ours */
+static u32 battle_dirty, msg_frames;
+volatile u32 colo_asking, colo_st;       /* (read from outside too: the rehearsal watches them) */
+static char msg_now[160];
+
+static void colo_hook_fn(const u8 *b, u32 len, u32 kind)     /* (in the serial interrupt: copy, no more) */
+{
+    if (kind >= 1 && kind <= 3) { memcpy(foe_party + 200 * (kind - 1), b, len < 200 ? len : 200); return; }
+    if (len < 9) return;
+    u32 cmd = b[8];
+    if (cmd != 5 && cmd != 6 && cmd != 10 && cmd != 16 && cmd != 24 && cmd != 55) return;
+    u32 next = ev_head + 1 == EVQ ? 0 : ev_head + 1;
+    if (next == ev_tail) return;                            /* (full: dropped) */
+    memcpy(evq[ev_head], b, len < 88 ? len : 88);
+    ev_head = next;
+}
+
+static void battle_idle(void) { REG_IME = 0; colo_step(); REG_IME = 1; }
+
+static const u8 *bmon(u32 battler)                   /* the Pokemon a battler has out */
+{
+    u32 slot = field[battler];
+    if (slot >= 6) return 0;
+    return (battler & 1) ? COLO + 48 + 100 * slot : foe_party + 100 * slot;
+}
+
+static char *bname(char *o, u32 battler, int prefix)   /* a battler's nickname ("Foe ..." for theirs) */
+{
+    const u8 *m = bmon(battler);
+    if (prefix && !(battler & 1)) o = cat(o, "Foe ");
+    return m ? mon_name(o, m) : cat(o, "?");
+}
+
+/* the game's battle text: its strings, with their placeholders (the ones a link battle uses) */
+static const u8 *bstring(u32 id)
+{
+    if (!have_data() || id < 12) return 0;
+    const u8 *t = AT(PKF(116));
+    u32 n = rd32(t), k = id - 12;
+    if (k >= n) return 0;
+    u32 off = rd32(t + 4 + 4 * k);
+    return off ? AT(off) : 0;
+}
+
+static char *expand(char *o, char *end, const u8 *s, const u8 *hdr, const u8 *info, int depth);
+
+static char *expand_buff(char *o, char *end, const u8 *b, const u8 *hdr, const u8 *info, int depth)
+{
+    for (u32 i = 0; i < 16 && b[i] != 0xFF && o < end - 24; i++) {
+        if (b[i] != 0xFD) { if (!b[i]) *o++ = ' '; else { *o++ = '\x01'; *o++ = b[i]; } continue; }
+        u32 t = b[++i];
+        switch (t) {
+        case 0: { const u8 *str = bstring(b[i + 1] | b[i + 2] << 8); if (str && depth < 2) o = expand(o, end, str, hdr, info, depth + 1); i += 2; break; }
+        case 1: { u32 sz = b[i + 1], v = 0; for (u32 k = 0; k < sz && k < 4; k++) v |= b[i + 3 + k] << (8 * k); o = num(o, v); i += 2 + sz; break; }
+        case 2: o = move_name(o, b[i + 1] | b[i + 2] << 8); i += 2; break;
+        case 3: if (have_data()) o = gname(o, AT(PKF(120)) + 7 * b[i + 1], 7); i += 1; break;
+        case 4: case 7: { u32 battler = b[i + 1], slot = b[i + 2];
+            const u8 *m = (battler & 1) ? COLO + 48 + 100 * slot : foe_party + 100 * slot;
+            if (t == 4 && !(battler & 1)) o = cat(o, "Foe ");
+            if (slot < 6) o = mon_name(o, m); i += 2; break; }
+        case 5: { const u8 *t2 = AT(PKF(116)); u32 n = rd32(t2); if (have_data() && b[i + 1] < 8) o = gname(o, AT(rd32(t2 + 4 + 4 * n + 4 * b[i + 1])), 12); i += 1; break; }
+        case 6: o = species_name(o, b[i + 1] | b[i + 2] << 8); i += 2; break;
+        case 9: if (have_data()) o = gname(o, AT(PKF(80)) + 13 * b[i + 1], 12); i += 1; break;
+        case 10: o = item_name(o, b[i + 1] | b[i + 2] << 8); i += 2; break;
+        default: i += 1;
+        }
+    }
+    *o = 0;
+    return o;
+}
+
+static char *expand(char *o, char *end, const u8 *s, const u8 *hdr, const u8 *info, int depth)
+{
+    u32 atk = hdr[2], def = hdr[3], active = hdr[1], eff = hdr[7], scr = info[7];
+    for (; *s != 0xFF && o < end - 24; s++) {
+        u32 c = *s;
+        if (c == 0xFE || c == 0xFA || c == 0xFB) { *o++ = '\n'; continue; }
+        if (c == 0xFC) { u32 code = *++s; if (code == 4) s += 3; else if (code >= 1 && code <= 8) s++; continue; }
+        if (c != 0xFD) { if (!c) *o++ = ' '; else { *o++ = '\x01'; *o++ = c; } continue; }
+        u32 t = *++s;
+        switch (t) {
+        case 0x00: o = expand_buff(o, end, info + 16, hdr, info, depth); break;
+        case 0x01: o = expand_buff(o, end, info + 32, hdr, info, depth); break;
+        case 0x2A: o = expand_buff(o, end, info + 48, hdr, info, depth); break;
+        case 0x02: case 0x06: o = bname(o, 1, 0); break;
+        case 0x03: case 0x07: o = bname(o, 0, 0); break;
+        case 0x04: case 0x08: o = bname(o, 3, 0); break;
+        case 0x05: case 0x09: o = bname(o, 2, 0); break;
+        case 0x0A: case 0x0C: o = bname(o, atk, 1); break;
+        case 0x0B: o = bname(o, atk ^ 2, 0); break;
+        case 0x0D: o = bname(o, def, 1); break;
+        case 0x0E: o = bname(o, eff, 1); break;
+        case 0x0F: o = bname(o, active, 1); break;
+        case 0x10: o = bname(o, scr, 1); break;
+        case 0x11: o = move_name(o, rd16(info)); break;
+        case 0x12: o = move_name(o, rd16(info + 2)); break;
+        case 0x13: o = item_name(o, rd16(info + 4)); break;
+        case 0x14: if (have_data()) o = gname(o, AT(PKF(80)) + 13 * info[6], 12); break;
+        case 0x15: case 0x16: case 0x17: case 0x18: {
+            u32 who = t == 0x15 ? atk : t == 0x16 ? def : t == 0x17 ? scr : eff;
+            if (have_data() && who < 4) o = gname(o, AT(PKF(80)) + 13 * info[12 + who], 12); break; }
+        case 0x1B: case 0x20: o = gname(o, COLO + 4, 7); break;                    /* us */
+        case 0x1A: case 0x1D: case 0x1F: o = gname(o, colo_game_player() + 8, 7); break;   /* them */
+        case 0x24: case 0x26: case 0x28: if (!(atk & 1)) o = cat(o, "Foe "); break;
+        case 0x25: case 0x27: case 0x29: if (!(def & 1)) o = cat(o, "Foe "); break;
+        default: break;
+        }
+    }
+    *o = 0;
+    return o;
+}
+
+static void battle_message(const u8 *b)              /* a PRINTSTRING: the game's words, as the game would say */
+{
+    const u8 *d = b + 8, *info = d + 4;
+    u32 id = rd16(d + 2);
+    char *o = msg_now, *end = msg_now + sizeof msg_now;
+    if (id == 4) { o = bname(o, b[2], 1); o = cat(o, " used\n"); o = move_name(o, rd16(info)); cat(o, "!"); }
+    else if (id == 1 || id == 3) { o = cat(o, (b[1] & 1) ? "Go! " : "Your foe sent out "); o = bname(o, b[1], 0); cat(o, "!"); }
+    else if (id == 2) { o = bname(o, b[1], 1); cat(o, ", come back!"); }
+    else if (id == 0) { o = gname(o, colo_game_player() + 8, 7); cat(o, " would like to battle!"); }
+    else if (id < 12) { msg_now[0] = 0; return; }
+    else { const u8 *str = bstring(id); if (!str) { msg_now[0] = 0; return; } expand(o, end, str, b, info, 0); }
+    msg_frames = 40;
+}
+
+static void hp_bar(u32 x, u32 y, int hp, int max)   /* 48 pixels: green, yellow or red */
+{
+    if (max <= 0) max = 1;
+    u32 w = 0; int h = hp < 0 ? 0 : hp;
+    for (u32 k = 0; k < 48; k++) if ((int)(k * max) < h * 48) w = k + 1;
+    u32 colour = w > 24 ? 2 : w > 9 ? 3 : 4;         /* (text palette 15: 2, 3, 4 - see below) */
+    for (u32 py = y; py < y + 3; py++)
+        for (u32 px = x; px < x + 48; px++) {
+            volatile u16 *t = CANVAS_PX(CANVAS + (py >> 3) * 30 + (px >> 3)) + (py & 7) * 2 + ((px & 7) >> 2);
+            u32 sh = (px & 3) * 4, v = px < x + w ? colour : SHADOW;
+            *t = (*t & ~(15 << sh)) | v << sh;
+        }
+}
+
+static void battle_box(u32 battler, u32 x0, u32 y0, u32 x1)
+{
+    const u8 *m = bmon(battler);
+    if (!m) return;
+    u32 ours = battler & 1;
+    frame_std(x0, y0, x1, y0 + 4);
+    char line[48], *o = bname(line, battler, 0);
+    draw_str(8 * x0 + 8, 8 * y0 + 8, line);
+    o = cat(line, "Lv"); num(o, m[0x54]);
+    draw_str(8 * x0 + 84, 8 * y0 + 8, line);
+    int hp = mon_hp[ours][field[battler]], mx = rd16(m + 0x58);
+    draw_str(8 * x0 + 8, 8 * y0 + 22, "HP");
+    hp_bar(8 * x0 + 24, 8 * y0 + 27, hp, mx);
+    if (ours) { o = num(line, hp < 0 ? 0 : hp); o = cat(o, "/"); num(o, mx); draw_str(8 * x0 + 76, 8 * y0 + 22, line); }
+}
+
+static void battle_icon(u32 slot, u32 battler, int x, int y, int big)   /* an icon (big: twice the size, affine) */
+{
+    const u8 *m = bmon(battler);
+    OAM16[(100 + slot) * 4] = 0x200;
+    if (!m || mon_hp[battler & 1][field[battler]] <= 0) return;
+    struct mon d; mon_read(m, &d);
+    show_icon(slot, d.species, x, y);
+    OAM16[(100 + slot) * 4 + 2] |= 1 << 10;                            /* behind the windows */
+    if (!big) return;
+    OAM16[(100 + slot) * 4 + 0] = (y & 0xFF) | 0x300;                  /* affine, double-size */
+    OAM16[(100 + slot) * 4 + 1] = (x & 0x1FF) | 2 << 14 | 0 << 9;       /* matrix 0 */
+}
+
+static void draw_battle(void)
+{
+    hide_people(); hide_menu_objs();
+    text_off();
+    load_icon_palettes();
+    u32 dbl = colo_info(2);
+    if (!dbl) {                                         /* theirs above, ours below, as the game has it */
+        battle_box(0, 0, 0, 14); battle_box(1, 15, 6, 29);
+        battle_icon(0, 0, 164, 0, 1); battle_icon(2, 1, 28, 44, 1);
+    } else {                                            /* two a side: theirs in a row on top, ours under */
+        battle_box(0, 0, 0, 14); battle_box(2, 15, 0, 29);
+        battle_box(1, 0, 9, 14); battle_box(3, 15, 9, 29);
+        battle_icon(0, 0, 152, 40, 0); battle_icon(1, 2, 192, 40, 0);
+        battle_icon(2, 1, 24, 40, 0); battle_icon(3, 3, 64, 40, 0);
+    }
+    if (msg_now[0]) say_lines(msg_now);
+}
+
+static void battle_event(const u8 *b)
+{
+    u32 battler = b[1], cmd = b[8], side = battler & 1;
+    const u8 *d = b + 8;
+    switch (cmd) {
+    case 5: field[battler] = d[1] < 6 ? d[1] : field[battler]; break;
+    case 6: break;
+    case 10: if (field[battler] < 6) {
+        mon_hp[side][field[battler]] = 0;
+        if (side) { u8 *w = COLO + 48 + 100 * field[battler]; w[0x56] = w[0x57] = 0; }
+        } break;
+    case 16: battle_message(b); break;
+    case 24: if (field[battler] < 6) {
+        int dmg = (short)rd16(d + 2), *hp = &mon_hp[side][field[battler]];
+        const u8 *m = bmon(battler);
+        *hp = dmg == 0x7FFF ? 0 : *hp - dmg;
+        if (*hp < 0) *hp = 0;
+        if (m && *hp > (int)rd16(m + 0x58)) *hp = rd16(m + 0x58);
+        if (side) { u8 *w = COLO + 48 + 100 * field[battler]; w[0x56] = *hp; w[0x57] = *hp >> 8; }
+        break; }
+    }
+    battle_dirty = 1;
+}
+
+static void battle_choice_ask(u32 side);
+static void battle_choice(u32 side)                 /* our battler (1 or 3) must choose: ask the player */
+{
+    colo_asking = 1 + ((colo_info(7) >> (8 * side)) & 0xFF);
+    battle_choice_ask(side);
+    colo_asking = 0;
+    hide_menu_objs(); text_off();
+}
+static void battle_choice_ask(u32 side)
+{
+    u32 kind = (colo_info(7) >> (8 * side)) & 0xFF, battler = side ? 3 : 1, dbl = colo_info(2);
+    if (kind == 0) {
+        static const char opts[2][48] = { "FIGHT", "POK@MON" };
+        char title[48], *o = cat(title, "What will "); o = bname(o, battler, 0); cat(o, " do?");
+        for (;;) {
+            menu_row = 11; int c = choose(title, opts, 2); menu_row = 0;
+            if (c == 0) { colo_choose(side, 0, 0); return; }
+            if (c == 1) {
+                u32 can = 0;
+                for (u32 i = 0; i < COLO[0]; i++) if (mon_hp[1][i] > 0 && field[1] != i && field[3] != i) can = 1;
+                if (!can) { say("There's no one to switch in!"); continue; }
+                colo_choose(side, 2, 0); return;
+            }
+        }
+    }
+    if (kind == 1) {
+        const u8 *m = bmon(battler);
+        struct mon d; mon_read(m, &d);
+        u32 ok = (colo_info(8) >> (8 * side)) & 0xFF;
+        char lines[4][48];
+        u32 n = 0;
+        for (u32 i = 0; i < 4; i++) {
+            char *o = lines[i];
+            if (!d.moves[i]) { cat(o, "-"); continue; }
+            o = move_name(o, d.moves[i]); o = cat(o, "\t\t\tPP "); num(o, d.pp[i]);
+            n = i + 1;
+        }
+        for (;;) {
+            menu_row = 15 - 2 * (n ? n : 1); int c = choose("Which move?", lines, n ? n : 1); menu_row = 0;
+            if (c < 0) c = 0;
+            if (!(ok >> c & 1)) { say("There's no PP left for this move!"); continue; }
+            u32 target = battler ^ 1;                           /* the foe opposite */
+            if (dbl) {
+                u32 alive0 = field[0] < 6 && mon_hp[0][field[0]] > 0, alive2 = field[2] < 6 && mon_hp[0][field[2]] > 0;
+                if (alive0 && alive2) {
+                    char t[2][48]; bname(t[0], 0, 1); bname(t[1], 2, 1);
+                    menu_row = 11; target = choose("Which foe?", t, 2) == 1 ? 2 : 0; menu_row = 0;
+                } else target = alive2 ? 2 : 0;
+            }
+            colo_choose(side, c, target); return;
+        }
+    }
+    if (kind == 2) {
+        for (;;) {
+            u32 first = 0;                                     /* the cursor on one that can go in */
+            for (u32 i = 0; i < COLO[0]; i++)
+                if (mon_hp[1][i] > 0 && field[1] != i && field[3] != i) { first = i; break; }
+            int c = choose_mon("Choose a POK@MON.", COLO + 48, COLO[0], first);
+            if (c < 0) continue;
+            if (mon_hp[1][c] <= 0) { say("There's no will to battle!"); continue; }
+            if (field[1] == (u32)c || field[3] == (u32)c) { say("It's already in battle!"); continue; }
+            colo_choose(side, c, 0); return;
+        }
+    }
+}
+
+static void colosseum(void)
+{
+    say("This is the COLOSSEUM. Battle with a\nfriend's RUBY or SAPPHIRE.");
+    static const char opts[2][48] = { "Battle", "Not now" };
+    if (choose("Would you like to battle?", opts, 2) != 0) { say("Come back any time."); return; }
+    heal();
+    fresh_link_engines();
+    COLO[0] = PARTY_COUNT;                                   /* today's team, healed */
+    memcpy(COLO + 48, PARTY, 600);
+    for (u32 i = 0; i < 6; i++) { mon_hp[1][i] = rd16(COLO + 48 + 100 * i + 0x56); mon_hp[0][i] = 0; field[i & 3] = 0xFF; }
+    ev_head = ev_tail = 0; msg_now[0] = 0; battle_dirty = 0;
+    colo_hook = colo_hook_fn;
+    say_lines("On the other GBA, choose SINGLE or\nDOUBLE BATTLE.");
+    /* the link: answered in the interrupt; colo_step in our loops (idle_fn, inside wait_vblank too) */
+    u16 saved_ie = REG_IE, saved_pal[3], saved_disp = DISPCNT, saved_back = PAL_BG_MEM[0];
+    for (u32 i = 0; i < 3; i++) saved_pal[i] = PAL_BG_MEM[16 * 15 + 2 + i];
+    PAL_BG_MEM[16 * 15 + 2] = 0x1B0E; PAL_BG_MEM[16 * 15 + 3] = 0x033F; PAL_BG_MEM[16 * 15 + 4] = 0x0C7F;
+    REG_IME = 0;
+    colo_begin();
+    colo_active = 1;
+    *(volatile u32 *)0x03007FFC = (u32)lobby_irq_stub;
+    TM3CNT_H = 0; TM3CNT_L = (u16)(65536 - 13 * 1232); TM3CNT_H = 0x00C0;    /* every 13 lines, interrupting */
+    REG_IE = IF_SERIAL | IF_TIMER3;
+    REG_IME = 1;
+    OAM16[3] = 0x80; OAM16[7] = 0; OAM16[11] = 0; OAM16[15] = 0x80;      /* affine matrix 0: half steps */
+    idle_fn = battle_idle;
+    held_prev = keys_now();
+    u32 teams_seen = 0, st;
+    while ((st = colo_info(0)) != 13) {                      /* (13: ST_DONE) */
+        wait_vblank();
+        if (st < 2 && (pressed() & K_B)) break;
+        if (st >= 8 && !teams_seen) {                        /* the battle begins: HP from the game's party */
+            for (u32 i = 0; i < 6; i++) mon_hp[0][i] = rd16(foe_party + 100 * i + 0x56);
+            field[0] = field[1] = 0; field[2] = field[3] = colo_info(2) ? 1 : 0xFF;   /* the leads (the intro sends them out) */
+            teams_seen = 1; battle_dirty = 1;
+        }
+        colo_st = st;
+        if (msg_frames) msg_frames--;
+        while (!msg_frames && ev_tail != ev_head) {         /* (a message stays up a moment before the next) */
+            battle_event(evq[ev_tail]); ev_tail = ev_tail + 1 == EVQ ? 0 : ev_tail + 1;
+        }
+        if (st >= 8 && st <= 9 && battle_dirty) {
+            DISPCNT = saved_disp & ~0x0E00;                 /* the battle: the room hidden, a pale ground */
+            PAL_BG_MEM[0] = 0x6F7B;
+            draw_battle(); battle_dirty = 0;
+        }
+        if (st > 9 && (DISPCNT & 0x0E00) != (saved_disp & 0x0E00)) {
+            for (u32 i = 0; i < 4; i++) OAM16[(100 + i) * 4] = 0x200;
+            text_off(); DISPCNT = saved_disp; PAL_BG_MEM[0] = saved_back;
+        }
+        u32 pend = colo_info(6);
+        if (st == 8 && pend && ev_tail == ev_head && !msg_frames) {
+            for (u32 side = 0; side < 2; side++) if (pend >> side & 1) { battle_choice(side); battle_dirty = 1; }
+        }
+    }
+    idle_fn = 0;
+    REG_IME = 0;
+    TM3CNT_H = 0;
+    colo_end();
+    colo_active = 0;
+    REG_IE = saved_ie;
+    for (u32 i = 0; i < 3; i++) PAL_BG_MEM[16 * 15 + 2 + i] = saved_pal[i];
+    DISPCNT = saved_disp; PAL_BG_MEM[0] = saved_back;
+    hide_menu_objs();
+    text_off();
+    while (ev_tail != ev_head) { battle_event(evq[ev_tail]); ev_tail = ev_tail + 1 == EVQ ? 0 : ev_tail + 1; }
+    if (!teams_seen) { say(colo_info(0) < 2 ? "The link was never made.\nCome back any time." : "No battle this time.\nCome back any time."); return; }
+    /* the outcome as the game's battle engine sends it: from its own side (1 it won, 2 it lost, 3 a draw) */
+    u32 outcome = colo_info(3);
+    say(outcome == 2 ? "You won the battle!\nYour POK@MON are heroes." :
+        outcome == 1 ? "You lost the battle...\nThe nurse downstairs can help." :
+        outcome == 3 ? "The battle was a draw!\nWell matched." : "The battle is over.\nCome back any time.");
+}
+
 /* ---------------------------------------------------------------- walking about */
 static void sealed_doors(void)
 {
@@ -863,10 +1241,11 @@ static void interact(void)
     case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby yet."); break;
     case ROLE_CHAT: chat(); break;
     case ROLE_RECORD: record_corner(); break;
+    case ROLE_COLO: colosseum(); break;
     case ROLE_CLUB: {                               /* (the lobby's own room: one clerk for every room) */
-        static const char rooms[2][48] = { "TRADE CENTER", "RECORD CORNER" };
-        int r = choose("Which room would you like?", rooms, 2);
-        if (r == 0) cable_club(); else if (r == 1) record_corner();
+        static const char rooms[3][48] = { "TRADE CENTER", "RECORD CORNER", "COLOSSEUM" };
+        int r = choose("Which room would you like?", rooms, 3);
+        if (r == 0) cable_club(); else if (r == 1) record_corner(); else if (r == 2) colosseum();
         break;
     }
     }

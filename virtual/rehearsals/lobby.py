@@ -22,7 +22,9 @@ ap.add_argument("--rounds", default="A", help="the lobby player's answer each ro
 ap.add_argument("--duo-player", type=int, default=1, help="1: Ruby is the master (0: the lobby is)")
 ap.add_argument("--out", default="lobby_rehearsal")
 ap.add_argument("--base-check", nargs="*", default=[], help="(the Record Corner) the .sb3 files the lobby was built with: they must reach Ruby")
-ap.add_argument("--room", choices=("trade", "record"), default="trade", help="the Trade Center (default) or the Record Corner")
+ap.add_argument("--room", choices=("trade", "record", "single", "double"), default="trade",
+                help="the Trade Center (default), the Record Corner, or the Colosseum (a single or double battle)")
+ap.add_argument("--minutes", type=float, default=20, help="(the Colosseum) how long the battle may take")
 args = ap.parse_args()
 MB, ELF, ROUNDS, DUO_PLAYER, OUT = args.lobby, args.elf, args.rounds.split(","), args.duo_player, args.out
 ROOM = args.room
@@ -61,17 +63,19 @@ MIXSYM = {}
 def lob(name, n=4, unit="lobby"):
     """A variable of the lobby's: its own (lobby.c and trade.c) or the Record Corner's (mix.c, linked after
     lobby.c: a second set of the same names, at the higher addresses)."""
-    if unit == "mix":
-        if name not in MIXSYM:
-            MIXSYM[name] = max(a for nm, a in sym_all if nm == name)
-        return int.from_bytes(v.read("duo", MIXSYM[name], n), "little")
+    if unit in ("mix", "colo"):                 # (the Colosseum's, colosseum.c, linked last: the highest of all)
+        if (unit, name) not in MIXSYM:
+            have = sorted(a for nm, a in sym_all if nm == name)
+            MIXSYM[(unit, name)] = have[-1] if unit == "colo" or len(have) < 3 else have[1]
+        return int.from_bytes(v.read("duo", MIXSYM[(unit, name)], n), "little")
     return int.from_bytes(v.read("duo", sym[name], n), "little")
 def lpress(key, then=14): v.keys("duo", key); run(4); v.keys("duo"); run(then)
 # the way to the Trade Center's clerk: the lobby's own room (one map), or the real Pokemon Centre read from
 # a ROM (two maps: round the gentleman, up the stairs, to the middle counter)
 pk = sym["__image_end"] - 0x02000000
 TWO_FLOORS = struct.unpack_from("<I", img, pk + 36)[0] > 1
-ACROSS = 9 if ROOM == "record" else 6          # (upstairs: the Trade Center's attendant at x 7, the Record Corner's at 10)
+COLO_ROOM = ROOM in ("single", "double")
+ACROSS = 9 if ROOM == "record" else 3 if COLO_ROOM else 6   # (upstairs: the attendants at x 4 Colosseum, 7 Trade Center, 10 Record Corner)
 ROUTE = (["DOWN"] + ["LEFT"] * 6 + ["DOWN"] + ["DOWN"] + ["RIGHT"] * ACROSS + ["UP", "UP"]) if TWO_FLOORS else (["RIGHT"] * 5 + ["UP"] * 3)
 def rpress(key, then=20, hold=6): v.keys("partner", key); run(hold); v.keys("partner"); run(then)
 class G:                                    # what savegen.point_continue wants, on the partner
@@ -89,11 +93,95 @@ try:
     for _ in range(3000):
         if cb2() == p.sym["CB2_MainMenu"] & ~1: break
         rpress("A", 10, 3)
-    run(60); savegen.point_continue(G(), (2, 3, 10 if ROOM == "record" else 7, 4)); rpress("A", 10, 3)
+    run(60); savegen.point_continue(G(), (2, 3, 10 if ROOM == "record" else 4 if COLO_ROOM else 7, 4)); rpress("A", 10, 3)
     for _ in range(400):
         if cb2() == p.sym["CB2_Overworld"] & ~1: break
         run(10)
     run(200); rpress("UP", 30, 3)
+    if COLO_ROOM:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ruby as R; R.set_game(args.rom)
+        lpress("A", 30)
+        for key in ROUTE: lpress(key)
+        lpress("A", 40)                                         # talk
+        if not TWO_FLOORS: lpress("DOWN", 20); lpress("DOWN", 20); lpress("A", 40)   # (the own clerk: COLOSSEUM)
+        lpress("A", 40); shot("colo_clerk")                     # (the welcome)
+        lpress("A", 40)                                         # "Would you like to battle?" Battle
+        lpress("A", 60); shot("colo_waiting")                   # (healed: the nurse's words)
+        # Ruby (cable_club.inc 1A3EBC): BATTLE / CANCEL / INFO; the save; then SINGLE / DOUBLE / MULTI. A
+        # until each menu (Task_HandleMultichoiceInput among gTasks) is up: closed loop, whatever the timing
+        GTASKS, MENU_TASK = 0x03004B20, p.sym["Task_HandleMultichoiceInput"] & ~1
+        def menu_up():
+            t = v.read("partner", GTASKS, 16 * 0x28)
+            return any(t[i * 0x28 + 4] and struct.unpack_from("<I", t, i * 0x28)[0] & ~1 == MENU_TASK for i in range(16))
+        for menu in range(2):
+            for _ in range(200):
+                if menu_up(): break
+                rpress("A", 20)
+            else:
+                shot("no_menu"); raise SystemExit("Ruby's menu never came up")
+            run(30)
+            if menu == 1 and ROOM == "double": rpress("DOWN", 20)
+            if menu == 0:
+                rpress("A", 40)
+                for _ in range(100):                            # (the first menu gone before looking again)
+                    if not menu_up(): break
+                    run(10)
+        shot("colo_mode")
+        for i in range(80):
+            v.keys("partner", "A"); run(12); v.keys("partner"); run(18)
+            if lob("state", 4, "colo") >= 2:
+                print("linked after", i + 1, "taps; the lobby is", "master" if lob("is_master", 4, "colo") else "slave", flush=True); break
+        else:
+            shot("nolink"); raise SystemExit("no link")
+        for _ in range(200):                                    # (on into the Colosseum: in at its door)
+            if ruby_pos() in ((13, 15), (14, 15)) and cb2() == p.sym["CB2_Overworld"] & ~1: break
+            v.keys("partner", "A"); run(12); v.keys("partner"); run(18)
+        else:
+            shot("not_in"); raise SystemExit("Ruby never came into the Colosseum")
+        run(300); shot("colosseum")
+        me = 1 if lob("is_master", 4, "colo") else 0
+        spot = (3, 5) if me == 0 else (10, 5)                  # (a two-player double battle: the same room)
+        spot = (spot[0] + 7, spot[1] + 7); door_y = 15
+        def to(x, y):                                           # (by the game's own SaveBlock1.pos: closed loop)
+            for _ in range(30):
+                c = ruby_pos()
+                if c == (x, y): return
+                d = "LEFT" if c[0] > x else "RIGHT" if c[0] < x else "UP" if c[1] > y else "DOWN"
+                v.keys("partner", d)
+                for _ in range(30):
+                    run(2)
+                    if ruby_pos() != c: break
+                v.keys("partner"); run(20)
+            shot("stuck"); raise SystemExit(f"stuck at {ruby_pos()} going to {(x, y)}")
+        print("Ruby's player", me, "at", ruby_pos(), "going to", spot, flush=True)
+        to(ruby_pos()[0], door_y - 1); to(spot[0], door_y - 1); to(*spot)
+        shot("on_spot")
+        end = time.monotonic() + args.minutes * 60
+        presses = asks = 0
+        while lob("colo_active"):
+            if time.monotonic() > end:
+                shot("timed_out"); raise SystemExit("the battle didn't end in time")
+            asking = lob("colo_asking")
+            if asking:                                          # the lobby's player: FIGHT, the first move
+                asks += 1                                       # (the party pick starts on one that can go)
+                if asks in (1, 2, 3, 8, 40, 120): shot(f"lobby_asks_{asks}")
+                lpress("A", 20)
+                continue
+            if cb2() == p.sym["CB2_Overworld"] & ~1 and lob("colo_st") >= 10:
+                rpress("A", 40)                                 # (Ruby back in the room: the lobby walks out)
+            else:
+                R.battle_press(v)
+            presses += 1
+            if presses % 150 == 0: shot("battle")
+        run(100); shot("result")
+        outcome, cmds, bad = lob("outcome", 4, "colo"), lob("commands", 4, "colo"), lob("bad_checksums", 4, "colo")
+        print("lobby (Colosseum) state", lob("state", 4, "colo"), "; doubles", lob("doubles", 4, "colo"),
+              "; commands", cmds, "; outcome", outcome, "; bad checksums", bad, "; lobby choices", asks, flush=True)
+        lpress("A", 40); shot("after")
+        ok = lob("state", 4, "colo") == 13 and outcome in (1, 2, 3) and bad == 0 and asks > 0
+        print("PASS" if ok else "FAIL: the battle didn't play to the end and close", flush=True)
+        v.close(); sys.exit(0 if ok else 1)
     if ROOM == "record":
         # Ruby files bases it receives only once it has Secret Power (pokeruby ReceiveSecretBasesData):
         # give this save, in memory only, the flag (FLAG_RECEIVED_SECRET_POWER), so our base can land

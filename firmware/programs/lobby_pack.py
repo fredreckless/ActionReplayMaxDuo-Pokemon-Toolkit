@@ -21,12 +21,14 @@ The pack (all little-endian; offsets from the pack's start):
   100 each species' icon palette   104 3 icon palettes
   108 pictures: count, then 12 bytes each: species, shiny, 0, 0, offset (LZ77 64 x 64), offset (palette)
   112 the PC: count, then 100 bytes each (party form)
+  116 battle text: count (strings from id 12), then an offset each (0 if none); then 8 offsets: the stats'
+  names   120 type names (7 each, 18)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
                   u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door, 8 a PC); u32 people, off people (4 bytes:
                   x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter,
-                  5 Record Corner clerk, 6 a clerk for every room);
+                  5 Record Corner clerk, 6 a clerk for every room, 7 Colosseum clerk);
                   u32 warps, off warps (8 bytes: x, y, to map, to x, to y, facing, 0, 0); u32 0
 """
 import struct
@@ -88,6 +90,13 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
         struct.pack_into("<IIII", out, 96, o_icon_index, o_icon_pi, o_icon_pals, o_pics)
     o_box = put(struct.pack("<I", len(box)) + b"".join(box))
     struct.pack_into("<I", out, 112, o_box)
+    if data and data.get("battle_strings"):
+        strs, stats = data["battle_strings"], data["stat_names"]
+        offs = [put(x) if x else 0 for x in strs]
+        soffs = [put(x) for x in stats]
+        o_bs = put(struct.pack("<I", len(strs)) + b"".join(struct.pack("<I", a) for a in offs + soffs))
+        o_types = put(data["type_names"])
+        struct.pack_into("<II", out, 116, o_bs, o_types)
     struct.pack_into("<4sIIIIIIIIIIBBBB", out, 0, b"LBPK", o_bgp, o_tiles, len(tiles) // 32, o_obp, o_objt,
                      len(objt) // 32, len(sprites), o_spr, len(maps), o_maps, *start)
     while len(out) % 16: out.append(0)
@@ -202,6 +211,18 @@ DATA_TABLES = {
     ("AXPE", 2): (0x083BBD98, 0x083BC478, 0x08E966D8, 0x081F7114, 0x081F82C8, 0x083C55DC, 0x081FA1F0, 0x081FEBC0, 0x083C107C, 0x081E82FC, 0x081EA55C, 0x081FB0D4),
 }
 N_SPECIES, N_MOVES, N_ITEMS, N_ABILITIES = 412, 355, 349, 78
+# battle text: gBattleStringsTable (from string id 12; 369 of them) and gTypeNames; the stats' names
+# (gUnknown_08400F58) sit 0x34 bytes before the table in every revision
+BATTLE_TABLES = {
+    ("AXVE", 0): (0x08400F8C, 0x081F9870), ("AXVE", 1): (0x08400FA8, 0x081F9888), ("AXVE", 2): (0x08400FA8, 0x081F9888),
+    ("AXPE", 0): (0x08400FE4, 0x081F9800), ("AXPE", 1): (0x08401004, 0x081F9818), ("AXPE", 2): (0x08401004, 0x081F9818),
+}
+
+
+def game_string(rom, at):
+    o = at - 0x08000000
+    e = rom.index(b"\xff", o)
+    return rom[o:e + 1]
 
 
 def rom_data(rom, code, rev, team_species):
@@ -238,6 +259,14 @@ def rom_data(rom, code, rev, team_species):
         pal = list(struct.unpack_from("<16H", lz77(rom, o(pal_lz)), 0))
         pics.append((sp, int(shiny), bytes(lz), pal))
     d["pictures"] = pics
+    bs_t, types_t = BATTLE_TABLES[(code, rev)]
+    strs = []
+    for i in range(369):
+        a = u32(bs_t + 4 * i)
+        strs.append(game_string(rom, a) if 0x08000000 <= a < 0x09000000 else None)
+    d["battle_strings"] = strs
+    d["stat_names"] = [game_string(rom, u32(bs_t - 0x34 + 4 * k)) for k in range(8)]
+    d["type_names"] = rom[o(types_t):][:7 * 18]
     return d
 # and the text: the font (gFont3LatinGlyphs, sFont3Widths), the dialogue frame, the text palette, the frames
 TEXT_TABLES = {
@@ -366,7 +395,7 @@ def rom_pack(path, player="brendan", team=(), box=()):
             o = objs + 24 * k
             gfx, x, y = u8(o + 1), s16(o + 4), s16(o + 6)
             # the attendants upstairs, left to right: the Colosseum, the Trade Center, the Record Corner
-            role = 1 if gfx == GFX_NURSE else ({7: 2, 10: 5}.get(x, 3) if gfx == GFX_TEALA else 4)
+            role = 1 if gfx == GFX_NURSE else ({4: 7, 7: 2, 10: 5}.get(x, 3) if gfx == GFX_TEALA else 4)
             people.append((x, y, sprite(gfx, 1), role))
         wl = []
         for k in range(n_warp):

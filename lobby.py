@@ -36,15 +36,16 @@ def compile_lobby(keep_elf=None):
     """The program (bytes, loaded at 0x02000000) and its symbols."""
     import programs, thumbcheck
     with tempfile.TemporaryDirectory() as work:
-        o1, o2, o3, o4, elf, binf = (os.path.join(work, f) for f in ("lobby.o", "crt0.o", "mix.o", "inflate.o", "lobby.elf", "lobby.bin"))
+        o1, o2, o3, o4, o5, elf, binf = (os.path.join(work, f) for f in ("lobby.o", "crt0.o", "mix.o", "inflate.o", "colo.o", "lobby.elf", "lobby.bin"))
         flags = ["--target=armv4t-none-eabi", "-mthumb", "-Os", "-ffreestanding", "-fno-builtin", "-nostdlib",
                  "-fno-pic", "-Wall", "-Werror", "-I", PROGRAMS]
         subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "lobby.c"), "-o", o1], check=True)
         subprocess.run([_tool("clang"), *flags, "-DLOBBY", "-c", os.path.join(PROGRAMS, "mix.c"), "-o", o3], check=True)
         subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "inflate.c"), "-o", o4], check=True)
+        subprocess.run([_tool("clang"), *flags, "-DLOBBY", "-c", os.path.join(PROGRAMS, "colosseum.c"), "-o", o5], check=True)
         subprocess.run([_tool("clang"), "--target=armv4t-none-eabi", "-c", os.path.join(PROGRAMS, "lobby_crt0.s"),
                         "-o", o2], check=True)
-        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby.ld"), o2, o1, o3, o4, "-o", elf], check=True)
+        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby.ld"), o2, o1, o3, o4, o5, "-o", elf], check=True)
         subprocess.run([_tool("llvm-objcopy"), "-O", "binary", elf, binf], check=True)
         nm = subprocess.run([_tool("llvm-nm"), elf], capture_output=True, text=True, check=True).stdout
         dis = subprocess.run([_tool("llvm-objdump"), "-d", "--triple=thumbv4t-none-eabi", "--section=.image", elf],
@@ -90,6 +91,10 @@ def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brend
         mix[1] = blob[2]; mix[4:16] = blob[4:16]          # (our gender, name and ID: the trade's trainer)
     at = syms["mix_blob_store"] - LOAD_AT
     image[at:at + len(mix)] = mix
+    # the Colosseum's trainer and card (the party itself is put in at each visit: today's team)
+    colo = E.build_colosseum_blob(raws)
+    at = syms["colo_blob_store"] - LOAD_AT
+    image[at:at + len(colo)] = colo
     rom = open(logo_from, "rb").read(0xC0)
     logo = rom[4:4 + 156]
     if zlib.crc32(logo) != NINTENDO_LOGO_CRC:

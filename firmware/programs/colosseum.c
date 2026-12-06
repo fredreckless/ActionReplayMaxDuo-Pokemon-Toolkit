@@ -30,7 +30,13 @@
  *     (23), or follow the player out;
  *   - a double battle (0x2244) is the same room and the same link; our battlers are 1 and 3.
  * Every block the game sends (and ours, and the link's events) goes into a log in the firmware's
- * save-transfer buffer, which the PC reads during and after the battle. */
+ * save-transfer buffer, which the PC reads during and after the battle.
+ *
+ * Built with -DLOBBY it is the Colosseum of lobby.c (the Pokemon Centre multiboot program, its own object
+ * file): no log and no PC; the team and card baked in (colo_blob_store); every block the game sends goes
+ * to lobby.c's hook (from the serial interrupt: it only copies); the player's choices come back through
+ * pc_answer(), as the PC's do. The transfers are answered in the interrupt (colo_irq) and the rest runs
+ * in colo_step() with interrupts off, as lobby.c does for the Trade Center. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -101,11 +107,16 @@ static u32 now(void)
 /* ------------------------------------------------------------------ what the PC loads, and the log
  * Both live in the firmware's save-transfer buffer (0x20000 bytes), which nothing uses while a
  * program runs. */
-#define BLOB_AT     0x02010030          /* build_v4.py BUFFER */
 #define BLOB_MAX    748
 static u32 put_at, blob_ready;
+#ifdef LOBBY
+u32 colo_blob_store[BLOB_MAX / 4 + 1];  /* (the build writes the team and card here; lobby.c the party) */
+#define blob_words  colo_blob_store
+#else
+#define BLOB_AT     0x02010030          /* build_v4.py BUFFER */
 #define blob_words  ((u32 *)BLOB_AT)
-#define BLOB        ((u8 *)BLOB_AT)
+#endif
+#define BLOB        ((u8 *)blob_words)
 #define TEAM_COUNT  BLOB[0]             /* 1 to 6 */
 #define OUR_GENDER  BLOB[1]             /* our trainer: 0 boy, 1 girl */
 #define ASK_PC      BLOB[2]             /* 1: the PC makes our choices (8 November); 0: we play simply */
@@ -116,13 +127,24 @@ static u32 put_at, blob_ready;
 #define PARTY       (BLOB + 48)         /* 6 x 100: the game's party form */
 #define CARD        (BLOB + 648)        /* 100: our trainer card (struct TrainerCard) */
 
-#define LOG         ((u8 *)(BLOB_AT + 0x400))
-#define LOG_MAX     0x1F800             /* to the end of the buffer */
 #define RX_MAX      0x400               /* (a block longer than this is kept cut short) */
 static u32 log_len, log_full, log_seq, log_lost;
 static u8 scratch[64];                    /* where a block goes once the log is full */
 enum { K_GAME, K_OURS, K_EVENT };
 enum { E_SESSION = 1, E_CLOSE, E_READY, E_SEATED, E_CHOICE, E_END, E_TRUNCATED, E_DROPPED, E_ASKED, E_FALLBACK };
+#ifdef LOBBY
+/* no log: each block of the game's arrives in rx_store, and lobby.c's hook sees it */
+static u8 rx_store[RX_MAX];
+void (*colo_hook)(const u8 *b, u32 len, u32 kind);
+static u8 *log_room(u32 len) { (void)len; return rx_store; }
+static void log_commit(u32 len, u32 kind) { (void)len; (void)kind; (void)log_len; (void)log_full; (void)log_seq; (void)log_lost; }
+static u32 rx_on;
+static u8 *rx_dst;
+static void log_bytes(const u8 *src, u32 len, u32 kind) { (void)src; (void)len; (void)kind; }
+static void log_event(u32 code, u32 arg) { (void)code; (void)arg; }
+#else
+#define LOG         ((u8 *)(BLOB_AT + 0x400))
+#define LOG_MAX     0x1F800             /* to the end of the buffer */
 
 static u8 *log_room(u32 len)              /* where an entry's bytes go (after its 4-byte head), or 0 */
 {
@@ -154,6 +176,7 @@ static void log_event(u32 code, u32 arg)
     u8 e[4] = { code, code >> 8, arg, arg >> 8 };
     log_bytes(e, 4, K_EVENT);
 }
+#endif
 
 /* ------------------------------------------------------------------ progress, for the PC */
 enum { ST_WAITING, ST_HANDSHAKE, ST_CONNECTED, ST_ROOM, ST_WALKING, ST_SEATED, ST_STARTING, ST_TEAMS,
@@ -495,9 +518,15 @@ static void game_block(u32 size)          /* a whole block from the game has arr
     if (game_lp_type != LT_BATTLE) return;
     if (start_in < 4) {                                    /* the opening: header, 3 x party */
         if (start_in == 0) { game_header(b); state = ST_TEAMS; }
+#ifdef LOBBY
+        else if (colo_hook) colo_hook(b, kept, start_in);  /* (the game's party, two at a time) */
+#endif
         start_in++;
         return;
     }
+#ifdef LOBBY
+    if (colo_hook) colo_hook(b, kept, 10);
+#endif
     battle_command(b, kept);
 }
 
@@ -645,6 +674,7 @@ static void on_transfer(void)
     SIOMLT_SEND = loaded;
 }
 
+#ifndef LOBBY
 /* ------------------------------------------------------------------ the DUO's screen */
 /* A log line costs the GBA over a frame, and a link session can't spare one: each line waits for a
  * moment with no link session - before the first, between sessions, or once done. */
@@ -674,6 +704,7 @@ static void screen(api_t *api, int linked)
  * choice's number (bits 11-15). We check it against the rules (a move with PP, a Pokemon that can
  * battle and isn't out) and send it; without a word from the PC for FALLBACK_S seconds, we choose
  * ourselves. */
+#endif /* !LOBBY (the screen) */
 static u32 pc_answer(u32 a)
 {
     u32 side = a & 1, value = a >> 1 & 0xFF, target = a >> 9 & 3, seq = a >> 11 & 31;
@@ -695,6 +726,7 @@ static u32 pc_answer(u32 a)
     return ok ? 1 : 2;
 }
 
+#ifndef LOBBY
 static void choose_late(void)                /* the PC has gone quiet: our own choice */
 {
     u32 t = now(), wait = (FALLBACK_S ? FALLBACK_S : 15) * 60 * LINES_PER_FRAME;
@@ -828,3 +860,98 @@ u32 start(api_t *api)
     REG_IE = saved_ie;
     return state | transfers << 8;
 }
+#else /* LOBBY */
+/* ------------------------------------------------------------------ for lobby.c */
+static u32 pc_answer(u32 a);
+static volatile u32 c_in_flight, c_last_done, c_next_cycle, c_started_at;
+
+void colo_begin(void)
+{
+    (void)put_at; (void)stop_requested; (void)max_gap; (void)pc_alive_at; (void)bad_in;
+    RCNT = 0;
+    SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ;
+    REG_IF = IF_SERIAL;
+    loaded = SLAVE_HS;
+    SIOMLT_SEND = loaded;
+    BLOB[2] = 1;                                   /* (the player chooses: the "PC" path) */
+    blob_ready = 1;
+    last_vcount = VCOUNT & 0xFF;
+    c_last_done = now(); c_next_cycle = c_last_done; c_in_flight = 0;
+}
+
+void colo_irq(void)                                /* a transfer has finished (the serial interrupt) */
+{
+    int was = state >= ST_CONNECTED && hs_run != 0xFFFF;
+    c_in_flight = 0;
+    on_transfer();
+    c_last_done = now();
+    if (!was && state >= ST_CONNECTED && hs_run != 0xFFFF)
+        c_next_cycle = c_last_done + LINK_UP_WAIT;
+}
+
+static void master_kick(void)                     /* the master: start the next transfer when it's due */
+{
+    int linked = state >= ST_CONNECTED && hs_run != 0xFFFF;
+    if (c_in_flight && now() - c_started_at > 2 * LINES_PER_FRAME) {
+        c_in_flight = 0;
+    } else if (is_master && !c_in_flight && !(SIOCNT & CNT_START) && now() - c_last_done >= GAP_AFTER_DONE) {
+        int cycle_start = !linked || send_idx == 0;
+        if (!cycle_start || (int)(now() - c_next_cycle) >= 0) {
+            if (cycle_start)
+                c_next_cycle = now() + LINES_PER_FRAME;
+            c_in_flight = 1; c_started_at = now();
+            SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ | CNT_START;
+        }
+    }
+}
+
+/* (a timer interrupt every 13 lines: the master's transfers keep their pace while the lobby draws, and
+ * the clock never misses a frame) */
+void colo_tick(void) { now(); master_kick(); }
+
+u32 colo_step(void)                                /* the rest of start()'s loop, interrupts off */
+{
+    now();
+    if (!role_known) {
+        si_low_run = SIOCNT & CNT_SI ? 0 : si_low_run < SI_LOW_NEEDED ? si_low_run + 1 : si_low_run;
+        is_master = si_low_run >= SI_LOW_NEEDED;
+    }
+    master_kick();
+    if (rw_need && send_idx == 0 && recv_idx == 0 && !c_in_flight) {
+        rw_give_way = is_master;
+        rw_plan_run(is_master ? 0 : 1);
+    }
+    if (close_pending && !qcount && !tx_on && state != ST_DONE) {
+        if (!close_at) close_at = now() | 1;
+        else if (now() - close_at > 10 * LINES_PER_FRAME) state = ST_DONE;
+    }
+    return state;
+}
+
+void colo_end(void) { SIOCNT = 0; REG_IF = IF_SERIAL; }
+
+/* what lobby.c needs to know; and the player's choice (as the PC gives it: side, value, target) */
+u32 colo_info(u32 what)
+{
+    switch (what) {
+    case 0: return state;
+    case 1: return is_master;
+    case 2: return doubles;
+    case 3: return outcome;
+    case 4: return fainted;
+    case 5: return on_field[0] | on_field[1] << 8;
+    case 6: return pend_on[0] | pend_on[1] << 1;
+    case 7: return pend_kind[0] | pend_kind[1] << 8;
+    case 8: return pend_moves[0] | pend_moves[1] << 8;
+    case 9: return pend_seq[0] | pend_seq[1] << 8;
+    case 10: return pend_hdr[0][1] | pend_hdr[1][1] << 8;        /* (each pending choice's battler) */
+    }
+    return 0;
+}
+const u8 *colo_game_player(void) { return game_player; }
+u32 colo_choose(u32 side, u32 value, u32 target)
+{
+    u32 seq = pend_seq[side];
+    return pc_answer(side | value << 1 | target << 9 | seq << 11);
+}
+#endif /* LOBBY */
