@@ -11,7 +11,6 @@
  * from the owner's own ROM. Nothing here touches a cartridge: there isn't one. */
 #define LOBBY 1
 #include "trade.c"
-#include "lobby_assets.h"
 
 #define REG32(a) (*(volatile u32 *)(a))
 #define DISPCNT  REG16(0x04000000)
@@ -41,8 +40,6 @@
 #define TEXT_SB  31
 #define TEXT_CB  2
 #define TEXT_PAL 15
-#define FONT_BASE 1                 /* tile numbers on the text layer: the font from 1, then the frame */
-#define FRAME_BASE (FONT_BASE + 95)
 #define TXT(t) ((t) | TEXT_PAL << 12)
 
 /* the pack (lobby_pack.py), right after the program */
@@ -69,6 +66,10 @@ static PERSIST u8 party_keep[600];
 extern u8 __snap_start[], __snap_end[];
 #define SNAP ((u8 *)0x02030000)     /* a copy of the engine's variables as built (above the image) */
 
+static u32 rd16(const u8 *p) { return p[0] | p[1] << 8; }
+static u32 rd32(const u8 *p) { return rd16(p) | rd16(p + 2) << 16; }
+#define PKF(off) rd32(AT(off))              /* a field of the pack's header */
+
 static void copy16(volatile u16 *d, const void *s, u32 bytes)
 {
     const u8 *p = s;
@@ -91,58 +92,111 @@ static u32 pressed(void)             /* keys pressed since the last call */
     return p;
 }
 
-/* ---------------------------------------------------------------- text */
-static void put_char(u32 x, u32 y, char c)
+/* ---------------------------------------------------------------- text
+ * As the game does it: a canvas of tiles (one per cell of the text layer) that glyphs are drawn into,
+ * 8 x 16 pixels each, as wide as the font says; the pack's font is the game's own (from the owner's ROM)
+ * or the lobby's. Strings are ASCII with: '\n' a new line, '\t' the next column, '@' an e with an accent,
+ * and "\x01" followed by one of the game's own character codes (nicknames). */
+#define CANVAS 1                            /* canvas tiles: 1 + y * 30 + x */
+#define FRAME9 (CANVAS + 600)               /* a menu's frame (9 tiles), then the dialogue frame (14) */
+#define DLG14  (FRAME9 + 9)
+#define INK 1                               /* the text palette's colours (the game's gFontDefaultPalette) */
+#define SHADOW 8
+#define PAPER 15
+#define TEXTMAP VRAM16(TEXT_SB * 0x800)
+#define CANVAS_PX(t) ((volatile u16 *)(0x06000000 + TEXT_CB * 0x4000 + 32 * (t)))
+
+static void text_off(void) { for (u32 i = 0; i < 32 * 20; i++) TEXTMAP[i] = 0; }
+#define clear_text text_off
+
+static void paper_cell(u32 x, u32 y)        /* a cell of the canvas, blank paper */
 {
-    if (c < 32 || c > 126) c = '?';
-    VRAM16(TEXT_SB * 0x800)[y * 32 + x] = TXT(FONT_BASE + (c - 32));
+    volatile u16 *t = CANVAS_PX(CANVAS + y * 30 + x);
+    for (u32 i = 0; i < 16; i++) t[i] = PAPER * 0x1111;
+    TEXTMAP[y * 32 + x] = (CANVAS + y * 30 + x) | 15 << 12;
 }
 
-static void put_text(u32 x, u32 y, const char *s)
+static void frame_std(u32 x0, u32 y0, u32 x1, u32 y1)
 {
-    while (*s && x < 29) put_char(x++, y, *s++);
-}
-
-static void clear_text(void)
-{
-    for (u32 i = 0; i < 32 * 20; i++) VRAM16(TEXT_SB * 0x800)[i] = 0;
-}
-
-/* the box: rows y0..y1, the whole width; FRAME tiles: corner, top, side, inside (flipped for the rest) */
-static void box(u32 y0, u32 y1)
-{
-    volatile u16 *m = VRAM16(TEXT_SB * 0x800);
     for (u32 y = y0; y <= y1; y++)
-        for (u32 x = 0; x < 30; x++) {
-            u32 top = y == y0, bot = y == y1, left = x == 0, right = x == 29;
-            u16 t;
-            if ((top || bot) && (left || right)) t = FRAME_BASE + 0;
-            else if (top || bot) t = FRAME_BASE + 1;
-            else if (left || right) t = FRAME_BASE + 2;
-            else t = FRAME_BASE + 3;
-            if (right) t |= 0x400;                      /* (horizontal flip) */
-            if (bot) t |= 0x800;                        /* (vertical flip) */
-            m[y * 32 + x] = TXT(t);
+        for (u32 x = x0; x <= x1; x++) {
+            u32 r = y == y0 ? 0 : y == y1 ? 2 : 1, c = x == x0 ? 0 : x == x1 ? 2 : 1;
+            if (r == 1 && c == 1) paper_cell(x, y);
+            else TEXTMAP[y * 32 + x] = (FRAME9 + 3 * r + c) | 14 << 12;
         }
 }
 
-/* a message in the box at the bottom: up to three lines of 27 characters ('\n' between them) */
-static void say_lines(const char *s)
+/* the field's dialogue frame (text_window.c's layout: 26 x 4 cells of text at (2, 15)) */
+static const u16 DLG_MAP[5][7] = {
+    { 1, 3, 4, 4, 5, 6, 9 }, { 11, 9, 9, 9, 9, 0x040B, 9 }, { 7, 9, 9, 9, 9, 10, 9 },
+    { 0x080B, 9, 9, 9, 9, 0x0C0B, 9 }, { 0x0801, 0x0803, 0x0804, 0x0804, 0x0805, 0x0806, 9 },
+};
+static void frame_dlg(void)
 {
-    box(15, 19);
-    u32 x = 2, y = 16;
-    for (; *s; s++) {
-        if (*s == '\n') { x = 2; y++; continue; }
-        if (x < 28 && y <= 18) put_char(x++, y, *s);
+    if (!(PKF(64) & 1)) { frame_std(0, 14, 29, 19); return; }
+    for (u32 y = 0; y < 6; y++)
+        for (u32 x = 0; x < 30; x++) {
+            if (x >= 2 && x < 28 && y >= 1 && y <= 4) { paper_cell(x, 14 + y); continue; }
+            u32 ty = y >= 4 ? y - 4 + 3 : y > 1 ? 2 : y, tx = x >= 28 ? x - 28 + 4 : x > 2 ? 3 : x;
+            u16 e = (tx < 7 && ty < 5) ? DLG_MAP[ty][tx] : 9;
+            TEXTMAP[(14 + y) * 32 + x] = (DLG14 + (e & 0x3FF)) | (e & 0xC00) | 15 << 12;
+        }
+}
+
+static u32 code_of(char c)                  /* ASCII to the game's character codes */
+{
+    if (c >= 'A' && c <= 'Z') return 0xBB + (c - 'A');
+    if (c >= 'a' && c <= 'z') return 0xD5 + (c - 'a');
+    if (c >= '0' && c <= '9') return 0xA1 + (c - '0');
+    switch (c) {
+    case '!': return 0xAB; case '?': return 0xAC; case '.': return 0xAD; case '-': return 0xAE;
+    case '\'': return 0xB4; case ',': return 0xB8; case '/': return 0xBA; case ':': return 0xF0;
+    case '(': return 0x5C; case ')': return 0x5D; case '&': return 0x2D; case '+': return 0x2E;
+    case '%': return 0x5B; case '=': return 0x35; case '@': return 0x1B; case '>': return 0xEF;
+    }
+    return 0x00;                            /* (a space) */
+}
+
+static void glyph(u32 x, u32 y, u32 code)   /* draw one glyph with its top left at pixel (x, y) */
+{
+    const u8 *g = AT(PKF(48)) + 32 * code;
+    for (u32 row = 0; row < 16; row++) {
+        u32 bits = g[2 * row] | g[2 * row + 1] << 8, py = y + row;
+        if (!bits) continue;
+        for (u32 col = 0; col < 8; col++) {
+            u32 v = bits >> (2 * col) & 3, px = x + col;
+            if (!v || px >= 240 || py >= 160) continue;
+            volatile u16 *t = CANVAS_PX(CANVAS + (py >> 3) * 30 + (px >> 3)) + (py & 7) * 2 + ((px & 7) >> 2);
+            u32 sh = (px & 3) * 4;
+            *t = (*t & ~(15 << sh)) | (v == 1 ? INK : SHADOW) << sh;
+        }
     }
 }
+
+static u32 width_of(u32 code) { return AT(PKF(52))[code]; }
+
+static void draw_str(u32 x0, u32 y, const char *s)
+{
+    u32 x = x0;
+    for (; *s; s++) {
+        u32 c;
+        if (*s == '\n') { x = x0; y += 16; continue; }
+        if (*s == '\t') { u32 t = 48; while (x0 + t <= x) t += 48; x = x0 + t; continue; }   /* (no divide) */
+        if (*s == '\x01') { c = (u8)*++s; if (!*s) break; }
+        else c = code_of(*s);
+        glyph(x, y, c);
+        x += width_of(c);
+    }
+}
+
+static void say_lines(const char *s) { frame_dlg(); draw_str(18, 120, s); }
 
 static void wait_a(void)
 {
     for (;;) { wait_vblank(); u32 p = pressed(); if (p & (K_A | K_B)) break; }
 }
 
-static void say(const char *s) { say_lines(s); wait_a(); clear_text(); }
+static void say(const char *s) { say_lines(s); wait_a(); text_off(); }
 
 /* number to text (no division: the ARM7 has none) */
 static char *num(char *out, u32 v)
@@ -160,35 +214,16 @@ static char *num(char *out, u32 v)
 
 static char *cat(char *out, const char *s) { while (*s) *out++ = *s++; *out = 0; return out; }
 
-/* the game's characters (Western charset) to ASCII, for nicknames */
-static char gchar(u8 c)
-{
-    if (c >= 0xBB && c <= 0xD4) return 'A' + (c - 0xBB);
-    if (c >= 0xD5 && c <= 0xEE) return 'a' + (c - 0xD5);
-    if (c >= 0xA1 && c <= 0xAA) return '0' + (c - 0xA1);
-    switch (c) {
-    case 0x00: return ' ';
-    case 0xAB: return '!';
-    case 0xAC: return '?';
-    case 0xAD: return '.';
-    case 0xAE: return '-';
-    case 0xB4: return '\'';
-    case 0xB5: return 'm';           /* (the male sign) */
-    case 0xB6: return 'f';           /* (the female sign) */
-    case 0xB8: return ',';
-    case 0xBA: return '/';
-    }
-    return '?';
-}
-
 static char *mon_name(char *out, const u8 *mon)
 {
-    for (u32 i = 0; i < 10 && mon[8 + i] != 0xFF; i++) *out++ = gchar(mon[8 + i]);
+    for (u32 i = 0; i < 10 && mon[8 + i] != 0xFF; i++) {
+        if (!mon[8 + i]) { *out++ = ' '; continue; }                /* (the game's space) */
+        *out++ = '\x01'; *out++ = mon[8 + i];
+    }
     *out = 0;
     return out;
 }
 
-static u32 rd16(const u8 *p) { return p[0] | p[1] << 8; }
 
 /* ---------------------------------------------------------------- the rooms and the people */
 static const struct map *M(void) { return MAP(cur_map); }
@@ -269,11 +304,10 @@ static void setup_screen(void)
     for (u32 a = 0x04000008; a < 0x04000056; a += 2) REG16(a) = 0;   /* no scroll, window, blend or fade
                                                                     * left from whatever ran before */
     copy16(PAL_BG_MEM, AT(PK->bgpal), 512);
-    copy16(PAL_BG_MEM + 16 * TEXT_PAL, PAL_TEXT, 32);
+    copy16(PAL_BG_MEM + 16 * 14, AT(PKF(60)), 64);   /* the text's palettes: 14, 15 */
     copy16(PAL_OB_MEM, AT(PK->objpal), 512);
     copy16(VRAM16(0), AT(PK->tiles), PK->ntiles * 32);
-    copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FONT_BASE), FONT_TILES, sizeof FONT_TILES);
-    copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FRAME_BASE), FRAME_TILES, sizeof FRAME_TILES);
+    copy16(VRAM16(TEXT_CB * 0x4000 + 0x20 * FRAME9), AT(PKF(56)), 23 * 32);
     copy16(VRAM16(0x10000), AT(PK->objtiles), PK->nobjtiles * 32);
     clear_text();
     BG0CNT = TEXT_CB << 2 | TEXT_SB << 8 | 0;                    /* the text: priority 0 */
@@ -287,42 +321,43 @@ static void setup_screen(void)
 
 /* ---------------------------------------------------------------- menus */
 /* a list of up to 6 lines in a box from the top; returns the choice, or -1 for B */
-static int choose(const char *title, const char lines[][28], u32 n)
+static int choose(const char *title, const char lines[][48], u32 n)
 {
-    u32 sel = 0;
+    u32 sel = 0, bottom = 2 * n + 4;
+    frame_std(0, 0, 29, bottom);
+    draw_str(16, 8, title);
+    for (u32 i = 0; i < n; i++) draw_str(24, 24 + 16 * i, lines[i]);
     for (;;) {
-        box(0, n + 2);
-        put_text(2, 1, title);
-        for (u32 i = 0; i < n; i++) {
-            put_char(1, 2 + i, i == sel ? '>' : ' ');
-            put_text(2, 2 + i, lines[i]);
+        for (u32 i = 0; i < n; i++) {                  /* the cursor: a column of its own */
+            paper_cell(1, 3 + 2 * i); paper_cell(1, 4 + 2 * i); paper_cell(2, 3 + 2 * i); paper_cell(2, 4 + 2 * i);
+            if (i == sel) glyph(10, 24 + 16 * i, code_of('>'));
         }
         wait_vblank();
-        u32 p = pressed();
+        u32 p = 0;
+        while (!(p = pressed() & (K_UP | K_DOWN | K_A | K_B))) wait_vblank();
         if (p & K_UP) sel = sel ? sel - 1 : n - 1;
         if (p & K_DOWN) sel = sel + 1 < n ? sel + 1 : 0;
-        if (p & K_A) { clear_text(); return sel; }
-        if (p & K_B) { clear_text(); return -1; }
+        if (p & K_A) { text_off(); return sel; }
+        if (p & K_B) { text_off(); return -1; }
     }
 }
 
-static void party_lines(char lines[][28])
+static void party_lines(char lines[][48])
 {
     for (u32 i = 0; i < PARTY_COUNT; i++) {
         const u8 *m = PARTY + 100 * i;
         char *o = lines[i];
         o = mon_name(o, m);
-        while (o < lines[i] + 11) *o++ = ' ';
-        o = cat(o, "Lv"); o = num(o, m[0x54]);
-        o = cat(o, "  HP "); o = num(o, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58));
+        o = cat(o, "\t\tLv"); o = num(o, m[0x54]);
+        o = cat(o, "\tHP "); o = num(o, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58));
     }
 }
 
 static void show_party(void)
 {
-    char lines[6][28];
+    char lines[6][48];
     party_lines(lines);
-    choose("Your team (B: close)", lines, PARTY_COUNT);
+    choose("Your team", lines, PARTY_COUNT);
 }
 
 static void heal(void)
@@ -332,7 +367,7 @@ static void heal(void)
         m[0x56] = m[0x58]; m[0x57] = m[0x59];                    /* HP back to full */
         m[0x50] = m[0x51] = m[0x52] = m[0x53] = 0;              /* no status */
     }
-    say("Your POKeMON are rested\nand ready. Good luck in\nthe CABLE CLUB!");
+    say("Your POK@MON are rested and ready.\nGood luck in the CABLE CLUB!");
 }
 
 /* ---------------------------------------------------------------- the Trade Center */
@@ -349,24 +384,46 @@ static void link_status(void)
     };
     if (state == shown_state) return;
     shown_state = state;
-    for (u32 x = 2; x < 28; x++) put_char(x, 18, ' ');
-    if (state < sizeof words / sizeof words[0]) put_text(2, 18, words[state]);
+    for (u32 x = 2; x < 28; x++) { paper_cell(x, 17); paper_cell(x, 18); }
+    if (state < sizeof words / sizeof words[0]) draw_str(18, 136, words[state]);
 }
 
 static void ask_trade(void)        /* their Pokemon is known: show it, and ask the player */
 {
-    char a[28], b[28], *o;
+    char a[48], b[48], *o;
     const u8 *theirs = game_party + 100 * partner_pick, *ours = PARTY + 100 * OUR_PICK;
     o = cat(a, "Theirs: "); o = mon_name(o, theirs); o = cat(o, " Lv"); num(o, theirs[0x54]);
     o = cat(b, "Yours:  "); o = mon_name(o, ours); o = cat(o, " Lv"); num(o, ours[0x54]);
-    box(0, 4);
-    put_text(2, 1, a); put_text(2, 2, b); put_text(2, 3, "Trade? A: yes   B: no");
+    frame_std(0, 0, 29, 7);
+    draw_str(16, 8, a); draw_str(16, 24, b); draw_str(16, 40, "Trade?  A: yes     B: no");
+}
+
+/* The link's transfers are answered in the serial interrupt (trade.c answers them in a loop; here the loop
+ * also draws text, which takes longer than the gap between two transfers). The loop does the rest of
+ * trade.c's work with interrupts off, so the two never meet halfway through. */
+#define REG_IME REG16(0x04000208)
+extern void lobby_irq_stub(void);
+static volatile u32 l_in_flight, l_last_done, l_next_cycle, l_started_at;
+
+void lobby_irq(void)
+{
+    u16 f = REG_IF & REG_IE;
+    if (f & IF_SERIAL) {
+        int was = state >= ST_CONNECTED && hs_run != 0xFFFF;
+        REG_IF = IF_SERIAL;
+        l_in_flight = 0;
+        on_transfer();
+        l_last_done = now();
+        if (!was && state >= ST_CONNECTED && hs_run != 0xFFFF)
+            l_next_cycle = l_last_done + LINK_UP_WAIT;
+    }
+    if (f & ~IF_SERIAL) REG_IF = f & ~IF_SERIAL;
 }
 
 static void link_run(void)          /* trade.c's start(), with the player instead of the PC */
 {
     u16 saved_ie = REG_IE;
-    REG_IE = saved_ie & ~IF_SERIAL;
+    REG_IME = 0;
     RCNT = 0;
     SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ;
     REG_IF = IF_SERIAL;
@@ -374,34 +431,32 @@ static void link_run(void)          /* trade.c's start(), with the player instea
     SIOMLT_SEND = loaded;
     blob_ready = 1;
     last_vcount = VCOUNT & 0xFF;
-    u32 last_done = now(), next_cycle = last_done, in_flight = 0, started_at = 0, asked = 0;
+    l_last_done = now(); l_next_cycle = l_last_done; l_in_flight = 0; l_started_at = 0;
+    u32 asked = 0;
+    *(volatile u32 *)0x03007FFC = (u32)lobby_irq_stub;
+    REG_IE = IF_SERIAL;
+    REG_IME = 1;
     held_prev = keys_now();
     while (state != ST_DONE) {
+        REG_IME = 0;                                        /* -- trade.c's work, uninterrupted -- */
+        now();                                              /* (keeps its clock going) */
         if (!role_known) {
             si_low_run = SIOCNT & CNT_SI ? 0 : si_low_run < SI_LOW_NEEDED ? si_low_run + 1 : si_low_run;
             is_master = si_low_run >= SI_LOW_NEEDED;
         }
         int linked = state >= ST_CONNECTED && hs_run != 0xFFFF;
-        if (REG_IF & IF_SERIAL) {
-            REG_IF = IF_SERIAL;
-            in_flight = 0;
-            int was = linked;
-            on_transfer();
-            last_done = now();
-            if (!was && state >= ST_CONNECTED && hs_run != 0xFFFF)
-                next_cycle = last_done + LINK_UP_WAIT;
-        } else if (in_flight && now() - started_at > 2 * LINES_PER_FRAME) {
-            in_flight = 0;
-        } else if (is_master && !in_flight && !(SIOCNT & CNT_START) && now() - last_done >= GAP_AFTER_DONE) {
+        if (l_in_flight && now() - l_started_at > 2 * LINES_PER_FRAME) {
+            l_in_flight = 0;
+        } else if (is_master && !l_in_flight && !(SIOCNT & CNT_START) && now() - l_last_done >= GAP_AFTER_DONE) {
             int cycle_start = !linked || send_idx == 0;
-            if (!cycle_start || (int)(now() - next_cycle) >= 0) {
+            if (!cycle_start || (int)(now() - l_next_cycle) >= 0) {
                 if (cycle_start)
-                    next_cycle = now() + LINES_PER_FRAME;
-                in_flight = 1; started_at = now();
+                    l_next_cycle = now() + LINES_PER_FRAME;
+                l_in_flight = 1; l_started_at = now();
                 SIOCNT = MULTI_MODE | BAUD_115200 | CNT_IRQ | CNT_START;
             }
         }
-        if (rw_need && send_idx == 0 && recv_idx == 0 && !in_flight) {
+        if (rw_need && send_idx == 0 && recv_idx == 0 && !l_in_flight) {
             rw_give_way = is_master;
             rw_plan_run(is_master ? 0 : 1);
         }
@@ -409,19 +464,23 @@ static void link_run(void)          /* trade.c's start(), with the player instea
             if (!close_at) close_at = now() | 1;
             else if (now() - close_at > 10 * LINES_PER_FRAME) state = ST_DONE;
         }
-        if (in_flight || (REG_IF & IF_SERIAL)) continue;
-        /* the player, between transfers: a few register reads and screen words at most */
-        link_status();
         u32 p = pressed();
-        if (state < ST_CONNECTED && (p & K_B)) break;                       /* stop waiting */
+        int stop = state < ST_CONNECTED && (p & K_B);
         int want = (!is_master && have_partner_pick && !sent_yes && state == ST_CHOSEN) || master_wait_yes;
-        if (want && !asked && !lobby_answer) { ask_trade(); asked = 1; }
+        int answered = 0;
         if (asked && !lobby_answer) {
             if (p & K_A) lobby_answer = 1;
             if (p & K_B) lobby_answer = 2;
-            if (lobby_answer) { box(0, 4); put_text(2, 2, lobby_answer == 1 ? "Trading!" : "Not this time."); }
+            answered = lobby_answer != 0;
         }
+        u32 show = state;
+        REG_IME = 1;                                        /* -- the player's screen, interruptible -- */
+        if (stop) break;
+        if (show != shown_state) link_status();
+        if (want && !asked && !lobby_answer) { ask_trade(); asked = 1; }
+        if (answered) { frame_std(0, 0, 29, 3); draw_str(16, 8, lobby_answer == 1 ? "Trading!" : "Not this time."); }
     }
+    REG_IME = 0;
     SIOCNT = 0;
     REG_IF = IF_SERIAL;
     REG_IE = saved_ie;
@@ -429,10 +488,10 @@ static void link_run(void)          /* trade.c's start(), with the player instea
 
 static void cable_club(void)
 {
-    say("Welcome to the CABLE CLUB!\nTrade with a friend's RUBY\nor SAPPHIRE here.");
-    char lines[6][28];
+    say("Welcome to the CABLE CLUB! Trade with\na friend's RUBY or SAPPHIRE here.");
+    char lines[6][48];
     party_lines(lines);
-    int pick = choose("Which one will you offer?", lines, PARTY_COUNT);
+    int pick = choose("Which POK@MON will you offer?", lines, PARTY_COUNT);
     if (pick < 0) { say("Come back any time."); return; }
     /* the link engine's variables as they were built, the team as it is now */
     memcpy(party_keep, PARTY, 600);
@@ -440,9 +499,7 @@ static void cable_club(void)
     memcpy(PARTY, party_keep, 600);
     cur_pick = pick;
     shown_state = 0xFF;
-    box(15, 19);
-    put_text(2, 16, "On the other GBA, choose");
-    put_text(2, 17, "TRADE CENTER.    B: stop");
+    say_lines("On the other GBA, choose the TRADE CENTER.");
     link_run();
     clear_text();
     char msg[90], *o;
@@ -461,7 +518,7 @@ static void cable_club(void)
 /* ---------------------------------------------------------------- walking about */
 static void sealed_doors(void)
 {
-    say("The doors won't open!\nThis POKeMON CENTER is\nyour whole world now.");
+    say("The doors won't open! This POK@MON\nCENTER is your whole world now.");
     face = FACE_UP;
     if (!blocked(px, py - 1)) { step_draw(px, py, px, py - 1); py--; }
     draw_people();
@@ -470,9 +527,9 @@ static void sealed_doors(void)
 static void chat(void)
 {
     static const char *const lines[] = {
-        "The CABLE CLUB is upstairs.\nThe TRADE CENTER is the\nmiddle counter.",
-        "I'd love to go outside,\nbut the doors won't budge.",
-        "Have you traded today?\nI hear it's the best way\nto fill your POKeDEX.",
+        "The CABLE CLUB is upstairs. The TRADE\nCENTER is the middle counter.",
+        "I'd love to go outside, but the\ndoors won't budge.",
+        "Have you traded today? It's the best\nway to fill your POK@DEX.",
     };
     say(lines[frame_no & 1 ? 0 : (frame_no & 2 ? 1 : 2)]);
 }
@@ -487,7 +544,7 @@ static void interact(void)
     switch (who->role) {
     case ROLE_NURSE: heal(); break;
     case ROLE_TRADE: cable_club(); break;
-    case ROLE_CLERK: say("I'm sorry, this room isn't\nopen in the lobby. The\nTRADE CENTER is."); break;
+    case ROLE_CLERK: say("I'm sorry, this room isn't open in\nthe lobby. The TRADE CENTER is!"); break;
     case ROLE_CHAT: chat(); break;
     }
 }
@@ -509,8 +566,8 @@ __attribute__((noreturn)) void lobby_main(void)
     for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) SNAP[i] = __snap_start[i];
     REG_IE = 0;
     setup_screen();
-    say(PK->nmaps > 1 ? "Welcome! Our CABLE CLUB\nis upstairs. Talk: A.\nYour team: START."
-                             : "Welcome! The CABLE CLUB\nis on the right. Talk: A.\nYour team: START.");
+    say(PK->nmaps > 1 ? "Welcome! Our CABLE CLUB is upstairs.\nTalk with A. START shows your team."
+                             : "Welcome! The CABLE CLUB is on the\nright. Talk: A. Your team: START.");
     for (;;) {
         wait_vblank();
         u32 p = pressed(), k = keys_now();

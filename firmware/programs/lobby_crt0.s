@@ -43,3 +43,28 @@ _start_arm:
     ldr     r0, =lobby_main             @ (a Thumb function: the linker sets bit 0)
     bx      r0                          @ (Thumb from here)
     .ltorg
+
+@ The interrupt handler the BIOS calls (in ARM state, on its small IRQ stack, r0-r3 and r12 saved): to
+@ system mode and its stack, interrupts still off, then lobby_irq (Thumb C), and back.
+    .global lobby_irq_stub
+lobby_irq_stub:
+    mrs     r3, spsr
+    stmfd   sp!, {r3, lr}
+    mrs     r3, cpsr
+    bic     r3, r3, #0xDF
+    orr     r3, r3, #0x9F               @ system mode, IRQ disabled
+    msr     cpsr_c, r3
+    stmfd   sp!, {lr}
+    ldr     r0, =lobby_irq
+    mov     lr, pc
+    bx      r0
+    ldmfd   sp!, {lr}
+    mrs     r3, cpsr
+    bic     r3, r3, #0xDF
+    orr     r3, r3, #0x92               @ IRQ mode, IRQ disabled
+    msr     cpsr_c, r3
+    ldmfd   sp!, {r3, lr}
+    msr     spsr_c, r3
+    bx      lr
+    .ltorg
+@ (end)

@@ -11,6 +11,10 @@ The pack (all little-endian; offsets from the pack's start):
   0  'LBPK'            4  off bg palettes (16 x 16 colours)     8  off tiles   12  tile count
   16 off obj palettes (16 x 16)   20 off obj tiles   24 obj tile count   28 sprite count   32 off sprites
   36 map count   40 off maps   44 start: map, x, y, facing
+  48 off font (256 glyphs, 8 x 16, 2 bits a pixel: 0 clear, 1 ink, 2 shadow; by the game's character codes)
+  52 off widths (256 bytes)   56 off frames (9 tiles: a menu's frame; then 14: the game's dialogue frame)
+  60 off text palettes (2: 14 the menu frame's, 15 the text's: 1 ink, 8 shadow, 15 paper)   64 flags (1: the
+  dialogue frame is there)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
@@ -24,11 +28,11 @@ FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT = 0, 1, 2, 3
 SOLID, COUNTER, DOOR = 1, 2, 4
 
 
-def pack(bg_pals, tiles, obj_pals, sprites, maps, start):
+def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text):
     """bg_pals: 16 lists of 16 colours (15-bit); tiles: bytes (4bpp); obj_pals likewise; sprites: list of
     dict(tiles=bytes, palette, frames, width, height); maps: list of dict(w, h, layers=(top, mid, bottom)
     lists of u16, cells=bytes, people=[(x, y, sprite, role)], warps=[(x, y, to_map, to_x, to_y, facing)])."""
-    out = bytearray(64)
+    out = bytearray(80)
     def put(data):
         while len(out) % 4: out.append(0)
         at = len(out); out.extend(data); return at
@@ -51,6 +55,9 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start):
         wps = put(b"".join(struct.pack("<6B2x", *w) for w in m["warps"]))
         recs += struct.pack("<BBxxIIIIIII", m["w"], m["h"], lay, cells, len(m["people"]), ppl, len(m["warps"]), wps, 0)
     o_maps = put(bytes(recs))
+    o_font = put(text["font"]); o_wid = put(text["widths"]); o_frames = put(text["frames"])
+    o_tpal = put(pals(text["pals"])[:64])
+    struct.pack_into("<IIIII", out, 48, o_font, o_wid, o_frames, o_tpal, text["flags"])
     struct.pack_into("<4sIIIIIIIIIIBBBB", out, 0, b"LBPK", o_bgp, o_tiles, len(tiles) // 32, o_obp, o_objt,
                      len(objt) // 32, len(sprites), o_spr, len(maps), o_maps, *start)
     while len(out) % 16: out.append(0)
@@ -92,7 +99,52 @@ def own_pack():
                dict(tiles=spr([A.CLERK]), palette=0, frames=1, width=16, height=16)]
     room = dict(w=W, h=H, layers=(empty, empty, bottom), cells=cells,
                 people=[(5, 1, 1, 1), (12, 1, 2, 2)], warps=[])
-    return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP))
+    return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP), own_text())
+
+
+# the game's character codes for the letters the lobby's own font draws (English Ruby/Sapphire's charset)
+CHARSET = {" ": 0x00, "!": 0xAB, "?": 0xAC, ".": 0xAD, "-": 0xAE, "'": 0xB4, ",": 0xB8, "/": 0xBA, ":": 0xF0,
+           "(": 0x5C, ")": 0x5D, "&": 0x2D, "+": 0x2E, "%": 0x5B, "=": 0x35, "\u00e9": 0x1B, ">": 0xEF}
+for _i in range(26):
+    CHARSET[chr(65 + _i)] = 0xBB + _i; CHARSET[chr(97 + _i)] = 0xD5 + _i
+for _i in range(10):
+    CHARSET[chr(48 + _i)] = 0xA1 + _i
+
+
+def own_text():
+    """The lobby's own font (DejaVu Sans Mono Bold, free to embed) in the game's layout, and its own frame."""
+    from PIL import Image, ImageDraw, ImageFont
+    import lobby_assets as A
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 10)
+    glyphs, widths = bytearray(256 * 32), bytearray([6] * 256)
+    for ch, code in CHARSET.items():
+        im = Image.new("L", (8, 16), 0)
+        d = ImageDraw.Draw(im)
+        if ch == ">":
+            d.polygon([(1, 4), (1, 12), (5, 8)], fill=255); w = 7
+        else:
+            d.text((0, 1), ch, font=font, fill=255); w = min(8, int(font.getlength(ch)) + 1)
+        px = [[1 if im.getpixel((x, y)) > 120 else 0 for x in range(8)] for y in range(16)]
+        for y in range(16):                       # (a shadow to the right and below, as the game's font has)
+            for x in range(8):
+                if not px[y][x] and ((x and px[y][x - 1] == 1) or (y and px[y - 1][x] == 1)):
+                    px[y][x] = 2
+        for y in range(16):
+            row = 0
+            for x in range(8): row |= px[y][x] << (2 * x)
+            struct.pack_into("<H", glyphs, code * 32 + 2 * y, row)
+        widths[code] = w if ch != " " else 4
+    f = lambda rows: A.tile4(rows, 0, 0, A.BG_ORDER)
+    tl = ["kkkkkkkk"] + ["kwwwwwww"] * 7
+    def hflip(r): return [x[::-1] for x in r]
+    def vflip(r): return r[::-1]
+    t = ["kkkkkkkk"] + ["wwwwwwww"] * 7; l = ["kwwwwwww"] * 8; c = ["wwwwwwww"] * 8
+    nine = [tl, t, hflip(tl), l, c, hflip(l), vflip(tl), vflip(t), vflip(hflip(tl))]
+    frames = b"".join(f(r) for r in nine) + bytes(14 * 32)
+    pal = [A.rgb15(A.BG[c_]) for c_ in A.BG_ORDER]
+    text_pal = [0] * 16                       # (the game's layout: 1 ink, 8 shadow, 15 paper)
+    text_pal[1], text_pal[8], text_pal[15] = A.rgb15("383838"), A.rgb15("C8C8C8"), A.rgb15("F8F8F8")
+    return dict(font=bytes(glyphs), widths=bytes(widths), frames=frames, pals=[pal, text_pal], flags=0)
 
 
 # ---------------------------------------------------------------- the owner's own ROM
@@ -108,6 +160,37 @@ ROM_TABLES = {
     ("AXPE", 2): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
 }
 GFX_BRENDAN, GFX_MAY, GFX_NURSE, GFX_TEALA = 0, 89, 58, 85
+# and the text: the font (gFont3LatinGlyphs, sFont3Widths), the dialogue frame, the text palette, the frames
+TEXT_TABLES = {
+    ("AXVE", 0): (0x08EA2C44, 0x081E6594, 0x08EA0108, 0x081E66B2, 0x083761F0),
+    ("AXVE", 1): (0x08EA2C44, 0x081E65AC, 0x08EA0108, 0x081E66CA, 0x08376208),
+    ("AXVE", 2): (0x08EA2C44, 0x081E65AC, 0x08EA0108, 0x081E66CA, 0x08376208),
+    ("AXPE", 0): (0x08EA2DF0, 0x081E6524, 0x08EA02B4, 0x081E6642, 0x08376180),
+    ("AXPE", 1): (0x08EA2DF0, 0x081E653C, 0x08EA02B4, 0x081E665A, 0x08376198),
+    ("AXPE", 2): (0x08EA2DF0, 0x081E653C, 0x08EA02B4, 0x081E665A, 0x08376198),
+}
+
+
+def rom_text(rom, code, rev):
+    font_at, widths_at, dlg_at, pal_at, frames_at = TEXT_TABLES[(code, rev)]
+    o = lambda a: a - 0x08000000
+    glyphs = bytearray(256 * 32)
+    for g in range(254):                     # 8 x 16: two 4bpp tiles; 0 clear, 0xF ink, 0xE shadow
+        src = rom[o(font_at) + 64 * g:][:64]
+        for half in (0, 1):
+            for y in range(8):
+                row4 = struct.unpack_from("<I", src, 32 * half + 4 * y)[0]; row = 0
+                for x in range(8):
+                    v = (row4 >> (4 * x)) & 15
+                    row |= (1 if v == 15 else 2 if v == 14 else 0) << (2 * x)
+                struct.pack_into("<H", glyphs, g * 32 + 2 * (8 * half + y), row)
+    widths = rom[o(widths_at):][:256].ljust(256, b"\x06")
+    frame_tiles = struct.unpack_from("<I", rom, o(frames_at))[0]
+    frame_pal = struct.unpack_from("<I", rom, o(frames_at) + 4)[0]
+    frames = rom[o(frame_tiles):][:9 * 32] + rom[o(dlg_at):][:14 * 32]
+    pal14 = list(struct.unpack_from("<16H", rom, o(frame_pal)))
+    pal15 = list(struct.unpack_from("<16H", rom, o(pal_at)))
+    return dict(font=bytes(glyphs), widths=bytes(widths), frames=frames, pals=[pal14, pal15], flags=1)
 
 
 def lz77(rom, at):
@@ -224,4 +307,4 @@ def rom_pack(path, player="brendan"):
         maps[mi]["warps"] = out
     # start: in front of the nurse's counter, facing her
     nurse = [p for p in maps[0]["people"] if p[3] == 1][0]
-    return pack(bg_pals, tiles, obj_pals, sprites, maps, (0, nurse[0], nurse[1] + 2, FACE_UP))
+    return pack(bg_pals, tiles, obj_pals, sprites, maps, (0, nurse[0], nurse[1] + 2, FACE_UP), rom_text(rom, code, rev))

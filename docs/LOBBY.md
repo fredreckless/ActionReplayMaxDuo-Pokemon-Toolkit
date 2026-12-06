@@ -7,6 +7,8 @@ It comes in two looks:
 - **The real Pokémon Centre** (`--graphics-from RUBY.gba`): the build reads Oldale's Pokémon Centre, its upstairs Cable Club, and the people (you as Brendan or May, the nurse, the visitors, the three Cable Club attendants) from **your own** Ruby or Sapphire ROM. You walk upstairs as in the game, and the middle attendant is the Trade Center. Those pictures go only into the program you build, which stays on your PC.
 - **The lobby's own drawings** (without `--graphics-from`): one room drawn for this project, shown below.
 
+With the real look, the text is the game's too: its font (each letter as wide as the game draws it, with its shadow), the field's dialogue frame and the menus' frame, read from your ROM like the rest.
+
 ![The lobby: the welcome, the sealed doors, choosing what to offer, and waiting for the other GBA](images/lobby.png)
 
 - **Your team** is chosen when you build the program: one to six `.pk3` files, baked in. A Pokémon traded in stays until the GBA is switched off. Nothing is saved, because there is no cartridge to save to.
@@ -47,6 +49,8 @@ What it says on the wire is unchanged. Built without `-DLOBBY`, `trade.c` gives 
 
 The rooms and people are a "pack" appended after the program: palettes, tiles, the people's pictures, and per map its three background layers, which cells are solid, counters or the sealed doors, who stands where and does what, and the stairs. From a ROM, the build follows the two map headers to their layouts, tilesets (unpacking the LZ77-packed tiles), metatiles and object events, and draws each metatile into the game's three layers by its layer type, as `field_camera.c` does. Your character and the walking frames come from the game's object graphics table. The program shows whichever pack it's given.
 
+The text is drawn as the game draws it: a canvas of tiles that each letter is painted into, at its own width. Because painting text takes longer than the gap between two link transfers, the lobby answers the link in the serial interrupt (a small ARM handler in [`lobby_crt0.s`](../firmware/programs/lobby_crt0.s) that switches to the main stack), and does the rest of `trade.c`'s work in its loop with interrupts off, so the two never meet halfway through.
+
 The program runs from `0x02000000`, where the BIOS puts a multiboot program. Started from a cartridge slot instead (an emulator, a flash cart, or the Virtual DUO's slot), it first copies itself there.
 
 ## Tested
@@ -59,6 +63,7 @@ On the Virtual DUO with English Ruby (a copy of a real save, kept in memory only
 | The lobby as the master | The same, from the other end |
 | Three visits in one sitting: yes, no, yes | Traded; then "The trade has been canceled." in Ruby and nothing changed; then traded back. The link closed cleanly after each visit |
 | The real look, read from Ruby v1.1 | Round the visitors, up the stairs, to the middle attendant; the same three visits (yes, no, yes) as the slave, and a trade as the master: all passed |
+| The game's font and frames (both looks), the link answered in the interrupt | A trade and a "no" as the slave with each look, and a trade as the master: passed |
 | The real look from Sapphire v1.1, as May | The rooms and May drawn and walking; not traded (the same program and pack format) |
 
 Not yet run: the lobby on real hardware, and the send through the GBA BIOS in simulation (`duo_events.py multiboot` accepts the file's header; the lobby itself was started from a cartridge slot in these runs). It's on [the hardware queue](HARDWARE_QUEUE.md).

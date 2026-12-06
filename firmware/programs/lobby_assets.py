@@ -306,8 +306,8 @@ def c_bytes(name, data, kind="u8"):
     return f"static const {kind} {name}[{len(data)}] = {{{body}}};\n"
 
 def main():
-    """lobby_assets.h: what the program always carries (the text: font, box, colours). The room and the
-    people go in the pack appended at build time (lobby_pack.py: these drawings, or the owner's ROM's)."""
+    """lobby_assets.h: the lobby's first text (a fixed 8 x 8 font and box). Kept as a record; the program
+    no longer includes it: its text, like its rooms and people, now comes from the pack (lobby_pack.py)."""
     pal_text = [rgb15(BG[c]) for c in BG_ORDER]
     frame = {}
     for nm, art in (("tl", "kkkkkkkk" + "kwwwwwww" * 7), ("t", "kkkkkkkk" + "wwwwwwww" * 7),

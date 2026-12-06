@@ -51,13 +51,13 @@ def compile_lobby(keep_elf=None):
         if keep_elf:
             import shutil; shutil.copy(elf, keep_elf)
     syms = {p[2]: int(p[0], 16) for p in (l.split() for l in nm.splitlines()) if len(p) == 3}
-    # ARM7TDMI: Thumb-1 only (the header's few ARM instructions are checked by eye: b, mov, msr, ldr, add, bx)
+    # ARM7TDMI: Thumb-1 only, after the hand-written ARM at the start (lobby_crt0.s)
     import re
     bad = []
-    start, end = syms["lobby_main"] & ~1, syms["__snap_start"]
+    arm_end = syms["lobby_irq_stub"] + 0x60          # (the header, start and interrupt stub are ARM code, by hand)
     for line in dis.splitlines():
         m = re.match(r"\s*([0-9a-f]+):\s+((?:[0-9a-f]{4} ?)+)\s+(\S+)", line)
-        if not m or m.group(3).startswith(".") or int(m.group(1), 16) < syms.get("_start_arm", 0) + 0x40:
+        if not m or m.group(3).startswith(".") or int(m.group(1), 16) < arm_end:
             continue
         mnem, size = m.group(3).split(".")[0], len(m.group(2).replace(" ", "")) // 2
         if mnem not in thumbcheck.THUMB1 | {"adcs"} or (size == 4 and mnem != "bl"):

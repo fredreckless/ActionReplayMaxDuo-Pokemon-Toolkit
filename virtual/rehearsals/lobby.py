@@ -101,8 +101,14 @@ try:
             shot("nolink"); raise SystemExit("no link")
         run(500); shot("room")
         me = 1 if lob("is_master") else 0                      # Ruby's link player number
-        t = v.read("partner", p.gObjectEvents, 16 * 0x24)
-        mine = [i for i in range(16) if t[i*0x24] & 1 and struct.unpack_from("<hh", t, i*0x24+0x10)[1] == 15][0]   # (at the door)
+        for _ in range(60):                                    # Ruby's own player: the one that comes in at the door
+            t = v.read("partner", p.gObjectEvents, 16 * 0x24)
+            at_door = [i for i in range(16) if t[i*0x24] & 1 and struct.unpack_from("<hh", t, i*0x24+0x10)[1] == 15]
+            if at_door: break
+            run(20)
+        else:
+            shot("no_door"); raise SystemExit("Ruby's player never came in at the door")
+        mine = at_door[0]
         def pos():                                             # Ruby's own player: the one that came in at the door
             return struct.unpack_from("<hh", v.read("partner", p.gObjectEvents + mine * 0x24 + 0x10, 4))
         def to(x, y):
