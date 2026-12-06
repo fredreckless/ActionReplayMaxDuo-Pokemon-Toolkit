@@ -61,6 +61,10 @@ struct duo {
     uint8_t cmd_val[3];
     uint32_t save_writes;
     uint32_t ignored;
+    int game_saves;             /* VDUO_GAME_SAVES: the game in the slot may program and erase its own Flash
+                                 * save, as the real chip lets it (rehearsals with the game on the DUO's GBA) */
+    int program_next;           /* (A0 seen: the next write programs a byte) */
+    int erase_armed;            /* (80 seen: AA 55 then 10 erases the chip, 30 a 4 KB sector) */
 
     /* the Actel's link registers and the Cypress chip behind them */
     uint16_t link_in;           /* what LINK_IN reads */
@@ -182,6 +186,7 @@ duo_t *duo_new(const uint8_t *fw, size_t fw_len, const uint8_t *game, size_t gam
     memcpy(d->game, game, game_len);
     d->game_len = game_len;
     d->save_type = save_type;
+    d->game_saves = getenv("VDUO_GAME_SAVES") != NULL;
     switch (save_type) {
     case DUO_SAVE_SANYO: case DUO_SAVE_MACRONIX: d->save_size = 0x20000; break;
     case DUO_SAVE_FLASH512: d->save_size = 0x10000; break;
@@ -476,6 +481,21 @@ static void save_write(duo_t *d, uint32_t off, uint32_t value, duo_result *r) {
         return;
     }
     /* A Flash chip. A lone F0 at any address resets it (test 1, 22 October: at 0 and at 0x5555). */
+    if (d->program_next) {                      /* (VDUO_GAME_SAVES) program: bits only go from 1 to 0 */
+        d->program_next = 0;
+        d->save[(uint32_t)(banked(t) ? d->bank : 0) * 0x10000 + (off & 0xFFFF)] &= v;
+        if (r) r->flags |= DUO_F_VIOLATION | DUO_F_SAVE_CHANGED;
+        return;
+    }
+    if (d->erase_armed && d->ncmd == 2) {       /* (VDUO_GAME_SAVES) AA 55 80 AA 55, then 10 or 30 */
+        d->erase_armed = 0;
+        d->ncmd = 0;
+        uint32_t base = (uint32_t)(banked(t) ? d->bank : 0) * 0x10000;
+        if (v == 0x10 && off == 0x5555) memset(d->save, 0xFF, d->save_size);
+        else if (v == 0x30) memset(d->save + base + (off & 0xF000), 0xFF, 0x1000);
+        if (r) r->flags |= DUO_F_VIOLATION | DUO_F_SAVE_CHANGED;
+        return;
+    }
     if (v == 0xF0 && d->ncmd == 0) {               /* reset */
         d->id_mode = 0;
         if (r) r->flags |= DUO_F_SAVE_CHANGED;
@@ -504,6 +524,10 @@ static void save_write(duo_t *d, uint32_t off, uint32_t value, duo_result *r) {
         } else if (v == 0xF0) {
             if (t != DUO_SAVE_SANYO)                /* the Sanyo LE26FV10N1TS ignores AA-55-F0 (session 32, */
                 d->id_mode = 0;                     /*   seven waits up to 0x40000): only a lone F0 works */
+        } else if (d->game_saves && v == 0xA0) {
+            d->program_next = 1;
+        } else if (d->game_saves && v == 0x80) {
+            d->erase_armed = 1;
         } else if (v == 0xB0 && banked(t)) {
             for (int i = 0; i < 3; i++) { d->cmd_off[i] = so[i]; d->cmd_val[i] = sv[i]; }
             d->ncmd = 3;

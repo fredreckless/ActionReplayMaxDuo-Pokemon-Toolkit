@@ -23,10 +23,12 @@ _BATTLE_CB2 = {}                # the battle's own callback, seen on the first p
 PHYSICAL = set(range(9))       # Gen 3: a move's kind follows its type (Normal to Steel physical)
 
 
+GAME = "partner"          # which GBA runs the game ("duo" when it runs from the DUO's slot: lobby.py --sent)
+
 def _battler(v, b):
     """gBattleMons[b]: species, the four stats, moves, types, PP, HP."""
     mons = MOVES[0]
-    m = v.read("partner", mons + 0x58 * b, 0x58)
+    m = v.read(GAME, mons + 0x58 * b, 0x58)
     return dict(species=struct.unpack_from("<H", m, 0)[0], stats=struct.unpack_from("<5H", m, 2),
                 moves=struct.unpack_from("<4H", m, 0x0C), types=(m[0x21], m[0x22]), pp=m[0x24:0x28],
                 hp=struct.unpack_from("<H", m, 0x28)[0])
@@ -64,11 +66,11 @@ def _move_with_pp(v):
     (_score), as a good player would choose; never one with no PP left (A would only say so, for
     ever: 14 November, Aggron's Iron Defense ran out). With nothing left, the game picks Struggle."""
     mons, cursor, funcs, choose = MOVES
-    f = struct.unpack("<4I", v.read("partner", funcs, 16))
+    f = struct.unpack("<4I", v.read(GAME, funcs, 16))
     for b in range(4):
         if f[b] & ~1 != choose & ~1:
             continue
-        c = v.read("partner", cursor + b, 1)[0] & 3
+        c = v.read(GAME, cursor + b, 1)[0] & 3
         me = _battler(v, b)
         foes = [_battler(v, x) for x in _foes(v, b)] or [_battler(v, b ^ 1)]
         usable = [i for i in range(4) if me["moves"][i] and me["pp"][i]]
@@ -80,9 +82,9 @@ def _move_with_pp(v):
         except Exception:                         # (never let the choosing stop a rehearsal)
             t = c if c in usable else usable[0]
         if (t ^ c) & 1:
-            v.press("partner", "RIGHT" if t & 1 else "LEFT", frames=4, then=12)
+            v.press(GAME, "RIGHT" if t & 1 else "LEFT", frames=4, then=12)
         if (t ^ c) & 2:
-            v.press("partner", "DOWN" if t & 2 else "UP", frames=4, then=12)
+            v.press(GAME, "DOWN" if t & 2 else "UP", frames=4, then=12)
         return
 
 
@@ -95,7 +97,7 @@ def _party_order(v, alive):
     import duo_events as E
     try:
         foe = next((_battler(v, f) for f in (1, 3) if _battler(v, f)["hp"]), _battler(v, 1))
-        party = v.read("partner", PARTY, 600)
+        party = v.read(GAME, PARTY, 600)
         def best(i):
             f, problems = E.parse_pk3(bytes(party[100 * i:100 * i + 100]))
             if problems:
@@ -114,7 +116,7 @@ TOOLKIT = os.environ.get("TOOLKIT", os.path.dirname(os.path.dirname(HERE)))     
 
 def objects(v):
     """(slot, local id, (x, y)) for every active object; coordinates include the map's 7-tile border."""
-    t = v.read("partner", OBJECTS, 16 * 0x24)
+    t = v.read(GAME, OBJECTS, 16 * 0x24)
     return [(i, t[i * 0x24 + 8], struct.unpack_from("<hh", t, i * 0x24 + 0x10))
             for i in range(16) if t[i * 0x24] & 1]
 
@@ -137,17 +139,17 @@ class Walker:
             if (cx, cy) == (x, y):
                 break
             d = "LEFT" if cx > x else "RIGHT" if cx < x else "UP" if cy > y else "DOWN"
-            v.keys("partner", d)
+            v.keys(GAME, d)
             for _ in range(30):
-                v.run_frames("partner", 2)
+                v.run_frames(GAME, 2)
                 if self.pos() != (cx, cy):
                     break
-            v.keys("partner")
-            v.run_frames("partner", 20)
+            v.keys(GAME)
+            v.run_frames(GAME, 20)
         else:
             raise RuntimeError(f"couldn't reach {(x, y)}; at {self.pos()}")
         if face:
-            v.press("partner", face, frames=3, then=12)       # a short tap only turns
+            v.press(GAME, face, frames=3, then=12)       # a short tap only turns
 
 
 _party_visits = 0
@@ -159,7 +161,7 @@ def battle_press(v):
     say so: there, move down to the next Pokemon, A, and A again for SHIFT. (A fainted one there just
     says so, and the next press moves on.)"""
     global _party_visits
-    if struct.unpack("<I", v.read("partner", GMAIN + 4, 4))[0] & ~1 == CB2_PARTY_MENU:
+    if struct.unpack("<I", v.read(GAME, GMAIN + 4, 4))[0] & ~1 == CB2_PARTY_MENU:
         # one more DOWN on each visit: in a multi battle the partner's Pokemon are on the same screen
         # (the game refuses them and comes back with the cursor reset), so a single DOWN can land on
         # the same wrong one for ever (Italian Emerald's Tower, 14 November)
@@ -167,31 +169,31 @@ def battle_press(v):
         if PARTY_MENU:
             # closed loop: the cursor (gPartyMenu.slotId) moved onto a Pokemon that can still fight,
             # a different one each visit (one still on the field, or the partner's, gets refused)
-            party = v.read("partner", PARTY, 600)
+            party = v.read(GAME, PARTY, 600)
             alive = [i for i in range(6) if struct.unpack_from("<HH", party, 100 * i + 86)[1]
                      and struct.unpack_from("<H", party, 100 * i + 86)[0]]
             alive = _party_order(v, alive)
             target = alive[(_party_visits - 1) % len(alive)] if alive else None
             for k in range(18):                   # (DOWN within a column, RIGHT across: a multi battle's
-                if target is None or v.read("partner", PARTY_MENU + 9, 1)[0] == target:    # screen has two)
+                if target is None or v.read(GAME, PARTY_MENU + 9, 1)[0] == target:    # screen has two)
                     break
-                v.press("partner", "RIGHT" if k % 3 == 2 else "DOWN", frames=4, then=20)
+                v.press(GAME, "RIGHT" if k % 3 == 2 else "DOWN", frames=4, then=20)
         else:
             for _ in range(1 + (_party_visits - 1) % 5):
-                v.press("partner", "DOWN", frames=4, then=20)
-        v.press("partner", "A", frames=6, then=50)       # the Pokemon: its menu (SHIFT first)
-        v.press("partner", "A", frames=6, then=60)       # SHIFT
+                v.press(GAME, "DOWN", frames=4, then=20)
+        v.press(GAME, "A", frames=6, then=50)       # the Pokemon: its menu (SHIFT first)
+        v.press(GAME, "A", frames=6, then=60)       # SHIFT
         # (a press too early can land on SUMMARY instead: back out of it, and the next visit
         # chooses again; 15 November, the battle video)
         for _ in range(6):
-            cb2 = struct.unpack("<I", v.read("partner", GMAIN + 4, 4))[0] & ~1
+            cb2 = struct.unpack("<I", v.read(GAME, GMAIN + 4, 4))[0] & ~1
             if cb2 in (CB2_PARTY_MENU, _BATTLE_CB2.get("cb2")) or not _BATTLE_CB2:
                 break
-            v.press("partner", "B", frames=6, then=60)
+            v.press(GAME, "B", frames=6, then=60)
     else:
-        _BATTLE_CB2.setdefault("cb2", struct.unpack("<I", v.read("partner", GMAIN + 4, 4))[0] & ~1)
+        _BATTLE_CB2.setdefault("cb2", struct.unpack("<I", v.read(GAME, GMAIN + 4, 4))[0] & ~1)
         _move_with_pp(v)
-        v.press("partner", "A", frames=6, then=40)
+        v.press(GAME, "A", frames=6, then=40)
 
 
 def record(v, **what):
@@ -266,7 +268,7 @@ class Tool:
         for _ in range(frames // 60):
             if self.p.poll() is not None:
                 break
-            v.run_frames("partner", 60)
+            v.run_frames(GAME, 60)
         if self.p.poll() is None:
             self.p.terminate()
         return self.p.wait(10)
@@ -279,8 +281,8 @@ def choose_room(v, profile, room):
     if not menu:
         return False
     for _ in range(menu.index(room)):
-        v.press("partner", "DOWN", frames=6, then=20)
-    v.press("partner", "A", frames=6, then=150)
+        v.press(GAME, "DOWN", frames=6, then=20)
+    v.press(GAME, "A", frames=6, then=150)
     return True
 
 
@@ -288,8 +290,8 @@ def tap_until_linked(v, tool, taps=40):
     """The Cable Club's two prompts want a press, then a hold once the text has scrolled: tapping A
     until the DUO reports the link covers both, whatever the timing."""
     for i in range(taps):
-        v.keys("partner", "A"); v.run_frames("partner", 12)
-        v.keys("partner"); v.run_frames("partner", 18)
+        v.keys(GAME, "A"); v.run_frames(GAME, 12)
+        v.keys(GAME); v.run_frames(GAME, 18)
         if tool.linked():
             return i + 1
     raise RuntimeError("the link didn't come up")

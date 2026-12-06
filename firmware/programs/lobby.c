@@ -899,7 +899,7 @@ static void screen_text_palette(void)
 static void white_text(void) { ink_c = WHITE_INK; shade_c = WHITE_SHADE; }
 static void dark_text(void) { ink_c = INK; shade_c = SHADOW; }
 
-__attribute__((unused)) static void bar(u32 x, u32 y, int hp, int max)        /* a health bar, 48 pixels, drawn on the canvas */
+static void bar(u32 x, u32 y, int hp, int max)        /* a health bar, 48 pixels, drawn on the canvas */
 {
     if (max <= 0) max = 1;
     u32 w = 0; int h = hp < 0 ? 0 : hp;
@@ -995,6 +995,7 @@ static char *num_to(char *o, u32 v, u32 edge)
     return cat(o, d);
 }
 
+static void icon_frames_keep(u32 i, u32 species, u32 hp, u32 mx);
 static void party_load(const char *title, const u8 *mons, u32 n, u32 sel)
 {
     blank_screen();
@@ -1051,11 +1052,46 @@ static void party_load(const char *title, const u8 *mons, u32 n, u32 sel)
         o = num_to(line, hp, 15); o = cat(o, "/"); num_to(o, mx, 35);   /* PartyMenuDoPrintHP */
         draw_str(hpx, hpy, line);
         show_icon(i, d.species, PM_ICON[i][0] - 16, PM_ICON[i][1] - 16);
+        icon_frames_keep(i, d.species, hp, mx);
     }
     small_font = 0;
     dark_text();
     party_message(title);
     DISPCNT = 0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x0040;
+}
+
+/* the icons' animation (pokemon_icon.c sMonIconAnims, chosen by HP as SetMonIconAnimByHP does; the one
+ * chosen also bobs, party_menu.c UpdateMonIconFrame_806DA0C): two frames, each shown its time and one more */
+static u8 ic_idx[6], ic_cnt[6], ic_anim[6];
+static const u8 *ic_second[6];
+#define IC_KEEP_TILE 800                              /* (each icon's first frame kept in spare OBJ tiles) */
+static void icon_frames_keep(u32 i, u32 species, u32 hp, u32 mx)
+{
+    volatile u16 *a = VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * i)), *b = VRAM16(0x10000 + 32 * (IC_KEEP_TILE + 16 * i));
+    for (u32 k = 0; k < 256; k++) b[k] = a[k];
+    ic_second[i] = 0;
+    if (have_data() && PKF(188)) {
+        const u8 *t = AT(PKF(188));
+        for (u32 k = 0, n = rd32(t); k < n; k++)
+            if (rd16(t + 4 + 516 * k) == species) ic_second[i] = t + 8 + 516 * k;
+    }
+    u32 f = 0;                                        /* GetHPBarLevel: 48ths */
+    while (f < 48 && (f + 1) * mx <= hp * 48) f++;
+    if (!f && hp) f = 1;
+    ic_anim[i] = hp == mx ? 0 : f >= 25 ? 1 : f >= 10 ? 2 : f ? 3 : 4;
+    ic_idx[i] = ic_cnt[i] = 0;
+}
+static void icon_tick(u32 i, int chosen, int y)
+{
+    static const u8 TIME[5] = { 6, 8, 14, 22, 29 };
+    if (ic_cnt[i]) { ic_cnt[i]--; return; }
+    if (ic_idx[i] == 2) { ic_idx[i] = 0; return; }       /* (ANIMCMD_JUMP: a frame of its own) */
+    volatile u16 *to = VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * i));
+    if (ic_idx[i] && ic_anim[i] != 4 && ic_second[i]) copy16(to, ic_second[i], 512);
+    else { volatile u16 *b = VRAM16(0x10000 + 32 * (IC_KEEP_TILE + 16 * i)); for (u32 k = 0; k < 256; k++) to[k] = b[k]; }
+    ic_cnt[i] = TIME[ic_anim[i]];
+    ic_idx[i]++;
+    if (chosen) OAM16[(100 + i) * 4] = (OAM16[(100 + i) * 4] & ~0xFF) | ((y + (ic_idx[i] & 1 ? -3 : 1)) & 0xFF);
 }
 
 /* choose one of up to six (the party screen); 6 is CANCEL. Returns the choice, or -1 */
@@ -1065,12 +1101,15 @@ static int party_screen(const char *title, const u8 *mons, u32 n, u32 sel, int k
     else { for (u32 i = 0; i < 6; i++) party_box(i, n, mons, sel); party_cancel(sel == 6); party_message(title); }
     for (;;) {
         wait_vblank();
+        for (u32 i = 0; i < n && i < 6; i++) icon_tick(i, i == sel, PM_ICON[i][1] - 16);
         u32 p = pressed(), old = sel;
         if (p & K_UP) sel = sel == 0 ? 6 : sel == 6 ? n - 1 : sel - 1;
         if (p & K_DOWN) sel = sel == 6 ? 0 : sel + 1 >= n ? 6 : sel + 1;
         if ((p & K_LEFT) && sel != 6 && sel) sel = 0;
         if ((p & K_RIGHT) && sel == 0 && n > 1) sel = 1;
         if (sel != old) {
+            if (old < 6) OAM16[(100 + old) * 4] = (OAM16[(100 + old) * 4] & ~0xFF) | ((PM_ICON[old][1] - 16) & 0xFF);
+            if (sel < 6) OAM16[(100 + sel) * 4] = (OAM16[(100 + sel) * 4] & ~0xFF) | ((PM_ICON[sel][1] - 16) & 0xFF);
             if (old < 6) party_box(old, n, mons, 0xFF); else party_cancel(0);
             if (sel < 6) party_box(sel, n, mons, sel); else party_cancel(1);
         }
@@ -1890,15 +1929,26 @@ static void battle_load(void)
         lz_vram(S_BG_TILES, VRAM16(0x4000));
         lz_vram(S_BG_MAP, VRAM16(28 * 0x800));
         lz_vram(S_BG_PAL, PAL_BG_MEM + 32);
-        lz_vram(S_HB_LARGE, VRAM16(0x10000 + 32 * HB_TILE));
-        lz_vram(S_HB_SMALL, VRAM16(0x10000 + 32 * (HB_TILE + 128)));
-        lz_vram(S_HB_PAL, PAL_OB_MEM + 16 * 10);
+        lz_vram(S_HB_PAL, PAL_OB_MEM + 16 * 10);          /* (the boxes' tiles: battle_box, one copy each) */
+        lz_vram(S_HPBAR_PAL, PAL_OB_MEM + 16 * 7);         /* (gUnknown_08D1214C: the bars') */
         BG1CNT = 0 << 2 | 26 << 8 | 2 << 14 | 1;           /* the text box: 32 x 64, three layouts */
         BG3CNT = 1 << 2 | 28 << 8 | 1 << 14 | 3;           /* the background */
         BG1VOFS = 0;
     }
     screen_text_palette();
     { volatile u16 *p13 = PAL_BG_MEM + 16 * 13; p13[9] = 0x294A; p13[10] = 0x5EF7; }
+    if (have_screens()) {                               /* ApplyPlayerChosenFrameToBattleMenu: the window frame (the
+                                                         * player's, here the first) at tiles 0x12 and 0x22, its
+                                                         * palette in 1, and four colours of palette 5 */
+        copy16(VRAM16(32 * 0x12), AT(PKF(56)), 9 * 32);
+        copy16(VRAM16(32 * 0x22), AT(PKF(56)), 9 * 32);
+        for (u32 i = 0; i < 9 * 16; i++) {                 /* (the first set's clear pixels end up colour 15 in Ruby, */
+            volatile u16 *q = VRAM16(32 * 0x12) + i; u16 w = *q;   /* as its VRAM showed: so the action window's edge) */
+            for (u32 sh = 0; sh < 16; sh += 4) if (!((w >> sh) & 15)) w |= 15 << sh;
+            *q = w;
+        }
+        copy16(PAL_BG_MEM + 16, AT(PKF(60)), 32);
+        PAL_BG_MEM[92] = 0x7FE0; PAL_BG_MEM[93] = 0x2529; PAL_BG_MEM[94] = 0x7FFF; PAL_BG_MEM[95] = 0x675A; }
     load_icon_palettes();
     OAM16[3] = 0x80; OAM16[7] = 0; OAM16[11] = 0; OAM16[15] = 0x80;      /* affine matrix 0: twice the size */
     DISPCNT = 0x0100 | (have_screens() ? 0x0200 | 0x0800 : 0) | 0x1000 | 0x0040;
@@ -1906,43 +1956,194 @@ static void battle_load(void)
     battle_shown = 1;
 }
 
-/* a health box: the game's two sprites (OAM 104 + 2k), then the name, level, bar (and HP) on the canvas */
-static void battle_box(u32 k, u32 battler, int x, int y, int large)
+/* ---- the health boxes and the Pokemon, ported from battle_interface.c and battle_gfx_sfx_util.c: the
+ * same sprites at the same places, the text drawn by the game's own rules (text.c, font 4: each glyph's
+ * columns up to its width, its empty pixels in the background colour) into a strip of 8 x 16 cells, then
+ * copied into the box's tiles where the game copies it; the bars from the game's own parts.
+ * Positions are the game's (from this GBA's side): 0 ours, 1 theirs, 2 our second, 3 their second. */
+static const u8 *bpart(u32 k) { return AT(rd32((const u8 *)AT(PKF(184)) + 4 * k)); }
+#define HB_ELEM(n) (bpart(0) + 32 * (n))
+#define HB_BAR_TILE 256                              /* each position's bar sprite: 9 tiles */
+#define BACK_TILE 768                                /* our Pokemon's back pictures: 64 tiles each */
+static u8 hb_strip[7 * 64];
+static u32 hb_x, hb_fg, hb_bg, hb_sh, hb_spacing;
+static void hb_px(u32 x, u32 y, u32 c)
+{
+    if (x >= 56) return;
+    u8 *t = hb_strip + (x >> 3) * 64 + (y >> 3) * 32 + (y & 7) * 4 + ((x & 7) >> 1);
+    *t = (x & 1) ? (*t & 0x0F) | c << 4 : (*t & 0xF0) | c;
+}
+static void hb_glyph(u32 code)                       /* text.c DrawGlyphTiles, font 4 */
+{
+    u32 w = hb_spacing ? hb_spacing : AT(PKF(140))[code];
+    const u8 *g = AT(PKF(136)) + 32 * code;
+    for (u32 col = 0; col < w && col < 8; col++)
+        for (u32 row = 0; row < 16; row++) {
+            u32 v = (g[2 * row] | g[2 * row + 1] << 8) >> (2 * col) & 3;
+            hb_px(hb_x + col, row, v == 1 ? hb_fg : v == 2 ? hb_sh : hb_bg);
+        }
+    hb_x += w;
+}
+static void hb_skip_to(u32 x) { while (hb_x < x) { for (u32 r = 0; r < 16; r++) hb_px(hb_x, r, hb_bg); hb_x++; } }
+static void hb_number(u32 n, u32 align)              /* ConvertIntToDecimalString, right-aligned to align */
+{
+    char d[6]; u32 k = 0, w = 0;
+    do { u32 q = 0; while ((q + 1) * 10 <= n) q++; d[k++] = (char)(n - 10 * q); n = q; } while (n && k < 5);
+    for (u32 i = 0; i < k; i++) w += AT(PKF(140))[0xA1 + d[i]];
+    if (align > w) hb_skip_to(hb_x + align - w);
+    while (k) hb_glyph(0xA1 + d[--k]);
+}
+static void hb_start(u32 fg, u32 bg)                 /* (what the game's buffer holds where a line ends: its
+                                                      * background, from the lines before) */
+{ hb_x = 0; hb_fg = fg; hb_bg = bg; hb_sh = 3; hb_spacing = 0; for (u32 i = 0; i < sizeof hb_strip; i++) hb_strip[i] = (u8)(bg * 0x11); }
+static void hb_obj(u32 tile, const u8 *src) { copy16(VRAM16(0x10000 + 32 * tile), src, 32); }
+
+static u32 bpos(u32 battler) { return (battler & 1) ? (battler == 1 ? 0 : 2) : (battler == 0 ? 1 : 3); }
+static const u8 HB_XY[2][4][2] = {                  /* sub_8043F44: each box's centre */
+    { { 158, 88 }, { 44, 30 }, { 0, 0 }, { 0, 0 } },
+    { { 159, 77 }, { 44, 19 }, { 171, 102 }, { 32, 44 } } };
+static const u8 BATTLER_XY[2][4][2] = {              /* gUnknown_0837F578: each Pokemon's centre */
+    { { 72, 80 }, { 176, 40 }, { 48, 40 }, { 112, 80 } },
+    { { 32, 80 }, { 200, 40 }, { 90, 88 }, { 152, 32 } } };
+
+static u8 oam_y0[22];                                /* (OAM 100-121: where each was put, for the bounce) */
+static void oam_put(u32 slot, int x, int y, u32 shape, u32 size, u32 tile, u32 prio, u32 pal)
+{
+    if (slot >= 100 && slot < 122) oam_y0[slot - 100] = (u8)y;
+    OAM16[slot * 4 + 0] = (y & 0xFF) | shape << 14;
+    OAM16[slot * 4 + 1] = (x & 0x1FF) | size << 14;
+    OAM16[slot * 4 + 2] = tile | prio << 10 | pal << 12;
+}
+
+/* without the game's screens (the lobby's own look): a plain window with the name, level, bar and HP */
+static void battle_box_plain(u32 battler, int x, int y, int large)
 {
     const u8 *m = bmon(battler);
-    OAM16[(104 + 2 * k) * 4] = 0x200; OAM16[(105 + 2 * k) * 4] = 0x200;
     if (!m) return;
-    u32 ours = battler & 1;
-    if (have_screens()) {
-        u32 t0 = large ? HB_TILE : HB_TILE + 128, t1 = large ? HB_TILE + 64 : HB_TILE + 128 + 32;
-        OAM16[(104 + 2 * k) * 4 + 0] = (y & 0xFF) | 1 << 14; OAM16[(104 + 2 * k) * 4 + 1] = (x & 0x1FF) | 3 << 14;
-        OAM16[(104 + 2 * k) * 4 + 2] = t0 | 1 << 10 | 10 << 12;
-        OAM16[(105 + 2 * k) * 4 + 0] = (y & 0xFF) | 1 << 14; OAM16[(105 + 2 * k) * 4 + 1] = ((x + 64) & 0x1FF) | 3 << 14;
-        OAM16[(105 + 2 * k) * 4 + 2] = t1 | 1 << 10 | 10 << 12;
-    } else frame_std(x >> 3, y >> 3, (x >> 3) + 12, (y >> 3) + 4);
-    if (have_screens()) ink_area((x + 8) >> 3, y >> 3, (x + 104) >> 3, (y + 39) >> 3, 13);
+    frame_std(x >> 3, y >> 3, (x >> 3) + 12, (y >> 3) + 4);
     ink_c = 9; shade_c = 10;
     char line[48], *o = bname(line, battler, 0);
     draw_str(x + 14, y + 3, line);
     o = num(line, m[0x54]);
     draw_str(x + (large ? 86 : 82), y + 3, line);
-    int hp = mon_hp[ours][field[battler]], mx = rd16(m + 0x58);
-    bar(x + (large ? 50 : 42), y + (large ? 17 : 17), hp, mx);
+    int hp = mon_hp[battler & 1][field[battler]], mx = rd16(m + 0x58);
+    bar(x + (large ? 50 : 42), y + 17, hp, mx);
     if (large) { o = num(line, hp < 0 ? 0 : hp); o = cat(o, "/"); num(o, mx); draw_str(x + 98 - str_width(line), y + 22, line); }
     dark_text();
 }
 
-static void battle_icon(u32 slot, u32 battler, int x, int y, int big)   /* an icon (big: twice the size, affine) */
+/* a health box: its bar's sprites first (OAM 104 + 2k: the game gives the bar the higher subpriority, so
+ * it shows through the box's gap), then the box's two (OAM 112 + 2k), then its contents */
+static void battle_box(u32 battler, u32 dbl)
 {
+    u32 pos = bpos(battler), k = pos, side = pos & 1, base = 112 + 2 * k, bar = 104 + 2 * k;
+    OAM16[base * 4] = OAM16[(base + 1) * 4] = OAM16[bar * 4] = OAM16[(bar + 1) * 4] = 0x200;
+    if (side) OAM16[(120 + (pos >> 1)) * 4] = 0x200;
     const u8 *m = bmon(battler);
+    if (!m || !have_screens() || !PKF(184)) return;
+    struct mon d; mon_read(m, &d);
+    u32 tile = dbl ? (side ? 128 + 64 * (pos >> 1) : 64 * (pos >> 1)) : (side ? 128 : 0);
+    if (dbl) {                                           /* (gBattleWindowSmall2Gfx / Small3Gfx, one per box) */
+        u32 n = inflate_raw(bpart(side ? 5 : 4), ICONBUF, 8192);
+        icon_chunk_loaded = -1;
+        copy16(VRAM16(0x10000 + 32 * tile), ICONBUF, n);
+    } else lz_vram(side ? S_HB_SMALL : S_HB_LARGE, VRAM16(0x10000 + 32 * tile));
+    int cx = HB_XY[dbl][pos][0], cy = HB_XY[dbl][pos][1];
+    int big = !dbl && !side;                             /* (ours in a single battle: 64 x 64 each, with HP and EXP) */
+    if (big) {                                           /* (made 64 x 32, then squared: its corner stays 16 up) */
+        oam_put(base, cx - 32, cy - 16, 0, 3, tile, 1, 10); oam_put(base + 1, cx + 32, cy - 16, 0, 3, tile + 64, 1, 10); }
+    else { oam_put(base, cx - 32, cy - 16, 1, 3, tile, 1, 10); oam_put(base + 1, cx + 32, cy - 16, 1, 3, tile + 32, 1, 10); }
+    /* its bar: a sprite of its own (gSpriteTemplates_820A56C, subsprites 32 x 8 at -16 and +16 from its centre) */
+    u32 bt = HB_BAR_TILE + 9 * pos, bx = cx + (side ? 8 : 16);
+    oam_put(bar, bx - 16, cy, 1, 1, bt, 1, 7);
+    oam_put(bar + 1, bx + 16, cy, 1, 1, bt + 4, 1, 7);
+    if (side) {                                          /* (theirs: an 8 x 8 more at -32, for the caught mark: not in link battles) */
+        static const u8 zero[32];
+        hb_obj(bt + 8, zero);
+        oam_put(120 + (pos >> 1), bx - 32, cy, 0, 0, bt + 8, 1, 7);
+    }
+    hb_obj(bt, HB_ELEM(1)); hb_obj(bt + 1, HB_ELEM(2));                /* ("HP": no status) */
+    int hp = mon_hp[battler & 1][field[battler]], mx = rd16(m + 0x58);
+    if (hp < 0) hp = 0;
+    u32 fill = 0;                                        /* CalcBarFilledPixels, 48 pixels */
+    while (fill < 48 && (fill + 1) * (u32)mx <= (u32)hp * 48) fill++;
+    if (!fill && hp > 0) fill = 1;
+    u32 part = fill > 24 ? 3 : fill > 9 ? 0x2F : 0x38;
+    for (u32 i = 0; i < 6; i++) { u32 f = fill > 8 * i ? fill - 8 * i : 0; hb_obj(bt + 2 + i, HB_ELEM(part + (f > 8 ? 8 : f))); }
+    for (u32 i = 0; i < 3; i++) hb_obj(tile + (big ? 0x1A : side ? 0x11 : 0x12) + i, HB_ELEM(0x27));   /* (no status icon) */
+    /* the name, then the gender (sub_80451A0): only the cells' lower halves, the upper ones its blank part */
+    static const u8 NAME_AT[3][7] = { { 2, 3, 4, 5, 6, 7, 64 }, { 1, 2, 3, 4, 5, 6, 7 }, { 2, 3, 4, 5, 6, 7, 32 } };
+    const u8 *at = NAME_AT[big ? 0 : side ? 1 : 2];
+    hb_start(1, 2);
+    { char nm[24], *e = mon_name(nm, m); *e = 0;
+      for (const char *c = nm; *c; c++) hb_glyph(*c == '\x01' ? (u8)*++c : code_of(*c)); }
+    hb_sh = 2;
+    u32 g = gender_of(m, d.species);
+    if (g == 0) { hb_fg = 0xB; hb_glyph(0xB5); }
+    else if (g == 1) { hb_fg = 0xA; hb_glyph(0xB6); }
+    hb_skip_to(0x37);
+    for (u32 i = 0; i < 7; i++) { hb_obj(tile + at[i], HB_ELEM(0x2B)); hb_obj(tile + at[i] + 8, hb_strip + 64 * i + 32); }
+    /* the level (sub_8043FC0): "Lv" (the font's colon), then its digits, to 15 pixels */
+    static const u8 LV_AT[3][2] = { { 74, 75 }, { 41, 42 }, { 42, 43 } };
+    const u8 *lv = LV_AT[big ? 0 : side ? 1 : 2];
+    hb_start(1, 2);
+    if (m[0x54] >= 100) hb_number(100, 0);
+    else { hb_skip_to(1); hb_spacing = 4; hb_glyph(0xF0); hb_spacing = 0; hb_number(m[0x54], 0); }
+    hb_skip_to(15);
+    hb_obj(tile + lv[0], hb_strip + 32); hb_obj(tile + lv[1], hb_strip + 64 + 32);
+    if (!big) return;
+    /* the HP, as numbers (UpdateHpTextInHealthbox): the current to 19 pixels and "/", then the most to 15 */
+    hb_start(1, 2); hb_number(hp, 19); hb_glyph(0xBA);
+    hb_obj(tile + 31, hb_strip + 32); hb_obj(tile + 88, hb_strip + 96); hb_obj(tile + 89, hb_strip + 160);
+    hb_start(1, 2); hb_number(mx, 15);
+    hb_obj(tile + 90, hb_strip + 32); hb_obj(tile + 91, hb_strip + 96);
+    /* and the experience bar (sub_8045D58 case 1): 64 pixels */
+    const u32 *exp = (const u32 *)AT(PKF(156));
+    u32 lvl = m[0x54], rate = AT(PKF(160))[d.species], ticks = 0;
+    if (lvl < 100 && rate < 6) {
+        u32 next = exp[101 * rate + lvl + 1], cur = exp[101 * rate + lvl], since = d.exp - cur, span = next - cur;
+        while (ticks < 64 && (ticks + 1) * span <= since * 64) ticks++;
+        if (!ticks && since) ticks = 1;
+    }
+    for (u32 i = 0; i < 8; i++) {
+        u32 f = ticks > 8 * i ? ticks - 8 * i : 0;
+        hb_obj(tile + (i < 4 ? 0x24 + i : 92 + i), HB_ELEM(0xC + (f > 8 ? 8 : f)));
+    }
+}
+
+/* a Pokemon on the field: ours from behind (its back picture, gMonBackPicCoords' offset); theirs as its
+ * icon at twice the size, where its front picture would stand (their pictures aren't in the lobby: all
+ * 386 wouldn't fit in the GBA's memory) */
+static void battle_icon(u32 battler, u32 dbl)
+{
+    u32 pos = bpos(battler), slot = pos;
     OAM16[(100 + slot) * 4] = 0x200;
+    const u8 *m = bmon(battler);
     if (!m || mon_hp[battler & 1][field[battler]] <= 0) return;
     struct mon d; mon_read(m, &d);
-    show_icon(slot, d.species, x, y);
-    OAM16[(100 + slot) * 4 + 2] |= 2 << 10;                            /* behind the boxes and the text */
-    if (!big) return;
-    OAM16[(100 + slot) * 4 + 0] = (y & 0xFF) | 0x300;                  /* affine, double-size */
-    OAM16[(100 + slot) * 4 + 1] = (x & 0x1FF) | 2 << 14 | 0 << 9;       /* matrix 0 */
+    int cx = BATTLER_XY[dbl][pos][0], cy = BATTLER_XY[dbl][pos][1];
+    if (!(pos & 1) && have_data() && PKF(184)) {
+        const u8 *t = bpart(6);
+        for (u32 i = 0, n = rd32(t); i < n; i++) {
+            const u8 *e = t + 4 + 12 * i;
+            if (rd16(e) != d.species || e[2] != d.shiny) continue;
+            register const u8 *src asm("r0") = AT(rd32(e + 4));
+            register u8 *dst asm("r1") = ICONBUF;
+            asm volatile("swi 0x11" : "+r"(src), "+r"(dst) : : "r2", "r3", "memory");
+            icon_chunk_loaded = -1;
+            u32 tile = BACK_TILE + 64 * (pos >> 1), pal = 8 + (pos >> 1);
+            copy16(VRAM16(0x10000 + 32 * tile), ICONBUF, 2048);
+            copy16(PAL_OB_MEM + 16 * pal, AT(rd32(e + 8)), 32);
+            oam_put(100 + slot, cx - 32, cy + e[3] - 32, 0, 3, tile, 2, pal);
+            return;
+        }
+    }
+    int yo = 0;
+    if (have_data() && PKF(184) && d.species < 440) yo = (int)bpart(2)[d.species] - (int)bpart(3)[d.species];
+    show_icon(slot, d.species, 0, 0);
+    OAM16[(100 + slot) * 4 + 2] |= 2 << 10;                             /* behind the boxes and the text */
+    OAM16[(100 + slot) * 4 + 0] = ((cy + yo - 32) & 0xFF) | 0x300;     /* affine, double-size: 64 x 64 */
+    OAM16[(100 + slot) * 4 + 1] = ((cx - 32) & 0x1FF) | 2 << 14 | 0 << 9;
 }
 
 /* the text box's own words: white on its blue, two lines at (16, 120) as the game writes them */
@@ -1957,14 +2158,15 @@ static void draw_battle(void)
     if (!battle_shown) battle_load();
     text_off();
     u32 dbl = colo_info(2);
-    if (!dbl) {                                         /* theirs above, ours below, as the game has it */
-        battle_box(0, 0, 10, 12, 0); battle_box(1, 1, 126, 72, 1);
-        battle_icon(0, 0, 144, 16, 1); battle_icon(2, 1, 36, 48, 1);
-    } else {                                            /* two a side */
-        battle_box(0, 0, 12, 4, 0); battle_box(2, 2, 0, 30, 0);
-        battle_box(1, 1, 128, 62, 0); battle_box(3, 3, 140, 86, 0);
-        battle_icon(0, 0, 150, 20, 0); battle_icon(1, 2, 186, 28, 0);
-        battle_icon(2, 1, 30, 70, 0); battle_icon(3, 3, 70, 78, 0);
+    if (have_screens() && PKF(184))
+        for (u32 b = 0; b < (dbl ? 4u : 2u); b++) { battle_box(b, dbl); battle_icon(b, dbl); }
+    else if (!dbl) {                                    /* (the lobby's own look: plain windows, as before) */
+        battle_box_plain(0, 10, 12, 0); battle_box_plain(1, 126, 72, 1);
+        battle_icon(0, dbl); battle_icon(1, dbl);
+    } else {
+        battle_box_plain(0, 12, 4, 0); battle_box_plain(2, 0, 30, 0);
+        battle_box_plain(1, 128, 62, 0); battle_box_plain(3, 140, 86, 0);
+        for (u32 b = 0; b < 4; b++) battle_icon(b, dbl);
     }
     if (msg_now[0]) battle_text(msg_now);
 }
@@ -1995,6 +2197,34 @@ static void battle_event(const u8 *b)
 
 /* the battle's menus, where the game has them: FIGHT / BAG / POKEMON / RUN beside "What will ... do?"
  * (the text box's second layout), the moves with their PP and type (its third) */
+/* the one choosing bobs, its box and itself (battle_main.c DoBounceEffect, objc_dp11b_pingpong: y2 =
+ * Sin(phase, 1) + 1, the phase 7 on each frame, the box's from 0x80 and the Pokemon's from 0xC0) */
+static int bounce_b = -1;
+static u8 bounce_ph[2];
+static int bounce_y(u32 ph) { return ph == 64 ? 2 : ph <= 128 ? 1 : 0; }   /* (gSineTable's sign, its peak 256) */
+static void bounce_set(u32 slot, int dy)
+{
+    if ((OAM16[slot * 4] & 0x300) == 0x200) return;       /* (hidden) */
+    OAM16[slot * 4] = (OAM16[slot * 4] & ~0xFF) | ((oam_y0[slot - 100] + dy) & 0xFF);
+}
+static void bounce_tick(void)
+{
+    if (bounce_b < 0) return;
+    u32 pos = bpos((u32)bounce_b), k = pos;
+    int dy = bounce_y(bounce_ph[0]);
+    bounce_set(112 + 2 * k, dy); bounce_set(113 + 2 * k, dy); bounce_set(104 + 2 * k, dy); bounce_set(105 + 2 * k, dy);
+    if (!(OAM16[(100 + pos) * 4] & 0x100)) bounce_set(100 + pos, bounce_y(bounce_ph[1]));   /* (not the icons, affine) */
+    bounce_ph[0] = (u8)(bounce_ph[0] + 7); bounce_ph[1] = (u8)(bounce_ph[1] + 7);
+}
+static void bounce_end(void)
+{
+    if (bounce_b < 0) return;
+    u32 pos = bpos((u32)bounce_b), k = pos;
+    bounce_set(112 + 2 * k, 0); bounce_set(113 + 2 * k, 0); bounce_set(104 + 2 * k, 0); bounce_set(105 + 2 * k, 0);
+    if (!(OAM16[(100 + pos) * 4] & 0x100)) bounce_set(100 + pos, 0);
+    bounce_b = -1;
+}
+
 static int battle_menu4(const char *items[4], const u32 xy[4][2], u32 n, u32 sel, u32 w, void (*hint)(u32))
 {
     ink_c = 9; shade_c = 10;
@@ -2003,8 +2233,9 @@ static int battle_menu4(const char *items[4], const u32 xy[4][2], u32 n, u32 sel
     u32 shown = 0xFF;
     for (;;) {
         if (hint && shown != sel) { hint(sel); shown = sel; }
-        cursor_box(xy[sel][0] - 3, xy[sel][1] - 1, xy[sel][0] + w, xy[sel][1] + 14);
+        cursor_box(xy[sel][0] - 1, xy[sel][1], xy[sel][0] + w, xy[sel][1] + 15);     /* (the game's: its subsprites from x - 1) */
         wait_vblank();
+        bounce_tick();
         u32 p = pressed(), was = sel;
         if ((p & K_LEFT) && (sel & 1)) sel--;
         if ((p & K_RIGHT) && !(sel & 1) && sel + 1 < n) sel++;
@@ -2045,7 +2276,14 @@ static void battle_choice(u32 side)                 /* our battler (1 or 3) must
     cursor_off();
     if (have_screens()) BG1VOFS = 0;
 }
+static void battle_choice_ask_now(u32 side);
 static void battle_choice_ask(u32 side)
+{
+    bounce_b = side ? 3 : 1; bounce_ph[0] = 0x80; bounce_ph[1] = 0xC0;
+    battle_choice_ask_now(side);
+    bounce_end();
+}
+static void battle_choice_ask_now(u32 side)
 {
     u32 kind = (colo_info(7) >> (8 * side)) & 0xFF, battler = side ? 3 : 1, dbl = colo_info(2);
     if (kind == 0) {

@@ -209,6 +209,7 @@ def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brend
     need = ((len(image) + 15) & ~15) + (syms["__snap_end"] - syms["__snap_start"]) + 8192
     if need > 0x40000:
         raise SystemExit(f"The lobby needs {need} bytes of EWRAM while it runs: more than the 262,144 there are.")
+    print(f"  In EWRAM while it runs: {need:,} bytes of 262,144 ({0x40000 - need:,} to spare).")
     return bytes(image), syms["__image_end"] - LOAD_AT
 
 

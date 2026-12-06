@@ -18,6 +18,18 @@ and which 16-bit half goes first) are only in the simulator's stand-in, never in
 The last handshake after the transfer is answered by the received program itself; the model gives the
 only answers the library accepts (each word echoed, then the program's game code).
 
+**6 December: the whole send in the Virtual DUO.** mGBA's built-in BIOS has no MultiBoot (SWI 25h is a stub)
+and nothing for a GBA with no cartridge, so [`virtual/mgba/multiboot_bios.c`](../virtual/mgba/multiboot_bios.c)
+adds both halves to it as code that runs on the emulated CPUs, over the emulated cable (`apply_multiboot.py`
+puts it at 0x3000 in mGBA's BIOS and points SWI 25h and the reset vector at it): the sender's transfer as
+GBATEK describes it, and the receiver waiting with no cartridge, answering the library's handshake and the
+transfer, checking the CRC and starting the program at 0x020000C0. Both make the same two choices as the
+model where GBATEK is silent. `vduo --partner none` is a GBA with no cartridge. With it, `duo_events.py
+multiboot lobby.mb --send` against the Virtual DUO runs the DUO's own `mbsend.c` end to end. It found one
+real problem: the lobby didn't answer the handshake after the transfer, so the DUO said the send had failed
+although the lobby was running. The lobby answers it now. Not simulated: the receiving BIOS's check of the
+header's logo, and the BIOS's own timing.
+
 ## Where multiboot appears in the five games and their events
 
 1. **Link-cable multiboot, GBA to GBA (Normal or Multi-Player mode).** The sending GBA runs Nintendo's

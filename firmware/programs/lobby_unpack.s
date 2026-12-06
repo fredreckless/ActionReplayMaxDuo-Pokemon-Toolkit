@@ -26,6 +26,10 @@ _start:
     msr     cpsr_c, r0
     ldr     sp, =0x03007F00
     adr     r4, _header                 @ where this file is: 0x08000000 (a cartridge) or 0x02000000 (multiboot)
+    cmp     r4, #0x08000000             @ after a multiboot send: 0000 to the sender's first handshake word at once
+    ldrlo   r0, =0x04000100             @ (lobby_unpack.c answers the rest)
+    movlo   r1, #0
+    strhlo  r1, [r0, #0x2A]             @ SIOMLT_SEND
     ldr     r1, [r4, #0xCC]
     add     r1, r4, r1
     ldr     r2, [r4, #0xD0]

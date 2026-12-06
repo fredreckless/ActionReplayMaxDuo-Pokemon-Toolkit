@@ -40,6 +40,13 @@ The pack (all little-endian; offsets from the pack's start):
   160 each species' growth rate     164 each species' two types
   168 ability descriptions: count, then an offset each     172 the places' names (map sections): likewise
   176 each move's contest category     180 each species' Hoenn POKeDEX number (gSpeciesToHoennPokedexNum, u16)
+  184 the battle screen (battle_interface.c): off the health boxes' parts (gHealthboxElementsGfxTable, the first 65:
+      2080 bytes, 4bpp), off the status icons' colours (16 bytes), off each species' front picture's y offset and
+      off its elevation (440 bytes each), off the doubles' health boxes (gBattleWindowSmall2Gfx, Small3Gfx:
+      raw DEFLATE, 2048 bytes each unpacked), off the team's back pictures: count, then 12 bytes each:
+      species, shiny, y offset, 0, offset (LZ77 64 x 64), offset (palette)
+  188 the team's icons' second frames (the party screen's animation): count, then 516 bytes each: species
+      (u16), 0 (u16), the frame (32 x 32, 4bpp)
   (the header is 192 bytes)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
@@ -122,6 +129,18 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()
         struct.pack_into("<IIIIIII", out, 152, put(sm["tables"]), put(sm["exp"]), put(sm["growth"]), put(sm["types"]),
                          table(sm["abilities"]), table(sm["places"]), put(sm["contest"]))
         struct.pack_into("<I", out, 180, put(sm["hoenn"]))
+    if data and data.get("battle"):
+        b = data["battle"]
+        backs = []
+        for (sp, shiny, yo, lz, pal) in b["backs"]:
+            backs.append((sp, shiny, yo, put(lz), put(struct.pack("<16H", *pal))))
+        o_backs = put(struct.pack("<I", len(backs)) + b"".join(struct.pack("<HBBII", *e) for e in backs))
+        offs = [put(b["elements"]), put(b["status_pal"]), put(b["front_y"]), put(b["elevation"]),
+                put(b["small2"]), put(b["small3"]), o_backs]
+        struct.pack_into("<I", out, 184, put(struct.pack("<7I", *offs)))
+    if data and data.get("icon2"):
+        struct.pack_into("<I", out, 188, put(struct.pack("<I", len(data["icon2"])) +
+                                             b"".join(struct.pack("<HH", sp, 0) + fr for sp, fr in data["icon2"])))
     if data and data.get("down_arrow"):
         struct.pack_into("<I", out, 148, put(data["down_arrow"]))
     if data and data.get("small_font"):
@@ -360,6 +379,36 @@ SMALL_FONT = {
 }
 
 
+# The battle screen (battle_interface.c, battle_gfx_sfx_util.c): gHealthboxElementsGfxTable,
+# gBattleInterfaceStatusIcons_DynPal, gBattleWindowSmall2Gfx, gBattleWindowSmall3Gfx, gMonBackPicTable,
+# gMonBackPicCoords, gMonFrontPicCoords, gEnemyMonElevation (nm on pokeruby's builds)
+BATTLE_ADDRS = {
+    ('AXVE', 0): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E97F4, 0x081E9114, 0x081E7C74, 0x081ECB14),
+    ('AXVE', 1): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E980C, 0x081E912C, 0x081E7C8C, 0x081ECB2C),
+    ('AXVE', 2): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E980C, 0x081E912C, 0x081E7C8C, 0x081ECB2C),
+    ('AXPE', 0): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E9784, 0x081E90A4, 0x081E7C04, 0x081ECAA4),
+    ('AXPE', 1): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E979C, 0x081E90BC, 0x081E7C1C, 0x081ECABC),
+    ('AXPE', 2): (0x08D1216C, 0x08E903F8, 0x08D1F96C, 0x08D1FB04, 0x081E979C, 0x081E90BC, 0x081E7C1C, 0x081ECABC),
+}
+
+
+def battle_data(rom, code, rev, team_species, pal_t):
+    """The battle screen's parts, and the team's back pictures (with their palettes: normal or shiny)."""
+    import duo_rom
+    elem, dynpal, small2, small3, back_t, back_c, front_c, elev = (a - 0x08000000 for a in BATTLE_ADDRS[(code, rev)])
+    u32 = lambda o: struct.unpack_from("<I", rom, o)[0]
+    backs = []
+    for sp, shiny in sorted(set(team_species)):
+        a = u32(back_t + 8 * sp) - 0x08000000
+        lz = rom[a:a + duo_rom.lz77_length(rom[a:])]
+        pal_lz = u32(pal_t - 0x08000000 + 8 * sp + (0xDC0 if shiny else 0)) - 0x08000000
+        pal = list(struct.unpack_from("<16H", lz77(rom, pal_lz), 0))
+        backs.append((sp, int(shiny), rom[back_c + 4 * sp + 1], bytes(lz), pal))
+    return dict(elements=rom[elem:elem + 65 * 32], status_pal=rom[dynpal:dynpal + 16],   # (the parts it uses: 0-64)
+                front_y=bytes(rom[front_c + 4 * i + 1] for i in range(440)), elevation=rom[elev:elev + 440],
+                small2=deflate(lz77(rom, small2)), small3=deflate(lz77(rom, small3)), backs=backs)
+
+
 DOWN_ARROW = {("AXVE", 0): 0x081E5EF0, ("AXVE", 1): 0x081E5F08, ("AXVE", 2): 0x081E5F08,
               ("AXPE", 0): 0x081E5E80, ("AXPE", 1): 0x081E5E98, ("AXPE", 2): 0x081E5E98}
 
@@ -507,6 +556,8 @@ def rom_data(rom, code, rev, team_species):
         pal = list(struct.unpack_from("<16H", lz77(rom, o(pal_lz)), 0))
         pics.append((sp, int(shiny), bytes(lz), pal))
     d["pictures"] = pics
+    d["battle"] = battle_data(rom, code, rev, team_species, pal_t)
+    d["icon2"] = [(sp, rom[o(u32(icons_t + 4 * sp)) + 512:][:512]) for sp in sorted({sp for sp, _ in team_species})]
     bs_t, types_t = BATTLE_TABLES[(code, rev)]
     strs = []
     for i in range(369):

@@ -15,8 +15,10 @@ if ! grep -q "struct GBACartBus" "$MGBA/include/mgba/internal/gba/memory.h"; the
     python3 "$TOP/mgba/apply_cart_bus.py" "$MGBA"
 fi
 python3 "$TOP/mgba/apply_lockstep.py" "$MGBA"        # (does nothing once applied)
+python3 "$TOP/mgba/apply_multiboot.py" "$MGBA"        # (the BIOS's multiboot, both halves: SWI 25h and no cartridge)
 if [ ! -f "$LIB/libmgba.a" ] || [ "$MGBA/src/gba/memory.c" -nt "$LIB/libmgba.a" ] \
-        || [ "$MGBA/src/gba/sio/lockstep.c" -nt "$LIB/libmgba.a" ]; then
+        || [ "$MGBA/src/gba/sio/lockstep.c" -nt "$LIB/libmgba.a" ] \
+        || [ "$MGBA/src/gba/hle-bios.c" -nt "$LIB/libmgba.a" ] || [ "$MGBA/src/gba/bios.c" -nt "$LIB/libmgba.a" ]; then
     mkdir -p "$LIB"
     (cd "$LIB" && cmake "$MGBA" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DBUILD_QT=OFF -DBUILD_SDL=OFF -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF \

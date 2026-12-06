@@ -5,6 +5,7 @@
  *
  *   vduo --duo-fw FW.bin [--slot GAME.gba --slot-save GAME.sav --slot-type sanyo]
  *        [--partner GAME.gba --partner-save GAME.sav] [--duo-player 0|1]
+ *        (--partner none: a GBA with no cartridge in, waiting in its BIOS for a multiboot program)
  *        [--usb-port 7714] [--wait-for-hello] [--log-ctrl FILE]
  *
  * Nothing is ever written to the ROM or save files named here: every save lives in memory, and
@@ -1061,8 +1062,12 @@ int main(int argc, char** argv) {
 		partnerPlayer->name = "partner";
 		newCore(partnerPlayer);
 		size_t n;
-		uint8_t* rom = slurp(partner, &n);
-		partnerPlayer->core->loadROM(partnerPlayer->core, memCopy(rom, n));
+		int empty = !strcmp(partner, "none");     /* no cartridge: the BIOS waits for a multiboot program
+		                                           * (virtual/mgba/multiboot_bios.c, in mGBA's own BIOS) */
+		uint8_t* rom = empty ? NULL : slurp(partner, &n);
+		if (rom) {
+			partnerPlayer->core->loadROM(partnerPlayer->core, memCopy(rom, n));
+		}
 		if (getenv("VDUO_FAKE_EPOCH")) {         /* a clock that runs with the emulation: the same run every time */
 			partnerPlayer->core->rtc.override = RTC_FAKE_EPOCH;
 			partnerPlayer->core->rtc.value = (int64_t) atoll(getenv("VDUO_FAKE_EPOCH")) * 1000;
@@ -1075,7 +1080,9 @@ int main(int argc, char** argv) {
 		} else {
 			partnerPlayer->save = VFileMemChunk(NULL, 0);
 		}
-		partnerPlayer->core->loadSave(partnerPlayer->core, partnerPlayer->save);
+		if (!empty) {
+			partnerPlayer->core->loadSave(partnerPlayer->core, partnerPlayer->save);
+		}
 		partnerPlayer->powered = 1;
 	}
 	for (int i = 0; i < nPlayers; ++i) {
