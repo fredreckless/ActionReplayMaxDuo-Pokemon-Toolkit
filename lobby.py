@@ -36,14 +36,15 @@ def compile_lobby(keep_elf=None):
     """The program (bytes, loaded at 0x02000000) and its symbols."""
     import programs, thumbcheck
     with tempfile.TemporaryDirectory() as work:
-        o1, o2, o3, elf, binf = (os.path.join(work, f) for f in ("lobby.o", "crt0.o", "mix.o", "lobby.elf", "lobby.bin"))
+        o1, o2, o3, o4, elf, binf = (os.path.join(work, f) for f in ("lobby.o", "crt0.o", "mix.o", "inflate.o", "lobby.elf", "lobby.bin"))
         flags = ["--target=armv4t-none-eabi", "-mthumb", "-Os", "-ffreestanding", "-fno-builtin", "-nostdlib",
                  "-fno-pic", "-Wall", "-Werror", "-I", PROGRAMS]
         subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "lobby.c"), "-o", o1], check=True)
         subprocess.run([_tool("clang"), *flags, "-DLOBBY", "-c", os.path.join(PROGRAMS, "mix.c"), "-o", o3], check=True)
+        subprocess.run([_tool("clang"), *flags, "-c", os.path.join(PROGRAMS, "inflate.c"), "-o", o4], check=True)
         subprocess.run([_tool("clang"), "--target=armv4t-none-eabi", "-c", os.path.join(PROGRAMS, "lobby_crt0.s"),
                         "-o", o2], check=True)
-        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby.ld"), o2, o1, o3, "-o", elf], check=True)
+        subprocess.run([_tool("ld.lld"), "-T", os.path.join(PROGRAMS, "lobby.ld"), o2, o1, o3, o4, "-o", elf], check=True)
         subprocess.run([_tool("llvm-objcopy"), "-O", "binary", elf, binf], check=True)
         nm = subprocess.run([_tool("llvm-nm"), elf], capture_output=True, text=True, check=True).stdout
         dis = subprocess.run([_tool("llvm-objdump"), "-d", "--triple=thumbv4t-none-eabi", "--section=.image", elf],
@@ -68,7 +69,7 @@ def compile_lobby(keep_elf=None):
     return bytearray(image), syms
 
 
-def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brendan", bases=()):
+def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brendan", bases=(), box_paths=()):
     import duo_events as E
     raws = [open(p, "rb").read() for p in pk3_paths]
     if not 1 <= len(raws) <= 6:
@@ -98,7 +99,17 @@ def build(pk3_paths, logo_from, keep_elf=None, graphics_from=None, player="brend
     # the rooms and people, right after the program: the owner's ROM's, or this project's own drawings
     import lobby_pack
     assert len(image) == syms["__image_end"] - LOAD_AT
-    image += lobby_pack.rom_pack(graphics_from, player) if graphics_from else lobby_pack.own_pack()
+    box_raws = [open(p, "rb").read() for p in box_paths]
+    if len(box_raws) > 30:
+        raise SystemExit("The lobby's PC holds up to 30 Pokemon.")
+    for p, raw in zip(box_paths, box_raws):
+        f, problems = E.parse_pk3(raw)
+        if problems:
+            raise SystemExit(f"{os.path.basename(p)}: " + "; ".join(problems))
+        E.uprint(f"  in the PC: {os.path.basename(p)}: {E.describe_pk3(f)}")
+    box = [E.pk3_party_form(r) for r in box_raws]
+    team = [(E.parse_pk3(r)[0]["species"], bool(E.parse_pk3(r)[0]["shiny"])) for r in raws + box_raws]
+    image += (lobby_pack.rom_pack(graphics_from, player, team, box) if graphics_from else lobby_pack.own_pack(box))
     image += bytes(-len(image) % 16)
     struct.pack_into("<I", image, 0xC8, len(image))
     if len(image) > MAX_IMAGE:
@@ -116,12 +127,14 @@ def main(argv=None):
                          "(read when you build; only the built program holds them). Without it, the lobby's own drawings")
     ap.add_argument("--base", nargs="*", default=[], metavar="FILE.sb3",
                     help="Secret Bases to bring to the Record Corner (up to 20; the first is yours)")
+    ap.add_argument("--box", nargs="*", default=[], metavar="FILE.pk3",
+                    help="Pokemon in the lobby's PC (up to 30): swap them into your team between visits")
     ap.add_argument("--player", choices=("brendan", "may"), default="brendan", help="with --graphics-from: who you are")
     ap.add_argument("--out", default=os.path.join(HERE, "lobby.mb"), help="where to write the program (default lobby.mb)")
     ap.add_argument("--elf", help=argparse.SUPPRESS)          # (tests: keep the linked program, for its symbols)
     ap.add_argument("--send", action="store_true", help="then send it with the DUO (python duo_events.py multiboot FILE --send)")
     a = ap.parse_args(argv)
-    image = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player, a.base)
+    image = build(a.pk3, a.logo_from, a.elf, a.graphics_from, a.player, a.base, a.box)
     open(a.out, "wb").write(image)
     print(f"Built {a.out}: {len(image):,} bytes ({len(image) / 1024:.1f} KB of the 256 KB a multiboot program may use).")
     if a.send:

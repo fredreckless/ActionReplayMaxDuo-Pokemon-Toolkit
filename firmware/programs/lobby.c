@@ -54,7 +54,7 @@ struct warp { u8 x, y, to_map, to_x, to_y, face, pad[2]; };
 #define AT(off) ((const u8 *)__image_end + (off))
 #define SPRITE(i) ((const struct sprite *)AT(PK->sprites) + (i))
 #define MAP(i) ((const struct map *)AT(PK->maps) + (i))
-enum { SOLID = 1, COUNTER = 2, DOOR = 4 };
+enum { SOLID = 1, COUNTER = 2, DOOR = 4, PCELL = 8 };
 enum { ROLE_NONE, ROLE_NURSE, ROLE_TRADE, ROLE_CLERK, ROLE_CHAT, ROLE_RECORD, ROLE_CLUB };
 /* the Record Corner: mix.c built with -DLOBBY, its own object file */
 extern u32 mix_lobby_run(u32 (*pressed)(void), void (*status)(u32));
@@ -65,9 +65,14 @@ enum { FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT };
 /* the lobby's own state: kept when the link engine's is put back between visits */
 #define PERSIST __attribute__((section(".persist")))
 static PERSIST u32 px, py, face, held_prev, frame_no, cur_map, ox, oy;
-static PERSIST u8 party_keep[600];
+static PERSIST u8 party_keep[600], box[30 * 100];
+static PERSIST u32 box_count, party_count_keep;
 extern u8 __snap_start[], __snap_end[];
-#define SNAP ((u8 *)0x02030000)     /* a copy of the engine's variables as built (above the image) */
+/* RAM above the program and its pack: the link engines' variables as built (SNAP), then a buffer for an
+ * unpacked chunk of icons (ICONBUF, 8 KB). The program's whole length is in its header (0xC8). */
+#define FREE_RAM (0x02000000 + ((*(volatile u32 *)0x020000C8 + 15) & ~15u))
+#define SNAP ((u8 *)FREE_RAM)
+#define ICONBUF ((u8 *)((FREE_RAM + (u32)(__snap_end - __snap_start) + 15) & ~15u))
 
 static u32 rd16(const u8 *p) { return p[0] | p[1] << 8; }
 static u32 rd32(const u8 *p) { return rd16(p) | rd16(p + 2) << 16; }
@@ -356,11 +361,277 @@ static void party_lines(char lines[][48])
     }
 }
 
-static void show_party(void)
+/* ---------------------------------------------------------------- a Pokemon's data
+ * The party form's first 80 bytes are the box form: 32 plain, then four 12-byte parts XOR'd with
+ * (personality ^ trainer ID), in an order set by personality % 24 (Bulbapedia, "Pokemon data substructures
+ * in Generation III"); the last 20 are the party's own plain stats. */
+struct mon { u32 species, item, exp, moves[4], pp[4], ppup, ivs_word, nature, alt_ability, shiny; };
+
+static u32 umod(u32 a, u32 b)               /* a % b, by shifting (the ARM7 has no divide) */
 {
-    char lines[6][48];
-    party_lines(lines);
-    choose("Your team", lines, PARTY_COUNT);
+    u32 r = 0;
+    for (int i = 31; i >= 0; i--) { r = (r << 1) | ((a >> i) & 1); if (r >= b) r -= b; }
+    return r;
+}
+
+static const u8 ORDER24[24][4] = {           /* where growth, attacks, EVs, misc sit (G A E M) */
+    {0,1,2,3},{0,1,3,2},{0,2,1,3},{0,3,1,2},{0,2,3,1},{0,3,2,1},{1,0,2,3},{1,0,3,2},{2,0,1,3},{3,0,1,2},
+    {2,0,3,1},{3,0,2,1},{1,2,0,3},{1,3,0,2},{2,1,0,3},{3,1,0,2},{2,3,0,1},{3,2,0,1},{1,2,3,0},{1,3,2,0},
+    {2,1,3,0},{3,1,2,0},{2,3,1,0},{3,2,1,0},
+};
+
+static void mon_read(const u8 *m, struct mon *o)
+{
+    u32 pid = rd32(m), otid = rd32(m + 4), key = pid ^ otid, part[4][3];
+    const u8 *ord = ORDER24[umod(pid, 24)];
+    for (u32 k = 0; k < 4; k++)
+        for (u32 w = 0; w < 3; w++) part[k][w] = rd32(m + 32 + 12 * ord[k] + 4 * w) ^ key;
+    o->species = part[0][0] & 0xFFFF; o->item = part[0][0] >> 16; o->exp = part[0][1]; o->ppup = part[0][2] & 0xFF;
+    for (u32 i = 0; i < 4; i++) o->moves[i] = (part[1][i >> 1] >> (16 * (i & 1))) & 0xFFFF;
+    for (u32 i = 0; i < 4; i++) o->pp[i] = (part[1][2] >> (8 * i)) & 0xFF;
+    o->ivs_word = part[3][1];
+    o->alt_ability = part[3][1] >> 31;
+    o->nature = umod(pid, 25);
+    u32 x = (otid >> 16) ^ (otid & 0xFFFF) ^ (pid >> 16) ^ (pid & 0xFFFF);
+    o->shiny = x < 8;
+}
+
+static int have_data(void) { return PKF(64) & 2; }
+
+static char *gname(char *out, const u8 *src, u32 n)  /* one of the game's own strings (its characters) */
+{
+    for (u32 i = 0; i < n && src[i] != 0xFF; i++) {
+        if (!src[i]) { *out++ = ' '; continue; }
+        *out++ = '\x01'; *out++ = src[i];
+    }
+    *out = 0;
+    return out;
+}
+
+static char *species_name(char *o, u32 sp) { return have_data() && sp < 412 ? gname(o, AT(PKF(68)) + 11 * sp, 10) : num(cat(o, "#"), sp); }
+static char *move_name(char *o, u32 mv) { return have_data() && mv < 355 ? gname(o, AT(PKF(72)) + 13 * mv, 12) : num(cat(o, "Move "), mv); }
+static char *item_name(char *o, u32 it) { return it == 0 ? cat(o, "None") : have_data() && it < 349 ? gname(o, AT(PKF(76)) + 14 * it, 14) : num(cat(o, "Item "), it); }
+
+/* ---------------------------------------------------------------- pictures: icons and the summary's */
+#define OBJ_ICON_TILE 512                   /* OBJ tiles: people from 0, icons from 512 (16 each), a picture at 704 */
+#define OBJ_PIC_TILE  704
+static PERSIST int icon_chunk_loaded = -1;
+
+static void hide_menu_objs(void) { for (u32 i = 100; i < 128; i++) OAM16[i * 4] = 0x200; }
+static void hide_people(void) { for (u32 i = 0; i < 100; i++) OAM16[i * 4] = 0x200; }   /* (under a whole-screen menu) */
+
+static void show_icon(u32 slot, u32 species, int x, int y)   /* an icon (OAM 100 + slot), above the text */
+{
+    if (!have_data() || species == 0 || species >= 412) return;
+    u32 chunk = (species - 1) >> 4;
+    if ((int)chunk != icon_chunk_loaded) {
+        extern u32 inflate_raw(const u8 *, u8 *, u32);
+        if (!inflate_raw(AT(rd32(AT(PKF(96)) + 4 * chunk)), ICONBUF, 16 * 512)) return;
+        icon_chunk_loaded = chunk;
+    }
+    copy16(VRAM16(0x10000 + 32 * (OBJ_ICON_TILE + 16 * slot)), ICONBUF + 512 * ((species - 1) & 15), 512);
+    u32 pal = 12 + AT(PKF(100))[species];
+    OAM16[(100 + slot) * 4 + 0] = (y & 0xFF);                               /* square */
+    OAM16[(100 + slot) * 4 + 1] = (x & 0x1FF) | 2 << 14;                    /* 32 x 32 */
+    OAM16[(100 + slot) * 4 + 2] = (OBJ_ICON_TILE + 16 * slot) | 0 << 10 | pal << 12;
+}
+
+static int show_picture(u32 species, u32 shiny, int x, int y)  /* the front picture, if the build brought it */
+{
+    if (!have_data()) return 0;
+    const u8 *t = AT(PKF(108));
+    for (u32 i = 0, n = rd32(t); i < n; i++) {
+        const u8 *e = t + 4 + 12 * i;
+        if (rd16(e) != species || e[2] != shiny) continue;
+        /* the BIOS unpacks the game's LZ77 (SWI 0x11) into a buffer; then to the OBJ tiles */
+        register const u8 *src asm("r0") = AT(rd32(e + 4));
+        register u8 *dst asm("r1") = ICONBUF;
+        asm volatile("swi 0x11" : "+r"(src), "+r"(dst) : : "r2", "r3", "memory");
+        icon_chunk_loaded = -1;
+        copy16(VRAM16(0x10000 + 32 * OBJ_PIC_TILE), ICONBUF, 2048);
+        copy16(PAL_OB_MEM + 16 * 15, AT(rd32(e + 8)), 32);
+        OAM16[99 * 4 + 0] = (y & 0xFF);
+        OAM16[99 * 4 + 1] = (x & 0x1FF) | 3 << 14;                          /* 64 x 64 */
+        OAM16[99 * 4 + 2] = OBJ_PIC_TILE | 0 << 10 | 15 << 12;
+        return 1;
+    }
+    return 0;
+}
+
+static void load_icon_palettes(void) { if (have_data()) copy16(PAL_OB_MEM + 16 * 12, AT(PKF(104)), 96); }
+
+/* ---------------------------------------------------------------- the summary */
+static void summary(const u8 *m)
+{
+    static const char *const STAT[6] = { "HP", "ATTACK", "DEFENSE", "SP. ATK", "SP. DEF", "SPEED" };
+    static const u8 STAT_AT[6] = { 0x58, 0x5A, 0x5C, 0x60, 0x62, 0x5E };     /* (max HP; HP itself is 0x56) */
+    struct mon d; mon_read(m, &d);
+    u32 page = 0;
+    for (;;) {
+        char line[64], *o;
+        hide_menu_objs(); hide_people();
+        frame_std(0, 0, 29, 19);
+        o = mon_name(line, m); o = cat(o, "  /  "); species_name(o, d.species);
+        draw_str(16, 8, line);
+        o = cat(line, "Lv"); num(o, m[0x54]);
+        draw_str(16, 24, line);
+        draw_str(120, 24, page == 0 ? "INFO" : page == 1 ? "SKILLS" : "MOVES");
+        draw_str(184, 24, "< >");
+        if (page == 0) {
+            if (!show_picture(d.species, d.shiny, 24, 56)) show_icon(0, d.species, 40, 72);
+            o = cat(line, "OT/"); o = gname(o, m + 0x14, 7); o = cat(o, "  IDNo"); num(o, rd16(m + 4));
+            draw_str(104, 56, line);
+            o = cat(line, "Item: "); item_name(o, d.item); draw_str(104, 72, line);
+            o = cat(line, "Nature: "); if (have_data()) gname(o, AT(PKF(92)) + 8 * d.nature, 8); else num(o, d.nature);
+            draw_str(104, 88, line);
+            if (have_data() && d.species < 412) {
+                u32 ab = AT(PKF(84))[2 * d.species + (d.alt_ability && AT(PKF(84))[2 * d.species + 1] ? 1 : 0)];
+                o = cat(line, "Ability: "); gname(o, AT(PKF(80)) + 13 * ab, 12); draw_str(104, 104, line);
+            }
+            if (d.shiny) draw_str(104, 120, "A shiny POK@MON!");
+        } else if (page == 1) {
+            o = cat(line, "HP\t\t"); o = num(o, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58));
+            draw_str(16, 44, line);
+            for (u32 i = 1; i < 6; i++) { o = cat(line, STAT[i]); o = cat(o, "\t\t"); num(o, rd16(m + STAT_AT[i])); draw_str(16, 44 + 15 * i, line); }
+            o = cat(line, "EXP. POINTS\t\t"); num(o, d.exp); draw_str(16, 134, line);
+        } else {
+            for (u32 i = 0; i < 4; i++) {
+                if (!d.moves[i]) { draw_str(16, 48 + 24 * i, "-"); continue; }
+                o = move_name(line, d.moves[i]);
+                o = cat(o, "\t\t\tPP "); o = num(o, d.pp[i]);
+                if (have_data() && d.moves[i] < 355) {
+                    u32 base = AT(PKF(88))[d.moves[i]], up = (d.ppup >> (2 * i)) & 3, mx = base;
+                    u32 fifth = (base * 205) >> 10;              /* (base / 5 for every base up to 255, without a divide) */
+                    mx += fifth * up;
+                    o = cat(o, "/"); num(o, mx);
+                }
+                draw_str(16, 48 + 24 * i, line);
+            }
+        }
+        u32 p;
+        do { wait_vblank(); p = pressed(); } while (!(p & (K_LEFT | K_RIGHT | K_A | K_B)));
+        if (p & K_B) break;
+        if (p & (K_RIGHT | K_A)) page = page == 2 ? 0 : page + 1;
+        if (p & K_LEFT) page = page ? page - 1 : 2;
+    }
+    hide_menu_objs(); OAM16[99 * 4] = 0x200;
+    text_off();
+}
+
+/* ---------------------------------------------------------------- the party screen */
+static void party_row(const u8 *m, u32 y)
+{
+    char line[48], *o;
+    mon_name(line, m); draw_str(54, y, line);
+    o = cat(line, "Lv"); num(o, m[0x54]); draw_str(140, y, line);
+    o = num(line, rd16(m + 0x56)); o = cat(o, "/"); num(o, rd16(m + 0x58)); draw_str(180, y, line);
+}
+
+static void draw_mon_list(const char *title, const u8 *mons, u32 n, u32 top)
+{
+    hide_menu_objs(); hide_people();
+    frame_std(0, 0, 29, 19);
+    draw_str(16, 8, title);
+    if (n > 6) draw_str(168, 8, top ? "more above" : "more below");
+    for (u32 i = top; i < n && i < top + 6; i++) party_row(mons + 100 * i, 32 + 20 * (i - top));
+    /* the icons, a chunk at a time: each chunk unpacked once, however many of its icons are shown */
+    u32 sp[6], left = 0;
+    for (u32 i = top; i < n && i < top + 6; i++) { struct mon d; mon_read(mons + 100 * i, &d); sp[i - top] = d.species; if (d.species) left |= 1 << (i - top); }
+    while (left) {
+        int chunk = icon_chunk_loaded;
+        u32 any = 0;
+        for (u32 k = 0; k < 6; k++) if ((left >> k & 1) && (int)((sp[k] - 1) >> 4) == chunk) any = 1;
+        for (u32 k = 0; k < 6; k++) {
+            if (!(left >> k & 1)) continue;
+            if (any && (int)((sp[k] - 1) >> 4) != chunk) continue;   /* (this chunk's icons first) */
+            show_icon(k, sp[k], 18, 32 + 20 * k - 10);
+            left &= ~(1u << k);
+            if (!any) break;                                        /* (a new chunk: then its others) */
+        }
+    }
+}
+
+/* a list of Pokemon (100 bytes each) with icons; returns the one chosen, or -1 */
+static int choose_mon(const char *title, const u8 *mons, u32 n, u32 sel)
+{
+    if (!n) return -1;
+    load_icon_palettes();
+    u32 top = sel >= 6 ? sel - 5 : 0, drawn_top = 0xFF;
+    for (;;) {
+        if (sel < top) top = sel;
+        if (sel >= top + 6) top = sel - 5;
+        if (top != drawn_top) { draw_mon_list(title, mons, n, top); drawn_top = top; }
+        glyph(9, 32 + 20 * (sel - top), code_of('>'));
+        u32 p;
+        do { wait_vblank(); p = pressed(); } while (!(p & (K_UP | K_DOWN | K_A | K_B)));
+        { u32 y = 32 + 20 * (sel - top);                 /* rub the cursor out */
+          for (u32 cy = y >> 3; cy <= (y + 15) >> 3; cy++) { paper_cell(1, cy); paper_cell(2, cy); } }
+        if (p & K_UP) sel = sel ? sel - 1 : n - 1;
+        if (p & K_DOWN) sel = sel + 1 < n ? sel + 1 : 0;
+        if (p & (K_A | K_B)) { hide_menu_objs(); text_off(); return (p & K_A) ? (int)sel : -1; }
+    }
+}
+
+static void swap_mons(u8 *a, u8 *b) { for (u32 i = 0; i < 100; i++) { u8 t = a[i]; a[i] = b[i]; b[i] = t; } }
+
+static void party_menu(void)
+{
+    u32 sel = 0;
+    for (;;) {
+        int i = choose_mon("Your POK@MON", PARTY, PARTY_COUNT, sel);
+        if (i < 0) return;
+        sel = i;
+        static const char opts[3][48] = { "SUMMARY", "SWITCH", "CANCEL" };
+        int c = choose("What will you do?", opts, 3);
+        if (c == 0) summary(PARTY + 100 * i);
+        else if (c == 1) {
+            int j = choose_mon("Switch with which?", PARTY, PARTY_COUNT, i);
+            if (j >= 0 && j != i) swap_mons(PARTY + 100 * i, PARTY + 100 * j);
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------------- the PC (in memory: the build fills it) */
+static void use_pc(void)
+{
+    say("You booted up the PC.\nThe POK@MON STORAGE SYSTEM opened.");
+    for (;;) {
+        static const char opts[3][48] = { "WITHDRAW POK@MON", "DEPOSIT POK@MON", "SEE YA!" };
+        int c = choose("What would you like to do?", opts, 3);
+        if (c == 0) {
+            if (!box_count) { say("There are no POK@MON in the box."); continue; }
+            if (PARTY_COUNT >= 6) { say("Your party is full!"); continue; }
+            int i = choose_mon("Withdraw which POK@MON?", box, box_count, 0);
+            if (i < 0) continue;
+            memcpy(PARTY + 100 * PARTY_COUNT, box + 100 * i, 100); PARTY_COUNT++;
+            for (u32 k = i; k + 1 < box_count; k++) memcpy(box + 100 * k, box + 100 * (k + 1), 100);
+            box_count--;
+        } else if (c == 1) {
+            if (PARTY_COUNT <= 1) { say("That's your last POK@MON!"); continue; }
+            if (box_count >= 30) { say("The box is full."); continue; }
+            int i = choose_mon("Deposit which POK@MON?", PARTY, PARTY_COUNT, 0);
+            if (i < 0) continue;
+            memcpy(box + 100 * box_count, PARTY + 100 * i, 100); box_count++;
+            for (u32 k = i; k + 1 < PARTY_COUNT; k++) memcpy(PARTY + 100 * k, PARTY + 100 * (k + 1), 100);
+            PARTY_COUNT--;
+        } else return;
+    }
+}
+
+/* ---------------------------------------------------------------- the START menu */
+static void start_menu(void)
+{
+    static const char opts[3][48] = { "POK@MON", "PC BOX", "EXIT" };
+    for (;;) {
+        int c = choose("Menu", opts, 3);
+        if (c == 0) party_menu();
+        else if (c == 1) {
+            if (!box_count) say("There are no POK@MON in the box.\nThe PC downstairs is where to swap.");
+            else choose_mon("In the PC", box, box_count, 0);
+        }
+        else return;
+    }
 }
 
 static void heal(void)
@@ -491,9 +762,9 @@ static void link_run(void)          /* trade.c's start(), with the player instea
 
 static void fresh_link_engines(void)   /* both link engines' variables as built; the team as it is now */
 {
-    memcpy(party_keep, PARTY, 600);
+    memcpy(party_keep, PARTY, 600); party_count_keep = PARTY_COUNT;
     for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) __snap_start[i] = SNAP[i];
-    memcpy(PARTY, party_keep, 600);
+    memcpy(PARTY, party_keep, 600); PARTY_COUNT = party_count_keep;
 }
 
 static const char *const MIX_WORDS[] = {
@@ -584,6 +855,7 @@ static void interact(void)
     u32 fx = px + dx, fy = py + dy;
     const struct person *who = person_at(fx, fy);
     if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
+    if (!who && (cell(fx, fy) & PCELL)) { use_pc(); return; }
     if (!who) return;
     switch (who->role) {
     case ROLE_NURSE: heal(); break;
@@ -616,6 +888,8 @@ __attribute__((noreturn)) void lobby_main(void)
 {
     for (u32 i = 0; i < (u32)(__snap_end - __snap_start); i++) SNAP[i] = __snap_start[i];
     REG_IE = 0;
+    { const u8 *b = AT(PKF(112)); box_count = rd32(b); if (box_count > 30) box_count = 0;
+      memcpy(box, b + 4, 100 * box_count); }
     setup_screen();
     say(PK->nmaps > 1 ? "Welcome! Our CABLE CLUB is upstairs.\nTalk with A. START shows your team."
                              : "Welcome! The CABLE CLUB is on the\nright. Talk: A. Your team: START.");
@@ -623,7 +897,7 @@ __attribute__((noreturn)) void lobby_main(void)
         wait_vblank();
         u32 p = pressed(), k = keys_now();
         if (p & K_A) { interact(); draw_people(); continue; }
-        if (p & K_START) { show_party(); continue; }
+        if (p & K_START) { start_menu(); draw_people(); continue; }
         int dx = 0, dy = 0;
         if (k & K_UP) { dy = -1; face = FACE_UP; }
         else if (k & K_DOWN) { dy = 1; face = FACE_DOWN; }

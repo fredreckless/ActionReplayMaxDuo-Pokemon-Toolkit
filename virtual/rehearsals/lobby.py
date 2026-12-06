@@ -170,7 +170,9 @@ try:
         if rnd == 0:
             lpress("A", 30)
             for key in ROUTE: lpress(key)
-        lpress("A", 40); lpress("A", 40); shot("clerk")
+        lpress("A", 40)
+        if not TWO_FLOORS: lpress("A", 40)                  # (the lobby's own clerk asks which room: TRADE CENTER)
+        lpress("A", 40); shot("clerk")
         lpress("A", 40); shot("waiting")
         for i in range(80):
             rpress("A", 18, 12)

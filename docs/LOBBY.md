@@ -12,7 +12,10 @@ With the real look, the text is the game's too: its font (each letter as wide as
 ![The lobby: the welcome, the sealed doors, choosing what to offer, and waiting for the other GBA](images/lobby.png)
 
 - **Your team** is chosen when you build the program: one to six `.pk3` files, baked in. A Pokémon traded in stays until the GBA is switched off. Nothing is saved, because there is no cartridge to save to.
-- **The nurse** heals the team (HP and status). START shows the team. The visitors chat; the Colosseum and Record Corner attendants explain that only the Trade Center is open.
+- **The nurse** heals the team (HP and status).
+- **START** opens a menu: your POKéMON (each with its icon; choose one for its SUMMARY, or to SWITCH places) and what's in the PC.
+- **The summary** has the game's three pages: INFO (the Pokémon's picture, its trainer and ID, item, nature and ability), SKILLS (its stats and experience) and MOVES (with their PP). The pictures of the Pokémon you build it with come from your ROM; one traded in shows its icon.
+- **The PC** (in the corner downstairs) holds up to 30 more Pokémon that you choose when you build it (`--box`): WITHDRAW and DEPOSIT, so you can bring more than six to swap between trades. Like the team, the boxes last until the GBA is switched off. The visitors chat; the Colosseum and Record Corner attendants explain that only the Trade Center is open.
 - **The Record Corner** (the right-hand attendant upstairs; in the lobby's own room, the clerk asks which room): mix records with the other GBA. You bring the Secret Bases you build it with (`--base FILE.sb3`, up to 20), and the lobby tells you whose base you saw. Nothing else in the other game changes: its own TV shows, news and so on go back to it as they were.
 - **The Trade Center's clerk** asks which Pokémon you'll offer, then waits for the other GBA. On the other GBA, talk to the Trade Center's attendant as usual. When the other player offers a Pokémon, the lobby shows both and asks **Trade? A: yes, B: no**. One trade a visit; talk to the clerk again for another.
 - **The doors** at the bottom won't let you out.
@@ -22,7 +25,7 @@ What's committed is only this project's own: the drawings ([`lobby_assets.py`](.
 ## Build and send
 
 ```
-python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba [--player may] [--base MINE.sb3]
+python lobby.py --pk3 A.pk3 B.pk3 C.pk3 --logo-from RUBY.gba --graphics-from RUBY.gba [--player may] [--base MINE.sb3] [--box D.pk3 E.pk3 ...]
 python duo_events.py multiboot lobby.mb --send
 ```
 
@@ -52,6 +55,8 @@ The rooms and people are a "pack" appended after the program: palettes, tiles, t
 
 The Record Corner is [`mix.c`](../firmware/programs/mix.c), the program that plays the other player in the Record Corner from the DUO's GBA (docs/RECORD_MIXING.md), built with `-DLOBBY` as its own object file: the record baked in, no PC, and a loop that touches the screen only between link sessions (nothing needs the player once linked: our side walks itself to its seat). The normal build of `mix.c` is byte-identical.
 
+The menus read each Pokémon's own data, as the game keeps it: the four encrypted parts unscrambled (personality XOR trainer ID, in the order personality mod 24 gives), and the party's plain stats. With `--graphics-from`, the build also brings the species, move, item, ability and nature names, each species' abilities, each move's PP, every species' icon, and the front pictures of the Pokémon you bring. The 411 icons are packed with DEFLATE in chunks of 16 (52 KB instead of 206; [`inflate.c`](../firmware/programs/inflate.c) unpacks one when it's needed, into memory above the program), and the pictures stay in the game's own LZ77, which the GBA's BIOS unpacks.
+
 The text is drawn as the game draws it: a canvas of tiles that each letter is painted into, at its own width. Because painting text takes longer than the gap between two link transfers, the lobby answers the link in the serial interrupt (a small ARM handler in [`lobby_crt0.s`](../firmware/programs/lobby_crt0.s) that switches to the main stack), and does the rest of `trade.c`'s work in its loop with interrupts off, so the two never meet halfway through.
 
 The program runs from `0x02000000`, where the BIOS puts a multiboot program. Started from a cartridge slot instead (an emulator, a flash cart, or the Virtual DUO's slot), it first copies itself there.
@@ -68,6 +73,7 @@ On the Virtual DUO with English Ruby (a copy of a real save, kept in memory only
 | The real look, read from Ruby v1.1 | Round the visitors, up the stairs, to the middle attendant; the same three visits (yes, no, yes) as the slave, and a trade as the master: all passed |
 | The game's font and frames (both looks), the link answered in the interrupt | A trade and a "no" as the slave with each look, and a trade as the master: passed |
 | The Record Corner, with the WILLOW sample base (both looks; the lobby as slave and as master) | All 24 rounds each way, no bad checksums, the link closed, and WILLOW's base filed in Ruby's Secret Bases. (Ruby keeps bases it receives only once it has Secret Power, so the rehearsal gives the save, in memory, that flag first) |
+| START menu, party with icons, the three summary pages, the PC (withdraw, deposit, switch) | Drawn and working in the Virtual DUO; a trade, a "no" and the Record Corner rehearsed again afterwards, and a trade with the lobby's own look as the master |
 | The real look from Sapphire v1.1, as May | The rooms and May drawn and walking; not traded (the same program and pack format) |
 
 Not yet run: the lobby on real hardware, and the send through the GBA BIOS in simulation (`duo_events.py multiboot` accepts the file's header; the lobby itself was started from a cartridge slot in these runs). It's on [the hardware queue](HARDWARE_QUEUE.md).

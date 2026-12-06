@@ -14,11 +14,17 @@ The pack (all little-endian; offsets from the pack's start):
   48 off font (256 glyphs, 8 x 16, 2 bits a pixel: 0 clear, 1 ink, 2 shadow; by the game's character codes)
   52 off widths (256 bytes)   56 off frames (9 tiles: a menu's frame; then 14: the game's dialogue frame)
   60 off text palettes (2: 14 the menu frame's, 15 the text's: 1 ink, 8 shadow, 15 paper)   64 flags (1: the
-  dialogue frame is there)
+  dialogue frame is there; 2: the game data below is there, read from the owner's ROM)
+  68 species names (11 each, 412)  72 move names (13 each, 355)  76 item names (14 each, 349)
+  80 ability names (13 each, 78)   84 each species' two abilities   88 each move's PP   92 natures (8 each, 25)
+  96 icons: an offset per chunk of 16 species (raw DEFLATE of 16 x 512 bytes: 32 x 32, 4bpp; species 1 first)
+  100 each species' icon palette   104 3 icon palettes
+  108 pictures: count, then 12 bytes each: species, shiny, 0, 0, offset (LZ77 64 x 64), offset (palette)
+  112 the PC: count, then 100 bytes each (party form)
   sprite (8 bytes): u16 first tile, u8 palette, u8 frames, u8 width, u8 height, u8 0, u8 0
                     (frames: 1, 3 (down, up, left) or 9 (and two walking frames each); sprite 0 is the player)
   map (32 bytes): u8 width, height, 0, 0; u32 off layers (top, middle, bottom: 2w x 2h screen entries each);
-                  u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door); u32 people, off people (4 bytes:
+                  u32 off cells (w x h: 1 solid, 2 counter, 4 sealed door, 8 a PC); u32 people, off people (4 bytes:
                   x, y, sprite, role: 0 none, 1 nurse, 2 Trade Center clerk, 3 another clerk, 4 chatter,
                   5 Record Corner clerk, 6 a clerk for every room);
                   u32 warps, off warps (8 bytes: x, y, to map, to x, to y, facing, 0, 0); u32 0
@@ -26,14 +32,14 @@ The pack (all little-endian; offsets from the pack's start):
 import struct
 
 FACE_DOWN, FACE_UP, FACE_LEFT, FACE_RIGHT = 0, 1, 2, 3
-SOLID, COUNTER, DOOR = 1, 2, 4
+SOLID, COUNTER, DOOR, PC = 1, 2, 4, 8
 
 
-def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text):
+def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text, data=None, box=()):
     """bg_pals: 16 lists of 16 colours (15-bit); tiles: bytes (4bpp); obj_pals likewise; sprites: list of
     dict(tiles=bytes, palette, frames, width, height); maps: list of dict(w, h, layers=(top, mid, bottom)
     lists of u16, cells=bytes, people=[(x, y, sprite, role)], warps=[(x, y, to_map, to_x, to_y, facing)])."""
-    out = bytearray(80)
+    out = bytearray(128)
     def put(data):
         while len(out) % 4: out.append(0)
         at = len(out); out.extend(data); return at
@@ -58,7 +64,30 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text):
     o_maps = put(bytes(recs))
     o_font = put(text["font"]); o_wid = put(text["widths"]); o_frames = put(text["frames"])
     o_tpal = put(pals(text["pals"])[:64])
-    struct.pack_into("<IIIII", out, 48, o_font, o_wid, o_frames, o_tpal, text["flags"])
+    flags = text["flags"] | (2 if data else 0)
+    struct.pack_into("<IIIII", out, 48, o_font, o_wid, o_frames, o_tpal, flags)
+    if data:
+        offs = [put(data[k]) for k in ("species", "moves", "items", "abilities", "species_abilities", "move_pp", "natures")]
+        import zlib
+        raw = b"".join(ic for ic in data["icons"][1:])
+        chunks = []
+        for k in range(0, len(raw), 16 * 512):
+            c = zlib.compressobj(9, zlib.DEFLATED, -15)
+            chunks.append(put(c.compress(raw[k:k + 16 * 512]) + c.flush()))
+        o_icon_index = put(b"".join(struct.pack("<I", a) for a in chunks))
+        o_icon_pi = put(data["icon_pal_index"]); o_icon_pals = put(pals(data["icon_pals"])[:96])
+        pics = data["pictures"]
+        recs_p = bytearray(struct.pack("<I", len(pics)))
+        stored = []
+        for (sp, shiny, lz, pal) in pics:
+            stored.append((sp, shiny, put(lz), put(struct.pack("<16H", *pal))))
+        for (sp, shiny, a, b) in stored:
+            recs_p += struct.pack("<HBxII", sp, shiny, a, b)
+        o_pics = put(bytes(recs_p))
+        struct.pack_into("<7I", out, 68, *offs)
+        struct.pack_into("<IIII", out, 96, o_icon_index, o_icon_pi, o_icon_pals, o_pics)
+    o_box = put(struct.pack("<I", len(box)) + b"".join(box))
+    struct.pack_into("<I", out, 112, o_box)
     struct.pack_into("<4sIIIIIIIIIIBBBB", out, 0, b"LBPK", o_bgp, o_tiles, len(tiles) // 32, o_obp, o_objt,
                      len(objt) // 32, len(sprites), o_spr, len(maps), o_maps, *start)
     while len(out) % 16: out.append(0)
@@ -66,7 +95,7 @@ def pack(bg_pals, tiles, obj_pals, sprites, maps, start, text):
 
 
 # ---------------------------------------------------------------- this project's own room
-def own_pack():
+def own_pack(box=()):
     import lobby_assets as A
     bgpal = [A.rgb15(A.BG[c]) for c in A.BG_ORDER]
     obpal = [A.rgb15(A.OB[c]) for c in A.OB_ORDER]
@@ -86,7 +115,8 @@ def own_pack():
             bottom.append(pieces[A.PIECE[A.ROOM[y // 2][x // 2]]][(y % 2) * 2 + x % 2])
     empty = [0] * (4 * W * H)
     cells = bytes((SOLID if A.ROOM[y][x] in A.SOLID else 0) | (COUNTER if A.ROOM[y][x] in "KL" else 0) |
-                  (DOOR if A.ROOM[y][x] == "X" else 0) for y in range(H) for x in range(W))
+                  (DOOR if A.ROOM[y][x] == "X" else 0) | (PC if A.ROOM[y][x] == "P" else 0)
+                  for y in range(H) for x in range(W))
     def spr(arts):
         t = b""
         for art in arts:
@@ -100,7 +130,7 @@ def own_pack():
                dict(tiles=spr([A.CLERK]), palette=0, frames=1, width=16, height=16)]
     room = dict(w=W, h=H, layers=(empty, empty, bottom), cells=cells,
                 people=[(5, 1, 1, 1), (12, 1, 2, 6)], warps=[])
-    return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP), own_text())
+    return pack([bgpal], b"".join(tiles), [obpal], sprites, [room], (0, 7, 6, FACE_UP), own_text(), None, box)
 
 
 # the game's character codes for the letters the lobby's own font draws (English Ruby/Sapphire's charset)
@@ -161,6 +191,54 @@ ROM_TABLES = {
     ("AXPE", 2): (0x08305A9C, 0x08305AB8, 0x0836DC00, 0x08373724),
 }
 GFX_BRENDAN, GFX_MAY, GFX_NURSE, GFX_TEALA = 0, 89, 58, 85
+# the game data for menus and the summary: gMonIconTable, gMonIconPaletteIndices, gMonIconPalettes, gSpeciesNames,
+# gMoveNames, gItems, gAbilityNames, gBaseStats, gNatureNames, gMonFrontPicTable, gMonPaletteTable, gBattleMoves
+DATA_TABLES = {
+    ("AXVE", 0): (0x083BBD20, 0x083BC400, 0x08E966D8, 0x081F716C, 0x081F8320, 0x083C5564, 0x081FA248, 0x081FEC18, 0x083C1004, 0x081E8354, 0x081EA5B4, 0x081FB12C),
+    ("AXVE", 1): (0x083BBD3C, 0x083BC41C, 0x08E966D8, 0x081F7184, 0x081F8338, 0x083C5580, 0x081FA260, 0x081FEC30, 0x083C1020, 0x081E836C, 0x081EA5CC, 0x081FB144),
+    ("AXVE", 2): (0x083BBD3C, 0x083BC41C, 0x08E966D8, 0x081F7184, 0x081F8338, 0x083C5580, 0x081FA260, 0x081FEC30, 0x083C1020, 0x081E836C, 0x081EA5CC, 0x081FB144),
+    ("AXPE", 0): (0x083BBD78, 0x083BC458, 0x08E966D8, 0x081F70FC, 0x081F82B0, 0x083C55BC, 0x081FA1D8, 0x081FEBA8, 0x083C105C, 0x081E82E4, 0x081EA544, 0x081FB0BC),
+    ("AXPE", 1): (0x083BBD98, 0x083BC478, 0x08E966D8, 0x081F7114, 0x081F82C8, 0x083C55DC, 0x081FA1F0, 0x081FEBC0, 0x083C107C, 0x081E82FC, 0x081EA55C, 0x081FB0D4),
+    ("AXPE", 2): (0x083BBD98, 0x083BC478, 0x08E966D8, 0x081F7114, 0x081F82C8, 0x083C55DC, 0x081FA1F0, 0x081FEBC0, 0x083C107C, 0x081E82FC, 0x081EA55C, 0x081FB0D4),
+}
+N_SPECIES, N_MOVES, N_ITEMS, N_ABILITIES = 412, 355, 349, 78
+
+
+def rom_data(rom, code, rev, team_species):
+    """Names, icons and the team's pictures (team_species: (species, shiny) pairs)."""
+    import duo_events as E
+    (icons_t, iconpi_t, iconpal_t, spn_t, mvn_t, items_t, abn_t, base_t, nat_t, front_t, pal_t, moves_t) = DATA_TABLES[(code, rev)]
+    o = lambda a: a - 0x08000000
+    u32 = lambda a: struct.unpack_from("<I", rom, o(a))[0]
+    d = {}
+    d["species"] = rom[o(spn_t):][:11 * N_SPECIES]
+    d["moves"] = rom[o(mvn_t):][:13 * N_MOVES]
+    d["items"] = b"".join(rom[o(items_t) + 44 * i:][:14] for i in range(N_ITEMS))
+    d["abilities"] = rom[o(abn_t):][:13 * N_ABILITIES]
+    d["species_abilities"] = b"".join(rom[o(base_t) + 28 * i + 22:][:2] for i in range(N_SPECIES))
+    d["move_pp"] = bytes(rom[o(moves_t) + 12 * i + 4] for i in range(N_MOVES))
+    nat = b""
+    for k in range(25):
+        a = o(u32(nat_t + 4 * k)); n = rom[a:a + 8]
+        nat += (n.split(b"\xff")[0] + b"\xff" * 8)[:8]
+    d["natures"] = nat
+    icons = [None]
+    for sp in range(1, N_SPECIES):
+        a = u32(icons_t + 4 * sp)
+        icons.append(rom[o(a):][:512])                       # (the first of its two frames)
+    d["icons"] = icons
+    d["icon_pal_index"] = rom[o(iconpi_t):][:N_SPECIES]
+    d["icon_pals"] = [list(struct.unpack_from("<16H", rom, o(iconpal_t) + 32 * k)) for k in range(3)]
+    pics = []
+    for sp, shiny in sorted(set(team_species)):
+        a = u32(front_t + 8 * sp)
+        import duo_rom
+        lz = rom[o(a):][:duo_rom.lz77_length(rom[o(a):])]
+        pal_lz = u32(pal_t + 8 * sp) if not shiny else u32(pal_t + 8 * sp + 0xDC0)   # (shiny: gMonShinyPaletteTable follows)
+        pal = list(struct.unpack_from("<16H", lz77(rom, o(pal_lz)), 0))
+        pics.append((sp, int(shiny), bytes(lz), pal))
+    d["pictures"] = pics
+    return d
 # and the text: the font (gFont3LatinGlyphs, sFont3Widths), the dialogue frame, the text palette, the frames
 TEXT_TABLES = {
     ("AXVE", 0): (0x08EA2C44, 0x081E6594, 0x08EA0108, 0x081E66B2, 0x083761F0),
@@ -211,7 +289,7 @@ def lz77(rom, at):
     return bytes(out)
 
 
-def rom_pack(path, player="brendan"):
+def rom_pack(path, player="brendan", team=(), box=()):
     rom = open(path, "rb").read()
     code, rev = rom[0xAC:0xB0].decode("latin-1"), rom[0xBC]
     if (code, rev) not in ROM_TABLES:
@@ -280,7 +358,7 @@ def rom_pack(path, player="brendan"):
                 for k in range(4):
                     at = (2 * y + k // 2) * (2 * w) + 2 * x + k % 2
                     bot[at], mid[at], top[at] = b_[k], m_[k], t_[k]
-                cells[y * w + x] = (SOLID if coll else 0) | (COUNTER if behaviour == 0x80 else 0)
+                cells[y * w + x] = (SOLID if coll else 0) | (COUNTER if behaviour == 0x80 else 0) | (PC if behaviour == 0x83 else 0)
         n_obj, n_warp = u8(events), u8(events + 1)
         objs, warps = u32(events + 4), u32(events + 8)
         people = []
@@ -309,4 +387,5 @@ def rom_pack(path, player="brendan"):
         maps[mi]["warps"] = out
     # start: in front of the nurse's counter, facing her
     nurse = [p for p in maps[0]["people"] if p[3] == 1][0]
-    return pack(bg_pals, tiles, obj_pals, sprites, maps, (0, nurse[0], nurse[1] + 2, FACE_UP), rom_text(rom, code, rev))
+    return pack(bg_pals, tiles, obj_pals, sprites, maps, (0, nurse[0], nurse[1] + 2, FACE_UP), rom_text(rom, code, rev),
+                rom_data(rom, code, rev, team), box)
