@@ -397,8 +397,17 @@ static void process_command(void)
     }
 }
 
+static u32 game_quiet, sent_close_ready;
 static void each_cycle(void)              /* once a command cycle (a frame): the trade's decisions */
 {
+    /* both seated, the game closes the room's link (sub_808382C: 0x2211, then 0x5FFF from every
+     * player, link.c SetCloseLinkCallback). If it has gone quiet at its seat - its 0x5FFF missed, or
+     * waiting for ours - say ours, once (7 December: a rehearsal stalled here, the game silent) */
+    u32 game = is_master ? 1 : 0;
+    game_quiet = frame[0][game] ? 0 : game_quiet + 1;
+    if (state == ST_SEATED && game_quiet > 120 && !sent_close_ready && !tx_on && !qcount) {
+        queue(0x5FFF, 0, 0); sent_close_ready = 1; return;
+    }
     if (tx_on || qcount) return;
     /* as master, we ask for the blocks: parties x3, mail, gift ribbons - each once the last is in */
     if (is_master && game_lp_type == LT_TRADE && (state == ST_PARTIES || state == ST_LEAVING) && req_sent < 5) {
@@ -484,6 +493,7 @@ static void new_session(void)             /* the link is up again: forget the la
     game_said_seen = game_choice_seen = 0;
     said_ready = scene_ready_seen = 0;
     menu_timer = 0;
+    game_quiet = sent_close_ready = 0;
 }
 
 static u32 master_session_type(void)      /* as master, which link this is */

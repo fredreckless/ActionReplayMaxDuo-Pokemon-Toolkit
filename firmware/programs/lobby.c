@@ -93,20 +93,18 @@ static PERSIST void (*idle_fn)(void);       /* the Colosseum's link work, while 
 /* the storm outside: now and then a flash of lightning (the whole screen brightened, BLDCNT/BLDY, twice) */
 #define BLDCNT REG16(0x04000050)
 #define BLDY   REG16(0x04000054)
-#define BLDALPHA REG16(0x04000052)
 static PERSIST u32 storm_seed = 0x5EED, storm_wait = 400, storm_t, storm_on;
 /* the storm's story (kept through the link rooms): its clock in frames, which of its turns have come
  * (1 the power cut, 2 the lights back and the storm easing, 4 the storm passed), and what's happened since */
-static PERSIST u32 story_t, story_done, power_out, candles_lit, room_view, dark_on;
+static PERSIST u32 story_t, story_done, power_out, room_view, dark_on;
 #define STORY_CUT    (3 * 3600)                     /* (3 minutes in: the power goes) */
 #define STORY_EASE   (7 * 3600)                     /* (7: it comes back, and the storm eases) */
 #define STORY_PASSED (10 * 3600)                    /* (10: it has passed) */
-/* the power cut: everything but the text darkened (BLDY); the candles are semi-transparent sprites,
- * blended at full strength (BLDALPHA 16:0) and so not darkened */
+/* the power cut: everything but the text darkened (BLDY) */
 static void dark_base(void)
 {
     u32 want = power_out && room_view;
-    if (want) { BLDCNT = 0x2EFE; BLDALPHA = 0x0010; BLDY = 8; }
+    if (want) { BLDCNT = 0x00FE; BLDY = 8; }
     else if (dark_on) { BLDCNT = 0; BLDY = 0; }
     dark_on = want;
 }
@@ -534,7 +532,9 @@ static const struct map *M(void) { return MAP(cur_map); }
 static u32 cell(u32 x, u32 y) { const struct map *m = M(); return (x < m->w && y < m->h) ? AT(m->cells)[y * m->w + x] : SOLID; }
 static const struct person *people(void) { return (const struct person *)AT(M()->people); }
 
-static PERSIST u32 gale_traded, glasses, react, react_species, gave_species;
+static PERSIST u32 gale_traded, gale_steps, glasses, react, react_species, gave_species;
+static PERSIST u8 gave_mon[100];          /* (the Pokemon you gave the sailor: he gives it back) */
+#define GALE_CALM_STEPS 60
 static int person_gone(u32 i)                    /* (GALE, once the sailor has traded it to you) */
 {
     const struct person *p = &people()[i];
@@ -547,67 +547,6 @@ static const struct person *person_at(u32 x, u32 y)
     return 0;
 }
 
-/* the storm's things (with the real Pokemon Centre only): candles, lit while the power's out once you
- * come back into a room, and a bucket catching a drip downstairs. Their pictures are the lobby's own,
- * drawn here into OBJ tiles 704-719 (the summary's picture's, meanwhile), palette 15 */
-#define PROP_TILE 704
-struct prop { u8 map, x, y, kind; };                /* kind: 0 a candle, 1 the bucket */
-static const struct prop PROPS[] = {
-    { 0, 4, 3, 0 }, { 0, 9, 3, 0 }, { 0, 11, 6, 0 }, { 0, 13, 7, 1 },
-    { 1, 5, 3, 0 }, { 1, 9, 3, 0 }, { 1, 3, 7, 0 }, { 1, 8, 7, 0 },
-};
-static int prop_shown(const struct prop *q)
-{
-    return PK->nmaps > 1 && q->map == cur_map && (q->kind == 1 || (candles_lit && power_out));
-}
-static const struct prop *prop_at(u32 x, u32 y)
-{
-    for (u32 i = 0; i < sizeof PROPS / sizeof PROPS[0]; i++)
-        if (PROPS[i].x == x && PROPS[i].y == y && prop_shown(&PROPS[i])) return &PROPS[i];
-    return 0;
-}
-static void prop_px(u32 frame, u32 x, u32 y, u32 c)  /* a pixel of a 16 x 16 picture (four tiles, 1D) */
-{
-    volatile u16 *t = VRAM16(0x10000 + 32 * (PROP_TILE + 4 * frame + ((y >> 3) << 1) + (x >> 3))) + (y & 7) * 2 + ((x & 7) >> 2);
-    *t = (*t & ~(15 << ((x & 3) * 4))) | c << ((x & 3) * 4);
-}
-static void prop_rect(u32 frame, u32 x0, u32 y0, u32 x1, u32 y1, u32 c)
-{
-    for (u32 y = y0; y <= y1; y++) for (u32 x = x0; x <= x1; x++) prop_px(frame, x, y, c);
-}
-static void props_load(void)
-{
-    static const u16 PAL[11] = { 0, 0x6BDF, 0x4E7B, 0x13FF, 0x027F, 0x7FFF, 0x4A52, 0x294A, 0x7E8C, 0x7F57, 0x22DC };
-    for (u32 i = 0; i < 11; i++) PAL_OB_MEM[16 * 15 + i] = PAL[i];
-    volatile u16 *t = VRAM16(0x10000 + 32 * PROP_TILE);
-    for (u32 i = 0; i < 16 * 16; i++) t[i] = 0;
-    for (u32 f = 0; f < 2; f++) {                   /* a candle in its brass dish; its flame in two shapes */
-        prop_rect(f, 4, 13, 11, 13, 10); prop_rect(f, 5, 14, 10, 14, 10);
-        prop_rect(f, 6, 7, 8, 12, 1); prop_rect(f, 9, 7, 9, 12, 2); prop_px(f, 7, 6, 7);
-        prop_rect(f, 7, 4, 8, 5, 4); prop_px(f, 7 + f, 5, 5); prop_px(f, 8 - f, 3, 3); prop_px(f, 7 + f, 4, 3);
-    }
-    for (u32 f = 2; f < 4; f++) {                   /* a bucket under a drip: the drop falling, then a ripple */
-        prop_rect(f, 4, 6, 11, 6, 7); prop_px(f, 3, 7, 7); prop_px(f, 12, 7, 7);
-        prop_rect(f, 3, 8, 12, 8, 7); prop_rect(f, 4, 9, 11, 15, 6); prop_rect(f, 4, 9, 4, 15, 7);
-        prop_rect(f, 5, 9, 10, 9, 8);
-    }
-    prop_rect(2, 8, 0, 8, 2, 9);
-    prop_rect(3, 6, 9, 9, 9, 9);
-}
-
-static void draw_props(u32 slot)
-{
-    for (u32 i = 0; i < sizeof PROPS / sizeof PROPS[0] && slot < 128; i++) {
-        const struct prop *q = &PROPS[i];
-        if (!prop_shown(q)) continue;
-        u32 frame = q->kind * 2 + ((frame_no >> (q->kind ? 5 : 3)) & 1);
-        int x = q->x * 16 + (int)ox, y = q->y * 16 + (int)oy;
-        OAM16[slot * 4 + 0] = (y & 0xFF) | (q->kind ? 0 : 1 << 10);      /* (a candle: semi-transparent, so it glows) */
-        OAM16[slot * 4 + 1] = (x & 0x1FF) | 1 << 14;
-        OAM16[slot * 4 + 2] = (PROP_TILE + 4 * frame) | 2 << 10 | 15 << 12;
-        slot++;
-    }
-}
 
 /* one sprite in OAM: feet on the tile at pixel (x, y) of the screen */
 static void put_obj(u32 slot, u32 spr, u32 frame, u32 flip, int x, int y)
@@ -640,7 +579,6 @@ static void draw_people_at(int pxl, int pyl, u32 walking)
         put_obj(3 + i, people()[i].sprite, f == 3 ? 2 : f, f == 3 ? 0x1000 : 0, people()[i].x * 16 + ox, people()[i].y * 16 + oy);
     }
     for (i = 3 + i; i < 128; i++) OAM16[i * 4] = 0x200;                  /* the rest hidden */
-    draw_props(3 + (n < 30 ? n : 30));
 }
 
 static void draw_people(void) { draw_people_at(px * 16, py * 16, 0); }
@@ -686,13 +624,12 @@ static void show_map(u32 n)
                 sb[y * 32 + x] = (x < 2u * m->w && y < 2u * m->h) ? rd16(src + 2 * (y * 2 * m->w + x)) : 0;
     }
     camera(px * 16, py * 16);
-    if (PK->nmaps > 1) props_load();
     draw_people();
     room_view = 1;
     DISPCNT &= ~0x0080;
 }
 
-static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y) || prop_at(x, y); }
+static int blocked(u32 x, u32 y) { return (cell(x, y) & SOLID) || person_at(x, y); }
 
 /* the rooms' and people's tiles: kept packed (lobby_pack.py chunked), unpacked 8 KB at a time through the
  * icons' buffer straight into VRAM */
@@ -809,7 +746,7 @@ static PERSIST int icon_chunk_loaded = -1;
 /* the storm's words: the visitors' (lines 0-5 downstairs, 6 upstairs, 7 GALE the WINGULL; each as the
  * storm builds, during the power cut, and as it passes: STORY_TEXT 3 * who + stage) and the rest, in the
  * pack (lobby_pack.py STORY_TEXT, DEFLATE-packed: they'd take 2 KB as they are) */
-enum { SX_SAILOR_HAPPY = 24, SX_SAILOR_OFFER = 25, SX_SAILOR_NO = 26, SX_TRADED = 27, SX_FOR_GALE = 28, SX_SAILOR_AFTER = 29, SX_GLASSES_THANKS = 30, SX_GLASSES_DELAYED = 31, SX_GLASSES_LOST = 32, SX_WAS_THAT = 33, SX_SENT_OFF = 34, SX_HEARD_BATTLE = 35, SX_MIXED = 36, SX_GIRL_CANDLES = 37, SX_CUT = 38, SX_LIGHTS_BACK = 39, SX_PASSED = 40, SX_BUCKET = 41, SX_CANDLE = 42, SX_GLASSES_FOUND = 43, SX_CANDLES_LIT = 44, SX_NURSE_PASSED = 45, SX_PC_OUT = 46, SX_DOORS_AFTER = 47, SX_WHICH_GIVE = 48 };
+enum { SX_SAILOR_HAPPY = 24, SX_SAILOR_OFFER = 25, SX_SAILOR_NO = 26, SX_TRADED = 27, SX_FOR_GALE = 28, SX_SAILOR_AFTER = 29, SX_GLASSES_THANKS = 30, SX_GLASSES_DELAYED = 31, SX_GLASSES_LOST = 32, SX_WAS_THAT = 33, SX_SENT_OFF = 34, SX_HEARD_BATTLE = 35, SX_MIXED = 36, SX_CUT = 37, SX_LIGHTS_BACK = 38, SX_PASSED = 39, SX_GLASSES_FOUND = 40, SX_NURSE_PASSED = 41, SX_PC_OUT = 42, SX_DOORS_AFTER = 43, SX_WHICH_GIVE = 44, SX_GALE_SETTLING = 45, SX_GALE_CALM = 46, SX_NO_GALE = 47, SX_KEEP_GALE = 48, SX_SWAPPED_BACK = 49, SX_GALE_HOME = 50 };
 static PERSIST char ts_buf[128];
 static const char *ts(u32 n)
 {
@@ -2586,13 +2523,27 @@ static void sealed_doors(void)
 }
 
 
-static void sailor(void)                             /* ISAAC: GALE hates storms; he'd swap it */
+static void sailor(void)                             /* ISAAC: GALE hates storms; he'd swap her, and swap back */
 {
     char line[90], *o;
     if (gale_traded) {
         o = cat(line, ts(SX_SAILOR_HAPPY));
         o = species_name(o, gave_species); cat(o, "!");
-        say(line); return;
+        say(line);
+        if (gale_steps < GALE_CALM_STEPS) { say(ts(SX_GALE_SETTLING)); return; }
+        int k = -1;                                  /* (GALE: her personality and her trainer's IDs) */
+        for (u32 i = 0; i < PARTY_COUNT && i < 6; i++)
+            if (rd32(PARTY + 100 * i) == rd32(AT(PKF(192))) && rd32(PARTY + 100 * i + 4) == rd32(AT(PKF(192)) + 4)) k = (int)i;
+        if (k < 0) { say(ts(SX_NO_GALE)); return; }
+        say_pages(ts(SX_GALE_CALM), 0);                  /* (the question stays up with YES / NO) */
+        if (!yes_no()) { say(ts(SX_KEEP_GALE)); return; }
+        memcpy(PARTY + 100 * k, gave_mon, 100);
+        gale_traded = 0; gale_steps = 0;
+        draw_people();
+        o = cat(line, ts(SX_SWAPPED_BACK)); o = species_name(o, gave_species); cat(o, "!");
+        say(line);
+        say(ts(SX_GALE_HOME));
+        return;
     }
     say(ts((story_done & 2) ? 2 : power_out ? 1 : 0));
     say_pages(ts(SX_SAILOR_OFFER), 0);
@@ -2601,8 +2552,9 @@ static void sailor(void)                             /* ISAAC: GALE hates storms
     back_to_room();
     if (pick < 0) { say(ts(SX_SAILOR_NO)); return; }
     struct mon d; mon_read(PARTY + 100 * pick, &d); gave_species = d.species;
+    memcpy(gave_mon, PARTY + 100 * pick, 100);
     memcpy(PARTY + 100 * pick, AT(PKF(192)), 100);
-    gale_traded = 1;
+    gale_traded = 1; gale_steps = 0;
     draw_people();
     o = cat(line, ts(SX_TRADED)); o = species_name(o, gave_species); cat(o, ts(SX_FOR_GALE));
     say(line);
@@ -2636,7 +2588,6 @@ static void chat(u32 who)
         if (who == 2) { old_man(); return; }
     }
     u32 st = (story_done & 2) ? 2 : power_out ? 1 : 0;
-    if (who == 3 && st == 1 && candles_lit) { say(ts(SX_GIRL_CANDLES)); return; }
     say(ts(3 * who + st));
 }
 
@@ -2648,13 +2599,13 @@ static void story_events(void)
         story_done |= 1;
         storm_t = 1;                                     /* (a flash of lightning first) */
         for (u32 f = 0; f < 24; f++) wait_vblank();
-        power_out = 1; candles_lit = 0; dark_base();
+        power_out = 1; dark_base();
         draw_people();
         say(ts(SX_CUT));
     }
     if ((story_done & 1) && !(story_done & 2) && story_t >= STORY_EASE) {
         story_done |= 2;
-        power_out = 0; candles_lit = 0; dark_base();
+        power_out = 0; dark_base();
         draw_people();
         say(ts(SX_LIGHTS_BACK));
     }
@@ -2674,10 +2625,7 @@ static void interact(void)
     if (!who && (cell(fx, fy) & COUNTER)) who = person_at(fx + dx, fy + dy);   /* across a counter */
     if (!who && (cell(fx, fy) & PCELL)) { use_pc(); return; }
     if (!who) {
-        const struct prop *q = prop_at(fx, fy);
-        if (q) say(q->kind ? ts(SX_BUCKET)
-                           : ts(SX_CANDLE));
-        else if (PK->nmaps > 1 && cur_map == 0 && fx == 13 && fy == 8 && !glasses) {
+        if (PK->nmaps > 1 && cur_map == 0 && fx == 13 && fy == 8 && !glasses) {
             say(ts(SX_GLASSES_FOUND));
             glasses = 1;
         }
@@ -2704,15 +2652,12 @@ static void interact(void)
 
 static void after_step(void)
 {
+    if (gale_traded && gale_steps < GALE_CALM_STEPS) gale_steps++;   /* (GALE settles as you walk with her) */
     const struct warp *w = (const struct warp *)AT(M()->warps);
     for (u32 i = 0; i < M()->nwarps; i++)
         if (w[i].x == px && w[i].y == py) {
             px = w[i].to_x; py = w[i].to_y; face = w[i].face;
             show_map(w[i].to_map);
-            if (power_out && PK->nmaps > 1 && !candles_lit) {
-                candles_lit = 1; draw_people();
-                say(ts(SX_CANDLES_LIT));
-            }
             return;
         }
     if (cell(px, py) & DOOR) sealed_doors();

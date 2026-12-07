@@ -348,23 +348,23 @@ STORY_TEXT = [
     "It's so dark! I'm not moving an inch\nuntil the lights come back on!",
     "Is it over? The thunder sounds\nmuch further away now.",
     "The NURSE says no one leaves until\nthe storm passes. Let's trade!",
-    "The CABLE CLUB still works in the\ndark. Fancy a trade by candlelight?",
+    "The CABLE CLUB still works in the\ndark. Fancy a trade while we wait?",
     "Nearly over! One more trade before\nthe doors open?",
     "My boat's tied up down at the pier.\nI hope the waves don't take it...",
-    "The roof's dripping again. Someone\nput a bucket under it, at least.",
+    "Listen to those waves hit the pier.\nI hope my boat's still tied up...",
     "The sea's settling down, I reckon.\nMy boat'll be fine.",
     "Everyone's waiting out the storm in\nthe CABLE CLUB. Why not battle?",
     "The lights went out right in the\nmiddle of my battle! I still won.",
     "The storm's moving off. One last\nbattle before it's gone?",
-    "GALE: Pihyoo...\nIt's huddled against the sailor.",
-    "GALE: Pihyo...\nIt's tucked its head under a wing.",
-    "GALE: Pihyoo!\nIt's ruffling its feathers dry.",
+    "GALE: Pihyoo...\nShe's huddled against the sailor.",
+    "GALE: Pihyo...\nShe's tucked her head under a wing.",
+    "GALE: Pihyoo!\nShe's ruffling her feathers dry.",
     "GALE looks happier with you already.\nI'll take good care of your ",   # SAILOR_HAPPY
-    "GALE gets so scared in storms.\fWould you take it somewhere calmer?\nI'd swap it for one of yours.",   # SAILOR_OFFER
+    "GALE gets so scared in storms.\fWould you take her somewhere calmer?\nI'd swap her for one of yours.",   # SAILOR_OFFER
     "I understand. GALE and I will\nwait it out together.",   # SAILOR_NO
     "You traded your ",   # TRADED
     " for GALE!",   # FOR_GALE
-    "Look after GALE for me. It's braver\nthan it looks, once the sun's out.",   # SAILOR_AFTER
+    "Look after GALE for me. She's braver\nthan she looks, once the sun's out.",   # SAILOR_AFTER
     "My glasses! Bless you, young one.\nNow, the ferry timetable says...",   # GLASSES_THANKS
     "...DELAYED. Well, I could have\ntold you that without my glasses!",   # GLASSES_DELAYED
     "Oh dear, I've put my glasses down\nsomewhere. I can't read a thing.",   # GLASSES_LOST
@@ -372,18 +372,20 @@ STORY_TEXT = [
     " you sent off?\nI hope it likes its new home!",   # SENT_OFF
     "I heard a rumble upstairs. Thunder,\nor was that your battle?",   # HEARD_BATTLE
     "Mixing records? Maybe someone's\nSECRET BASE has a drier roof!",   # MIXED
-    "Someone lit candles. It's still\nspooky, but I feel braver now.",   # GIRL_CANDLES
     "CRACK! Lightning struck nearby,\nand all the lights went out!",   # CUT
     "The lights flicker back on!\nThe thunder is further away now.",   # LIGHTS_BACK
     "The rain has stopped. The storm\nhas passed over MOSSDEEP!",   # PASSED
-    "Plink... plink... Rain from the roof\nis dripping into a bucket.",   # BUCKET
-    "A candle flickers. Someone lit it\nwhile the power's out.",   # CANDLE
     "There's a pair of glasses in the\nplant pot! Someone must have lost them.",   # GLASSES_FOUND
-    "Someone has lit candles while\nyou were away.",   # CANDLES_LIT
     "The storm has passed. The ferry will\nrun again soon, they say.",   # NURSE_PASSED
     "The PC won't turn on.\nThe power's out!",   # PC_OUT
     "The rain has stopped, but the doors stay\nshut until the harbor is cleared.",   # DOORS_AFTER
     "Which POK@MON will you give?",   # WHICH_GIVE
+    "GALE's still a little jumpy. Walk\nwith her a while and she'll settle.",   # GALE_SETTLING
+    "GALE looks so much calmer now!\nWould you like to swap back?",   # GALE_CALM
+    "Where's GALE? Bring her along,\nand we can swap back.",   # NO_GALE
+    "Fair enough! GALE's in good hands.",   # KEEP_GALE
+    "You swapped GALE back for\nyour ",   # SWAPPED_BACK
+    "GALE: Pihyoo!\nShe's glad to be home with ISAAC.",   # GALE_HOME
 ]
 
 

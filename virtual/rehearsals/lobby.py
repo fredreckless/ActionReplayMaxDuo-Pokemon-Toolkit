@@ -367,7 +367,8 @@ try:
             if lob("state") >= 6: break
             run(30)
         run(700); shot("tradescreen")
-        print("lobby state", lob("state"), flush=True)
+        _c = cb2(); _n = [k for k, a in p.sym.items() if (a & ~1) == _c]
+        print("lobby state", lob("state"), "transfers", lob("transfers"), "sessions", lob("sessions"), "hs_run", hex(lob("hs_run")), "send", lob("send_idx"), "recv", lob("recv_idx"), "ck", lob("checksum_ready"), hex(lob("checksum")), "close", lob("close_pending"), "ruby cb2", _n[:2], hex(_c), "frames", v.read(LOB, sym["frame"], 32).hex(), "lp", lob("game_lp_type"), "keys_seen", lob("room_keys_seen"), "pp", lob("player_pending"), flush=True)
         for key in ["A", "DOWN", "A"]: rpress(key, 60)          # Ruby offers its first Pokemon: A, TRADE
         run(200)
         rpress("A", 120)                                         # Ruby: "Is this trade okay?" YES
